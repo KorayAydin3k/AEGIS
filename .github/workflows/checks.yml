@@ -1,0 +1,16 @@
+name: AEGIS checks
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: make setup
+      - run: make test
+      - run: make audit
+      - run: git diff --exit-code -- reports/uci350-audit.json

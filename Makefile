@@ -1,0 +1,10 @@
+.PHONY: setup test audit
+setup:
+	python3 -m venv .venv
+	.venv/bin/python -m pip install -e '.[dev]'
+
+test:
+	.venv/bin/python -m pytest -q
+
+audit:
+	.venv/bin/aegis-audit
