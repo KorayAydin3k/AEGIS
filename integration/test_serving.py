@@ -95,3 +95,19 @@ def test_portfolio_summary_matches_individual_predictions(client):
 @pytest.mark.parametrize("payload", [{"accounts": []}, {"accounts": [EXAMPLE, {"ID": 1}]}])
 def test_portfolio_validation_applies_to_entire_batch(client, payload):
     assert client.post("/api/v1/portfolio/summary", json=payload).status_code == 422
+
+
+def test_dashboard_uses_versioned_evidence_and_existing_scoring(client):
+    assert client.get("/", follow_redirects=False).headers["location"] == "/dashboard"
+    assert "Portfolio risk" in client.get("/dashboard").text
+    assert client.get("/dashboard/assets/dashboard.js").status_code == 200
+    assert client.get("/dashboard/assets/dashboard.css").status_code == 200
+    assert client.get("/dashboard/shield.png").headers["content-type"] == "image/png"
+    response = client.get("/api/v1/dashboard/evidence")
+    assert response.status_code == 200
+    data = response.json()
+    held = json.loads(Path("reports/uci350-holdout.json").read_text())
+    assert data["holdout"] == held
+    assert data["score_psi"] == json.loads(Path("reports/uci350-monitoring.json").read_text())["score"]["psi"]
+    summary = client.post("/api/v1/portfolio/summary", json={"accounts": data["example_accounts"]}).json()
+    assert summary["accounts"] == 2 and summary["flagged_accounts"] == 1

@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>AEGIS · Portfolio risk</title>
+    <link rel="stylesheet" href="/dashboard/assets/dashboard.css" />
+    <script defer src="/dashboard/assets/dashboard.js"></script>
+  </head>
+  <body>
+    <header>
+      <div class="mast">
+        <a class="brand" href="/dashboard"
+          ><img src="/dashboard/shield.png" alt="" />AEGIS</a
+        ><span class="descriptor">Credit risk research</span
+        ><a class="docs" href="/docs">API documentation ↗</a>
+      </div>
+    </header>
+    <main>
+      <div class="heading">
+        <div>
+          <h1>Portfolio risk</h1>
+          <p id="source">Loading portfolio…</p>
+        </div>
+        <div class="controls">
+          <label
+            >Portfolio<select id="portfolio" disabled>
+              <option value="held">Held-out accounts</option>
+              <option value="example">Two-account example</option>
+            </select></label
+          >
+          <label class="upload"
+            >Import JSON<input
+              id="file"
+              type="file"
+              accept=".json,application/json"
+              disabled
+          /></label>
+        </div>
+      </div>
+      <p role="alert" id="error" hidden></p>
+      <div id="content" hidden>
+        <section
+          id="kpis"
+          class="kpis"
+          aria-label="Portfolio summary"
+        ></section>
+        <div class="layout">
+          <section class="panel">
+            <h2>Risk distribution</h2>
+            <p>Account counts across frozen validation bands</p>
+            <div id="chart" class="chart"></div>
+            <div class="legend">
+              <i></i> Accounts <i class="gold"></i> Review band
+            </div>
+            <details>
+              <summary>View band details</summary>
+              <div class="scroll">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Band</th>
+                      <th>Accounts</th>
+                      <th>Share</th>
+                      <th>Mean risk</th>
+                    </tr>
+                  </thead>
+                  <tbody id="bands"></tbody>
+                </table>
+              </div>
+            </details>
+          </section>
+          <section class="panel contrast">
+            <h2>Review queue</h2>
+            <p>Fixed one-month risk threshold</p>
+            <strong id="review"></strong>
+            <p id="reviewNote"></p>
+            <div class="track"><div id="fill"></div></div>
+            <dl id="queue"></dl>
+          </section>
+        </div>
+        <section id="account" class="panel" hidden>
+          <div class="heading small">
+            <div>
+              <h2>Account explanation</h2>
+              <p>Five largest signed contributions in log-odds</p>
+            </div>
+            <label
+              >Account number<input
+                id="accountIndex"
+                type="number"
+                min="1"
+                value="1"
+                step="1"
+            /></label>
+          </div>
+          <p id="localScore"></p>
+          <ol id="reasons"></ol>
+        </section>
+        <section class="panel">
+          <h2>Model evidence</h2>
+          <p id="evidenceSource"></p>
+          <div class="evidence">
+            <div>
+              <h3>Held-out performance</h3>
+              <dl id="quality"></dl>
+            </div>
+            <div>
+              <h3>Validation comparison</h3>
+              <table>
+                <thead>
+                  <tr>
+                    <th>Model</th>
+                    <th>ROC-AUC</th>
+                    <th>Log loss</th>
+                  </tr>
+                </thead>
+                <tbody id="comparison"></tbody>
+              </table>
+            </div>
+          </div>
+          <details>
+            <summary>Calibration by predicted probability</summary>
+            <div class="scroll">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Interval</th>
+                    <th>Accounts</th>
+                    <th>Mean prediction</th>
+                    <th>Observed rate</th>
+                  </tr>
+                </thead>
+                <tbody id="calibration"></tbody>
+              </table>
+            </div>
+          </details>
+        </section>
+      </div>
+    </main>
+    <footer>AEGIS · UCI 350 research model</footer>
+  </body>
+</html>

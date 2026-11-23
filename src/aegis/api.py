@@ -10,9 +10,11 @@ from typing import Annotated, Literal
 import numpy as np
 from fastapi import FastAPI, HTTPException, Request
 from fastapi.responses import HTMLResponse
+from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, ConfigDict, Field
 from sklearn.pipeline import Pipeline
 
+from .dashboard import WEB, read_evidence, router as dashboard_router
 from .explain import explain_rows
 from .holdout import POLICY_SHA256, read_policy
 from .portfolio import PortfolioSummary, summarize_portfolio
@@ -156,6 +158,10 @@ async def lifespan(app: FastAPI) -> AsyncIterator[None]:
 app = FastAPI(title="AEGIS Credit Risk Research API", version="1.0", lifespan=lifespan)
 
 
+app.include_router(dashboard_router)
+app.mount("/dashboard/assets", StaticFiles(directory=WEB), name="dashboard-assets")
+
+
 @app.get("/health")
 def health() -> dict[str, str]:
     return {"status": "ready", "model_id": MODEL_ID}
@@ -211,3 +217,8 @@ def portfolio_summary(portfolio: PortfolioRequest, request: Request) -> Portfoli
     rows = np.concatenate([account.row() for account in portfolio.accounts])
     scores = model.pipeline.predict_proba(rows)[:, 1]
     return summarize_portfolio(scores, model.cutoffs, MODEL_ID)
+
+
+@app.get("/api/v1/dashboard/evidence")
+def dashboard_evidence() -> dict:
+    return read_evidence(MODEL_ID, HOLDOUT_SHA256, [EXAMPLE, EXAMPLE | {"PAY_0": -1}])

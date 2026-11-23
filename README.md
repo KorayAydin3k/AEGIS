@@ -207,3 +207,9 @@ Open `POST /api/v1/portfolio/summary` in `/docs` and execute the two-account exa
 The response reports the mean one-month event probability, the sum of probabilities (the model-implied expected number of accounts with an event), the number and share flagged for review, and a breakdown across all ten frozen validation bands. Each band includes its account count, share and mean predicted probability. Empty bands have a null mean. The nine cutoffs appear in ascending order and a score on a boundary enters the higher band. The last band is the review queue. The endpoint returns aggregate counts and probabilities without labels or monetary loss estimates.
 
 The two synthetic accounts in the API example have a mean predicted probability of 37.16% and one account flagged. Submitting the 6,000 historical test inputs gives a mean predicted probability of 21.79%, an expected event count of 1,307.59, and 580 flagged accounts. The realized event count in the independent archived evaluation is 1,327. [Held-out evaluation](reports/uci350-holdout.json)
+
+## Research dashboard
+
+Run `make api` and open `/dashboard` on the forwarded port. The default view shows aggregate results for the October 2005 held-out accounts. Select the synthetic two-account example or import a JSON file using the portfolio API's `{"accounts": [...]}` body. The dashboard sends that batch to the existing portfolio endpoint. For a submitted account it also calls the explanation endpoint and displays the five largest signed contributions. Imported accounts are held in page memory until the page is reloaded.
+
+The queue uses the frozen validation threshold, and charts use the ten original risk bands. The model evidence section stays tied to the historical evaluation as the selected portfolio changes. It includes validation model comparisons, held-out calibration and within-cohort score PSI. Prospective performance still requires later cohorts with observed outcomes.
