@@ -69,4 +69,19 @@ Retain raw logistic as the reference for the next model comparison. The differen
 
 For the raw model, the 50–60% interval contains 178 customers with mean predicted risk 55.6% and observed frequency 63.5%. The 90–100% interval contains only three raw predictions and two sigmoid predictions. Estimates there are particularly uncertain. The [calibration report](reports/uci350-calibration.json) includes the counts and observed frequencies for every interval.
 
-Next experiment: compare a gradient-boosted tree model under the frozen validation protocol.
+## XGBoost comparison
+
+Run `make setup && make test && make split && make compare`. Both models use the frozen training and validation partitions and the same 19 raw inputs. The tree pipeline uses dense, one-hot repayment codes and scaled numeric amounts, preserving explicit zeroes. The CPU challenger uses histogram trees, learning rate 0.05, minimum child weight 5, L2 regularization 1 and seed 42. Three stratified folds within training compare depths 3 and 4 and tree counts 100 and 220 by mean log loss. Depth 3 with 220 trees wins this search.
+
+| Validation measure | Raw logistic | Raw XGBoost |
+|---|---:|---:|
+| Log loss | 0.433375 | 0.425319 |
+| Brier score | 0.134623 | 0.132457 |
+| ROC-AUC | 0.770586 | 0.780459 |
+| Average precision | 0.545704 | 0.563384 |
+| Event capture at 10% review capacity | 31.65% | 32.33% |
+| ECE (ten fixed bins) | 0.014671 | 0.017887 |
+
+Selection rule: advance XGBoost only if the upper endpoint of the paired 95% bootstrap interval for its change in log loss is below zero. Otherwise retain logistic regression. Resample the 6,000 validation customers with replacement in 2,000 draws using seed 42, keeping both predictions together. The mean change is −0.00806 with interval [−0.01197, −0.00436]. The interval describes validation sampling variation conditional on these fitted models and this historical cohort.
+
+XGBoost advances for further validation. Its binned calibration error is higher, and the capture gain at fixed review capacity is modest. The final test set remains reserved. The [comparison report](reports/uci350-comparison.json) records all four training CV scores, validation metrics and per-band counts. The fitted challenger and its input contract are stored locally in `artifacts/xgboost-v1.joblib`.

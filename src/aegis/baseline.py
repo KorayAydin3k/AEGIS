@@ -55,14 +55,17 @@ def development_data(rows: Iterable[Mapping], partitions: dict[int, str]) -> dic
     return {name: (np.asarray(x), np.asarray(y)) for name, (x, y) in groups.items()}
 
 
-def model_pipeline():
+def feature_transform() -> ColumnTransformer:
     categorical = [i for i, name in enumerate(FEATURES) if name in STATUS_MONTH]
     numeric = [i for i, name in enumerate(FEATURES) if name not in STATUS_MONTH]
-    transform = ColumnTransformer([
+    return ColumnTransformer([
         ("repayment_status", OneHotEncoder(handle_unknown="ignore"), categorical),
         ("amounts", StandardScaler(), numeric),
     ])
-    return make_pipeline(transform, LogisticRegression(
+
+
+def model_pipeline():
+    return make_pipeline(feature_transform(), LogisticRegression(
         C=1.0, solver="liblinear", max_iter=1000, tol=1e-6, random_state=42,
     ))
 

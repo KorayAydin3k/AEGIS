@@ -20,3 +20,7 @@ baseline:
 .PHONY: calibration
 calibration:
 	.venv/bin/python -m aegis.calibration
+
+.PHONY: compare
+compare:
+	.venv/bin/python -m aegis.comparison
