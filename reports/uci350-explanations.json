@@ -1,0 +1,342 @@
+{
+  "validation_customers": 6000,
+  "manifest_sha256": "dccf01813781a1d1acb9583df9ebb4438da3a1b118298623b58d65d827c0c46d",
+  "source_archive_sha256": "56c885f84457f6680f8438f02bfcdac9579323d8a94465ee5f26e32baa727602",
+  "selection_report_sha256": "fea0609fdcd47ed3ed3b548bdcf42c540963c89ce608f9f30123f0f782cdea6c",
+  "booster_sha256": "c90a99e6fe68c09e2f57060c963d0c89e391139ec4f9ab5880b39cdc557b9d8f",
+  "explanation_method": "native exact TreeSHAP, encoded-column contributions summed by source field",
+  "max_abs_margin_error": 2.6593334041535854e-06,
+  "max_abs_probability_error": 2.4564323219955497e-07,
+  "global_importance": [
+    {
+      "feature": "PAY_0",
+      "mean_abs_log_odds": 0.3685120129653951
+    },
+    {
+      "feature": "LIMIT_BAL",
+      "mean_abs_log_odds": 0.18539024167378376
+    },
+    {
+      "feature": "PAY_2",
+      "mean_abs_log_odds": 0.14322327074585095
+    },
+    {
+      "feature": "PAY_AMT1",
+      "mean_abs_log_odds": 0.11724811546536026
+    },
+    {
+      "feature": "PAY_AMT3",
+      "mean_abs_log_odds": 0.11401304352240792
+    },
+    {
+      "feature": "BILL_AMT1",
+      "mean_abs_log_odds": 0.10210180203715087
+    },
+    {
+      "feature": "PAY_AMT2",
+      "mean_abs_log_odds": 0.0850561144908958
+    },
+    {
+      "feature": "PAY_3",
+      "mean_abs_log_odds": 0.08286990006508858
+    },
+    {
+      "feature": "PAY_6",
+      "mean_abs_log_odds": 0.07249581920558558
+    },
+    {
+      "feature": "PAY_AMT6",
+      "mean_abs_log_odds": 0.07232443391629446
+    },
+    {
+      "feature": "BILL_AMT3",
+      "mean_abs_log_odds": 0.0679268445496679
+    },
+    {
+      "feature": "PAY_AMT5",
+      "mean_abs_log_odds": 0.0646306276668438
+    },
+    {
+      "feature": "PAY_AMT4",
+      "mean_abs_log_odds": 0.06444246840135019
+    },
+    {
+      "feature": "PAY_5",
+      "mean_abs_log_odds": 0.05476627743439894
+    },
+    {
+      "feature": "BILL_AMT6",
+      "mean_abs_log_odds": 0.052145398835481804
+    },
+    {
+      "feature": "BILL_AMT2",
+      "mean_abs_log_odds": 0.04823470939294202
+    },
+    {
+      "feature": "PAY_4",
+      "mean_abs_log_odds": 0.04156280651171861
+    },
+    {
+      "feature": "BILL_AMT4",
+      "mean_abs_log_odds": 0.03574173754362467
+    },
+    {
+      "feature": "BILL_AMT5",
+      "mean_abs_log_odds": 0.032648454820518966
+    }
+  ],
+  "local_examples": [
+    {
+      "validation_score_percentile": 10,
+      "predicted_probability": 0.06615925580263138,
+      "base_log_odds": -1.2661951780319214,
+      "predicted_log_odds": -2.6472411155700684,
+      "contributions": [
+        {
+          "feature": "PAY_0",
+          "log_odds": -0.4393370016478002
+        },
+        {
+          "feature": "LIMIT_BAL",
+          "log_odds": -0.26198285818099976
+        },
+        {
+          "feature": "PAY_AMT3",
+          "log_odds": -0.15790027379989624
+        },
+        {
+          "feature": "PAY_AMT6",
+          "log_odds": -0.11936195194721222
+        },
+        {
+          "feature": "PAY_AMT2",
+          "log_odds": -0.10606575012207031
+        },
+        {
+          "feature": "PAY_2",
+          "log_odds": -0.10547110624611378
+        },
+        {
+          "feature": "BILL_AMT2",
+          "log_odds": 0.09283991158008575
+        },
+        {
+          "feature": "BILL_AMT1",
+          "log_odds": -0.06161986291408539
+        },
+        {
+          "feature": "PAY_6",
+          "log_odds": -0.056257652962813154
+        },
+        {
+          "feature": "PAY_3",
+          "log_odds": -0.047971281863283366
+        },
+        {
+          "feature": "PAY_5",
+          "log_odds": -0.033226586441742256
+        },
+        {
+          "feature": "PAY_AMT5",
+          "log_odds": -0.027116280049085617
+        },
+        {
+          "feature": "PAY_4",
+          "log_odds": -0.02709545361722121
+        },
+        {
+          "feature": "PAY_AMT1",
+          "log_odds": -0.02685965597629547
+        },
+        {
+          "feature": "PAY_AMT4",
+          "log_odds": -0.0213170163333416
+        },
+        {
+          "feature": "BILL_AMT5",
+          "log_odds": -0.012301645241677761
+        },
+        {
+          "feature": "BILL_AMT3",
+          "log_odds": 0.012022716924548149
+        },
+        {
+          "feature": "BILL_AMT4",
+          "log_odds": 0.01019194908440113
+        },
+        {
+          "feature": "BILL_AMT6",
+          "log_odds": 0.0077839381992816925
+        }
+      ]
+    },
+    {
+      "validation_score_percentile": 50,
+      "predicted_probability": 0.1423105150461197,
+      "base_log_odds": -1.2661951780319214,
+      "predicted_log_odds": -1.796230673789978,
+      "contributions": [
+        {
+          "feature": "BILL_AMT4",
+          "log_odds": -0.3241068720817566
+        },
+        {
+          "feature": "PAY_AMT1",
+          "log_odds": 0.23313534259796143
+        },
+        {
+          "feature": "PAY_AMT3",
+          "log_odds": 0.21886952221393585
+        },
+        {
+          "feature": "BILL_AMT1",
+          "log_odds": 0.18908445537090302
+        },
+        {
+          "feature": "BILL_AMT3",
+          "log_odds": -0.14444081485271454
+        },
+        {
+          "feature": "BILL_AMT6",
+          "log_odds": -0.13983172178268433
+        },
+        {
+          "feature": "BILL_AMT2",
+          "log_odds": -0.13081052899360657
+        },
+        {
+          "feature": "PAY_2",
+          "log_odds": -0.10362889221869409
+        },
+        {
+          "feature": "PAY_3",
+          "log_odds": -0.10355633549625054
+        },
+        {
+          "feature": "PAY_AMT6",
+          "log_odds": 0.08488113433122635
+        },
+        {
+          "feature": "PAY_AMT2",
+          "log_odds": 0.0769524946808815
+        },
+        {
+          "feature": "LIMIT_BAL",
+          "log_odds": -0.07533670961856842
+        },
+        {
+          "feature": "PAY_0",
+          "log_odds": -0.07171922689303756
+        },
+        {
+          "feature": "PAY_AMT4",
+          "log_odds": -0.0663401409983635
+        },
+        {
+          "feature": "PAY_AMT5",
+          "log_odds": -0.0520513653755188
+        },
+        {
+          "feature": "PAY_6",
+          "log_odds": -0.047181149071548134
+        },
+        {
+          "feature": "PAY_5",
+          "log_odds": -0.02926887516514398
+        },
+        {
+          "feature": "BILL_AMT5",
+          "log_odds": -0.02745157852768898
+        },
+        {
+          "feature": "PAY_4",
+          "log_odds": -0.01723440886416938
+        }
+      ]
+    },
+    {
+      "validation_score_percentile": 90,
+      "predicted_probability": 0.5687680840492249,
+      "base_log_odds": -1.2661951780319214,
+      "predicted_log_odds": 0.2768266499042511,
+      "contributions": [
+        {
+          "feature": "PAY_2",
+          "log_odds": 0.6276167486357735
+        },
+        {
+          "feature": "PAY_0",
+          "log_odds": 0.47381208089063875
+        },
+        {
+          "feature": "PAY_3",
+          "log_odds": 0.38978497072821483
+        },
+        {
+          "feature": "LIMIT_BAL",
+          "log_odds": 0.3393647074699402
+        },
+        {
+          "feature": "BILL_AMT1",
+          "log_odds": -0.08198370039463043
+        },
+        {
+          "feature": "PAY_AMT3",
+          "log_odds": -0.08106041699647903
+        },
+        {
+          "feature": "PAY_AMT2",
+          "log_odds": 0.07921398431062698
+        },
+        {
+          "feature": "PAY_6",
+          "log_odds": -0.06419372060918249
+        },
+        {
+          "feature": "PAY_4",
+          "log_odds": -0.04580465283652302
+        },
+        {
+          "feature": "BILL_AMT3",
+          "log_odds": 0.0419510193169117
+        },
+        {
+          "feature": "PAY_AMT5",
+          "log_odds": -0.04096424952149391
+        },
+        {
+          "feature": "BILL_AMT5",
+          "log_odds": -0.03548671305179596
+        },
+        {
+          "feature": "PAY_5",
+          "log_odds": -0.032884936343180016
+        },
+        {
+          "feature": "BILL_AMT6",
+          "log_odds": 0.026756567880511284
+        },
+        {
+          "feature": "PAY_AMT4",
+          "log_odds": -0.022803302854299545
+        },
+        {
+          "feature": "PAY_AMT1",
+          "log_odds": -0.02128847874701023
+        },
+        {
+          "feature": "BILL_AMT4",
+          "log_odds": 0.012964846566319466
+        },
+        {
+          "feature": "BILL_AMT2",
+          "log_odds": -0.012433158233761787
+        },
+        {
+          "feature": "PAY_AMT6",
+          "log_odds": -0.009539569728076458
+        }
+      ]
+    }
+  ]
+}
