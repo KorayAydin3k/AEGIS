@@ -3,8 +3,8 @@
     16px/1.5 Inter,
     "Segoe UI",
     sans-serif;
-  color: #17333a;
-  background: #f4f5ef;
+  color: #142c46;
+  background: #f2f5f9;
   font-variant-numeric: tabular-nums;
 }
 * {
@@ -17,7 +17,7 @@ body {
   display: none !important;
 }
 header {
-  background: #122d35;
+  background: #14283e;
   color: white;
   border-bottom: 3px solid #ba9853;
 }
@@ -38,7 +38,7 @@ footer {
   gap: 1rem;
 }
 .mast {
-  height: 73px;
+  height: 62px;
 }
 .brand {
   color: white;
@@ -62,7 +62,7 @@ footer {
   color: #c8d6d3;
 }
 main {
-  padding-top: 2.7rem;
+  padding-top: 1.75rem;
 }
 h1,
 h2,
@@ -72,8 +72,8 @@ p {
 }
 h1 {
   font:
-    normal clamp(2.7rem, 5vw, 4.6rem) / 1.08 Georgia,
-    serif;
+    650 clamp(1.85rem, 3.6vw, 2.8rem) / 1.12 Inter,
+    system-ui;
   letter-spacing: -0.055em;
 }
 .heading {
@@ -130,10 +130,12 @@ summary:focus-visible {
 .kpis {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  border-block: 1px solid #a9b6ac;
-  margin: 1.7rem 0;
+  background: white;
+  border: 1px solid #d2dce6;
+  border-radius: 10px;
+  margin: 1.2rem 0;
   gap: 1rem;
-  padding: 1.2rem 0;
+  padding: 0.95rem 1.25rem;
 }
 .kpi small {
   color: #4e6564;
@@ -153,7 +155,7 @@ summary:focus-visible {
 }
 .panel {
   background: #fff;
-  border: 1px solid #d5ded6;
+  border: 1px solid #d1dbe5;
   border-radius: 10px;
   padding: 1.35rem;
   margin-bottom: 1rem;
@@ -161,8 +163,8 @@ summary:focus-visible {
 }
 h2 {
   font:
-    normal 1.6rem Georgia,
-    serif;
+    650 1.32rem / 1.32 Inter,
+    system-ui;
   letter-spacing: -0.035em;
 }
 h3 {
@@ -172,21 +174,24 @@ h3 {
   font-size: 0.9rem;
 }
 .contrast {
-  background: #193b40;
+  background: #172f49;
   color: #fff;
   border: none;
 }
 .contrast p {
-  color: #c6d8d0;
+  color: #ccdae6;
 }
 .contrast strong {
   display: block;
-  font-size: 3.1rem;
+  font:
+    580 clamp(2.8rem, 4.5vw, 4rem) / 1.15 Inter,
+    system-ui;
+  letter-spacing: -0.05em;
   margin: 0.55rem 0 0;
 }
 .track {
   height: 7px;
-  background: #406066;
+  background: #3e536c;
   border-radius: 6px;
   margin: 1rem 0;
 }
@@ -195,45 +200,131 @@ h3 {
   background: #e3bf75;
   border-radius: 6px;
 }
+
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.2rem;
+  margin: 0.8rem 0 1rem;
+  color: #42566b;
+  font-size: 0.81rem;
+}
+.legend span::before {
+  content: "";
+  display: inline-block;
+  width: 0.65rem;
+  height: 0.65rem;
+  background: #3478a8;
+  border-radius: 2px;
+  margin-right: 0.4rem;
+}
+#observedLegend::before {
+  background: #b98232;
+}
+.plot {
+  display: grid;
+  grid-template-columns: 2.7rem 1fr;
+  gap: 0.3rem;
+}
+.axis {
+  height: 180px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  position: relative;
+  top: -0.35rem;
+  color: #586a7d;
+  font-size: 0.68rem;
+  line-height: 1;
+}
 .chart {
+  height: 202px;
+  display: grid;
+  grid-template-columns: repeat(10, minmax(0, 1fr));
+  background: repeating-linear-gradient(
+      to top,
+      #dbe3eb 0 1px,
+      transparent 1px 25%
+    )
+    0 0 / 100% 180px no-repeat;
+}
+.band {
+  font: inherit;
+  appearance: none;
+  background: none;
+  border: 0;
+  color: inherit;
+  cursor: pointer;
+  min-width: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  border-radius: 3px;
+}
+.band:hover,
+.band:focus-visible,
+.band[aria-pressed="true"] {
+  background: rgba(32, 82, 127, 0.07);
+}
+.band:focus-visible {
+  outline: 2px solid #296a9c;
+  outline-offset: 0;
+}
+.marks {
+  height: 180px;
   display: flex;
   align-items: end;
-  gap: 0.45rem;
-  height: 165px;
-  margin-top: 1.1rem;
-}
-.col {
-  flex: 1;
-  text-align: center;
-  min-width: 0;
+  justify-content: center;
+  gap: 2px;
+  border-bottom: 1px solid #bac9d5;
 }
 .bar {
-  width: 72%;
-  margin: 0.15rem auto;
-  background: #33736c;
-  border-radius: 3px 3px 0 0;
+  display: block;
+  width: 26%;
+  max-width: 17px;
+  background: #3478a8;
+  border-radius: 2px 2px 0 0;
 }
-.bar.review,
-.legend .gold {
-  background: #b79249;
+.bar:nth-child(2) {
+  background: #b98232;
 }
-.col small {
-  font-size: 0.7rem;
+.band-label {
+  line-height: 22px;
+  font-size: 0.75rem;
 }
-.legend {
-  font-size: 0.74rem;
-  gap: 0.4rem;
-  color: #4d6360;
-  margin: 0.6rem 0;
+.axis-caption {
+  text-align: center;
+  font-size: 0.72rem;
+  color: #586a7d;
+  margin: 0.35rem 0 0.7rem;
 }
-.legend i {
-  display: inline-block;
-  width: 9px;
-  height: 9px;
-  background: #33736c;
+#bandReadout {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.7rem 1.6rem;
+  background: #f0f4f8;
+  border-radius: 5px;
+  padding: 0.55rem 0.8rem;
 }
-.legend .gold {
-  margin-left: 0.7rem;
+#bandReadout small,
+#bandReadout b {
+  display: block;
+}
+#bandReadout small {
+  font-size: 0.68rem;
+  color: #51657a;
+}
+#bandReadout b {
+  font-size: 0.9rem;
+}
+.contrast .pair {
+  font-size: 0.84rem;
+  padding: 0.58rem 0;
+  align-items: baseline;
+}
+.contrast dd {
+  text-align: right;
 }
 dl {
   margin: 0.4rem 0;
@@ -272,7 +363,7 @@ th:first-child {
 }
 th {
   font-weight: 600;
-  color: #526862;
+  color: #465f73;
 }
 .scroll {
   overflow-x: auto;
@@ -325,7 +416,7 @@ footer {
     padding-top: 1.6rem;
   }
   .chart {
-    gap: 0.1rem;
+    gap: 0;
   }
   .panel {
     padding: 1rem;

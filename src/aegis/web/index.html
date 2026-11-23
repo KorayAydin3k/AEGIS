@@ -47,12 +47,26 @@
         ></section>
         <div class="layout">
           <section class="panel">
-            <h2>Risk distribution</h2>
-            <p>Account counts across frozen validation bands</p>
-            <div id="chart" class="chart"></div>
+            <h2>Default risk by band</h2>
+            <p id="chartNote"></p>
             <div class="legend">
-              <i></i> Accounts <i class="gold"></i> Review band
+              <span>Mean prediction</span
+              ><span id="observedLegend">Observed default rate</span>
             </div>
+            <div class="plot">
+              <div class="axis" aria-hidden="true">
+                <span>100%</span><span>75%</span><span>50%</span><span>25%</span
+                ><span>0%</span>
+              </div>
+              <div
+                id="chart"
+                class="chart"
+                role="group"
+                aria-label="Select a risk band"
+              ></div>
+            </div>
+            <div class="axis-caption">Risk band · select a band to inspect</div>
+            <output id="bandReadout" aria-live="polite"></output>
             <details>
               <summary>View band details</summary>
               <div class="scroll">
@@ -63,6 +77,7 @@
                       <th>Accounts</th>
                       <th>Share</th>
                       <th>Mean risk</th>
+                      <th id="observedHeader">Observed rate</th>
                     </tr>
                   </thead>
                   <tbody id="bands"></tbody>
@@ -71,11 +86,11 @@
             </details>
           </section>
           <section class="panel contrast">
-            <h2>Review queue</h2>
-            <p>Fixed one-month risk threshold</p>
+            <h2 id="queueTitle">Review outcomes</h2>
+            <p id="queueScope"></p>
             <strong id="review"></strong>
             <p id="reviewNote"></p>
-            <div class="track"><div id="fill"></div></div>
+            <div class="track" aria-hidden="true"><div id="fill"></div></div>
             <dl id="queue"></dl>
           </section>
         </div>

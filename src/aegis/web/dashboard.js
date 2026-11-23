@@ -66,6 +66,7 @@ function historical(report) {
     accounts: b.customers,
     share: b.customers / report.customers,
     mean_default_probability: b.mean_prediction,
+    observed_rate: b.observed_fraction,
   }));
   return {
     accounts: report.customers,
@@ -94,47 +95,117 @@ function showPortfolio(p) {
       return box;
     }),
   );
-  const max = Math.max(1, ...p.bands.map((b) => b.accounts));
-  el("chart").replaceChildren(
-    ...p.bands.map((b) => {
-      const col = node("div", undefined, "col");
-      const bar = node(
-        "div",
-        undefined,
-        b.band_low_to_high === 10 ? "bar review" : "bar",
+  const held = el("portfolio").value === "held" ? evidence.holdout : null;
+  showRiskBands(p.bands, Boolean(held));
+  showReview(p, held);
+}
+
+function showRiskBands(bands, hasOutcomes) {
+  el("chartNote").textContent = hasOutcomes
+    ? "One-month predictions and outcomes across the ten frozen bands."
+    : "Mean one-month prediction across occupied bands. Outcomes are unavailable.";
+  el("observedLegend").hidden = el("observedHeader").hidden = !hasOutcomes;
+  const chart = el("chart");
+  const first = [...bands].reverse().find((b) => b.accounts > 0);
+  function select(b) {
+    for (const button of chart.children) {
+      button.setAttribute(
+        "aria-pressed",
+        String(Number(button.value) === b.band_low_to_high),
       );
-      bar.style.height = (108 * b.accounts) / max + "px";
-      col.title =
-        "Band " +
-        b.band_low_to_high +
-        " · " +
-        integer(b.accounts) +
-        " accounts";
-      col.append(
-        node("small", integer(b.accounts)),
-        bar,
-        node("small", b.band_low_to_high),
+    }
+    const values = [
+      ["Band", b.band_low_to_high],
+      ["Accounts", integer(b.accounts)],
+      ["Predicted", pct(b.mean_default_probability)],
+    ];
+    if (hasOutcomes) values.push(["Observed", pct(b.observed_rate)]);
+    el("bandReadout").replaceChildren(
+      ...values.map(([name, value]) => {
+        const item = node("span");
+        item.append(node("small", name), node("b", value));
+        return item;
+      }),
+    );
+  }
+  chart.replaceChildren(
+    ...bands.map((b) => {
+      const button = node("button", undefined, "band");
+      button.type = "button";
+      button.value = b.band_low_to_high;
+      button.setAttribute(
+        "aria-label",
+        "Band " + b.band_low_to_high + ", " + integer(b.accounts) + " accounts",
       );
-      return col;
+      const marks = node("span", undefined, "marks");
+      const rates = hasOutcomes
+        ? [b.mean_default_probability, b.observed_rate]
+        : [b.mean_default_probability];
+      for (const rate of rates) {
+        if (rate == null) continue;
+        const bar = node("span", undefined, "bar");
+        bar.style.height = 100 * rate + "%";
+        marks.append(bar);
+      }
+      button.append(marks, node("span", b.band_low_to_high, "band-label"));
+      button.addEventListener("click", () => select(b));
+      button.addEventListener("focus", () => select(b));
+      return button;
     }),
   );
+  select(first);
   rows(
     "bands",
-    p.bands.map((b) => [
-      b.band_low_to_high,
-      integer(b.accounts),
-      pct(b.share),
-      pct(b.mean_default_probability),
-    ]),
+    bands.map((b) => {
+      const cells = [
+        b.band_low_to_high,
+        integer(b.accounts),
+        pct(b.share),
+        pct(b.mean_default_probability),
+      ];
+      if (hasOutcomes) cells.push(pct(b.observed_rate));
+      return cells;
+    }),
   );
-  el("review").textContent = pct(p.flagged_share);
-  el("reviewNote").textContent = "of accounts meet or exceed the threshold";
-  el("fill").style.width = 100 * p.flagged_share + "%";
-  pairs("queue", [
-    ["Threshold", pct(p.review_threshold)],
-    ["Flagged", integer(p.flagged_accounts)],
-    ["Below threshold", integer(p.accounts - p.flagged_accounts)],
-  ]);
+}
+
+function showReview(p, held) {
+  el("queueTitle").textContent = held ? "Review outcomes" : "Review queue";
+  el("queueScope").textContent = held
+    ? "Held-out accounts · " + held.cohort
+    : "Selected portfolio";
+  const rate = held ? held.review.recall : p.flagged_share;
+  el("review").textContent = pct(rate);
+  el("reviewNote").textContent = held
+    ? integer(held.review.true_positive) +
+      " of " +
+      integer(held.events) +
+      " defaults captured"
+    : "of submitted accounts flagged for review";
+  el("fill").style.width = 100 * rate + "%";
+  const items = [
+    ["Review threshold", pct(p.review_threshold)],
+    [
+      "Accounts flagged",
+      integer(p.flagged_accounts) + " / " + integer(p.accounts),
+    ],
+  ];
+  if (held) {
+    items.push(
+      [
+        "Defaults among flagged",
+        integer(held.review.true_positive) +
+          " / " +
+          integer(p.flagged_accounts) +
+          " · " +
+          pct(held.review.precision),
+      ],
+      ["Defaults outside queue", integer(held.review.false_negative)],
+    );
+  } else {
+    items.push(["Below threshold", integer(p.accounts - p.flagged_accounts)]);
+  }
+  pairs("queue", items);
 }
 function showEvidence(data) {
   const h = data.holdout;
