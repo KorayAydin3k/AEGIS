@@ -2,7 +2,7 @@
 
 # AEGIS · Credit Risk Modelling
 
-AEGIS studies one-month payment-default risk for existing credit card clients. Its first milestone makes the dataset, scoring date and outcome reproducible before any model is trained.
+AEGIS studies one-month payment-default risk for existing credit card clients. The project audits the source, freezes customer assignments and benchmarks a trained logistic regression on a separate validation partition.
 
 ## What the source audit found
 
@@ -14,7 +14,7 @@ AEGIS studies one-month payment-default risk for existing credit card clients. I
 | Customers with at least one repayment-status code outside the published dictionary | 25,939 |
 | Customers with at least one negative monthly statement | 1,930 |
 
-Values 0 and −2 appear in the monthly repayment fields. A complete table can still have ambiguous data. AEGIS retains the codes and reports their frequencies. The event rate above describes the workbook. Model validation starts in a later milestone.
+Values 0 and −2 appear in the monthly repayment fields. A complete table can still have ambiguous data. AEGIS retains the codes and reports their frequencies. The event rate above describes the workbook. The validation comparison appears below.
 
 [Dataset and prediction contract](docs/dataset.md) · [Machine-readable audit and fingerprints](reports/uci350-audit.json)
 
@@ -37,6 +37,18 @@ We reserve 20% of each outcome class for validation and 20% for the final test, 
 
 Fit preprocessing and candidate models on training customers. Use validation for development decisions and preserve the test customers for the final locked-model evaluation. All labels refer to October 2005, so this split measures within-cohort generalization. Demographic fields remain available separately for segment audits.
 
-## Next milestone
+## Validation baseline
 
-Train a constant event-rate reference and a regularized logistic regression baseline. Fit all learned transformations on training data and evaluate the first comparison on validation.
+Run `make setup && make test && make split && make baseline` from the repository root. The command verifies the customer manifest against the split report, trains on 18,000 customers and scores the 6,000 validation customers. The 6,000 final test customers are skipped. The reference assigns the training event rate to every customer.
+
+The 6 monthly status fields use one-hot encoding so undocumented codes retain distinct categories. The 13 monetary fields are standardized. All transformations fit on training customers only. The logistic pipeline uses L2 regularization with C=1, the liblinear solver, seed 42 and ordinary unweighted observations. Its probabilities are the original model estimates. At 10% review capacity, ties at the cutoff receive proportional credit. This represents expected capture under random tie-breaking.
+
+| Validation measure | Constant reference | Logistic regression |
+|---|---:|---:|
+| ROC-AUC | 0.5000 | 0.7706 |
+| Average precision | 0.2212 | 0.5457 |
+| Brier score | 0.1723 | 0.1346 |
+| Log loss | 0.5284 | 0.4334 |
+| Event capture at 10% review capacity | 10.00% | 31.65% |
+
+The [validation report](reports/uci350-baseline.json) records metrics, feature order and source fingerprints. The local fitted pipeline is saved to `artifacts/baseline-v1.joblib`. To investigate reliability, the next experiment should examine calibration across risk bands and compare a tree-based candidate under the same partition protocol. Final test evaluation follows model selection.

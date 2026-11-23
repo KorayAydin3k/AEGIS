@@ -12,3 +12,7 @@ audit:
 .PHONY: split
 split:
 	.venv/bin/python -m aegis.split
+
+.PHONY: baseline
+baseline:
+	.venv/bin/python -m aegis.baseline

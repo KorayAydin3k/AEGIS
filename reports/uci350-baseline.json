@@ -1,0 +1,46 @@
+{
+  "source_archive_sha256": "56c885f84457f6680f8438f02bfcdac9579323d8a94465ee5f26e32baa727602",
+  "manifest_sha256": "dccf01813781a1d1acb9583df9ebb4438da3a1b118298623b58d65d827c0c46d",
+  "sklearn_version": "1.8.0",
+  "feature_order": [
+    "LIMIT_BAL",
+    "PAY_0",
+    "PAY_2",
+    "PAY_3",
+    "PAY_4",
+    "PAY_5",
+    "PAY_6",
+    "BILL_AMT1",
+    "BILL_AMT2",
+    "BILL_AMT3",
+    "BILL_AMT4",
+    "BILL_AMT5",
+    "BILL_AMT6",
+    "PAY_AMT1",
+    "PAY_AMT2",
+    "PAY_AMT3",
+    "PAY_AMT4",
+    "PAY_AMT5",
+    "PAY_AMT6"
+  ],
+  "training_customers": 18000,
+  "validation_customers": 6000,
+  "reference": {
+    "roc_auc": 0.5,
+    "average_precision": 0.22116667,
+    "brier_score": 0.17225198,
+    "log_loss": 0.52838062,
+    "mean_prediction": 0.22122222,
+    "observed_fraction": 0.22116667,
+    "capture_at_10pct_capacity": 0.1
+  },
+  "logistic": {
+    "roc_auc": 0.770586,
+    "average_precision": 0.54570435,
+    "brier_score": 0.13462261,
+    "log_loss": 0.43337481,
+    "mean_prediction": 0.22275904,
+    "observed_fraction": 0.22116667,
+    "capture_at_10pct_capacity": 0.31650339
+  }
+}
