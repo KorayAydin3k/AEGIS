@@ -21,3 +21,8 @@ jobs:
         with:
           name: validation-baseline
           path: reports/uci350-baseline.json
+      - run: make calibration
+      - uses: actions/upload-artifact@v4
+        with:
+          name: validation-calibration
+          path: reports/uci350-calibration.*

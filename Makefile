@@ -16,3 +16,7 @@ split:
 .PHONY: baseline
 baseline:
 	.venv/bin/python -m aegis.baseline
+
+.PHONY: calibration
+calibration:
+	.venv/bin/python -m aegis.calibration

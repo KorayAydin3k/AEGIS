@@ -82,12 +82,16 @@ def summarize(y: np.ndarray, p: np.ndarray) -> dict:
     }.items()}
 
 
-def main() -> None:
+def load_development() -> tuple[dict, dict]:
     contract = json.loads(Path("reports/uci350-split.json").read_text())
     manifest = Path("data/processed/customer-splits.csv").read_bytes()
     partitions = read_partitions(manifest, contract)
     rows = workbook_rows(read_workbook(Path("data/raw/uci-350.zip")))
-    groups = development_data(rows, partitions)
+    return contract, development_data(rows, partitions)
+
+
+def main() -> None:
+    contract, groups = load_development()
     x_train, y_train = groups["train"]
     x_val, y_val = groups["validation"]
     model = model_pipeline()

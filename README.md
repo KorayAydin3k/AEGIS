@@ -51,4 +51,22 @@ The 6 monthly status fields use one-hot encoding so undocumented codes retain di
 | Log loss | 0.5284 | 0.4334 |
 | Event capture at 10% review capacity | 10.00% | 31.65% |
 
-The [validation report](reports/uci350-baseline.json) records metrics, feature order and source fingerprints. The local fitted pipeline is saved to `artifacts/baseline-v1.joblib`. To investigate reliability, the next experiment should examine calibration across risk bands and compare a tree-based candidate under the same partition protocol. Final test evaluation follows model selection.
+The [validation report](reports/uci350-baseline.json) records metrics, feature order and source fingerprints. The local fitted pipeline is saved to `artifacts/baseline-v1.joblib`.
+
+## Probability calibration
+
+After `make setup` and `make split`, run `make calibration`. A sigmoid mapping is fitted on out-of-fold decision scores from five stratified training folds (seed 42). Each fold fits its own preprocessing. The underlying classifier is then fitted on all 18,000 training customers. Both variants are evaluated on the same 6,000 validation customers. Final test customers are excluded.
+
+| Validation measure (lower is better) | Raw logistic | Sigmoid |
+|---|---:|---:|
+| Brier score | 0.134623 | 0.134700 |
+| Log loss | 0.433375 | 0.433491 |
+| Expected calibration error | 0.014671 | 0.017532 |
+
+Retain raw logistic as the reference for the next model comparison. The differences in this cohort are small. ECE uses ten equal-width probability intervals and weights each absolute gap by its customer count. Empty intervals carry zero weight. Boundary values enter the upper interval and 1 belongs to the last interval. Results depend on the binning choice.
+
+![Validation reliability diagram](reports/uci350-calibration.png)
+
+For the raw model, the 50–60% interval contains 178 customers with mean predicted risk 55.6% and observed frequency 63.5%. The 90–100% interval contains only three raw predictions and two sigmoid predictions. Estimates there are particularly uncertain. The [calibration report](reports/uci350-calibration.json) includes the counts and observed frequencies for every interval.
+
+Next experiment: compare a gradient-boosted tree model under the frozen validation protocol.
