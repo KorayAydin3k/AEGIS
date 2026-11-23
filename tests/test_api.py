@@ -25,6 +25,6 @@ def test_account_requires_all_fields_in_contract_order():
 
 
 def test_equality_means_review():
-    model = ServingModel(pipeline=None, threshold=.6, metrics=None)
+    model = ServingModel(pipeline=None, cutoffs=tuple(np.linspace(.1, .6, 9)), metrics=None)
     assert model.assessment(.6).flagged_for_review
     assert not model.assessment(.599).flagged_for_review

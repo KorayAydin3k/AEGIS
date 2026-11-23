@@ -143,6 +143,7 @@ Open port 8000 through Codespaces and append `/docs`. The two risk endpoints inc
 | Method | Path | Result |
 |---|---|---|
 | GET | `/health` | Readiness after model loading |
+| POST | `/api/v1/portfolio/summary` | Account-weighted risk, expected event count, frozen review queue and ten risk bands |
 | POST | `/api/v1/risk/predict` | One-month event probability, model ID, frozen threshold and review flag |
 | POST | `/api/v1/risk/explain` | Same prediction plus base margin and all 19 signed contributions in log-odds |
 | GET | `/api/v1/models` | Model ID, target, population and validation scope |
@@ -197,3 +198,12 @@ Corresponding line in `outcomes.jsonl` (illustrative final label):
 The command joins IDs regardless of file order and scores the saved probabilities against the original review threshold. It reports counts for cohorts awaiting their horizon and for closed cohorts with missing outcomes. It computes metrics only when every supplied prediction in that month has a final label. An empty outcome file represents zero received labels. Duplicate IDs, unmatched labels and labels from the wrong month fail validation.
 
 Each complete cohort reports observed and predicted event rates, Brier score, log loss, ten-bin ECE and event capture. A cohort with both classes also receives ROC-AUC and average precision. Single-class cohorts return null for these ranking metrics. Recall is null when there are no events. Interpret month-to-month differences alongside cohort sizes and event counts. The report summarizes observed performance without an automatic degradation threshold.
+
+
+## Portfolio risk summary
+
+Open `POST /api/v1/portfolio/summary` in `/docs` and execute the two-account example. Send an object with an `accounts` array containing 1 to 6,000 accounts from the same observation month. Each row uses the same 19-field schema as the prediction endpoint. The caller supplies one row per account. Identical feature vectors can represent distinct accounts and each row receives equal weight. An invalid row causes the entire request to return HTTP 422.
+
+The response reports the mean one-month event probability, the sum of probabilities (the model-implied expected number of accounts with an event), the number and share flagged for review, and a breakdown across all ten frozen validation bands. Each band includes its account count, share and mean predicted probability. Empty bands have a null mean. The nine cutoffs appear in ascending order and a score on a boundary enters the higher band. The last band is the review queue. The endpoint returns aggregate counts and probabilities without labels or monetary loss estimates.
+
+The two synthetic accounts in the API example have a mean predicted probability of 37.16% and one account flagged. Submitting the 6,000 historical test inputs gives a mean predicted probability of 21.79%, an expected event count of 1,307.59, and 580 flagged accounts. The realized event count in the independent archived evaluation is 1,327. [Held-out evaluation](reports/uci350-holdout.json)

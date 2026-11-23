@@ -15,6 +15,7 @@ from sklearn.pipeline import Pipeline
 
 from .explain import explain_rows
 from .holdout import POLICY_SHA256, read_policy
+from .portfolio import PortfolioSummary, summarize_portfolio
 from .report import render_report
 from .split import FEATURES
 from .xgb_calibration import load_selected_raw
@@ -63,6 +64,15 @@ class Account(BaseModel):
         return np.array([[getattr(self, field) for field in FEATURES]], dtype=float)
 
 
+class PortfolioRequest(BaseModel):
+    """One input row per account in the same observation month."""
+
+    model_config = ConfigDict(extra="forbid", json_schema_extra={
+        "examples": [{"accounts": [EXAMPLE, EXAMPLE | {"PAY_0": -1}]}],
+    })
+    accounts: Annotated[list[Account], Field(min_length=1, max_length=6000)]
+
+
 class Prediction(BaseModel):
     model_id: str
     horizon_months: Literal[1] = 1
@@ -107,8 +117,12 @@ class TestMetrics(BaseModel):
 @dataclass(frozen=True)
 class ServingModel:
     pipeline: Pipeline
-    threshold: float
+    cutoffs: tuple[float, ...]
     metrics: TestMetrics
+
+    @property
+    def threshold(self) -> float:
+        return self.cutoffs[-1]
 
     def assessment(self, probability: float) -> Prediction:
         return Prediction(model_id=MODEL_ID, default_probability=probability,
@@ -130,7 +144,7 @@ def load_serving_model() -> ServingModel:
                           customers=report["customers"], events=report["events"], **report["metrics"],
                           review_threshold=threshold, reviewed=report["review"]["reviewed"],
                           captured=report["review"]["true_positive"])
-    return ServingModel(pipeline, threshold, metrics)
+    return ServingModel(pipeline, tuple(policy["cutoffs_low_to_high"]), metrics)
 
 
 @asynccontextmanager
@@ -188,3 +202,12 @@ def report(account: Account, request: Request) -> HTMLResponse:
         "Content-Disposition": 'attachment; filename="AEGIS-account-risk.html"',
         "Cache-Control": "no-store",
     })
+
+
+@app.post("/api/v1/portfolio/summary")
+def portfolio_summary(portfolio: PortfolioRequest, request: Request) -> PortfolioSummary:
+    """Score a submitted batch and summarize it using the frozen validation risk bands."""
+    model: ServingModel = request.app.state.model
+    rows = np.concatenate([account.row() for account in portfolio.accounts])
+    scores = model.pipeline.predict_proba(rows)[:, 1]
+    return summarize_portfolio(scores, model.cutoffs, MODEL_ID)

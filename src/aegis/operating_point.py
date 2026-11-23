@@ -24,14 +24,19 @@ def validation_edges(scores: np.ndarray) -> np.ndarray:
     return np.sort(scores)[len(scores) * np.arange(1, 10) // 10]
 
 
-def evaluate_bands(y: np.ndarray, scores: np.ndarray, edges: np.ndarray) -> dict:
+def assign_bands(scores: np.ndarray, edges: np.ndarray) -> np.ndarray:
+    """Return zero-based validation band indices, with equality in the higher band."""
     check_scores(scores)
-    if y.shape != scores.shape or not np.array_equal(np.unique(y), [0, 1]):
-        raise ValueError("Expected matching labels containing both binary classes")
     if edges.shape != (9,) or not np.all(np.diff(edges) >= 0):
         raise ValueError("Expected nine ordered validation cutoffs")
     check_scores(edges)
-    bands = np.searchsorted(edges, scores, side="right")
+    return np.searchsorted(edges, scores, side="right")
+
+
+def evaluate_bands(y: np.ndarray, scores: np.ndarray, edges: np.ndarray) -> dict:
+    bands = assign_bands(scores, edges)
+    if y.shape != scores.shape or not np.array_equal(np.unique(y), [0, 1]):
+        raise ValueError("Expected matching labels containing both binary classes")
     rows = []
     for index in range(10):
         mask = bands == index

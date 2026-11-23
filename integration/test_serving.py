@@ -77,3 +77,21 @@ def test_downloaded_report_matches_scoring_and_heldout_endpoints(client, account
         assert f'({term["feature"]})' in body
         assert format(term["log_odds"], "+.4f") in body
     assert client.post("/api/v1/risk/report", json={"ID": 1}).status_code == 422
+
+
+def test_portfolio_summary_matches_individual_predictions(client):
+    accounts = [EXAMPLE, EXAMPLE | {"PAY_0": -1}, EXAMPLE]
+    scores = [client.post("/api/v1/risk/predict", json=a).json() for a in accounts]
+    result = client.post("/api/v1/portfolio/summary", json={"accounts": accounts})
+    assert result.status_code == 200
+    summary = result.json()
+    assert summary["expected_default_count"] == pytest.approx(sum(s["default_probability"] for s in scores))
+    assert summary["flagged_accounts"] == sum(s["flagged_for_review"] for s in scores)
+    assert summary["mean_default_probability"] == pytest.approx(summary["expected_default_count"] / len(accounts))
+    assert sum(b["accounts"] for b in summary["bands"]) == len(accounts)
+    assert summary["bands"][-1]["accounts"] == summary["flagged_accounts"]
+
+
+@pytest.mark.parametrize("payload", [{"accounts": []}, {"accounts": [EXAMPLE, {"ID": 1}]}])
+def test_portfolio_validation_applies_to_entire_batch(client, payload):
+    assert client.post("/api/v1/portfolio/summary", json=payload).status_code == 422
