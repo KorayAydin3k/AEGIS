@@ -9,6 +9,7 @@ import sklearn
 import xgboost
 from sklearn.calibration import CalibratedClassifierCV
 from sklearn.model_selection import StratifiedKFold
+from sklearn.pipeline import Pipeline
 
 from .audit import atomic_write
 from .baseline import load_development, summarize
@@ -39,6 +40,18 @@ def fit_candidates(x_train: np.ndarray, y_train: np.ndarray, params: dict) -> di
                                      cv=folds, ensemble=False, n_jobs=1)
     sigmoid.fit(x_train, y_train)
     return {"raw": sigmoid.calibrated_classifiers_[0].estimator, "sigmoid": sigmoid}
+
+
+def load_selected_raw(contract: dict) -> tuple[Pipeline, dict]:
+    artifact = joblib.load("artifacts/selected-xgboost-v1.joblib")
+    selected = artifact["validation_report"]
+    report_path = Path("reports/uci350-xgb-calibration.json")
+    frozen = json.loads(report_path.read_text())
+    if (selected != frozen or selected["validation_selection"] != "raw"
+            or selected["feature_order"] != list(FEATURES)
+            or any(selected[k] != contract[k] for k in ("manifest_sha256", "source_archive_sha256"))):
+        raise ValueError("Expected the selected raw XGBoost model and matching split")
+    return artifact["pipeline"], selected
 
 
 def main() -> None:

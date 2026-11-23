@@ -32,3 +32,7 @@ calibrate-xgb:
 .PHONY: explain
 explain:
 	.venv/bin/python -m aegis.explain
+
+.PHONY: operating-point
+operating-point:
+	.venv/bin/python -m aegis.operating_point

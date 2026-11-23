@@ -3,7 +3,6 @@ import hashlib
 import json
 from pathlib import Path
 
-import joblib
 import numpy as np
 from scipy.special import expit
 from sklearn.pipeline import Pipeline
@@ -12,6 +11,7 @@ from xgboost import DMatrix
 from .audit import STATUS_MONTH, atomic_write
 from .baseline import load_development, summarize
 from .split import FEATURES
+from .xgb_calibration import load_selected_raw
 
 
 def source_columns(encoded_names: list[str]) -> list[int]:
@@ -57,15 +57,8 @@ def explain_rows(pipeline: Pipeline, x: np.ndarray) -> tuple[np.ndarray, np.ndar
 def main() -> None:
     contract, groups = load_development()
     x, y = groups["validation"]
-    artifact = joblib.load("artifacts/selected-xgboost-v1.joblib")
-    selected = artifact["validation_report"]
     report_path = Path("reports/uci350-xgb-calibration.json")
-    frozen = json.loads(report_path.read_text())
-    if (selected != frozen or selected["validation_selection"] != "raw"
-            or selected["feature_order"] != list(FEATURES)
-            or any(selected[k] != contract[k] for k in ("manifest_sha256", "source_archive_sha256"))):
-        raise ValueError("Expected the selected raw XGBoost model and matching split")
-    model = artifact["pipeline"]
+    model, selected = load_selected_raw(contract)
     base, grouped, margin, pd = explain_rows(model, x)
     if summarize(y, pd)["log_loss"] != selected["models"]["raw"]["log_loss"]:
         raise ValueError("Model score differs from the selection report")
