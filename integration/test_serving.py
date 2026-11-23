@@ -57,3 +57,23 @@ def test_published_metrics_and_metadata(client):
 def test_http_schema_rejects_extra_and_missing_inputs(client):
     for account in ({"LIMIT_BAL": 20000}, EXAMPLE | {"ID": 5}):
         assert client.post("/api/v1/risk/predict", json=account).status_code == 422
+
+
+@pytest.mark.parametrize("account", [EXAMPLE, EXAMPLE | {"PAY_0": -1, "BILL_AMT1": -200}])
+def test_downloaded_report_matches_scoring_and_heldout_endpoints(client, account):
+    response = client.post("/api/v1/risk/report", json=account)
+    assert response.status_code == 200
+    assert response.headers["content-type"].startswith("text/html")
+    assert "attachment;" in response.headers["content-disposition"]
+    explanation = client.post("/api/v1/risk/explain", json=account).json()
+    metrics = client.get(f"/api/v1/models/{MODEL_ID}/metrics").json()
+    body = response.text
+    for key in ("default_probability", "review_threshold"):
+        assert format(explanation[key], ".2%") in body
+    label = "Flagged for review" if explanation["flagged_for_review"] else "Below the review threshold"
+    assert label in body
+    assert f'{metrics["captured"]:,} / {metrics["events"]:,}' in body
+    for term in explanation["contributions"]:
+        assert f'({term["feature"]})' in body
+        assert format(term["log_odds"], "+.4f") in body
+    assert client.post("/api/v1/risk/report", json={"ID": 1}).status_code == 422

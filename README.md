@@ -149,3 +149,8 @@ Open port 8000 through Codespaces and append `/docs`. The two risk endpoints inc
 | GET | `/api/v1/models/uci350-xgb-raw-v1/metrics` | Held-out cohort size, event count, discrimination, probability quality and review counts |
 
 The review flag includes equality at the threshold. Its use is a hypothetical review queue for existing card accounts. Validation errors return HTTP 422. Global explanations and complete band-level evaluation remain available in the versioned reports.
+
+### Download an account assessment
+
+In `/docs`, open `POST /api/v1/risk/report` and run the same request as `/predict`.
+Download the returned HTML file and open it locally. It works offline and can be printed from the browser. The first page summarizes the one-month prediction, review threshold, leading contribution and held-out performance. The detail table pairs each of the 19 inputs with its signed TreeSHAP contribution. The API builds the document from the submitted account and the loaded model at request time.

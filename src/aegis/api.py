@@ -9,11 +9,13 @@ from typing import Annotated, Literal
 
 import numpy as np
 from fastapi import FastAPI, HTTPException, Request
+from fastapi.responses import HTMLResponse
 from pydantic import BaseModel, ConfigDict, Field
 from sklearn.pipeline import Pipeline
 
 from .explain import explain_rows
 from .holdout import POLICY_SHA256, read_policy
+from .report import render_report
 from .split import FEATURES
 from .xgb_calibration import load_selected_raw
 
@@ -165,11 +167,24 @@ def predict(account: Account, request: Request) -> Prediction:
     return model.assessment(float(model.pipeline.predict_proba(account.row())[0, 1]))
 
 
-@app.post("/api/v1/risk/explain")
-def explain(account: Account, request: Request) -> Explanation:
-    model: ServingModel = request.app.state.model
+def account_explanation(account: Account, model: ServingModel) -> Explanation:
     base, grouped, margin, probability = explain_rows(model.pipeline, account.row())
     ranked = np.argsort(-np.abs(grouped[0]), kind="stable")
     contributions = [Contribution(feature=FEATURES[j], log_odds=float(grouped[0, j])) for j in ranked]
     return Explanation(**model.assessment(float(probability[0])).model_dump(),
                        base_log_odds=float(base[0]), model_log_odds=float(margin[0]), contributions=contributions)
+
+
+@app.post("/api/v1/risk/explain")
+def explain(account: Account, request: Request) -> Explanation:
+    return account_explanation(account, request.app.state.model)
+
+
+@app.post("/api/v1/risk/report", response_class=HTMLResponse, summary="Download account risk assessment")
+def report(account: Account, request: Request) -> HTMLResponse:
+    model: ServingModel = request.app.state.model
+    html = render_report(account, account_explanation(account, model), model.metrics)
+    return HTMLResponse(html, headers={
+        "Content-Disposition": 'attachment; filename="AEGIS-account-risk.html"',
+        "Cache-Control": "no-store",
+    })
