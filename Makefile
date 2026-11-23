@@ -24,3 +24,7 @@ calibration:
 .PHONY: compare
 compare:
 	.venv/bin/python -m aegis.comparison
+
+.PHONY: calibrate-xgb
+calibrate-xgb:
+	.venv/bin/python -m aegis.xgb_calibration

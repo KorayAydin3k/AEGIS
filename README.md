@@ -85,3 +85,17 @@ Run `make setup && make test && make split && make compare`. Both models use the
 Selection rule: advance XGBoost only if the upper endpoint of the paired 95% bootstrap interval for its change in log loss is below zero. Otherwise retain logistic regression. Resample the 6,000 validation customers with replacement in 2,000 draws using seed 42, keeping both predictions together. The mean change is −0.00806 with interval [−0.01197, −0.00436]. The interval describes validation sampling variation conditional on these fitted models and this historical cohort.
 
 XGBoost advances for further validation. Its binned calibration error is higher, and the capture gain at fixed review capacity is modest. The final test set remains reserved. The [comparison report](reports/uci350-comparison.json) records all four training CV scores, validation metrics and per-band counts. The fitted challenger and its input contract are stored locally in `artifacts/xgboost-v1.joblib`.
+
+## XGBoost probability calibration
+
+Run `make calibrate-xgb` after `make split`. The command reads the training-selected hyperparameters from the comparison report and checks the data, split, feature order and XGBoost version. Five stratified folds within the 18,000 training customers produce out-of-fold tree margins for the sigmoid fit. Each fold fits its own preprocessing. One base model is then refitted on all training customers and scored both ways on the same 6,000 validation customers.
+
+| Validation measure | Raw XGBoost | Sigmoid XGBoost |
+|---|---:|---:|
+| Log loss | 0.425319 | 0.425270 |
+| Brier score | 0.132457 | 0.132431 |
+| ECE (ten fixed bins) | 0.017887 | 0.018062 |
+
+Retain the raw mapping unless the upper endpoint of the paired 95% bootstrap interval for sigmoid minus raw log loss falls below zero. The observed difference is −0.000049 with interval [−0.000151, 0.000041], so raw XGBoost advances. The interval holds both fitted models fixed. Reuse of the validation cohort for model and calibration selection makes an independent final evaluation necessary.
+
+The [validation report](reports/uci350-xgb-calibration.json) records the selection, fingerprints, scores and counts per probability band. The [reliability diagram](reports/uci350-xgb-calibration.png) plots the observed event frequency against the mean prediction in each occupied band. The selected model is saved locally to `artifacts/selected-xgboost-v1.joblib`.

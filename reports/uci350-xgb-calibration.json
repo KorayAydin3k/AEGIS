@@ -1,0 +1,229 @@
+{
+  "source_archive_sha256": "56c885f84457f6680f8438f02bfcdac9579323d8a94465ee5f26e32baa727602",
+  "manifest_sha256": "dccf01813781a1d1acb9583df9ebb4438da3a1b118298623b58d65d827c0c46d",
+  "feature_order": [
+    "LIMIT_BAL",
+    "PAY_0",
+    "PAY_2",
+    "PAY_3",
+    "PAY_4",
+    "PAY_5",
+    "PAY_6",
+    "BILL_AMT1",
+    "BILL_AMT2",
+    "BILL_AMT3",
+    "BILL_AMT4",
+    "BILL_AMT5",
+    "BILL_AMT6",
+    "PAY_AMT1",
+    "PAY_AMT2",
+    "PAY_AMT3",
+    "PAY_AMT4",
+    "PAY_AMT5",
+    "PAY_AMT6"
+  ],
+  "xgboost_version": "3.1.3",
+  "sklearn_version": "1.8.0",
+  "chosen_parameters": {
+    "tree__max_depth": 3,
+    "tree__n_estimators": 220
+  },
+  "calibration_input": "out-of-fold binary tree margin",
+  "folds": 5,
+  "seed": 42,
+  "training_customers": 18000,
+  "validation_customers": 6000,
+  "models": {
+    "raw": {
+      "roc_auc": 0.78045889,
+      "average_precision": 0.56338377,
+      "brier_score": 0.13245669,
+      "log_loss": 0.42531927,
+      "mean_prediction": 0.22065342,
+      "observed_fraction": 0.22116667,
+      "capture_at_10pct_capacity": 0.32328561,
+      "ece_10_fixed_bins": 0.01788694010612865,
+      "bands": [
+        {
+          "lower": 0.0,
+          "upper": 0.1,
+          "customers": 1627,
+          "events": 114,
+          "mean_prediction": 0.07117447457387906,
+          "observed_fraction": 0.07006760909649662
+        },
+        {
+          "lower": 0.1,
+          "upper": 0.2,
+          "customers": 2314,
+          "events": 324,
+          "mean_prediction": 0.14030710384314082,
+          "observed_fraction": 0.14001728608470182
+        },
+        {
+          "lower": 0.2,
+          "upper": 0.3,
+          "customers": 744,
+          "events": 144,
+          "mean_prediction": 0.2438539163439825,
+          "observed_fraction": 0.1935483870967742
+        },
+        {
+          "lower": 0.3,
+          "upper": 0.4,
+          "customers": 427,
+          "events": 171,
+          "mean_prediction": 0.3367139297849401,
+          "observed_fraction": 0.40046838407494145
+        },
+        {
+          "lower": 0.4,
+          "upper": 0.5,
+          "customers": 177,
+          "events": 73,
+          "mean_prediction": 0.4471561061797169,
+          "observed_fraction": 0.4124293785310734
+        },
+        {
+          "lower": 0.5,
+          "upper": 0.6,
+          "customers": 171,
+          "events": 115,
+          "mean_prediction": 0.5529727698766698,
+          "observed_fraction": 0.672514619883041
+        },
+        {
+          "lower": 0.6,
+          "upper": 0.7,
+          "customers": 267,
+          "events": 173,
+          "mean_prediction": 0.6520340996288628,
+          "observed_fraction": 0.6479400749063671
+        },
+        {
+          "lower": 0.7,
+          "upper": 0.8,
+          "customers": 212,
+          "events": 167,
+          "mean_prediction": 0.7526450868485108,
+          "observed_fraction": 0.7877358490566038
+        },
+        {
+          "lower": 0.8,
+          "upper": 0.9,
+          "customers": 60,
+          "events": 45,
+          "mean_prediction": 0.8330422759056091,
+          "observed_fraction": 0.75
+        },
+        {
+          "lower": 0.9,
+          "upper": 1.0,
+          "customers": 1,
+          "events": 1,
+          "mean_prediction": 0.90350341796875,
+          "observed_fraction": 1.0
+        }
+      ]
+    },
+    "sigmoid": {
+      "roc_auc": 0.78045889,
+      "average_precision": 0.56338377,
+      "brier_score": 0.13243069,
+      "log_loss": 0.42527039,
+      "mean_prediction": 0.22055782,
+      "observed_fraction": 0.22116667,
+      "capture_at_10pct_capacity": 0.32328561,
+      "ece_10_fixed_bins": 0.0180623048798157,
+      "bands": [
+        {
+          "lower": 0.0,
+          "upper": 0.1,
+          "customers": 1647,
+          "events": 119,
+          "mean_prediction": 0.07060981568590624,
+          "observed_fraction": 0.07225258044930176
+        },
+        {
+          "lower": 0.1,
+          "upper": 0.2,
+          "customers": 2298,
+          "events": 320,
+          "mean_prediction": 0.13989965236771484,
+          "observed_fraction": 0.1392515230635335
+        },
+        {
+          "lower": 0.2,
+          "upper": 0.3,
+          "customers": 738,
+          "events": 143,
+          "mean_prediction": 0.24376796591180336,
+          "observed_fraction": 0.1937669376693767
+        },
+        {
+          "lower": 0.3,
+          "upper": 0.4,
+          "customers": 425,
+          "events": 171,
+          "mean_prediction": 0.3366716284634862,
+          "observed_fraction": 0.4023529411764706
+        },
+        {
+          "lower": 0.4,
+          "upper": 0.5,
+          "customers": 178,
+          "events": 72,
+          "mean_prediction": 0.4470605531200784,
+          "observed_fraction": 0.4044943820224719
+        },
+        {
+          "lower": 0.5,
+          "upper": 0.6,
+          "customers": 165,
+          "events": 109,
+          "mean_prediction": 0.552315995061066,
+          "observed_fraction": 0.6606060606060606
+        },
+        {
+          "lower": 0.6,
+          "upper": 0.7,
+          "customers": 261,
+          "events": 169,
+          "mean_prediction": 0.6509680949953027,
+          "observed_fraction": 0.6475095785440613
+        },
+        {
+          "lower": 0.7,
+          "upper": 0.8,
+          "customers": 223,
+          "events": 175,
+          "mean_prediction": 0.7518726410579681,
+          "observed_fraction": 0.7847533632286996
+        },
+        {
+          "lower": 0.8,
+          "upper": 0.9,
+          "customers": 63,
+          "events": 47,
+          "mean_prediction": 0.8331866880961228,
+          "observed_fraction": 0.746031746031746
+        },
+        {
+          "lower": 0.9,
+          "upper": 1.0,
+          "customers": 2,
+          "events": 2,
+          "mean_prediction": 0.903498315778551,
+          "observed_fraction": 1.0
+        }
+      ]
+    }
+  },
+  "bootstrap_draws": 2000,
+  "paired_log_loss_sigmoid_minus_raw": {
+    "mean_delta": -4.888745340033884e-05,
+    "lower_95": -0.0001509941698858632,
+    "upper_95": 4.097032517280338e-05
+  },
+  "validation_selection": "raw"
+}

@@ -31,3 +31,8 @@ jobs:
         with:
           name: validation-model-comparison
           path: reports/uci350-comparison.json
+      - run: make calibrate-xgb
+      - uses: actions/upload-artifact@v4
+        with:
+          name: validation-xgboost-calibration
+          path: reports/uci350-xgb-calibration.*

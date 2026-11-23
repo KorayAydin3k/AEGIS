@@ -20,10 +20,17 @@ SEED = 42
 DRAWS = 2000
 
 
+class MarginXGBClassifier(XGBClassifier):
+    """Expose the binary tree margin for scikit-learn's sigmoid calibrator."""
+
+    def decision_function(self, X: np.ndarray) -> np.ndarray:
+        return self.predict(X, output_margin=True)
+
+
 def challenger() -> Pipeline:
     # Dense output preserves observed numeric zeroes and inactive categories.
     transform = feature_transform().set_params(sparse_threshold=0.0)
-    tree = XGBClassifier(objective="binary:logistic", eval_metric="logloss", tree_method="hist",
+    tree = MarginXGBClassifier(objective="binary:logistic", eval_metric="logloss", tree_method="hist",
                          learning_rate=0.05, min_child_weight=5, reg_lambda=1.0,
                          random_state=SEED, n_jobs=1, device="cpu")
     return Pipeline([("features", transform), ("tree", tree)])
