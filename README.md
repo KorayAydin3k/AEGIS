@@ -133,3 +133,19 @@ Run `make holdout` with the selected artifact from `make calibrate-xgb`. A fresh
 At the fixed threshold of 0.5697740316390991, the test queue contained 414 customers with the event and 166 without it. A further 913 events occurred outside the queue. The queue event rate was 71.38%, and it captured 31.20% of all recorded events. Mean predicted risk was 21.79% against an observed 22.12%.
 
 The 95% bootstrap interval for test ROC-AUC was 0.7607–0.7893. Intervals use 2,000 customer resamples with replacement within each observed outcome class, seed 42, with the model and review policy held fixed. They describe sampling uncertainty within this cohort at its observed event frequency. All outcomes are from October 2005. Generalization to a later period requires a separately dated cohort. This holdout has now been evaluated and should no longer serve as an untouched benchmark for models changed using its results. [Full test metrics, risk bands and intervals](reports/uci350-holdout.json)
+
+## Prediction and explanation API
+
+From the repository root run `make setup`, then `make api-check` and `make api`. A fresh checkout requires `make audit && make split && make calibrate-xgb` to create the fitted artifact before the API checks. The server loads the local model at startup and checks its booster fingerprint, selection report, frozen threshold policy and held-out metrics report. Startup uses the local artifact and reports without reading borrower records or training a model.
+
+Open port 8000 through Codespaces and append `/docs`. The two risk endpoints include a synthetic account under **Try it out**. Enter the 19 numeric model fields as JSON integers. Monthly fields run from September to April in the historical feature contract. Statement amounts may be negative. Monetary values are whole New Taiwan dollars. The status codes include the observed values −2 and 0 and the documented codes −1 and 1 through 9.
+
+| Method | Path | Result |
+|---|---|---|
+| GET | `/health` | Readiness after model loading |
+| POST | `/api/v1/risk/predict` | One-month event probability, model ID, frozen threshold and review flag |
+| POST | `/api/v1/risk/explain` | Same prediction plus base margin and all 19 signed contributions in log-odds |
+| GET | `/api/v1/models` | Model ID, target, population and validation scope |
+| GET | `/api/v1/models/uci350-xgb-raw-v1/metrics` | Held-out cohort size, event count, discrimination, probability quality and review counts |
+
+The review flag includes equality at the threshold. Its use is a hypothetical review queue for existing card accounts. Validation errors return HTTP 422. Global explanations and complete band-level evaluation remain available in the versioned reports.
