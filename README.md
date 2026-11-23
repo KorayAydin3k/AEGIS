@@ -2,7 +2,7 @@
 
 # AEGIS · Credit Risk Modelling
 
-AEGIS studies one-month payment-default risk for existing credit card clients. The project audits the source, freezes customer assignments and benchmarks a trained logistic regression on a separate validation partition.
+AEGIS studies one-month payment-default risk for existing credit card clients. AEGIS compares logistic regression and XGBoost, evaluates their probability calibration and explains the selected raw XGBoost model. The frozen model scored ROC-AUC 0.7753 on 6,000 held-out customers from the same historical cohort. [Final evaluation](#final-held-out-evaluation)
 
 ## What the source audit found
 
@@ -84,7 +84,7 @@ Run `make setup && make test && make split && make compare`. Both models use the
 
 Selection rule: advance XGBoost only if the upper endpoint of the paired 95% bootstrap interval for its change in log loss is below zero. Otherwise retain logistic regression. Resample the 6,000 validation customers with replacement in 2,000 draws using seed 42, keeping both predictions together. The mean change is −0.00806 with interval [−0.01197, −0.00436]. The interval describes validation sampling variation conditional on these fitted models and this historical cohort.
 
-XGBoost advances for further validation. Its binned calibration error is higher, and the capture gain at fixed review capacity is modest. The final test set remains reserved. The [comparison report](reports/uci350-comparison.json) records all four training CV scores, validation metrics and per-band counts. The fitted challenger and its input contract are stored locally in `artifacts/xgboost-v1.joblib`.
+XGBoost advances for further validation. Its binned calibration error is higher, and the capture gain at fixed review capacity is modest. This selection used validation customers only. The [comparison report](reports/uci350-comparison.json) records all four training CV scores, validation metrics and per-band counts. The fitted challenger and its input contract are stored locally in `artifacts/xgboost-v1.joblib`.
 
 ## XGBoost probability calibration
 
@@ -114,4 +114,22 @@ Run `make operating-point` after `make calibrate-xgb`. AEGIS uses the existing 1
 
 On this cohort the cutoff was 0.5697740316390991. Of 6,000 validation customers, 600 met or exceeded the cutoff. Of those customers, 429 experienced the recorded next-month event and 171 did not. The queue captured 32.33% of the 1,327 events and its observed event rate was 71.50%. Another 898 events occurred outside the queue. Gini was 0.5609 and the maximum separation between true- and false-positive rates (KS) was 0.4524 across all score thresholds.
 
-The [operating-point report](reports/uci350-operating-point.json) records all score cutoffs at full precision, the confusion matrix and the predicted and observed rates in each band. The threshold describes a hypothetical review queue. No review budget, loss severity or decision costs are available to establish a profit-optimal policy. Final evaluation should apply the recorded cutoffs to the held-out customers without recalculating them.
+The [operating-point report](reports/uci350-operating-point.json) records all score cutoffs at full precision, the confusion matrix and the predicted and observed rates in each band. The threshold describes a hypothetical review queue. No review budget, loss severity or decision costs are available to establish a profit-optimal policy. The final evaluation below uses these recorded cutoffs.
+
+## Final held-out evaluation
+
+Run `make holdout` with the selected artifact from `make calibrate-xgb`. A fresh checkout also requires `make setup`, `make audit` and `make split` before calibration. The evaluator reads the operating-point report committed in `44f92c6`, checks its SHA-256 digest, checks the booster and split fingerprints, and scores the test customers with the existing pipeline. The nine validation band boundaries and the review threshold are fixed.
+
+| Measure | Validation | Held-out test |
+|---|---:|---:|
+| ROC-AUC | 0.780459 | 0.775281 |
+| Average precision | 0.563384 | 0.551328 |
+| Brier score | 0.132457 | 0.135511 |
+| Log loss | 0.425319 | 0.431559 |
+| ECE, ten fixed probability bins | 0.017887 | 0.009763 |
+| Customers reviewed | 600 / 6,000 | 580 / 6,000 |
+| Recorded events captured | 429 / 1,327 | 414 / 1,327 |
+
+At the fixed threshold of 0.5697740316390991, the test queue contained 414 customers with the event and 166 without it. A further 913 events occurred outside the queue. The queue event rate was 71.38%, and it captured 31.20% of all recorded events. Mean predicted risk was 21.79% against an observed 22.12%.
+
+The 95% bootstrap interval for test ROC-AUC was 0.7607–0.7893. Intervals use 2,000 customer resamples with replacement within each observed outcome class, seed 42, with the model and review policy held fixed. They describe sampling uncertainty within this cohort at its observed event frequency. All outcomes are from October 2005. Generalization to a later period requires a separately dated cohort. This holdout has now been evaluated and should no longer serve as an untouched benchmark for models changed using its results. [Full test metrics, risk bands and intervals](reports/uci350-holdout.json)

@@ -36,8 +36,8 @@ def read_partitions(contents: bytes, contract: dict) -> dict[int, str]:
     return result
 
 
-def development_data(rows: Iterable[Mapping], partitions: dict[int, str]) -> dict:
-    groups = {"train": ([], []), "validation": ([], [])}
+def partition_data(rows: Iterable[Mapping], partitions: dict[int, str], names: tuple[str, ...]) -> dict:
+    groups = {name: ([], []) for name in names}
     seen = set()
     for row in rows:
         customer = int(row["ID"])
@@ -45,7 +45,7 @@ def development_data(rows: Iterable[Mapping], partitions: dict[int, str]) -> dic
             raise ValueError("Workbook and manifest IDs differ.")
         seen.add(customer)
         group = partitions[customer]
-        if group == "test":
+        if group not in groups:
             continue
         inputs, labels = groups[group]
         inputs.append([row[name] for name in FEATURES])
@@ -53,6 +53,10 @@ def development_data(rows: Iterable[Mapping], partitions: dict[int, str]) -> dic
     if seen != partitions.keys():
         raise ValueError("Manifest contains unmatched IDs.")
     return {name: (np.asarray(x), np.asarray(y)) for name, (x, y) in groups.items()}
+
+
+def development_data(rows: Iterable[Mapping], partitions: dict[int, str]) -> dict:
+    return partition_data(rows, partitions, ("train", "validation"))
 
 
 def feature_transform() -> ColumnTransformer:
@@ -70,27 +74,33 @@ def model_pipeline():
     ))
 
 
-def summarize(y: np.ndarray, p: np.ndarray) -> dict:
-    # Include a proportional share of tied scores at the review boundary.
-    k = max(1, len(y) // 10)
-    cutoff = np.partition(p, len(y) - k)[-k]
-    above, tied = p > cutoff, p == cutoff
-    share = (k - int(above.sum())) / int(tied.sum())
-    captured = y[above].sum() + share * y[tied].sum()
-    return {k: round(float(v), 8) for k, v in {
+def summarize(y: np.ndarray, p: np.ndarray, *, include_capacity: bool = True) -> dict:
+    metrics = {
         "roc_auc": roc_auc_score(y, p), "average_precision": average_precision_score(y, p),
         "brier_score": brier_score_loss(y, p), "log_loss": log_loss(y, p),
         "mean_prediction": p.mean(), "observed_fraction": y.mean(),
-        "capture_at_10pct_capacity": captured / y.sum(),
-    }.items()}
+    }
+    if include_capacity:
+        # Include a proportional share of tied scores at the review boundary.
+        k = max(1, len(y) // 10)
+        cutoff = np.partition(p, len(y) - k)[-k]
+        above, tied = p > cutoff, p == cutoff
+        share = (k - int(above.sum())) / int(tied.sum())
+        captured = y[above].sum() + share * y[tied].sum()
+        metrics["capture_at_10pct_capacity"] = captured / y.sum()
+    return {key: round(float(value), 8) for key, value in metrics.items()}
 
 
-def load_development() -> tuple[dict, dict]:
+def load_groups(names: tuple[str, ...]) -> tuple[dict, dict]:
     contract = json.loads(Path("reports/uci350-split.json").read_text())
     manifest = Path("data/processed/customer-splits.csv").read_bytes()
     partitions = read_partitions(manifest, contract)
     rows = workbook_rows(read_workbook(Path("data/raw/uci-350.zip")))
-    return contract, development_data(rows, partitions)
+    return contract, partition_data(rows, partitions, names)
+
+
+def load_development() -> tuple[dict, dict]:
+    return load_groups(("train", "validation"))
 
 
 def main() -> None:

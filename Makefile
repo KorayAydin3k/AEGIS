@@ -36,3 +36,7 @@ explain:
 .PHONY: operating-point
 operating-point:
 	.venv/bin/python -m aegis.operating_point
+
+.PHONY: holdout
+holdout:
+	.venv/bin/python -m aegis.holdout
