@@ -14,3 +14,5 @@ jobs:
       - run: make test
       - run: make audit
       - run: git diff --exit-code -- reports/uci350-audit.json
+      - run: make split
+      - run: git diff --exit-code -- reports/uci350-split.json

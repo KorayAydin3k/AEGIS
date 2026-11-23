@@ -29,6 +29,14 @@ make audit
 
 The first audit downloads the official UCI archive and verifies its pinned SHA-256 checksum. Subsequent runs use the verified local cache. The command rewrites `reports/uci350-audit.json` after a successful audit. CI repeats the checks and compares the generated report with the committed version. A clean checkout needs Python 3.12, make, and internet access for initial setup and data retrieval.
 
+## Freeze the modelling cohort
+
+Run `make split` to create `data/processed/customer-splits.csv` and the [split report](reports/uci350-split.json). The manifest contains only the customer ID and partition. The report records its fingerprint, the input archive fingerprint and the 19 eligible September-close input fields.
+
+We reserve 20% of each outcome class for validation and 20% for the final test, rounding each holdout to the nearest whole customer. The remainder goes to training. Within each class we sort the SHA-256 digest of the ASCII string `42:<customer_id>` (numeric ID breaks ties). A change in workbook row order therefore preserves assignment. Customer IDs are join keys. The outcome is used for stratification; neither is a model input.
+
+Fit preprocessing and candidate models on training customers. Use validation for development decisions and preserve the test customers for the final locked-model evaluation. All labels refer to October 2005, so this split measures within-cohort generalization. Demographic fields remain available separately for segment audits.
+
 ## Next milestone
 
-Freeze a reproducible, customer-disjoint split and an explicit as-of feature list. Then compare regularized logistic regression with a constant event-rate reference, reserving an untouched test set for the eventual model comparison.
+Train a constant event-rate reference and a regularized logistic regression baseline. Fit all learned transformations on training data and evaluate the first comparison on validation.

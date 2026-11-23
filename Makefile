@@ -8,3 +8,7 @@ test:
 
 audit:
 	.venv/bin/aegis-audit
+
+.PHONY: split
+split:
+	.venv/bin/python -m aegis.split

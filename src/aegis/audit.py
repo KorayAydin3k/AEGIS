@@ -114,16 +114,24 @@ def profile(rows: Iterable[Mapping[str, object]]) -> dict:
     }
 
 
-def run_audit(archive: Path, output: Path) -> dict:
+def read_workbook(archive: Path) -> bytes:
     raw = load_archive(archive)
     with ZipFile(BytesIO(raw)) as z:
-        workbook = z.read(WORKBOOK)
+        return z.read(WORKBOOK)
+
+
+def workbook_rows(workbook: bytes) -> Iterable[dict]:
     with xlrd.open_workbook(file_contents=workbook, on_demand=True) as book:
         sheet = book.sheet_by_name("Data")
         if sheet.row_values(1) != COLUMNS:
             raise ValueError("UCI workbook column names or order changed.")
-        rows = (dict(zip(COLUMNS, sheet.row_values(i), strict=True)) for i in range(2, sheet.nrows))
-        report = profile(rows)
+        for i in range(2, sheet.nrows):
+            yield dict(zip(COLUMNS, sheet.row_values(i), strict=True))
+
+
+def run_audit(archive: Path, output: Path) -> dict:
+    workbook = read_workbook(archive)
+    report = profile(workbook_rows(workbook))
     report.update({
         "source_url": URL, "archive_sha256": ARCHIVE_SHA,
         "workbook_sha256": hashlib.sha256(workbook).hexdigest(),

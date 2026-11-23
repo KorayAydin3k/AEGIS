@@ -1,0 +1,44 @@
+{
+  "source_archive_sha256": "56c885f84457f6680f8438f02bfcdac9579323d8a94465ee5f26e32baa727602",
+  "manifest_sha256": "dccf01813781a1d1acb9583df9ebb4438da3a1b118298623b58d65d827c0c46d",
+  "method": "stratified-sha256-id-v1",
+  "seed": 42,
+  "candidate_inputs_at_september_close": [
+    "LIMIT_BAL",
+    "PAY_0",
+    "PAY_2",
+    "PAY_3",
+    "PAY_4",
+    "PAY_5",
+    "PAY_6",
+    "BILL_AMT1",
+    "BILL_AMT2",
+    "BILL_AMT3",
+    "BILL_AMT4",
+    "BILL_AMT5",
+    "BILL_AMT6",
+    "PAY_AMT1",
+    "PAY_AMT2",
+    "PAY_AMT3",
+    "PAY_AMT4",
+    "PAY_AMT5",
+    "PAY_AMT6"
+  ],
+  "partitions": {
+    "train": {
+      "customers": 18000,
+      "events": 3982,
+      "event_fraction": 0.2212222222222222
+    },
+    "validation": {
+      "customers": 6000,
+      "events": 1327,
+      "event_fraction": 0.22116666666666668
+    },
+    "test": {
+      "customers": 6000,
+      "events": 1327,
+      "event_fraction": 0.22116666666666668
+    }
+  }
+}
