@@ -170,3 +170,30 @@ For an incoming batch, supply one JSON object per nonblank line with the same 19
 ```sh
 .venv/bin/python -m aegis.monitor --input accounts.jsonl > batch-monitoring.json
 ```
+
+## Performance after outcomes arrive
+
+Run `make outcomes` to reproduce the [historical outcome report](reports/uci350-outcomes.json) with the selected artifact. This September-to-October 2005 replay uses the same 6,000 held-out accounts as the published evaluation. Its prediction IDs are replay-only row keys. It provides an end-to-end reconciliation check. Evidence about later periods requires separate monthly snapshots.
+
+To evaluate your own snapshot, save the full-precision probability and model ID returned at scoring time. The caller supplies a unique prediction ID and a score month and retains the complete prediction ledger, including accounts below the review threshold. The API does not persist these requests. Final labels must describe the next calendar month's recorded payment event using the same target definition. Supply both exports as known at the end of the last fully closed calendar month.
+
+Example line in `predictions.jsonl` (synthetic account):
+
+```json
+{"prediction_id":"demo-1","model_id":"uci350-xgb-raw-v1","score_month":"2024-12","default_probability":0.5938276648521423}
+```
+
+Corresponding line in `outcomes.jsonl` (illustrative final label):
+
+```json
+{"prediction_id":"demo-1","outcome_month":"2025-01","event":1}
+```
+
+```sh
+.venv/bin/python -m aegis.outcomes --predictions predictions.jsonl \
+  --outcomes outcomes.jsonl --closed-through 2025-01 > monthly-performance.json
+```
+
+The command joins IDs regardless of file order and scores the saved probabilities against the original review threshold. It reports counts for cohorts awaiting their horizon and for closed cohorts with missing outcomes. It computes metrics only when every supplied prediction in that month has a final label. An empty outcome file represents zero received labels. Duplicate IDs, unmatched labels and labels from the wrong month fail validation.
+
+Each complete cohort reports observed and predicted event rates, Brier score, log loss, ten-bin ECE and event capture. A cohort with both classes also receives ROC-AUC and average precision. Single-class cohorts return null for these ranking metrics. Recall is null when there are no events. Interpret month-to-month differences alongside cohort sizes and event counts. The report summarizes observed performance without an automatic degradation threshold.

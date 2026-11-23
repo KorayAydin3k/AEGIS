@@ -51,3 +51,7 @@ api-check:
 .PHONY: monitor
 monitor:
 	.venv/bin/python -m aegis.monitor
+
+.PHONY: outcomes
+outcomes:
+	.venv/bin/python -m aegis.outcomes

@@ -1,0 +1,29 @@
+{
+  "model_id": "uci350-xgb-raw-v1",
+  "closed_through": "2005-10",
+  "policy_sha256": "fad514ed4f0e193fcd8feed2f9c15ee2442b071f7ef8517a3cad26258d2a9b8e",
+  "threshold": 0.5697740316390991,
+  "cohorts": [
+    {
+      "score_month": "2005-09",
+      "outcome_month": "2005-10",
+      "status": "complete",
+      "predictions": 6000,
+      "matched_final_outcomes": 6000,
+      "metrics": {
+        "roc_auc": 0.77528132,
+        "average_precision": 0.5513284,
+        "brier_score": 0.13551142,
+        "log_loss": 0.43155876,
+        "mean_prediction": 0.21793196,
+        "observed_fraction": 0.22116667,
+        "ece_10_fixed_bins": 0.009763492167616896,
+        "events": 1327,
+        "reviewed": 580,
+        "captured": 414,
+        "recall": 0.3119819140919367
+      }
+    }
+  ],
+  "source": "Retrospective replay of the published UCI 350 test cohort"
+}
