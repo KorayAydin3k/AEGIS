@@ -154,3 +154,19 @@ The review flag includes equality at the threshold. Its use is a hypothetical re
 
 In `/docs`, open `POST /api/v1/risk/report` and run the same request as `/predict`.
 Download the returned HTML file and open it locally. It works offline and can be printed from the browser. The first page summarizes the one-month prediction, review threshold, leading contribution and held-out performance. The detail table pairs each of the 19 inputs with its signed TreeSHAP contribution. The API builds the document from the submitted account and the loaded model at request time.
+
+## Batch monitoring
+
+Run `make monitor` after producing the selected model and split manifest. The [monitoring report](reports/uci350-monitoring.json) compares the 6,000 validation customers with the 6,000 held-out customers. Both belong to the October 2005 outcome cohort. This example measures differences between customer samples within one period. A temporal assessment requires a separately dated incoming batch.
+
+The command uses the frozen review-policy boundaries for scores. For each numeric input, it sorts validation values and takes the observations at zero-based positions floor(n × j / 10) for j from 1 through 9, collapsing duplicate cutoffs. Equality enters the higher bin. The end bins extend to the tails. The report counts current values outside the reference minimum and maximum separately. Each repayment-status code from −2 through 9 has its own bin.
+
+For each distribution, add 0.5 to every bin count in each sample and normalize each sample to sum to one. With validation proportions p and current proportions q, PSI is the sum of (q − p) × ln(q / p) over bins. The JSON includes cutoffs and unsmoothed counts so readers can reproduce the statistic. Sample size, binning and smoothing affect its interpretation, particularly for small batches. No universal alert threshold is assumed. [Yurdakul and Naranjo, *Statistical Properties of the Population Stability Index*](https://files.wmich.edu/s3fs-public/attachments/u730/2022/PSIfinal.pdf)
+
+The observed score PSI was 0.004496. The fixed review rule flagged 600 validation customers and 580 held-out customers. Distribution comparisons use only inputs and model scores. Measuring a change in discrimination or calibration requires observed outcomes.
+
+For an incoming batch, supply one JSON object per nonblank line with the same 19 integer inputs as `/api/v1/risk/predict`. Run from the repository root with the validation workbook, split manifest and selected artifact available. The command writes an aggregate report to standard output. Invalid records stop processing and identify the input line.
+
+```sh
+.venv/bin/python -m aegis.monitor --input accounts.jsonl > batch-monitoring.json
+```

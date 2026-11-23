@@ -47,3 +47,4 @@ jobs:
           name: validation-operating-point
           path: reports/uci350-operating-point.json
       - run: make api-check
+      - run: make monitor

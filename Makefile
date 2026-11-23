@@ -47,3 +47,7 @@ api:
 
 api-check:
 	.venv/bin/python -m pytest -q integration/test_serving.py
+
+.PHONY: monitor
+monitor:
+	.venv/bin/python -m aegis.monitor
