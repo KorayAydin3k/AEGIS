@@ -75,3 +75,7 @@ capacity:
 .PHONY: loss-scenario
 loss-scenario:
 	.venv/bin/python -m aegis.loss_scenario examples/loss-scenario.json
+
+.PHONY: loss-stress
+loss-stress:
+	.venv/bin/python -m aegis.loss_scenario examples/loss-scenario.json --stress examples/loss-stress.json

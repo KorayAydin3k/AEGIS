@@ -6,7 +6,7 @@ from decimal import Decimal, localcontext
 from pathlib import Path
 from typing import Annotated, Literal, Self
 
-from pydantic import BaseModel, ConfigDict, Field, StringConstraints, ValidationError, field_validator, model_validator
+from pydantic import BaseModel, ConfigDict, Field, StringConstraints, field_validator, model_validator
 
 Label = Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max_length=250)]
 Rate = Annotated[Decimal, Field(ge=0, le=1, decimal_places=8, allow_inf_nan=False)]
@@ -80,16 +80,52 @@ def calculate(scenario: Scenario) -> dict:
                 "total_expected_loss": format(total.normalize(), "f")}
 
 
+def compare(base: Scenario, stress: Scenario) -> dict:
+    """Compare conditional losses for matched accounts under two explicit scenarios."""
+    for field in ("as_of", "currency", "horizon_months", "default_event"):
+        if getattr(base, field) != getattr(stress, field):
+            raise ValueError(f"Scenarios differ on {field}")
+    if base.scenario_id == stress.scenario_id:
+        raise ValueError("Base and stress scenario IDs must be distinct")
+    before = calculate(base)
+    after = calculate(stress)
+    stress_rows = {r["account_id"]: r for r in after["accounts"]}
+    if set(stress_rows) != {r["account_id"] for r in before["accounts"]}:
+        raise ValueError("Scenarios must contain the same set of account IDs")
+    rows = []
+    with localcontext() as ctx:
+        ctx.prec = 48
+        for left in before["accounts"]:
+            key = left["account_id"]
+            right = stress_rows[key]
+            change = Decimal(right["expected_loss"]) - Decimal(left["expected_loss"])
+            rows.append({"account_id": key, "base_expected_loss": left["expected_loss"],
+                         "stress_expected_loss": right["expected_loss"], "change": format(change, "f")})
+        total_change = Decimal(after["total_expected_loss"]) - Decimal(before["total_expected_loss"])
+    return {"basis": "hypothetical undiscounted one-month stress comparison",
+            "as_of": base.as_of.isoformat(), "currency": base.currency, "horizon_months": base.horizon_months,
+            "default_event": base.default_event, "accounts": rows,
+            "base": {k: before[k] for k in ("scenario_id", "assumption_source", "total_ead", "total_expected_loss")},
+            "stress": {k: after[k] for k in ("scenario_id", "assumption_source", "total_ead", "total_expected_loss")},
+            "total_change": format(total_change, "f")}
+
+
+def read_scenario(path: Path) -> Scenario:
+    data = json.loads(path.read_text(encoding="utf-8"), parse_float=Decimal)
+    return Scenario.model_validate(data)
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("input", type=Path, help="Path to a JSON scenario")
+    parser.add_argument("--stress", type=Path, help="Compare a second scenario on the same accounts")
     args = parser.parse_args()
     try:
-        data = json.loads(args.input.read_text(encoding="utf-8"), parse_float=Decimal)
-        scenario = Scenario.model_validate(data)
-    except (OSError, UnicodeError, json.JSONDecodeError, ValidationError) as exc:
+        scenario = read_scenario(args.input)
+        report = compare(scenario, read_scenario(args.stress)) if args.stress else calculate(scenario)
+    except (OSError, ValueError) as exc:
         parser.exit(2, f"Invalid scenario: {exc}\n")
-    print(json.dumps(calculate(scenario), indent=2, ensure_ascii=False))
+    print(json.dumps(report, indent=2, ensure_ascii=False))
 
 
 if __name__ == "__main__":
