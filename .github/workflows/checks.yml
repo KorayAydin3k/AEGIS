@@ -50,3 +50,5 @@ jobs:
       - run: make monitor
       - run: make outcomes
       - run: git diff --exit-code -- reports/uci350-outcomes.json
+      - run: make segments
+      - run: git diff --exit-code -- reports/uci350-segments.json

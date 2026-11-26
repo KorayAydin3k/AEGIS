@@ -222,3 +222,14 @@ def portfolio_summary(portfolio: PortfolioRequest, request: Request) -> Portfoli
 @app.get("/api/v1/dashboard/evidence")
 def dashboard_evidence() -> dict:
     return read_evidence(MODEL_ID, HOLDOUT_SHA256, [EXAMPLE, EXAMPLE | {"PAY_0": -1}])
+
+
+@app.get("/api/v1/dashboard/validation")
+def validation_evidence() -> dict:
+    """Historical validation diagnostics for the published XGBoost policy."""
+    report = json.loads(Path("reports/uci350-segments.json").read_text())
+    policy = read_policy(Path("reports/uci350-operating-point.json").read_bytes())
+    if (report["partition"] != "validation" or report["policy_sha256"] != POLICY_SHA256
+            or any(report[key] != policy[key] for key in ("booster_sha256", "manifest_sha256"))):
+        raise HTTPException(503, "Segment evidence differs from the frozen policy")
+    return report

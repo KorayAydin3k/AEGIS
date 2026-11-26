@@ -44,3 +44,8 @@ def read_evidence(model_id: str, holdout_sha: str, examples: list[dict]) -> dict
     return {"holdout": held, "validation_comparison": comparison["metrics"],
             "score_psi": monitor["score"]["psi"], "model_id": model_id,
             "example_accounts": examples}
+
+
+@router.get("/dashboard/validation", include_in_schema=False)
+def validation_view() -> FileResponse:
+    return FileResponse(WEB / "validation.html")

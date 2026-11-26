@@ -1,0 +1,70 @@
+{
+  "partition": "validation",
+  "outcome_month": "2005-10",
+  "customers": 6000,
+  "training_customers": 18000,
+  "policy_sha256": "fad514ed4f0e193fcd8feed2f9c15ee2442b071f7ef8517a3cad26258d2a9b8e",
+  "manifest_sha256": "dccf01813781a1d1acb9583df9ebb4438da3a1b118298623b58d65d827c0c46d",
+  "booster_sha256": "c90a99e6fe68c09e2f57060c963d0c89e391139ec4f9ab5880b39cdc557b9d8f",
+  "threshold": 0.5697740316390991,
+  "segments": {
+    "code_below_2": {
+      "accounts": 5377,
+      "events": 878,
+      "flagged": 82,
+      "captured": 42,
+      "missed": 836,
+      "capture": 0.04783599088838269,
+      "capture_interval_95": [
+        0.03558269914988434,
+        0.06402869691462643
+      ],
+      "mean_prediction": 0.16846865259203767,
+      "observed_rate": 0.16328807885437976
+    },
+    "code_2_or_above": {
+      "accounts": 623,
+      "events": 449,
+      "flagged": 518,
+      "captured": 387,
+      "missed": 62,
+      "capture": 0.8619153674832962,
+      "capture_interval_95": [
+        0.8269226664247341,
+        0.8907678048637752
+      ],
+      "mean_prediction": 0.6710507265541756,
+      "observed_rate": 0.7207062600321027
+    }
+  },
+  "models": {
+    "status_only": {
+      "roc_auc": 0.72036782,
+      "average_precision": 0.4759635,
+      "brier_score": 0.13875395,
+      "log_loss": 0.44589884,
+      "mean_prediction": 0.22133815,
+      "observed_fraction": 0.22116667,
+      "capture_at_10pct_capacity": 0.32824703
+    },
+    "xgboost": {
+      "roc_auc": 0.78045889,
+      "average_precision": 0.56338377,
+      "brier_score": 0.13245669,
+      "log_loss": 0.42531927,
+      "mean_prediction": 0.22065342,
+      "observed_fraction": 0.22116667,
+      "capture_at_10pct_capacity": 0.32328561
+    }
+  },
+  "paired_log_loss": {
+    "mean_delta": -0.020579565959162677,
+    "lower_95": -0.026656284651325045,
+    "upper_95": -0.015125907733629939
+  },
+  "paired_capacity_capture": {
+    "delta": -0.004961428054937211,
+    "lower_95": -0.014746537671853117,
+    "upper_95": 0.005027145988901823
+  }
+}

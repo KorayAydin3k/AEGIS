@@ -425,3 +425,30 @@ footer {
     font-size: 0.78rem;
   }
 }
+
+.workspace-nav { background: white; border-bottom: 1px solid #d1dbe5; }
+.workspace-nav > div {
+  max-width: 1220px; margin: auto; padding: 0 4vw;
+  display: flex; gap: 1.8rem;
+}
+.workspace-nav a {
+  display: inline-block; padding: .72rem 0 .58rem; border-bottom: 3px solid transparent;
+  font-size: .89rem; font-weight: 600; color: #495d72; text-decoration: none;
+}
+.workspace-nav a[aria-current] { color: #102a46; border-bottom-color: #a87a28; }
+.workspace-nav a:focus-visible { outline: 2px solid #3279a9; outline-offset: 2px; }
+.study-layout { display: grid; grid-template-columns: 1.8fr 1fr; gap: 1rem; margin-top: 1.35rem; }
+.segment-line { border-top: 1px solid #d8e1ea; padding: 1rem 0 .4rem; margin-top: .7rem; }
+.segment-line > div:first-child { display: flex; align-items: baseline; justify-content: space-between; gap: .6rem; }
+.segment-line b { font-size: 1.45rem; letter-spacing: -.03em; }
+.segment-line .track { background: #dde5ed; margin: .35rem 0; height: .62rem; overflow: hidden; }
+.segment-line .track div { background: #2c658c; }
+.segment-line small, .study-foot { color: #485d70; }
+.study-delta strong { margin: 1.35rem 0 .45rem; }
+.study-delta .method-note { margin-top: 1.7rem; padding-top: .85rem; border-top: 1px solid #586e81; }
+#study table { margin-top: .9rem; }
+#study .study-foot, #study details p { margin-top: .85rem; }
+@media (max-width: 760px) {
+  .study-layout { grid-template-columns: 1fr; gap: 0; }
+  #study .scroll th { min-width: 4rem; }
+}

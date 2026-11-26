@@ -74,6 +74,16 @@ def model_pipeline():
     ))
 
 
+def capacity_capture(y: np.ndarray, p: np.ndarray) -> float:
+    # Include a proportional share of tied scores at the review boundary.
+    k = max(1, len(y) // 10)
+    cutoff = np.partition(p, len(y) - k)[-k]
+    above, tied = p > cutoff, p == cutoff
+    share = (k - int(above.sum())) / int(tied.sum())
+    captured = y[above].sum() + share * y[tied].sum()
+    return float(captured / y.sum())
+
+
 def summarize(y: np.ndarray, p: np.ndarray, *, include_capacity: bool = True) -> dict:
     metrics = {
         "roc_auc": roc_auc_score(y, p), "average_precision": average_precision_score(y, p),
@@ -81,13 +91,7 @@ def summarize(y: np.ndarray, p: np.ndarray, *, include_capacity: bool = True) ->
         "mean_prediction": p.mean(), "observed_fraction": y.mean(),
     }
     if include_capacity:
-        # Include a proportional share of tied scores at the review boundary.
-        k = max(1, len(y) // 10)
-        cutoff = np.partition(p, len(y) - k)[-k]
-        above, tied = p > cutoff, p == cutoff
-        share = (k - int(above.sum())) / int(tied.sum())
-        captured = y[above].sum() + share * y[tied].sum()
-        metrics["capture_at_10pct_capacity"] = captured / y.sum()
+        metrics["capture_at_10pct_capacity"] = capacity_capture(y, p)
     return {key: round(float(value), 8) for key, value in metrics.items()}
 
 

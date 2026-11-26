@@ -55,3 +55,7 @@ monitor:
 .PHONY: outcomes
 outcomes:
 	.venv/bin/python -m aegis.outcomes
+
+.PHONY: segments
+segments:
+	.venv/bin/python -m aegis.segments

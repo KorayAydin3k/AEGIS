@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Model validation · AEGIS</title>
+  <link rel="stylesheet" href="/dashboard/assets/dashboard.css">
+  <script defer src="/dashboard/assets/validation.js"></script>
+</head>
+<body>
+  <header><div class="mast"><a class="brand" href="/dashboard"><img src="/dashboard/shield.png" alt="">AEGIS</a>
+    <span class="descriptor">Credit risk research</span><a class="docs" href="/docs">API documentation ↗</a></div></header>
+  <nav class="workspace-nav" aria-label="Research views"><div><a href="/dashboard">Portfolio</a>
+    <a href="/dashboard/validation" aria-current="page">Model validation</a></div></nav>
+  <main>
+    <div class="heading"><div><h1>Model validation</h1><p id="scope" role="status">Loading validation evidence…</p></div></div>
+    <div id="study" hidden>
+      <div class="study-layout">
+        <section class="panel"><h2>Which defaults reached review?</h2>
+          <p id="rule"></p><div id="segments"></div>
+          <details><summary>Segment counts and probability calibration</summary><div class="scroll">
+            <table><thead><tr><th>September code</th><th>Accounts</th><th>Flagged</th><th>Mean risk</th><th>Observed</th></tr></thead>
+            <tbody id="segmentRows"></tbody></table></div></details>
+        </section>
+        <aside class="panel contrast study-delta"><h2>Change in log loss</h2><p>XGBoost minus repayment-code benchmark</p>
+          <strong id="delta"></strong><p id="interval"></p>
+          <p class="method-note">Lower values favour XGBoost. The interval reflects paired resampling of validation accounts with both models held fixed.</p>
+        </aside>
+      </div>
+      <section class="panel"><h2>What do the additional inputs buy?</h2>
+        <p>Both models use the same validation accounts. Review capacity is fixed at 10% for this comparison.</p>
+        <div class="scroll"><table><thead><tr><th>Validation measure</th><th>Repayment code only</th><th>XGBoost · 19 inputs</th></tr></thead>
+          <tbody id="models"></tbody></table></div>
+        <p id="captureDifference" class="study-foot"></p>
+        <p class="study-foot">Capture gives proportional credit to accounts tied at the last review slot. The benchmark assigns the same score to each account with the same repayment code.</p>
+      </section>
+      <details class="panel"><summary>Population and methods</summary>
+        <p>Both models use September-close inputs for existing Taiwanese card accounts. The target is the recorded October 2005 payment default. The benchmark estimates an event rate per September code on training accounts, with one prior observation at the overall training rate. Unseen codes receive the training rate.</p>
+        <p>Segment capture uses the frozen XGBoost threshold, including ties. Intervals beside segment rates are 95% Wilson intervals conditional on the observed event counts. The two groups were explored after model selection. Codes below 2 include undocumented values.</p>
+      </details>
+    </div>
+  </main><footer>AEGIS · UCI 350 research model</footer>
+</body></html>

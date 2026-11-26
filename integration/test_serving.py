@@ -111,3 +111,16 @@ def test_dashboard_uses_versioned_evidence_and_existing_scoring(client):
     assert data["score_psi"] == json.loads(Path("reports/uci350-monitoring.json").read_text())["score"]["psi"]
     summary = client.post("/api/v1/portfolio/summary", json={"accounts": data["example_accounts"]}).json()
     assert summary["accounts"] == 2 and summary["flagged_accounts"] == 1
+
+
+def test_validation_workspace_uses_the_development_cohort(client):
+    assert client.get("/dashboard/validation").status_code == 200
+    assert client.get("/dashboard/assets/validation.js").status_code == 200
+    response = client.get("/api/v1/dashboard/validation")
+    assert response.status_code == 200
+    study = response.json()
+    assert study["partition"] == "validation"
+    assert study["models"]["xgboost"]["log_loss"] == pytest.approx(0.425319, abs=1e-6)
+    policy = json.loads(Path("reports/uci350-operating-point.json").read_text())
+    assert sum(s["captured"] for s in study["segments"].values()) == policy["results"]["true_positive"]
+    assert sum(s["accounts"] for s in study["segments"].values()) == policy["customers"]
