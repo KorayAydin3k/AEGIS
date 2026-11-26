@@ -225,3 +225,7 @@ The segment view uses the inclusive frozen XGBoost threshold. Exploratory groups
 ### Information availability study
 
 Run `make availability` after building the frozen model and customer split. Two refitted challengers measure sensitivity to unavailable September fields in the historical validation cohort. [Availability report](reports/uci350-availability.json) · [External data assessment and temporal protocol](docs/temporal-validation.md)
+
+### Model card and demographic audit
+
+[Model card](docs/model-card.md) · [Validation demographic audit](reports/uci350-demographics.json). Run `make demographics` after generating the selected artifact and split. The report evaluates the same frozen review policy across source-recorded sex, age and education, with error-rate denominators and interval estimates.

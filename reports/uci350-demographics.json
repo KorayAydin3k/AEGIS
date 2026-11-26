@@ -1,0 +1,526 @@
+{
+  "partition": "validation",
+  "outcome_month": "2005-10",
+  "accounts": 6000,
+  "flagged": 600,
+  "events": 1327,
+  "threshold": 0.5697740316390991,
+  "policy_sha256": "fad514ed4f0e193fcd8feed2f9c15ee2442b071f7ef8517a3cad26258d2a9b8e",
+  "booster_sha256": "c90a99e6fe68c09e2f57060c963d0c89e391139ec4f9ab5880b39cdc557b9d8f",
+  "manifest_sha256": "dccf01813781a1d1acb9583df9ebb4438da3a1b118298623b58d65d827c0c46d",
+  "source_archive_sha256": "56c885f84457f6680f8438f02bfcdac9579323d8a94465ee5f26e32baa727602",
+  "groups": {
+    "recorded_sex": {
+      "female": {
+        "accounts": 3606,
+        "events": 742,
+        "mean_prediction": 0.21271173910537958,
+        "observed_rate": 0.2057681641708264,
+        "mean_prediction_minus_observed": 0.006943574934553165,
+        "ece_10_fixed_bins": 0.0255749201731621,
+        "brier_score": 0.12518440018984736,
+        "roc_auc": 0.7740740618741435,
+        "selection": {
+          "count": 329,
+          "denominator": 3606,
+          "rate": 0.09123682750970605,
+          "wilson_95": [
+            0.08226853189336211,
+            0.10107510421106458
+          ]
+        },
+        "share_of_queue": {
+          "count": 329,
+          "denominator": 600,
+          "rate": 0.5483333333333333,
+          "wilson_95": [
+            0.5083312903024353,
+            0.5877204119329069
+          ]
+        },
+        "false_positive": {
+          "count": 87,
+          "denominator": 2864,
+          "rate": 0.03037709497206704,
+          "wilson_95": [
+            0.024693495914281334,
+            0.037318808940892075
+          ]
+        },
+        "false_negative": {
+          "count": 500,
+          "denominator": 742,
+          "rate": 0.6738544474393531,
+          "wilson_95": [
+            0.6393026319997258,
+            0.7066153871030781
+          ]
+        }
+      },
+      "male": {
+        "accounts": 2394,
+        "events": 585,
+        "mean_prediction": 0.23261571278890522,
+        "observed_rate": 0.24436090225563908,
+        "mean_prediction_minus_observed": -0.011745189466733863,
+        "ece_10_fixed_bins": 0.02879984344300521,
+        "brier_score": 0.14341069379545146,
+        "roc_auc": 0.7864986558187222,
+        "selection": {
+          "count": 271,
+          "denominator": 2394,
+          "rate": 0.11319966583124477,
+          "wilson_95": [
+            0.10112262829112009,
+            0.1265160493256852
+          ]
+        },
+        "share_of_queue": {
+          "count": 271,
+          "denominator": 600,
+          "rate": 0.45166666666666666,
+          "wilson_95": [
+            0.41227958806709303,
+            0.49166870969756465
+          ]
+        },
+        "false_positive": {
+          "count": 84,
+          "denominator": 1809,
+          "rate": 0.04643449419568822,
+          "wilson_95": [
+            0.03766161440595499,
+            0.05712960850246304
+          ]
+        },
+        "false_negative": {
+          "count": 398,
+          "denominator": 585,
+          "rate": 0.6803418803418804,
+          "wilson_95": [
+            0.641480494864539,
+            0.7168502524686762
+          ]
+        }
+      }
+    },
+    "age": {
+      "30-39": {
+        "accounts": 2235,
+        "events": 458,
+        "mean_prediction": 0.205337085839886,
+        "observed_rate": 0.20492170022371364,
+        "mean_prediction_minus_observed": 0.0004153856161723535,
+        "ece_10_fixed_bins": 0.017512577018748463,
+        "brier_score": 0.1297425080894869,
+        "roc_auc": 0.7681952557300588,
+        "selection": {
+          "count": 186,
+          "denominator": 2235,
+          "rate": 0.08322147651006712,
+          "wilson_95": [
+            0.07247267994993944,
+            0.09540051059686594
+          ]
+        },
+        "share_of_queue": {
+          "count": 186,
+          "denominator": 600,
+          "rate": 0.31,
+          "wilson_95": [
+            0.2743003385275041,
+            0.34811710785770217
+          ]
+        },
+        "false_positive": {
+          "count": 57,
+          "denominator": 1777,
+          "rate": 0.032076533483398985,
+          "wilson_95": [
+            0.024840181861619792,
+            0.041331603525009114
+          ]
+        },
+        "false_negative": {
+          "count": 329,
+          "denominator": 458,
+          "rate": 0.7183406113537117,
+          "wilson_95": [
+            0.6754611944912243,
+            0.757587844697889
+          ]
+        }
+      },
+      "40-49": {
+        "accounts": 1299,
+        "events": 281,
+        "mean_prediction": 0.2071237819738187,
+        "observed_rate": 0.21632024634334104,
+        "mean_prediction_minus_observed": -0.009196464369522345,
+        "ece_10_fixed_bins": 0.029768438665647975,
+        "brier_score": 0.12789230812425045,
+        "roc_auc": 0.7771203741898496,
+        "selection": {
+          "count": 113,
+          "denominator": 1299,
+          "rate": 0.0869899923017706,
+          "wilson_95": [
+            0.07285645041619963,
+            0.10355907371729088
+          ]
+        },
+        "share_of_queue": {
+          "count": 113,
+          "denominator": 600,
+          "rate": 0.18833333333333332,
+          "wilson_95": [
+            0.15906857437151636,
+            0.2215635525936904
+          ]
+        },
+        "false_positive": {
+          "count": 23,
+          "denominator": 1018,
+          "rate": 0.022593320235756387,
+          "wilson_95": [
+            0.015101602103251373,
+            0.03367451516078692
+          ]
+        },
+        "false_negative": {
+          "count": 191,
+          "denominator": 281,
+          "rate": 0.6797153024911032,
+          "wilson_95": [
+            0.623052548987234,
+            0.7315306651914958
+          ]
+        }
+      },
+      "50+": {
+        "accounts": 523,
+        "events": 132,
+        "mean_prediction": 0.2390668261725007,
+        "observed_rate": 0.25239005736137665,
+        "mean_prediction_minus_observed": -0.013323231188875961,
+        "ece_10_fixed_bins": 0.03914629671914971,
+        "brier_score": 0.14697663169599265,
+        "roc_auc": 0.7862221963884368,
+        "selection": {
+          "count": 66,
+          "denominator": 523,
+          "rate": 0.12619502868068833,
+          "wilson_95": [
+            0.10043448235928039,
+            0.15740676484394434
+          ]
+        },
+        "share_of_queue": {
+          "count": 66,
+          "denominator": 600,
+          "rate": 0.11,
+          "wilson_95": [
+            0.08740186474759913,
+            0.1375602620430874
+          ]
+        },
+        "false_positive": {
+          "count": 24,
+          "denominator": 391,
+          "rate": 0.061381074168797956,
+          "wilson_95": [
+            0.041591467213080706,
+            0.0897054309787488
+          ]
+        },
+        "false_negative": {
+          "count": 90,
+          "denominator": 132,
+          "rate": 0.6818181818181818,
+          "wilson_95": [
+            0.5981823406757425,
+            0.7551707550338544
+          ]
+        }
+      },
+      "under 30": {
+        "accounts": 1943,
+        "events": 456,
+        "mean_prediction": 0.24236048271038824,
+        "observed_rate": 0.23468862583633557,
+        "mean_prediction_minus_observed": 0.007671856874052668,
+        "ece_10_fixed_bins": 0.025292192607335815,
+        "brier_score": 0.1347219535874893,
+        "roc_auc": 0.7924158496442856,
+        "selection": {
+          "count": 235,
+          "denominator": 1943,
+          "rate": 0.12094698919197118,
+          "wilson_95": [
+            0.10719165040968504,
+            0.13619820379432665
+          ]
+        },
+        "share_of_queue": {
+          "count": 235,
+          "denominator": 600,
+          "rate": 0.39166666666666666,
+          "wilson_95": [
+            0.3534169424011839,
+            0.4312947594851179
+          ]
+        },
+        "false_positive": {
+          "count": 67,
+          "denominator": 1487,
+          "rate": 0.04505716207128446,
+          "wilson_95": [
+            0.03563497809847165,
+            0.056823853124085964
+          ]
+        },
+        "false_negative": {
+          "count": 288,
+          "denominator": 456,
+          "rate": 0.631578947368421,
+          "wilson_95": [
+            0.5863770710723715,
+            0.674582435075141
+          ]
+        }
+      }
+    },
+    "education": {
+      "code 1": {
+        "accounts": 2165,
+        "events": 422,
+        "mean_prediction": 0.19601132397649607,
+        "observed_rate": 0.19491916859122402,
+        "mean_prediction_minus_observed": 0.0010921553852720478,
+        "ece_10_fixed_bins": 0.03379438037771138,
+        "brier_score": 0.1181613766786652,
+        "roc_auc": 0.7901830748858671,
+        "selection": {
+          "count": 156,
+          "denominator": 2165,
+          "rate": 0.0720554272517321,
+          "wilson_95": [
+            0.061904542080785066,
+            0.08372226597204176
+          ]
+        },
+        "share_of_queue": {
+          "count": 156,
+          "denominator": 600,
+          "rate": 0.26,
+          "wilson_95": [
+            0.2265079216469415,
+            0.29654569483963483
+          ]
+        },
+        "false_positive": {
+          "count": 37,
+          "denominator": 1743,
+          "rate": 0.021227768215720023,
+          "wilson_95": [
+            0.015439628604819209,
+            0.02912163276645915
+          ]
+        },
+        "false_negative": {
+          "count": 303,
+          "denominator": 422,
+          "rate": 0.7180094786729858,
+          "wilson_95": [
+            0.6732603797844672,
+            0.7588253088884047
+          ]
+        }
+      },
+      "code 2": {
+        "accounts": 2739,
+        "events": 652,
+        "mean_prediction": 0.22992194721467762,
+        "observed_rate": 0.2380430814165754,
+        "mean_prediction_minus_observed": -0.008121134201897778,
+        "ece_10_fixed_bins": 0.027090263645109924,
+        "brier_score": 0.1418803550543079,
+        "roc_auc": 0.7714760671524864,
+        "selection": {
+          "count": 290,
+          "denominator": 2739,
+          "rate": 0.1058780576852866,
+          "wilson_95": [
+            0.09490221195717624,
+            0.11795787040125552
+          ]
+        },
+        "share_of_queue": {
+          "count": 290,
+          "denominator": 600,
+          "rate": 0.48333333333333334,
+          "wilson_95": [
+            0.44358124637104646,
+            0.5232974769960769
+          ]
+        },
+        "false_positive": {
+          "count": 83,
+          "denominator": 2087,
+          "rate": 0.039770004791566844,
+          "wilson_95": [
+            0.032196689654731436,
+            0.049034461614141184
+          ]
+        },
+        "false_negative": {
+          "count": 445,
+          "denominator": 652,
+          "rate": 0.6825153374233128,
+          "wilson_95": [
+            0.645804322149286,
+            0.7170882592803194
+          ]
+        }
+      },
+      "code 3": {
+        "accounts": 993,
+        "events": 245,
+        "mean_prediction": 0.25371123391530903,
+        "observed_rate": 0.24672708962739173,
+        "mean_prediction_minus_observed": 0.006984144287917299,
+        "ece_10_fixed_bins": 0.01832100612834502,
+        "brier_score": 0.14069012172964723,
+        "roc_auc": 0.7865846338535415,
+        "selection": {
+          "count": 151,
+          "denominator": 993,
+          "rate": 0.15206445115810674,
+          "wilson_95": [
+            0.13107393816788343,
+            0.1757365943540259
+          ]
+        },
+        "share_of_queue": {
+          "count": 151,
+          "denominator": 600,
+          "rate": 0.25166666666666665,
+          "wilson_95": [
+            0.21859683504549338,
+            0.2878961431246447
+          ]
+        },
+        "false_positive": {
+          "count": 48,
+          "denominator": 748,
+          "rate": 0.06417112299465241,
+          "wilson_95": [
+            0.04874024282986898,
+            0.0840556513700879
+          ]
+        },
+        "false_negative": {
+          "count": 142,
+          "denominator": 245,
+          "rate": 0.5795918367346938,
+          "wilson_95": [
+            0.5170193646977843,
+            0.639706930770938
+          ]
+        }
+      },
+      "code 4": {
+        "accounts": 26,
+        "events": 3,
+        "mean_prediction": 0.1331224381350554,
+        "observed_rate": 0.11538461538461539,
+        "mean_prediction_minus_observed": 0.017737822750440002,
+        "ece_10_fixed_bins": 0.048244661150070325,
+        "brier_score": 0.10953246956399584,
+        "roc_auc": 0.463768115942029,
+        "selection": {
+          "count": 0,
+          "denominator": 26,
+          "rate": 0.0,
+          "wilson_95": [
+            0.0,
+            0.1287289218592153
+          ]
+        },
+        "share_of_queue": {
+          "count": 0,
+          "denominator": 600,
+          "rate": 0.0,
+          "wilson_95": [
+            0.0,
+            0.00636170101370071
+          ]
+        },
+        "false_positive": {
+          "count": 0,
+          "denominator": 23,
+          "rate": 0.0,
+          "wilson_95": [
+            0.0,
+            0.14311661845042684
+          ]
+        },
+        "false_negative": {
+          "count": 3,
+          "denominator": 3,
+          "rate": 1.0,
+          "wilson_95": [
+            0.4385029682449546,
+            1.0
+          ]
+        }
+      },
+      "undocumented codes": {
+        "accounts": 77,
+        "events": 5,
+        "mean_prediction": 0.18705687183257821,
+        "observed_rate": 0.06493506493506493,
+        "mean_prediction_minus_observed": 0.12212180689751329,
+        "ece_10_fixed_bins": 0.12212180689751327,
+        "brier_score": 0.10074467456671835,
+        "roc_auc": 0.5541666666666667,
+        "selection": {
+          "count": 3,
+          "denominator": 77,
+          "rate": 0.03896103896103896,
+          "wilson_95": [
+            0.013337950040590955,
+            0.10839981872632878
+          ]
+        },
+        "share_of_queue": {
+          "count": 3,
+          "denominator": 600,
+          "rate": 0.005,
+          "wilson_95": [
+            0.001701877658278013,
+            0.01459620634528569
+          ]
+        },
+        "false_positive": {
+          "count": 3,
+          "denominator": 72,
+          "rate": 0.041666666666666664,
+          "wilson_95": [
+            0.014270807466925182,
+            0.11549276741316111
+          ]
+        },
+        "false_negative": {
+          "count": 5,
+          "denominator": 5,
+          "rate": 1.0,
+          "wilson_95": [
+            0.5655175352168251,
+            1.0
+          ]
+        }
+      }
+    }
+  }
+}

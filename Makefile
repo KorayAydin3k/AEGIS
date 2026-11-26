@@ -63,3 +63,7 @@ segments:
 .PHONY: availability
 availability:
 	.venv/bin/python -m aegis.availability
+
+.PHONY: demographics
+demographics:
+	.venv/bin/python -m aegis.demographics
