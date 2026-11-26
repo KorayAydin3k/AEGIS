@@ -59,3 +59,7 @@ outcomes:
 .PHONY: segments
 segments:
 	.venv/bin/python -m aegis.segments
+
+.PHONY: availability
+availability:
+	.venv/bin/python -m aegis.availability

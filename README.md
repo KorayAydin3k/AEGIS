@@ -221,3 +221,7 @@ Open **Model validation** in the dashboard or visit `/dashboard/validation`. The
 The segment view uses the inclusive frozen XGBoost threshold. Exploratory groups follow the raw code boundary at 2. Smaller codes include undocumented values. Within each group, counts and Wilson intervals accompany capture, and the account table compares average predictions with observed rates. All results on this page come from the validation cohort. Run `make segments` after `make split` and `make calibrate-xgb` to reproduce them.
 
 [Validation report](reports/uci350-segments.json) · [Research and engineering priorities](docs/research-roadmap.md)
+
+### Information availability study
+
+Run `make availability` after building the frozen model and customer split. Two refitted challengers measure sensitivity to unavailable September fields in the historical validation cohort. [Availability report](reports/uci350-availability.json) · [External data assessment and temporal protocol](docs/temporal-validation.md)

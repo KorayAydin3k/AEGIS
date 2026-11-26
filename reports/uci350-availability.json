@@ -1,0 +1,112 @@
+{
+  "design": "within-cohort information availability sensitivity",
+  "outcome_month": "2005-10",
+  "partition": "validation",
+  "train_accounts": 18000,
+  "validation_accounts": 6000,
+  "source_archive_sha256": "56c885f84457f6680f8438f02bfcdac9579323d8a94465ee5f26e32baa727602",
+  "manifest_sha256": "dccf01813781a1d1acb9583df9ebb4438da3a1b118298623b58d65d827c0c46d",
+  "training_parameters": {
+    "tree__max_depth": 3,
+    "tree__n_estimators": 220
+  },
+  "reference": {
+    "roc_auc": 0.78045889,
+    "average_precision": 0.56338377,
+    "brier_score": 0.13245669,
+    "log_loss": 0.42531927,
+    "mean_prediction": 0.22065342,
+    "observed_fraction": 0.22116667,
+    "capture_at_10pct_capacity": 0.32328561
+  },
+  "experiments": {
+    "without_september_status": {
+      "inputs": [
+        "LIMIT_BAL",
+        "PAY_2",
+        "PAY_3",
+        "PAY_4",
+        "PAY_5",
+        "PAY_6",
+        "BILL_AMT1",
+        "BILL_AMT2",
+        "BILL_AMT3",
+        "BILL_AMT4",
+        "BILL_AMT5",
+        "BILL_AMT6",
+        "PAY_AMT1",
+        "PAY_AMT2",
+        "PAY_AMT3",
+        "PAY_AMT4",
+        "PAY_AMT5",
+        "PAY_AMT6"
+      ],
+      "excluded": [
+        "PAY_0"
+      ],
+      "metrics": {
+        "roc_auc": 0.75107864,
+        "average_precision": 0.49379393,
+        "brier_score": 0.14243887,
+        "log_loss": 0.45003441,
+        "mean_prediction": 0.2224211,
+        "observed_fraction": 0.22116667,
+        "capture_at_10pct_capacity": 0.28786737
+      },
+      "log_loss_change": {
+        "mean_delta": 0.024715134073077488,
+        "lower_95": 0.01953260169970899,
+        "upper_95": 0.030324267180991172
+      },
+      "capture_change": {
+        "delta": -0.03541823662396382,
+        "lower_95": -0.04898266767143933,
+        "upper_95": -0.020346646571213267
+      }
+    },
+    "without_september_monthly_fields": {
+      "inputs": [
+        "LIMIT_BAL",
+        "PAY_2",
+        "PAY_3",
+        "PAY_4",
+        "PAY_5",
+        "PAY_6",
+        "BILL_AMT2",
+        "BILL_AMT3",
+        "BILL_AMT4",
+        "BILL_AMT5",
+        "BILL_AMT6",
+        "PAY_AMT2",
+        "PAY_AMT3",
+        "PAY_AMT4",
+        "PAY_AMT5",
+        "PAY_AMT6"
+      ],
+      "excluded": [
+        "PAY_0",
+        "BILL_AMT1",
+        "PAY_AMT1"
+      ],
+      "metrics": {
+        "roc_auc": 0.7468451,
+        "average_precision": 0.49029679,
+        "brier_score": 0.1432052,
+        "log_loss": 0.4526359,
+        "mean_prediction": 0.22225456,
+        "observed_fraction": 0.22116667,
+        "capture_at_10pct_capacity": 0.28636021
+      },
+      "log_loss_change": {
+        "mean_delta": 0.027316629536701175,
+        "lower_95": 0.02200101671579153,
+        "upper_95": 0.03301887083204545
+      },
+      "capture_change": {
+        "delta": -0.03692539562923891,
+        "lower_95": -0.05048982667671442,
+        "upper_95": -0.022588545591560018
+      }
+    }
+  }
+}

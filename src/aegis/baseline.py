@@ -59,9 +59,9 @@ def development_data(rows: Iterable[Mapping], partitions: dict[int, str]) -> dic
     return partition_data(rows, partitions, ("train", "validation"))
 
 
-def feature_transform() -> ColumnTransformer:
-    categorical = [i for i, name in enumerate(FEATURES) if name in STATUS_MONTH]
-    numeric = [i for i, name in enumerate(FEATURES) if name not in STATUS_MONTH]
+def feature_transform(fields: tuple[str, ...] = FEATURES) -> ColumnTransformer:
+    categorical = [i for i, name in enumerate(fields) if name in STATUS_MONTH]
+    numeric = [i for i, name in enumerate(fields) if name not in STATUS_MONTH]
     return ColumnTransformer([
         ("repayment_status", OneHotEncoder(handle_unknown="ignore"), categorical),
         ("amounts", StandardScaler(), numeric),
