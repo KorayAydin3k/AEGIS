@@ -71,3 +71,7 @@ demographics:
 .PHONY: capacity
 capacity:
 	.venv/bin/python -m aegis.capacity
+
+.PHONY: loss-scenario
+loss-scenario:
+	.venv/bin/python -m aegis.loss_scenario examples/loss-scenario.json

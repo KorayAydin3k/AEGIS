@@ -1,0 +1,12 @@
+{
+  "scenario_id": "synthetic-two-accounts",
+  "as_of": "2025-01-31",
+  "currency": "TWD",
+  "horizon_months": 1,
+  "default_event": "Account first reaches 90 days past due in the next calendar month.",
+  "assumption_source": "Illustrative assumptions for two synthetic accounts below 90 days past due at the January close.",
+  "accounts": [
+    {"account_id": "example-a", "pd": "0.02", "lgd": "0.35", "ead": "100000.00"},
+    {"account_id": "example-b", "pd": "0.08", "lgd": "0.50", "ead": "50000.00"}
+  ]
+}

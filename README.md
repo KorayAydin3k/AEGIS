@@ -241,3 +241,15 @@ Run `make capacity` with the selected model artifact and frozen split. The [capa
 | 1,200 (20%) | 48.54% | 53.14% | +4.61 (+3.21 to +5.91) |
 
 Intervals are pointwise, conditional on the fitted models and observed event count, from 2,000 paired customer resamples stratified by outcome. Both queues are rebuilt for each resample. At 20% capacity XGBoost captures about 61 additional recorded events relative to the benchmark at the same workload. Review costs and intervention effects would be required to estimate savings or select an economically optimal capacity. The serving policy continues to use its published validation threshold.
+
+## Hypothetical one-month loss scenario
+
+Run `make loss-scenario` to calculate undiscounted expected losses for two synthetic accounts. To evaluate a custom scenario, copy [the JSON example](examples/loss-scenario.json) and run:
+
+```sh
+.venv/bin/python -m aegis.loss_scenario my-scenario.json > scenario-result.json
+```
+
+One input file describes one as-of date, next-month event definition, assumption source and currency (TWD). Enter each account once. PD is the assumed probability of that event within the horizon. EAD is the assumed exposure in TWD if the event occurs. LGD is the assumed fraction of that exposure lost given the event. Supply rates between zero and one with up to eight decimal places, and nonnegative exposures with up to two decimal places. Use decimal strings for portable numeric precision.
+
+Under fixed conditional EAD and LGD, each row contributes PD × LGD × EAD. The portfolio total sums individual contributions before rounding. The example yields 700 TWD plus 2,000 TWD, for 2,700 TWD of expected loss on 150,000 TWD of assumed exposure. Values and event definitions are supplied by the scenario author. The UCI model targets a provider-defined payment event with unknown days-past-due criteria. Its scores cannot be substituted for the example's 90-day event without evidence of target alignment. The scenario contains illustrative severity and exposure assumptions. An accounting allowance would also require, among other inputs, discounting and probability-weighted forward-looking outcomes. [IFRS 9 measurement considerations](https://www.ifrs.org/news-and-events/updates/ifric/2022/ifric-update-march-2022/)
