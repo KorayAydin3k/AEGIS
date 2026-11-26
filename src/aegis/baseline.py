@@ -74,9 +74,11 @@ def model_pipeline():
     ))
 
 
-def capacity_capture(y: np.ndarray, p: np.ndarray) -> float:
+def capacity_capture(y: np.ndarray, p: np.ndarray, slots: int | None = None) -> float:
     # Include a proportional share of tied scores at the review boundary.
-    k = max(1, len(y) // 10)
+    k = max(1, len(y) // 10) if slots is None else slots
+    if not 1 <= k <= len(y):
+        raise ValueError("Review slots must be between one and the cohort size")
     cutoff = np.partition(p, len(y) - k)[-k]
     above, tied = p > cutoff, p == cutoff
     share = (k - int(above.sum())) / int(tied.sum())

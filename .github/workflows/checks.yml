@@ -54,3 +54,5 @@ jobs:
       - run: git diff --exit-code -- reports/uci350-segments.json
       - run: make demographics
       - run: git diff --exit-code -- reports/uci350-demographics.json
+      - run: make capacity
+      - run: git diff --exit-code -- reports/uci350-capacity.json

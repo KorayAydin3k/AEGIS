@@ -1,0 +1,76 @@
+{
+  "partition": "validation",
+  "outcome_month": "2005-10",
+  "customers": 6000,
+  "events": 1327,
+  "manifest_sha256": "dccf01813781a1d1acb9583df9ebb4438da3a1b118298623b58d65d827c0c46d",
+  "booster_sha256": "c90a99e6fe68c09e2f57060c963d0c89e391139ec4f9ab5880b39cdc557b9d8f",
+  "bootstrap_draws": 2000,
+  "seed": 42,
+  "tie_policy": "uniform allocation among customers tied for the remaining slots",
+  "scenarios": [
+    {
+      "capacity_percent": 5,
+      "slots": 300,
+      "status_only": {
+        "event_capture": 0.1670768520414164,
+        "expected_events_reviewed": 221.71098265895955,
+        "expected_events_outside": 1105.2890173410406,
+        "expected_queue_precision": 0.7390366088631986
+      },
+      "xgboost": {
+        "event_capture": 0.1733232856066315,
+        "expected_events_reviewed": 229.99999999999997,
+        "expected_events_outside": 1097.0,
+        "expected_queue_precision": 0.7666666666666666
+      },
+      "capture_difference": {
+        "delta": 0.006246433565215093,
+        "lower_95": -0.002860683228889852,
+        "upper_95": 0.0169640883964008
+      }
+    },
+    {
+      "capacity_percent": 10,
+      "slots": 600,
+      "status_only": {
+        "event_capture": 0.32824703468643684,
+        "expected_events_reviewed": 435.5838150289017,
+        "expected_events_outside": 891.4161849710983,
+        "expected_queue_precision": 0.7259730250481695
+      },
+      "xgboost": {
+        "event_capture": 0.32328560663149963,
+        "expected_events_reviewed": 429.0,
+        "expected_events_outside": 898.0,
+        "expected_queue_precision": 0.715
+      },
+      "capture_difference": {
+        "delta": -0.004961428054937211,
+        "lower_95": -0.014746537671853117,
+        "upper_95": 0.005027145988901823
+      }
+    },
+    {
+      "capacity_percent": 20,
+      "slots": 1200,
+      "status_only": {
+        "event_capture": 0.48538519961955595,
+        "expected_events_reviewed": 644.1061598951508,
+        "expected_events_outside": 682.8938401048492,
+        "expected_queue_precision": 0.536755133245959
+      },
+      "xgboost": {
+        "event_capture": 0.5314462446621452,
+        "expected_events_reviewed": 705.2291666666666,
+        "expected_events_outside": 621.7708333333334,
+        "expected_queue_precision": 0.5876909722222222
+      },
+      "capture_difference": {
+        "delta": 0.04606104504258923,
+        "lower_95": 0.03213781759056165,
+        "upper_95": 0.05905551285679059
+      }
+    }
+  ]
+}

@@ -229,3 +229,15 @@ Run `make availability` after building the frozen model and customer split. Two 
 ### Model card and demographic audit
 
 [Model card](docs/model-card.md) · [Validation demographic audit](reports/uci350-demographics.json). Run `make demographics` after generating the selected artifact and split. The report evaluates the same frozen review policy across source-recorded sex, age and education, with error-rate denominators and interval estimates.
+
+### Review capacity sensitivity
+
+Run `make capacity` with the selected model artifact and frozen split. The [capacity report](reports/uci350-capacity.json) compares raw XGBoost with the training-derived September repayment-code benchmark on 6,000 validation accounts (1,327 events). Each model ranks the same accounts at each budget. Review slots are allocated uniformly in expectation among customers tied at the boundary. Fractional event counts average over that tie allocation.
+
+| Validation review slots | Status-only capture | XGBoost capture | Difference in percentage points (95% interval) |
+|---:|---:|---:|---:|
+| 300 (5%) | 16.71% | 17.33% | +0.62 (−0.29 to +1.70) |
+| 600 (10%) | 32.82% | 32.33% | −0.50 (−1.47 to +0.50) |
+| 1,200 (20%) | 48.54% | 53.14% | +4.61 (+3.21 to +5.91) |
+
+Intervals are pointwise, conditional on the fitted models and observed event count, from 2,000 paired customer resamples stratified by outcome. Both queues are rebuilt for each resample. At 20% capacity XGBoost captures about 61 additional recorded events relative to the benchmark at the same workload. Review costs and intervention effects would be required to estimate savings or select an economically optimal capacity. The serving policy continues to use its published validation threshold.

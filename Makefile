@@ -67,3 +67,7 @@ availability:
 .PHONY: demographics
 demographics:
 	.venv/bin/python -m aegis.demographics
+
+.PHONY: capacity
+capacity:
+	.venv/bin/python -m aegis.capacity
