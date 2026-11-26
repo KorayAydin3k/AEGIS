@@ -39,3 +39,17 @@ def test_bootstrap_keeps_predictions_and_threshold_fixed(monkeypatch):
     result = holdout.sampling_intervals(np.array([0, 1, 0, 1]), np.array([.2, .8, .2, .8]), .9)
     for name, expected in (("roc_auc", 1.), ("brier_score", .04), ("recall", 0.)):
         assert list(result[name].values()) == pytest.approx([expected, expected])
+
+
+def test_release_report_mismatch_preserves_published_bytes(tmp_path):
+    from pathlib import Path
+    from aegis.holdout import verify_report
+    published = Path("reports/uci350-holdout.json").read_bytes()
+    path = tmp_path / "published.json"
+    path.write_bytes(published)
+    with pytest.raises(ValueError, match="Recomputed"):
+        verify_report(path, b"{}")
+    assert path.read_bytes() == published
+    path.write_bytes(b"{}")
+    with pytest.raises(ValueError, match="fingerprint"):
+        verify_report(path, b"{}")

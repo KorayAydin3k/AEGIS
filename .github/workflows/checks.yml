@@ -46,7 +46,7 @@ jobs:
         with:
           name: validation-operating-point
           path: reports/uci350-operating-point.json
-      - run: make api-check
+      - run: make release-check
       - run: make monitor
       - run: make outcomes
       - run: git diff --exit-code -- reports/uci350-outcomes.json

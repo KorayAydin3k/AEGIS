@@ -16,14 +16,13 @@ from sklearn.pipeline import Pipeline
 
 from .dashboard import WEB, read_evidence, router as dashboard_router
 from .explain import explain_rows
-from .holdout import POLICY_SHA256, read_policy
+from .holdout import HOLDOUT_SHA256, POLICY_SHA256, read_policy
 from .portfolio import PortfolioSummary, summarize_portfolio
 from .report import render_report
 from .split import FEATURES
 from .xgb_calibration import load_selected_raw
 
 MODEL_ID = "uci350-xgb-raw-v1"
-HOLDOUT_SHA256 = "0a96b827428e128cc8925638da9c06b53a2bdee040a7ebfcc7c08d3ce455771e"
 # Whole TWD amounts must convert exactly to the model's input array.
 MAX_AMOUNT = 2**53 - 1
 Status = Annotated[int, Field(ge=-2, le=9)]

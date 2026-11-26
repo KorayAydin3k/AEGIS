@@ -79,3 +79,8 @@ loss-scenario:
 .PHONY: loss-stress
 loss-stress:
 	.venv/bin/python -m aegis.loss_scenario examples/loss-scenario.json --stress examples/loss-stress.json
+
+.PHONY: release-check
+release-check:
+	.venv/bin/python -m aegis.holdout --check
+	$(MAKE) api-check

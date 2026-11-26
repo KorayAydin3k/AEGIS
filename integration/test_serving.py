@@ -124,3 +124,25 @@ def test_validation_workspace_uses_the_development_cohort(client):
     policy = json.loads(Path("reports/uci350-operating-point.json").read_text())
     assert sum(s["captured"] for s in study["segments"].values()) == policy["results"]["true_positive"]
     assert sum(s["accounts"] for s in study["segments"].values()) == policy["customers"]
+
+
+@pytest.mark.parametrize(("status", "score", "flag"), [
+    (2, 0.5938276648521423, True),
+    (-1, 0.1494237333536148, False),
+])
+def test_v1_synthetic_release_predictions(client, status, score, flag):
+    # Fixed inputs and published v1 outputs, independent of the live Swagger example.
+    account = {
+        "LIMIT_BAL": 100000, "PAY_0": status, "PAY_2": 0, "PAY_3": 0, "PAY_4": -1, "PAY_5": 0, "PAY_6": 0,
+        "BILL_AMT1": 25000, "BILL_AMT2": 23000, "BILL_AMT3": 21000,
+        "BILL_AMT4": 19000, "BILL_AMT5": 17000, "BILL_AMT6": 15000,
+        "PAY_AMT1": 1000, "PAY_AMT2": 2000, "PAY_AMT3": 2000,
+        "PAY_AMT4": 1500, "PAY_AMT5": 1500, "PAY_AMT6": 1500,
+    }
+    response = client.post("/api/v1/risk/predict", json=account)
+    assert response.status_code == 200
+    assert response.json() == {
+        "model_id": "uci350-xgb-raw-v1", "horizon_months": 1,
+        "default_probability": pytest.approx(score, abs=1e-7, rel=0),
+        "review_threshold": 0.5697740316390991, "flagged_for_review": flag,
+    }
