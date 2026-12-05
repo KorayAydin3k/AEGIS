@@ -8,6 +8,7 @@ from fastapi.testclient import TestClient
 from scipy.special import expit
 
 from aegis.api import Account, EXAMPLE, MODEL_ID, app
+from aegis.baseline import load_groups
 from aegis.explain import explain_rows
 from aegis.split import FEATURES
 from aegis.xgb_calibration import load_selected_raw
@@ -155,3 +156,29 @@ def test_optional_ledger_without_configuration(client, monkeypatch):
     assert client.post("/api/v1/risk/predict-recorded", json=payload).status_code == 503
     assert client.post("/api/v1/risk/predict-recorded", json=payload | {"score_month": "2005-13"}).status_code == 422
     assert client.post("/api/v1/risk/predict", json=EXAMPLE).status_code == 200
+
+
+def test_historical_portfolio_matches_full_precision_scores(client):
+    summary = client.get("/api/v1/dashboard/evidence").json()["historical_portfolio"]
+    contract, groups = load_groups(("test",))
+    pipeline, _ = load_selected_raw(contract)
+    x, y = groups["test"]
+    scores = pipeline.predict_proba(x)[:, 1].astype(float)
+    assert (summary["model_id"], summary["partition"], summary["horizon_months"], summary["cohort"]) == (
+        MODEL_ID, "test", 1, "October 2005"
+    )
+    assert summary["accounts"] == len(y) == 6000
+    assert summary["events"] == int(y.sum()) == 1327
+    flagged = scores >= summary["review_threshold"]
+    assert summary["flagged_accounts"] == int(flagged.sum()) == 580
+    assert summary["review"]["true_positive"] == int(y[flagged].sum()) == 414
+    assert summary["expected_default_count"] == pytest.approx(scores.sum(), rel=0, abs=1e-9)
+    assert summary["mean_default_probability"] == pytest.approx(scores.mean(), rel=0, abs=1e-12)
+    assert len(summary["bands"]) == 10
+    assert sum(b["accounts"] for b in summary["bands"]) == len(y)
+
+
+def test_submitted_portfolio_has_no_observed_outcomes(client):
+    summary = client.post("/api/v1/portfolio/summary", json={"accounts": [EXAMPLE]}).json()
+    assert "events" not in summary and "review" not in summary
+    assert all("observed_rate" not in band for band in summary["bands"])

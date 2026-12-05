@@ -19,7 +19,7 @@ from pydantic import BaseModel, ConfigDict, Field
 from sklearn.pipeline import Pipeline
 
 from . import ledger
-from .dashboard import WEB, read_evidence, router as dashboard_router
+from .dashboard import WEB, DashboardEvidence, read_evidence, router as dashboard_router
 from .explain import explain_rows
 from .holdout import HOLDOUT_SHA256, POLICY_SHA256, read_policy
 from .portfolio import PortfolioSummary, summarize_portfolio
@@ -224,7 +224,7 @@ def portfolio_summary(portfolio: PortfolioRequest, request: Request) -> Portfoli
 
 
 @app.get("/api/v1/dashboard/evidence")
-def dashboard_evidence() -> dict:
+def dashboard_evidence() -> DashboardEvidence:
     return read_evidence(MODEL_ID, HOLDOUT_SHA256, [EXAMPLE, EXAMPLE | {"PAY_0": -1}])
 
 

@@ -60,27 +60,6 @@ function notice(message) {
   el("error").textContent = message;
   el("error").hidden = !message;
 }
-function historical(report) {
-  const bands = report.review.bands.map((b) => ({
-    band_low_to_high: b.band_low_to_high,
-    accounts: b.customers,
-    share: b.customers / report.customers,
-    mean_default_probability: b.mean_prediction,
-    observed_rate: b.observed_fraction,
-  }));
-  return {
-    accounts: report.customers,
-    mean_default_probability: report.metrics.mean_prediction,
-    expected_default_count: bands.reduce(
-      (total, b) => total + b.accounts * (b.mean_default_probability ?? 0),
-      0,
-    ),
-    flagged_accounts: report.review.reviewed,
-    flagged_share: report.review.review_fraction,
-    review_threshold: report.review.threshold,
-    bands,
-  };
-}
 function showPortfolio(p) {
   const labels = [
     ["Accounts", integer(p.accounts)],
@@ -95,7 +74,7 @@ function showPortfolio(p) {
       return box;
     }),
   );
-  const held = el("portfolio").value === "held" ? evidence.holdout : null;
+  const held = p.partition === "test" ? p : null;
   showRiskBands(p.bands, Boolean(held));
   showReview(p, held);
 }
@@ -287,14 +266,14 @@ async function refresh() {
       selected === "example" ? evidence.example_accounts : imported;
     const summary =
       selected === "held"
-        ? historical(evidence.holdout)
+        ? evidence.historical_portfolio
         : await api("portfolio/summary", { accounts });
     if (request !== revision) return;
     activeAccounts = selected === "held" ? [] : accounts;
     showPortfolio(summary);
     el("source").textContent =
       selected === "held"
-        ? "Held-out accounts · " + evidence.holdout.cohort
+        ? "Held-out accounts · " + summary.cohort
         : selected === "example"
           ? "Synthetic example · two submitted accounts"
           : "Imported portfolio · " + importedName;
