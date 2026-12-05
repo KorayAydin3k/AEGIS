@@ -5,6 +5,15 @@ permissions:
 jobs:
   checks:
     runs-on: ubuntu-latest
+    services:
+      ledger:
+        image: postgres:16
+        env:
+          POSTGRES_DB: aegis
+          POSTGRES_PASSWORD: ci_test
+        ports:
+          - 5432/tcp
+        options: --health-cmd pg_isready --health-interval 2s --health-timeout 3s --health-retries 30
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -56,3 +65,7 @@ jobs:
       - run: git diff --exit-code -- reports/uci350-demographics.json
       - run: make capacity
       - run: git diff --exit-code -- reports/uci350-capacity.json
+      - run: .venv/bin/python -m pip install -e '.[ledger]'
+      - run: .venv/bin/python -m pytest -q integration/test_ledger.py
+        env:
+          AEGIS_TEST_LEDGER_DSN: postgresql://postgres:ci_test@127.0.0.1:${{ job.services.ledger.ports[5432] }}/aegis

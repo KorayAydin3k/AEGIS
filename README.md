@@ -176,7 +176,7 @@ For an incoming batch, supply one JSON object per nonblank line with the same 19
 
 Run `make outcomes` to reproduce the [historical outcome report](reports/uci350-outcomes.json) with the selected artifact. This September-to-October 2005 replay uses the same 6,000 held-out accounts as the published evaluation. Its prediction IDs are replay-only row keys. It provides an end-to-end reconciliation check. Evidence about later periods requires separate monthly snapshots.
 
-To evaluate your own snapshot, save the full-precision probability and model ID returned at scoring time. The caller supplies a unique prediction ID and a score month and retains the complete prediction ledger, including accounts below the review threshold. The API does not persist these requests. Final labels must describe the next calendar month's recorded payment event using the same target definition. Supply both exports as known at the end of the last fully closed calendar month.
+To evaluate your own snapshot, save the full-precision probability and model ID returned at scoring time. The caller supplies a unique prediction ID and a score month and retains the complete prediction ledger, including accounts below the review threshold. The standard prediction endpoint leaves storage to the caller. The optional recorded endpoint below can retain predictions in PostgreSQL. Final labels must describe the next calendar month's recorded payment event using the same target definition. Supply both exports as known at the end of the last fully closed calendar month.
 
 Example line in `predictions.jsonl` (synthetic account):
 
@@ -263,3 +263,20 @@ In the [synthetic stress example](examples/loss-stress.json) PD rises by 50% rel
 ### Verify the published model release
 
 After `make setup && make audit && make split && make calibrate-xgb`, run `make release-check`. It recomputes the October 2005 holdout report in memory, verifies the archived file's SHA-256 fingerprint, and compares the complete serialized evaluation byte for byte. It then runs the HTTP integration suite, including two fixed synthetic requests on opposite sides of the review threshold. Their expected probabilities are recorded independently of the loaded artifact, with absolute tolerance 1e-7. CI runs the same check after rebuilding the selected model. The historical test cohort is reused here to detect software or artifact changes. Independent evidence for a new model version requires another evaluation cohort.
+
+### Recorded predictions in PostgreSQL
+
+Generate a local development password once, retain it for the lifetime of the volume, and run these commands from the repo root. The example assumes a hex password. Set the DSN in the process that starts the API.
+
+```bash
+export AEGIS_DB_PASSWORD="$(openssl rand -hex 24)"
+docker compose -f compose.ledger.yml up -d --wait
+export AEGIS_LEDGER_DSN="postgresql://aegis:${AEGIS_DB_PASSWORD}@127.0.0.1:55432/aegis"
+.venv/bin/python -m pip install -e '.[ledger]'
+.venv/bin/python -m aegis.ledger init
+AEGIS_TEST_LEDGER_DSN="$AEGIS_LEDGER_DSN" .venv/bin/python -m pytest -q integration/test_ledger.py
+```
+
+POST to `/api/v1/risk/predict-recorded` with a caller-generated UUID in `prediction_id`, the observation month in `score_month` (YYYY-MM), and the standard prediction payload in `account`. Keep the UUID to join the finalized next-month outcome. Identical retries return the stored score and timestamp. Reusing the UUID with changed account inputs or month returns 409. A failed ledger write returns 503. The table stores the account input digest, score, threshold, model ID, score month and insertion time. It omits the raw financial inputs.
+
+Export a snapshot with `.venv/bin/python -m aegis.ledger export > predictions.jsonl` for the outcome reconciliation command above. The export streams all recorded predictions. For a historical as-of analysis use a snapshot taken at that cutoff. Replayed historical observations carry their actual insertion time.

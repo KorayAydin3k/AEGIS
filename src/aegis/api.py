@@ -1,6 +1,10 @@
 """Serve the frozen UCI 350 model and its held-out evaluation."""
 import hashlib
 import json
+import os
+from datetime import datetime
+from uuid import UUID
+
 from collections.abc import AsyncIterator
 from contextlib import asynccontextmanager
 from dataclasses import dataclass
@@ -14,6 +18,7 @@ from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, ConfigDict, Field
 from sklearn.pipeline import Pipeline
 
+from . import ledger
 from .dashboard import WEB, read_evidence, router as dashboard_router
 from .explain import explain_rows
 from .holdout import HOLDOUT_SHA256, POLICY_SHA256, read_policy
@@ -232,3 +237,34 @@ def validation_evidence() -> dict:
             or any(report[key] != policy[key] for key in ("booster_sha256", "manifest_sha256"))):
         raise HTTPException(503, "Segment evidence differs from the frozen policy")
     return report
+
+
+class RecordingRequest(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    prediction_id: UUID
+    score_month: Annotated[str, Field(pattern=r"^[0-9]{4}-(0[1-9]|1[0-2])$")]
+    account: Account
+
+
+class RecordedPrediction(Prediction):
+    prediction_id: str
+    score_month: str
+    scored_at: datetime
+
+
+@app.post("/api/v1/risk/predict-recorded")
+def predict_recorded(payload: RecordingRequest, request: Request) -> RecordedPrediction:
+    if not os.environ.get("AEGIS_LEDGER_DSN"):
+        raise HTTPException(503, "Prediction ledger is not configured")
+    try:
+        import psycopg
+    except ImportError:
+        raise HTTPException(503, "Install the ledger extra") from None
+    assessment = predict(payload.account, request)
+    digest = hashlib.sha256(payload.account.model_dump_json().encode()).hexdigest()
+    try:
+        return RecordedPrediction(**ledger.record(payload.prediction_id, payload.score_month, digest, assessment))
+    except ledger.ConflictingPrediction as exc:
+        raise HTTPException(409, str(exc)) from exc
+    except psycopg.Error:
+        raise HTTPException(503, "Prediction ledger unavailable") from None

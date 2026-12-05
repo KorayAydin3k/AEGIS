@@ -146,3 +146,12 @@ def test_v1_synthetic_release_predictions(client, status, score, flag):
         "default_probability": pytest.approx(score, abs=1e-7, rel=0),
         "review_threshold": 0.5697740316390991, "flagged_for_review": flag,
     }
+
+
+def test_optional_ledger_without_configuration(client, monkeypatch):
+    monkeypatch.delenv("AEGIS_LEDGER_DSN", raising=False)
+    payload = {"prediction_id": "fc46eba3-3eb0-498d-8862-78d5b145cb78",
+               "score_month": "2005-09", "account": EXAMPLE}
+    assert client.post("/api/v1/risk/predict-recorded", json=payload).status_code == 503
+    assert client.post("/api/v1/risk/predict-recorded", json=payload | {"score_month": "2005-13"}).status_code == 422
+    assert client.post("/api/v1/risk/predict", json=EXAMPLE).status_code == 200
