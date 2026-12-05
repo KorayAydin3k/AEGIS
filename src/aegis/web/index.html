@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>AEGIS · Portfolio risk</title>
     <link rel="stylesheet" href="/dashboard/assets/dashboard.css" />
+    <link rel="stylesheet" href="/dashboard/assets/overview.css" />
     <script defer src="/dashboard/assets/dashboard.js"></script>
   </head>
   <body>
@@ -16,15 +17,17 @@
         ><a class="docs" href="/docs">API documentation ↗</a>
       </div>
     </header>
-    <nav class="workspace-nav" aria-label="Research views"><div>
-      <a href="/dashboard" aria-current="page">Portfolio</a>
+    <nav class="rail" aria-label="Research workspace">
+      <a href="/dashboard" aria-current="page">Overview</a>
+      <a href="#risk-bands">Portfolio analytics</a>
+      <a href="#model-evidence">Model evidence</a>
       <a href="/dashboard/validation">Model validation</a>
-    </div></nav>
+    </nav>
     <main>
       <div class="heading">
         <div>
-          <h1>Portfolio risk</h1>
-          <p id="source">Loading portfolio…</p>
+          <h1>Portfolio risk overview</h1>
+          <p id="source" role="status">Loading portfolio…</p>
         </div>
         <div class="controls">
           <label
@@ -50,7 +53,7 @@
           aria-label="Portfolio summary"
         ></section>
         <div class="layout">
-          <section class="panel">
+          <section class="panel" id="risk-bands">
             <h2>Default risk by band</h2>
             <p id="chartNote"></p>
             <div class="legend">
@@ -116,7 +119,7 @@
           <p id="localScore"></p>
           <ol id="reasons"></ol>
         </section>
-        <section class="panel">
+        <section class="panel" id="model-evidence">
           <h2>Model evidence</h2>
           <p id="evidenceSource"></p>
           <div class="evidence">

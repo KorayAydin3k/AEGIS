@@ -62,15 +62,15 @@ function notice(message) {
 }
 function showPortfolio(p) {
   const labels = [
-    ["Accounts", integer(p.accounts)],
-    ["Mean one-month risk", pct(p.mean_default_probability)],
-    ["Expected defaults", decimal(p.expected_default_count)],
-    ["Flagged for review", integer(p.flagged_accounts)],
+    ["Accounts", integer(p.accounts), "Selected portfolio"],
+    ["Mean one-month risk", pct(p.mean_default_probability), "Per account"],
+    ["Expected defaults", decimal(p.expected_default_count), "One-month estimate"],
+    ["Flagged for review", pct(p.flagged_share), integer(p.flagged_accounts) + " of " + integer(p.accounts) + " accounts"],
   ];
   el("kpis").replaceChildren(
-    ...labels.map(([name, value]) => {
+    ...labels.map(([name, value, detail]) => {
       const box = node("div", undefined, "kpi");
-      box.append(node("small", name), node("b", value));
+      box.append(node("small", name), node("b", value), node("span", detail));
       return box;
     }),
   );
