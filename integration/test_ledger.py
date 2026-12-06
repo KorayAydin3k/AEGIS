@@ -50,3 +50,39 @@ def test_record_replay_and_reconcile(client):
     cohort, = reconcile(records, [label], "2005-10", first["review_threshold"])["cohorts"]
     assert cohort["status"] == "complete"
     assert cohort["metrics"]["mean_prediction"] == first["default_probability"]
+
+
+def test_monthly_evaluation_cli(client, tmp_path):
+    import json
+    import subprocess
+    import sys
+
+    def record_month(month):
+        key = str(uuid4())
+        response = client.post("/api/v1/risk/predict-recorded", json={
+            "prediction_id": key, "score_month": month, "account": EXAMPLE})
+        assert response.status_code == 200
+        return key
+
+    first, second = (record_month("2024-12") for _ in range(2))
+    other = record_month("2025-01")
+    path = tmp_path / "labels.jsonl"
+    command = [sys.executable, "-m", "aegis.ledger", "evaluate",
+               "--score-month", "2024-12", "--outcomes", str(path)]
+    def label(key, event):
+        return json.dumps({"prediction_id": key, "outcome_month": "2025-01", "event": event}) + "\n"
+
+    for contents, count in [("", 0), (label(first, 1), 1), (label(first, 1) + label(second, 0), 2)]:
+        path.write_text(contents)
+        report = json.loads(subprocess.check_output(command, text=True))
+        cohort, = report["cohorts"]
+        assert (cohort["score_month"], cohort["outcome_month"]) == ("2024-12", "2025-01")
+        assert (cohort["matched_final_outcomes"], cohort["predictions"]) == (count, 2)
+        if count < 2:
+            assert cohort["status"] == "incomplete" and cohort["metrics"] is None
+        else:
+            assert cohort["status"] == "complete" and cohort["metrics"]["events"] == 1
+
+    path.write_text(label(other, 0))
+    rejected = subprocess.run(command, text=True, capture_output=True)
+    assert rejected.returncode != 0 and "Unmatched" in rejected.stderr and not rejected.stdout

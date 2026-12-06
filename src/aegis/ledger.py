@@ -3,6 +3,7 @@ import argparse
 import json
 import os
 from collections.abc import Iterator
+from pathlib import Path
 from typing import TYPE_CHECKING
 from uuid import UUID
 
@@ -61,16 +62,54 @@ def export(db: "psycopg.Connection") -> Iterator[dict]:
             yield dict(zip(fields, row, strict=True))
 
 
+def evaluate_month(db: "psycopg.Connection", score_month: str, outcomes: Path) -> dict:
+    from pydantic import TypeAdapter
+    from .holdout import read_policy
+    from .outcomes import FinalOutcome, Month, SavedPrediction, next_month, read_records, reconcile
+
+    month = TypeAdapter(Month).validate_python(score_month)
+    threshold = read_policy(Path("reports/uci350-operating-point.json").read_bytes())["results"]["threshold"]
+    with db.cursor(name="aegis_monthly_evaluation") as cursor:
+        cursor.execute("""
+            SELECT prediction_id::text, model_id, default_probability, review_threshold
+            FROM aegis_predictions WHERE score_month = %s ORDER BY prediction_id
+        """, (month,))
+
+        def predictions():
+            for key, model, score, recorded_threshold in cursor:
+                if recorded_threshold != threshold:
+                    raise ValueError("Recorded review threshold differs from the frozen policy")
+                yield SavedPrediction(prediction_id=key, model_id=model, score_month=month,
+                                      default_probability=score)
+
+        report = reconcile(predictions(), read_records(outcomes, FinalOutcome), next_month(month), threshold)
+    report["source"] = "Current PostgreSQL ledger for the selected score month"
+    return report
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("action", choices=("init", "export"))
+    actions = parser.add_subparsers(dest="action", required=True)
+    actions.add_parser("init")
+    actions.add_parser("export")
+    evaluate = actions.add_parser("evaluate", help="Evaluate one recorded cohort after its outcome month closes")
+    evaluate.add_argument("--score-month", required=True, help="Recorded observation month (YYYY-MM)")
+    evaluate.add_argument("--outcomes", required=True, type=Path, help="Final outcomes for this cohort (JSONL)")
     args = parser.parse_args()
+    if not os.environ.get("AEGIS_LEDGER_DSN", "").strip():
+        parser.error("Set AEGIS_LEDGER_DSN to the connection string for your PostgreSQL ledger.")
     with connect() as db:
         if args.action == "init":
             db.execute(DDL)
-        else:
+        elif args.action == "export":
             for item in export(db):
                 print(json.dumps(item))
+        else:
+            try:
+                report = evaluate_month(db, args.score_month, args.outcomes)
+            except (ValueError, OSError) as error:
+                parser.exit(1, f"Monthly evaluation failed: {error}\n")
+            print(json.dumps(report, indent=2, allow_nan=False))
 
 
 if __name__ == "__main__":

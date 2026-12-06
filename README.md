@@ -280,3 +280,11 @@ AEGIS_TEST_LEDGER_DSN="$AEGIS_LEDGER_DSN" .venv/bin/python -m pytest -q integrat
 POST to `/api/v1/risk/predict-recorded` with a caller-generated UUID in `prediction_id`, the observation month in `score_month` (YYYY-MM), and the standard prediction payload in `account`. Keep the UUID to join the finalized next-month outcome. Identical retries return the stored score and timestamp. Reusing the UUID with changed account inputs or month returns 409. A failed ledger write returns 503. The table stores the account input digest, score, threshold, model ID, score month and insertion time. It omits the raw financial inputs.
 
 Export a snapshot with `.venv/bin/python -m aegis.ledger export > predictions.jsonl` for the outcome reconciliation command above. The export streams all recorded predictions. For a historical as-of analysis use a snapshot taken at that cutoff. Replayed historical observations carry their actual insertion time.
+
+To evaluate one score month directly from the current ledger, set `AEGIS_LEDGER_DSN` and run from the repository root after the following calendar month closes:
+
+```bash
+.venv/bin/python -m aegis.ledger evaluate --score-month 2024-12 --outcomes january-final.jsonl
+```
+
+Supply finalized January 2025 labels for the December 2024 predictions using the JSONL format above. An empty file means zero labels received. Read coverage as `matched_final_outcomes / predictions`. Incomplete cohorts have null metrics. Rerun with the cumulative label file when more outcomes arrive. The query reads currently stored rows for that score month, including later inserts. Use a retained snapshot to reproduce what was known on an earlier date.
