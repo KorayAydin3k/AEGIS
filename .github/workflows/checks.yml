@@ -21,6 +21,9 @@ jobs:
           python-version: '3.12'
       - run: make setup
       - run: make demo-check
+      - run: .venv/bin/python -m pip install -e '.[browser]'
+      - run: .venv/bin/playwright install --with-deps --only-shell chromium
+      - run: make browser-check
       - run: make test
       - run: make audit
       - run: git diff --exit-code -- reports/uci350-audit.json

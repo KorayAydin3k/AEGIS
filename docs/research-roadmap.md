@@ -34,3 +34,7 @@ AEGIS estimates the provider's next-month payment-default label for existing car
 ## Measuring the research demo
 
 Start the API with `make api`. In a second terminal run `.venv/bin/python benchmarks/serving.py` from the repository root. The client sends 30 sequential requests per endpoint after one warm-up. It measures wall time through reading the full HTTP response, excluding client-side JSON encoding and result validation. The 6,000-account workload repeats one synthetic account. Record the server configuration, CPU allocation and other load when comparing runs. These measurements describe warm sequential service on the measured machine. Concurrency, startup time and peak memory require separate measurements.
+
+### Browser regression check
+
+After `make setup`, install the optional test tools with `.venv/bin/python -m pip install -e '.[browser]'` and `.venv/bin/playwright install --with-deps --only-shell chromium`. Run `make browser-check` from the repository root. The suite starts its own loopback API on a free port, opens a fresh browser context per test and covers dark validation navigation, selected-account report downloads and incomplete monthly outcomes. CI runs it with the packaged pipeline before training. To use an existing compatible Chromium executable, set `AEGIS_CHROMIUM_PATH` to its absolute path.
