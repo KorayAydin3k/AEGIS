@@ -30,3 +30,7 @@ AEGIS estimates the provider's next-month payment-default label for existing car
 - Fairlearn describes disaggregated evaluation and uncertainty for smaller groups. [Assessment](https://fairlearn.org/main/user_guide/assessment/)
 - The UK Government Analysis Function describes accessible chart labels and alternatives to colour-only encodings. [Accessibility and colour](https://analysisfunction.civilservice.gov.uk/support/communicating-analysis/introduction-to-data-visualisation-e-learning/data-visualisation-e-learning-module-3-accessibility-and-colour-palettes/)
 - Freddie Mac documents registration, usage terms and monthly loan performance data. [Dataset and user guide](https://www.freddiemac.com/research/datasets/sf-loanlevel-dataset)
+
+## Measuring the research demo
+
+Start the API with `make api`. In a second terminal run `.venv/bin/python benchmarks/serving.py` from the repository root. The client sends 30 sequential requests per endpoint after one warm-up. It measures wall time through reading the full HTTP response, excluding client-side JSON encoding and result validation. The 6,000-account workload repeats one synthetic account. Record the server configuration, CPU allocation and other load when comparing runs. These measurements describe warm sequential service on the measured machine. Concurrency, startup time and peak memory require separate measurements.
