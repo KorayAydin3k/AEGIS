@@ -34,3 +34,13 @@ Taiwan's Financial Supervisory Commission publishes monthly issuer-level credit 
 Run `.venv/bin/python -m aegis.temporal_intake metadata.csv --as-of YYYY-MM-DD` on a candidate's timing manifest. Supply one row per account and score month. The required CSV columns are `account_key,score_date,inputs_available_on,outcome_month,label_finalized_on`. Use pseudonymous keys, month-end score dates, the latest availability date across all 19 inputs, and the following calendar month in YYYY-MM form. Dates use YYYY-MM-DD. Leave the finalization date empty for pending outcomes. This intake uses month-close final labels and day-level cutoffs. Verify timestamps separately for intraday decisions.
 
 The output counts accounts and finalized labels by outcome month. It checks declared timing and coverage only. Before scoring, independently verify source release, units, status codes, observation availability and equivalence of the payment event. Passing a synthetic fixture exercises the reader only.
+
+### Score a supplied snapshot
+
+From the repository root, run this synthetic two-account smoke test and import the resulting JSON in Dashboard → Monthly outcomes.
+
+```bash
+.venv/bin/python -m aegis.cohort_replay examples/synthetic-cohort/metadata.csv examples/synthetic-cohort/accounts.jsonl --as-of 2025-01-31 --source "Synthetic two-account replay" > monthly-demo.json
+```
+
+For a candidate cohort provide the same two file formats. Each JSONL row carries the pseudonymous key, score date, 19 account inputs in serving order by month, and a binary event or null while pending. Join keys must cover the entire timing manifest exactly once. Use a month-end snapshot and identify its source release. The output contains cohort aggregates. The source owner must verify field semantics, payment-event definition and posting times before interpreting a real cohort.

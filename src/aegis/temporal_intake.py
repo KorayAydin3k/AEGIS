@@ -16,9 +16,8 @@ def parse_day(value: str) -> date:
     return day
 
 
-def audit(path: Path, as_of: date) -> dict:
+def checked_rows(path: Path, as_of: date):
     seen = set()
-    months = {}
     with path.open(encoding="utf-8-sig", newline="") as stream:
         rows = csv.DictReader(stream)
         if rows.fieldnames is None or sorted(rows.fieldnames) != sorted(FIELDS):
@@ -45,13 +44,19 @@ def audit(path: Path, as_of: date) -> dict:
                     end = horizon.replace(day=monthrange(horizon.year, horizon.month)[1])
                     if not end <= parse_day(finalized) <= as_of:
                         raise ValueError("final label outside month-close and snapshot dates")
-                counts = months.setdefault(month, {"accounts": 0, "final_labels": 0})
-                counts["accounts"] += 1
-                counts["final_labels"] += bool(finalized)
+                yield (key, score.isoformat()), (month, bool(finalized))
             except (ValueError, OverflowError) as error:
                 raise ValueError(f"line {rows.line_num}: {error}") from error
-    if not months:
+    if not seen:
         raise ValueError("expected at least one account-month")
+
+
+def audit(path: Path, as_of: date) -> dict:
+    months = {}
+    for _, (month, finalized) in checked_rows(path, as_of):
+        counts = months.setdefault(month, {"accounts": 0, "final_labels": 0})
+        counts["accounts"] += 1
+        counts["final_labels"] += finalized
     return {"as_of": as_of.isoformat(), "outcome_months": dict(sorted(months.items()))}
 
 
