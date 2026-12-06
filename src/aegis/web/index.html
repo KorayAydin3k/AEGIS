@@ -5,8 +5,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>AEGIS · Portfolio risk</title>
     <link rel="stylesheet" href="/dashboard/assets/dashboard.css" />
-    <link rel="stylesheet" href="/dashboard/assets/overview.css" />
-    <script defer src="/dashboard/assets/dashboard.js"></script>
+    <link rel="stylesheet" href="/dashboard/assets/overview.css?v=e2586665b4" />
+    <script defer src="/dashboard/assets/dashboard.js?v=1e70e7e721"></script>
   </head>
   <body>
     <header>
@@ -118,6 +118,8 @@
           </div>
           <p id="localScore"></p>
           <ol id="reasons"></ol>
+          <button type="button" id="downloadReport" disabled>Download account report</button>
+          <span id="reportStatus" role="status"></span>
         </section>
         <section class="panel" id="model-evidence">
           <h2>Model evidence</h2>

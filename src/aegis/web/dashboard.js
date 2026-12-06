@@ -221,6 +221,11 @@ function showEvidence(data) {
 async function showAccount() {
   const request = ++explanationRevision,
     index = Number(el("accountIndex").value) - 1;
+  const reportButton = el("downloadReport");
+  if (reportButton) {
+    reportButton.disabled = true;
+    el("reportStatus").textContent = "";
+  }
   el("reasons").replaceChildren();
   if (!Number.isInteger(index) || !activeAccounts[index]) {
     el("localScore").textContent = "Select an account in this portfolio.";
@@ -230,6 +235,7 @@ async function showAccount() {
   try {
     const result = await api("risk/explain", activeAccounts[index]);
     if (request !== explanationRevision) return;
+    if (reportButton) reportButton.disabled = false;
     el("localScore").textContent =
       pct(result.default_probability) +
       " one-month risk · " +
@@ -254,6 +260,39 @@ async function showAccount() {
       el("localScore").textContent = e.message;
   }
 }
+async function downloadReport() {
+  const button = el("downloadReport");
+  const current = explanationRevision;
+  const index = Number(el("accountIndex").value) - 1;
+  const account = activeAccounts[index];
+  if (button.disabled || !account) return;
+  button.disabled = true;
+  el("reportStatus").textContent = "Preparing report…";
+  try {
+    const response = await fetch("/api/v1/risk/report", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(account),
+    });
+    if (!response.ok || !response.headers.get("Content-Type")?.startsWith("text/html"))
+      throw new Error("Report unavailable. Please retry.");
+    const file = await response.blob();
+    if (current !== explanationRevision) return;
+    const url = URL.createObjectURL(file);
+    const link = node("a");
+    link.href = url;
+    link.download = "AEGIS-account-" + (index + 1) + "-report.html";
+    link.click();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+    el("reportStatus").textContent = "Download started.";
+  } catch (error) {
+    if (current === explanationRevision)
+      el("reportStatus").textContent = error.message;
+  } finally {
+    if (current === explanationRevision) button.disabled = false;
+  }
+}
+
 async function refresh() {
   const request = ++revision,
     selected = el("portfolio").value;
@@ -291,6 +330,7 @@ async function refresh() {
     }
   }
 }
+el("downloadReport")?.addEventListener("click", downloadReport);
 el("portfolio").addEventListener("change", refresh);
 el("accountIndex").addEventListener("input", showAccount);
 el("file").addEventListener("change", async (event) => {
