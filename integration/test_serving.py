@@ -182,3 +182,11 @@ def test_submitted_portfolio_has_no_observed_outcomes(client):
     summary = client.post("/api/v1/portfolio/summary", json={"accounts": [EXAMPLE]}).json()
     assert "events" not in summary and "review" not in summary
     assert all("observed_rate" not in band for band in summary["bands"])
+
+
+@pytest.mark.parametrize("path", ["/dashboard", "/dashboard/validation"])
+def test_dashboard_pages_revalidate_before_reuse(client, path):
+    page = client.get(path)
+    assert page.status_code == 200
+    assert page.headers["cache-control"] == "no-cache"
+    assert "/dashboard/assets/overview.css" in page.text

@@ -75,3 +75,9 @@ footer, th, .kpi small, .kpi span { color: var(--muted); }
   .rail a { flex: none; border: 0; border-bottom: 2px solid transparent; }
   main { padding-top: 1.3rem; }
 }
+
+.segment-line, .study-delta .method-note { border-color: var(--line); }
+.segment-line small, #study .study-foot { color: var(--muted); }
+.segment-line .track { background: var(--raised); }
+.segment-line .track div { background: var(--cyan); }
+.study-delta strong { color: var(--gold); }

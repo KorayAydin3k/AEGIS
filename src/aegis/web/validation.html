@@ -4,13 +4,18 @@
   <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
   <title>Model validation · AEGIS</title>
   <link rel="stylesheet" href="/dashboard/assets/dashboard.css">
+  <link rel="stylesheet" href="/dashboard/assets/overview.css">
   <script defer src="/dashboard/assets/validation.js"></script>
 </head>
 <body>
   <header><div class="mast"><a class="brand" href="/dashboard"><img src="/dashboard/shield.png" alt="">AEGIS</a>
     <span class="descriptor">Credit risk research</span><a class="docs" href="/docs">API documentation ↗</a></div></header>
-  <nav class="workspace-nav" aria-label="Research views"><div><a href="/dashboard">Portfolio</a>
-    <a href="/dashboard/validation" aria-current="page">Model validation</a></div></nav>
+  <nav class="rail" aria-label="Research workspace">
+    <a href="/dashboard">Overview</a>
+    <a href="/dashboard#risk-bands">Portfolio analytics</a>
+    <a href="/dashboard#model-evidence">Model evidence</a>
+    <a href="/dashboard/validation?theme=2" aria-current="page">Model validation</a>
+  </nav>
   <main>
     <div class="heading"><div><h1>Model validation</h1><p id="scope" role="status">Loading validation evidence…</p></div></div>
     <div id="study" hidden>

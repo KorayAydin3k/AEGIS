@@ -23,7 +23,7 @@ def home() -> RedirectResponse:
 
 @router.get("/dashboard", include_in_schema=False)
 def dashboard() -> FileResponse:
-    return FileResponse(WEB / "index.html")
+    return FileResponse(WEB / "index.html", headers={"Cache-Control": "no-cache"})
 
 
 @router.get("/dashboard/shield.png", include_in_schema=False)
@@ -115,4 +115,4 @@ def read_evidence(model_id: str, holdout_sha: str, examples: list[dict]) -> Dash
 
 @router.get("/dashboard/validation", include_in_schema=False)
 def validation_view() -> FileResponse:
-    return FileResponse(WEB / "validation.html")
+    return FileResponse(WEB / "validation.html", headers={"Cache-Control": "no-cache"})
