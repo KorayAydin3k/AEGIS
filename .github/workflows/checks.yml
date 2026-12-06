@@ -20,6 +20,7 @@ jobs:
         with:
           python-version: '3.12'
       - run: make setup
+      - run: make demo-check
       - run: make test
       - run: make audit
       - run: git diff --exit-code -- reports/uci350-audit.json

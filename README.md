@@ -136,7 +136,7 @@ The 95% bootstrap interval for test ROC-AUC was 0.7607–0.7893. Intervals use 2
 
 ## Prediction and explanation API
 
-From the repository root run `make setup`, then `make api-check` and `make api`. A fresh checkout requires `make audit && make split && make calibrate-xgb` to create the fitted artifact before the API checks. The server loads the local model at startup and checks its booster fingerprint, selection report, frozen threshold policy and held-out metrics report. Startup uses the local artifact and reports without reading borrower records or training a model.
+From a fresh checkout on Linux x86-64 with Python 3.12, run `make setup && make demo-check && make api` at the repository root. Open port 8000 in Codespaces. The demo uses the versioned research pipeline in `src/aegis/models/` and the published reports. Startup verifies the complete model file before deserialization, then checks the booster and research policy. Rebuilding the research evaluation with `make release-check` also requires the training artifacts and dataset described below.
 
 Open port 8000 through Codespaces and append `/docs`. The two risk endpoints include a synthetic account under **Try it out**. Enter the 19 numeric model fields as JSON integers. Monthly fields run from September to April in the historical feature contract. Statement amounts may be negative. Monetary values are whole New Taiwan dollars. The status codes include the observed values −2 and 0 and the documented codes −1 and 1 through 9.
 

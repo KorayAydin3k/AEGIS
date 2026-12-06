@@ -84,3 +84,7 @@ loss-stress:
 release-check:
 	.venv/bin/python -m aegis.holdout --check
 	$(MAKE) api-check
+
+.PHONY: demo-check
+demo-check:
+	.venv/bin/python -m pytest -q tests/test_release_model.py integration/test_serving.py::test_v1_synthetic_release_predictions

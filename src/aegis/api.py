@@ -25,7 +25,7 @@ from .holdout import HOLDOUT_SHA256, POLICY_SHA256, read_policy
 from .portfolio import PortfolioSummary, summarize_portfolio
 from .report import render_report
 from .split import FEATURES
-from .xgb_calibration import load_selected_raw
+from .release_model import load_release_pipeline
 
 MODEL_ID = "uci350-xgb-raw-v1"
 # Whole TWD amounts must convert exactly to the model's input array.
@@ -141,7 +141,7 @@ def load_serving_model() -> ServingModel:
     if hashlib.sha256(raw_report).hexdigest() != HOLDOUT_SHA256:
         raise ValueError("Held-out evaluation differs from the published report")
     report = json.loads(raw_report)
-    pipeline, _ = load_selected_raw(policy)
+    pipeline = load_release_pipeline()
     booster = hashlib.sha256(pipeline.named_steps["tree"].get_booster().save_raw()).hexdigest()
     if booster != policy["booster_sha256"] or report["booster_sha256"] != booster or report["policy_sha256"] != POLICY_SHA256:
         raise ValueError("Model, validation policy and held-out evaluation disagree")
