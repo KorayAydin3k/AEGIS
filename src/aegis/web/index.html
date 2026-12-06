@@ -7,6 +7,7 @@
     <link rel="stylesheet" href="/dashboard/assets/dashboard.css" />
     <link rel="stylesheet" href="/dashboard/assets/overview.css?v=e2586665b4" />
     <script defer src="/dashboard/assets/dashboard.js?v=1e70e7e721"></script>
+    <script type="module" src="/dashboard/assets/monthly.js"></script>
   </head>
   <body>
     <header>
@@ -22,6 +23,7 @@
       <a href="#risk-bands">Portfolio analytics</a>
       <a href="#model-evidence">Model evidence</a>
       <a href="/dashboard/validation?theme=2">Model validation</a>
+      <a href="#monthly-outcomes">Monthly outcomes</a>
     </nav>
     <main>
       <div class="heading">
@@ -161,6 +163,23 @@
           </details>
         </section>
       </div>
+      <section class="panel" id="monthly-outcomes" aria-labelledby="monthly-title">
+        <div class="heading small">
+          <div>
+            <h2 id="monthly-title">Monthly outcomes</h2>
+            <p>Import an AEGIS outcome report to inspect label coverage and model performance.</p>
+          </div>
+          <label class="upload">Import outcome report<input id="monthly-file" type="file" accept=".json,application/json"></label>
+        </div>
+        <p id="monthly-status" role="status">No report selected.</p>
+        <div id="monthly-result" hidden>
+          <label>Score month<select id="monthly-month"></select></label>
+          <p id="monthly-scope"></p>
+          <dl id="monthly-coverage"></dl>
+          <p id="monthly-note"></p>
+          <dl id="monthly-metrics"></dl>
+        </div>
+      </section>
     </main>
     <footer>AEGIS · UCI 350 research model</footer>
   </body>

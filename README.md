@@ -288,3 +288,5 @@ To evaluate one score month directly from the current ledger, set `AEGIS_LEDGER_
 ```
 
 Supply finalized January 2025 labels for the December 2024 predictions using the JSONL format above. An empty file means zero labels received. Read coverage as `matched_final_outcomes / predictions`. Incomplete cohorts have null metrics. Rerun with the cumulative label file when more outcomes arrive. The query reads currently stored rows for that score month, including later inserts. Use a retained snapshot to reproduce what was known on an earlier date.
+
+In the dashboard, choose **Monthly outcomes → Import outcome report** and select the JSON output of the evaluation command (redirect stdout to a file). For a working example, open `reports/uci350-outcomes.json`, the historical October 2005 replay. The browser reads the file locally. Score and outcome months, matched labels, pending labels and model metrics refer to the imported report, independently of the portfolio selector.

@@ -1,0 +1,99 @@
+const byId = id => document.getElementById(id);
+const fileInput = byId("monthly-file");
+const selector = byId("monthly-month");
+const result = byId("monthly-result");
+const status = byId("monthly-status");
+let report;
+let revision = 0;
+
+const month = value => typeof value === "string" && /^\d{4}-(0[1-9]|1[0-2])$/.test(value);
+const count = value => Number.isSafeInteger(value) && value >= 0;
+const rate = value => Number.isFinite(value) && value >= 0 && value <= 1;
+const integer = new Intl.NumberFormat("en-US");
+const percent = value => (100 * value).toFixed(2) + "%";
+
+function isNextMonth(score, outcome) {
+  if (!month(score) || !month(outcome)) return false;
+  const ordinal = value => Number(value.slice(0, 4)) * 12 + Number(value.slice(5));
+  return ordinal(outcome) === ordinal(score) + 1;
+}
+
+function validCohort(c, cutoff) {
+  if (!c || !isNextMonth(c.score_month, c.outcome_month) || c.score_month > cutoff ||
+      !count(c.predictions) || !c.predictions || !count(c.matched_final_outcomes) ||
+      c.matched_final_outcomes > c.predictions) return false;
+  if (c.outcome_month > cutoff)
+    return c.status === "awaiting_horizon" && c.metrics === null && c.matched_final_outcomes === 0;
+  if (c.matched_final_outcomes < c.predictions)
+    return c.status === "incomplete" && c.metrics === null;
+  const m = c.metrics;
+  if (c.status !== "complete" || !m || !count(m.events) || m.events > c.predictions) return false;
+  const singleClass = m.events === 0 || m.events === c.predictions;
+  const rankMetric = value => singleClass ? value === null : rate(value);
+  return rankMetric(m.roc_auc) && rankMetric(m.average_precision) && rate(m.brier_score) &&
+    Number.isFinite(m.log_loss) && m.log_loss >= 0 && rate(m.mean_prediction) && rate(m.observed_fraction);
+}
+
+function rows(id, entries) {
+  byId(id).replaceChildren(...entries.map(([label, value]) => {
+    const row = document.createElement("div");
+    row.className = "pair";
+    const term = document.createElement("dt");
+    const description = document.createElement("dd");
+    term.textContent = label;
+    description.textContent = value;
+    row.append(term, description);
+    return row;
+  }));
+}
+
+function render() {
+  const c = report.cohorts[selector.selectedIndex];
+  byId("monthly-scope").textContent = [report.model_id, "Closed through " + report.closed_through,
+    report.source].filter(Boolean).join(" · ");
+  rows("monthly-coverage", [
+    ["Outcome month", c.outcome_month],
+    ["Final outcomes matched", integer.format(c.matched_final_outcomes) + " / " + integer.format(c.predictions)],
+    ["Outcomes pending", integer.format(c.predictions - c.matched_final_outcomes)],
+  ]);
+  const notes = {
+    awaiting_horizon: "The outcome month had not closed at the report cutoff.",
+    incomplete: "Final outcomes are missing. Performance will be available when every prediction has a label.",
+    complete: "All predictions have a final outcome.",
+  };
+  byId("monthly-note").textContent = notes[c.status];
+  const metric = n => n === null ? "Unavailable · single outcome class" : n.toFixed(4);
+  const m = c.metrics;
+  rows("monthly-metrics", m ? [
+    ["Mean predicted risk", percent(m.mean_prediction)], ["Observed event rate", percent(m.observed_fraction)],
+    ["ROC-AUC", metric(m.roc_auc)], ["Average precision", metric(m.average_precision)],
+    ["Brier score", metric(m.brier_score)], ["Log loss", metric(m.log_loss)],
+  ] : []);
+}
+
+selector.addEventListener("change", render);
+fileInput.addEventListener("change", async () => {
+  const file = fileInput.files[0];
+  if (!file) return;
+  const request = ++revision;
+  fileInput.value = "";
+  result.hidden = true;
+  status.textContent = "Reading report…";
+  try {
+    const data = JSON.parse(await file.text());
+    if (request !== revision) return;
+    if (!data || !month(data.closed_through) || typeof data.model_id !== "string" || !data.model_id.trim() ||
+        (data.source !== undefined && typeof data.source !== "string") ||
+        !rate(data.threshold) || !Array.isArray(data.cohorts) || !data.cohorts.length ||
+        !data.cohorts.every(c => validCohort(c, data.closed_through)) ||
+        new Set(data.cohorts.map(c => c.score_month)).size !== data.cohorts.length)
+      throw new Error("Invalid report");
+    report = data;
+    selector.replaceChildren(...report.cohorts.map(c => new Option(c.score_month, c.score_month)));
+    render();
+    result.hidden = false;
+    status.textContent = file.name;
+  } catch {
+    if (request === revision) status.textContent = "Could not read this outcome report. Select the JSON output from AEGIS monthly evaluation.";
+  }
+});
