@@ -1,0 +1,990 @@
+{
+  "source": "https://data.gov.tw/dataset/45209",
+  "publisher": "Financial Supervisory Commission, Banking Bureau, Taiwan",
+  "license": "Open Government Data License, version 1.0",
+  "csv_sha256": "d4fb2450509de48073eb972cb3e0d070e31f7a85384bba84842b049f499009fd",
+  "first_observation_month": "2015-01",
+  "last_observation_month": "2026-09",
+  "observed_month_count": 141,
+  "selected_observation_month": "2026-09",
+  "source_rows": 5027,
+  "accepted_rows": 4920,
+  "excluded_rows": 107,
+  "units": {
+    "cards_in_circulation": "cards",
+    "active_cards": "cards",
+    "revolving_balance": "TWD million"
+  },
+  "institutions": [
+    {
+      "institution": "台灣樂天信用卡股份有限公司",
+      "institution_type": "信用卡公司",
+      "source_line": 5025,
+      "cards_in_circulation": 586017,
+      "active_cards": 199234,
+      "revolving_balance": 892
+    },
+    {
+      "institution": "台灣美國運通國際(股)公司",
+      "institution_type": "信用卡公司",
+      "source_line": 5026,
+      "cards_in_circulation": 193502,
+      "active_cards": 126726,
+      "revolving_balance": 254
+    },
+    {
+      "institution": "財團法人聯合信用卡處理中心",
+      "institution_type": "信用卡公司",
+      "source_line": 5028,
+      "cards_in_circulation": 0,
+      "active_cards": 0,
+      "revolving_balance": 0
+    },
+    {
+      "institution": "香港商台灣環滙亞太信用卡",
+      "institution_type": "信用卡公司",
+      "source_line": 5027,
+      "cards_in_circulation": 0,
+      "active_cards": 0,
+      "revolving_balance": 0
+    },
+    {
+      "institution": "三信商業銀行",
+      "institution_type": "本國銀行",
+      "source_line": 5014,
+      "cards_in_circulation": 21315,
+      "active_cards": 13467,
+      "revolving_balance": 40
+    },
+    {
+      "institution": "上海商業儲蓄銀行",
+      "institution_type": "本國銀行",
+      "source_line": 5001,
+      "cards_in_circulation": 384273,
+      "active_cards": 193980,
+      "revolving_balance": 659
+    },
+    {
+      "institution": "中國信託商業銀行#",
+      "institution_type": "本國銀行",
+      "source_line": 5024,
+      "cards_in_circulation": 9945679,
+      "active_cards": 6982402,
+      "revolving_balance": 18464
+    },
+    {
+      "institution": "元大商業銀行#",
+      "institution_type": "本國銀行",
+      "source_line": 5017,
+      "cards_in_circulation": 1241743,
+      "active_cards": 545457,
+      "revolving_balance": 1163
+    },
+    {
+      "institution": "兆豐國際商業銀行#",
+      "institution_type": "本國銀行",
+      "source_line": 5005,
+      "cards_in_circulation": 1117193,
+      "active_cards": 589690,
+      "revolving_balance": 1493
+    },
+    {
+      "institution": "凱基商業銀行#",
+      "institution_type": "本國銀行",
+      "source_line": 5020,
+      "cards_in_circulation": 466878,
+      "active_cards": 221767,
+      "revolving_balance": 1377
+    },
+    {
+      "institution": "台中商業銀行",
+      "institution_type": "本國銀行",
+      "source_line": 5009,
+      "cards_in_circulation": 158047,
+      "active_cards": 77687,
+      "revolving_balance": 222
+    },
+    {
+      "institution": "台北富邦銀行#",
+      "institution_type": "本國銀行",
+      "source_line": 5002,
+      "cards_in_circulation": 7617169,
+      "active_cards": 5888400,
+      "revolving_balance": 11770
+    },
+    {
+      "institution": "台新國際商業銀行#",
+      "institution_type": "本國銀行",
+      "source_line": 5022,
+      "cards_in_circulation": 6712122,
+      "active_cards": 4814928,
+      "revolving_balance": 11657
+    },
+    {
+      "institution": "合作金庫商業銀行#",
+      "institution_type": "本國銀行",
+      "source_line": 4997,
+      "cards_in_circulation": 659900,
+      "active_cards": 388265,
+      "revolving_balance": 986
+    },
+    {
+      "institution": "國泰世華商業銀行#",
+      "institution_type": "本國銀行",
+      "source_line": 5003,
+      "cards_in_circulation": 7274938,
+      "active_cards": 5235605,
+      "revolving_balance": 21555
+    },
+    {
+      "institution": "安泰商業銀行",
+      "institution_type": "本國銀行",
+      "source_line": 5023,
+      "cards_in_circulation": 121923,
+      "active_cards": 62358,
+      "revolving_balance": 142
+    },
+    {
+      "institution": "彰化商業銀行",
+      "institution_type": "本國銀行",
+      "source_line": 5000,
+      "cards_in_circulation": 589285,
+      "active_cards": 290302,
+      "revolving_balance": 413
+    },
+    {
+      "institution": "星展(台灣)商業銀行",
+      "institution_type": "本國銀行",
+      "source_line": 5021,
+      "cards_in_circulation": 2922477,
+      "active_cards": 2010447,
+      "revolving_balance": 9413
+    },
+    {
+      "institution": "永豐商業銀行#",
+      "institution_type": "本國銀行",
+      "source_line": 5018,
+      "cards_in_circulation": 2579424,
+      "active_cards": 1514063,
+      "revolving_balance": 4048
+    },
+    {
+      "institution": "渣打國際商業銀行",
+      "institution_type": "本國銀行",
+      "source_line": 5008,
+      "cards_in_circulation": 206076,
+      "active_cards": 121445,
+      "revolving_balance": 757
+    },
+    {
+      "institution": "滙豐(台灣)商業銀行",
+      "institution_type": "本國銀行",
+      "source_line": 5010,
+      "cards_in_circulation": 876892,
+      "active_cards": 606292,
+      "revolving_balance": 1772
+    },
+    {
+      "institution": "玉山商業銀行#",
+      "institution_type": "本國銀行",
+      "source_line": 5019,
+      "cards_in_circulation": 7518514,
+      "active_cards": 4920475,
+      "revolving_balance": 15926
+    },
+    {
+      "institution": "第一商業銀行#",
+      "institution_type": "本國銀行",
+      "source_line": 4998,
+      "cards_in_circulation": 1573734,
+      "active_cards": 964805,
+      "revolving_balance": 1284
+    },
+    {
+      "institution": "聯邦商業銀行",
+      "institution_type": "本國銀行",
+      "source_line": 5015,
+      "cards_in_circulation": 2770856,
+      "active_cards": 1852005,
+      "revolving_balance": 6659
+    },
+    {
+      "institution": "臺灣中小企業銀行",
+      "institution_type": "本國銀行",
+      "source_line": 5007,
+      "cards_in_circulation": 180769,
+      "active_cards": 100012,
+      "revolving_balance": 273
+    },
+    {
+      "institution": "臺灣新光商業銀行#",
+      "institution_type": "本國銀行",
+      "source_line": 5012,
+      "cards_in_circulation": 928388,
+      "active_cards": 504232,
+      "revolving_balance": 1614
+    },
+    {
+      "institution": "臺灣銀行#",
+      "institution_type": "本國銀行",
+      "source_line": 4995,
+      "cards_in_circulation": 298403,
+      "active_cards": 154512,
+      "revolving_balance": 158
+    },
+    {
+      "institution": "花旗(台灣)商業銀行",
+      "institution_type": "本國銀行",
+      "source_line": 5006,
+      "cards_in_circulation": 28267,
+      "active_cards": 18710,
+      "revolving_balance": 0
+    },
+    {
+      "institution": "華南商業銀行#",
+      "institution_type": "本國銀行",
+      "source_line": 4999,
+      "cards_in_circulation": 976545,
+      "active_cards": 744287,
+      "revolving_balance": 1224
+    },
+    {
+      "institution": "華泰商業銀行",
+      "institution_type": "本國銀行",
+      "source_line": 5011,
+      "cards_in_circulation": 8667,
+      "active_cards": 4800,
+      "revolving_balance": 7
+    },
+    {
+      "institution": "遠東國際商業銀行",
+      "institution_type": "本國銀行",
+      "source_line": 5016,
+      "cards_in_circulation": 1245644,
+      "active_cards": 860766,
+      "revolving_balance": 3136
+    },
+    {
+      "institution": "陽信商業銀行",
+      "institution_type": "本國銀行",
+      "source_line": 5013,
+      "cards_in_circulation": 118293,
+      "active_cards": 64209,
+      "revolving_balance": 183
+    },
+    {
+      "institution": "高雄銀行",
+      "institution_type": "本國銀行",
+      "source_line": 5004,
+      "cards_in_circulation": 9637,
+      "active_cards": 4002,
+      "revolving_balance": 12
+    }
+  ],
+  "issues": [
+    {
+      "line": 41,
+      "reason": "duplicate_key",
+      "period": "2015-02",
+      "institution": "臺灣銀行#"
+    },
+    {
+      "line": 42,
+      "reason": "duplicate_key",
+      "period": "2015-02",
+      "institution": "臺灣土地銀行"
+    },
+    {
+      "line": 43,
+      "reason": "duplicate_key",
+      "period": "2015-02",
+      "institution": "合作金庫商業銀行#"
+    },
+    {
+      "line": 44,
+      "reason": "duplicate_key",
+      "period": "2015-02",
+      "institution": "第一商業銀行#"
+    },
+    {
+      "line": 45,
+      "reason": "duplicate_key",
+      "period": "2015-02",
+      "institution": "華南商業銀行#"
+    },
+    {
+      "line": 46,
+      "reason": "duplicate_key",
+      "period": "2015-02",
+      "institution": "彰化商業銀行"
+    },
+    {
+      "line": 47,
+      "reason": "duplicate_key",
+      "period": "2015-02",
+      "institution": "上海商業儲蓄銀行"
+    },
+    {
+      "line": 48,
+      "reason": "duplicate_key",
+      "period": "2015-02",
+      "institution": "台北富邦銀行#"
+    },
+    {
+      "line": 49,
+      "reason": "duplicate_key",
+      "period": "2015-02",
+      "institution": "國泰世華商業銀行#"
+    },
+    {
+      "line": 50,
+      "reason": "duplicate_key",
+      "period": "2015-02",
+      "institution": "高雄銀行"
+    },
+    {
+      "line": 51,
+      "reason": "duplicate_key",
+      "period": "2015-02",
+      "institution": "兆豐國際商業銀行#"
+    },
+    {
+      "line": 52,
+      "reason": "duplicate_key",
+      "period": "2015-02",
+      "institution": "花旗(台灣)商業銀行"
+    },
+    {
+      "line": 53,
+      "reason": "duplicate_key",
+      "period": "2015-02",
+      "institution": "澳盛(台灣)商業銀行"
+    },
+    {
+      "line": 54,
+      "reason": "duplicate_key",
+      "period": "2015-02",
+      "institution": "臺灣中小企業銀行"
+    },
+    {
+      "line": 55,
+      "reason": "duplicate_key",
+      "period": "2015-02",
+      "institution": "渣打國際商業銀行"
+    },
+    {
+      "line": 56,
+      "reason": "duplicate_key",
+      "period": "2015-02",
+      "institution": "台中商業銀行"
+    },
+    {
+      "line": 57,
+      "reason": "duplicate_key",
+      "period": "2015-02",
+      "institution": "滙豐(台灣)商業銀行"
+    },
+    {
+      "line": 58,
+      "reason": "duplicate_key",
+      "period": "2015-02",
+      "institution": "華泰商業銀行"
+    },
+    {
+      "line": 59,
+      "reason": "duplicate_key",
+      "period": "2015-02",
+      "institution": "臺灣新光商業銀行#"
+    },
+    {
+      "line": 60,
+      "reason": "duplicate_key",
+      "period": "2015-02",
+      "institution": "陽信商業銀行"
+    },
+    {
+      "line": 61,
+      "reason": "duplicate_key",
+      "period": "2015-02",
+      "institution": "三信商業銀行"
+    },
+    {
+      "line": 62,
+      "reason": "duplicate_key",
+      "period": "2015-02",
+      "institution": "聯邦商業銀行"
+    },
+    {
+      "line": 63,
+      "reason": "duplicate_key",
+      "period": "2015-02",
+      "institution": "遠東國際商業銀行"
+    },
+    {
+      "line": 64,
+      "reason": "duplicate_key",
+      "period": "2015-02",
+      "institution": "元大商業銀行#"
+    },
+    {
+      "line": 65,
+      "reason": "duplicate_key",
+      "period": "2015-02",
+      "institution": "永豐商業銀行#"
+    },
+    {
+      "line": 66,
+      "reason": "duplicate_key",
+      "period": "2015-02",
+      "institution": "玉山商業銀行#"
+    },
+    {
+      "line": 67,
+      "reason": "duplicate_key",
+      "period": "2015-02",
+      "institution": "凱基商業銀行#"
+    },
+    {
+      "line": 68,
+      "reason": "duplicate_key",
+      "period": "2015-02",
+      "institution": "星展(台灣)商業銀行"
+    },
+    {
+      "line": 69,
+      "reason": "duplicate_key",
+      "period": "2015-02",
+      "institution": "台新國際商業銀行#"
+    },
+    {
+      "line": 70,
+      "reason": "duplicate_key",
+      "period": "2015-02",
+      "institution": "大眾商業銀行"
+    },
+    {
+      "line": 71,
+      "reason": "duplicate_key",
+      "period": "2015-02",
+      "institution": "日盛國際商業銀行#"
+    },
+    {
+      "line": 72,
+      "reason": "duplicate_key",
+      "period": "2015-02",
+      "institution": "安泰商業銀行"
+    },
+    {
+      "line": 73,
+      "reason": "duplicate_key",
+      "period": "2015-02",
+      "institution": "中國信託商業銀行#"
+    },
+    {
+      "line": 74,
+      "reason": "duplicate_key",
+      "period": "2015-02",
+      "institution": "台灣樂天信用卡股份有限公司"
+    },
+    {
+      "line": 75,
+      "reason": "duplicate_key",
+      "period": "2015-02",
+      "institution": "台灣美國運通國際(股)公司"
+    },
+    {
+      "line": 77,
+      "reason": "duplicate_key",
+      "period": "2015-02",
+      "institution": "台灣永旺信用卡(股)公司"
+    },
+    {
+      "line": 78,
+      "reason": "duplicate_key",
+      "period": "2015-02",
+      "institution": "香港商台灣環滙亞太信用卡"
+    },
+    {
+      "line": 79,
+      "reason": "duplicate_key",
+      "period": "2015-02",
+      "institution": "財團法人聯合信用卡處理中心"
+    },
+    {
+      "line": 80,
+      "reason": "duplicate_key",
+      "period": "2015-02",
+      "institution": "臺灣銀行#"
+    },
+    {
+      "line": 81,
+      "reason": "duplicate_key",
+      "period": "2015-02",
+      "institution": "臺灣土地銀行"
+    },
+    {
+      "line": 82,
+      "reason": "duplicate_key",
+      "period": "2015-02",
+      "institution": "合作金庫商業銀行#"
+    },
+    {
+      "line": 83,
+      "reason": "duplicate_key",
+      "period": "2015-02",
+      "institution": "第一商業銀行#"
+    },
+    {
+      "line": 84,
+      "reason": "duplicate_key",
+      "period": "2015-02",
+      "institution": "華南商業銀行#"
+    },
+    {
+      "line": 85,
+      "reason": "duplicate_key",
+      "period": "2015-02",
+      "institution": "彰化商業銀行"
+    },
+    {
+      "line": 86,
+      "reason": "duplicate_key",
+      "period": "2015-02",
+      "institution": "上海商業儲蓄銀行"
+    },
+    {
+      "line": 87,
+      "reason": "duplicate_key",
+      "period": "2015-02",
+      "institution": "台北富邦銀行#"
+    },
+    {
+      "line": 88,
+      "reason": "duplicate_key",
+      "period": "2015-02",
+      "institution": "國泰世華商業銀行#"
+    },
+    {
+      "line": 89,
+      "reason": "duplicate_key",
+      "period": "2015-02",
+      "institution": "高雄銀行"
+    },
+    {
+      "line": 90,
+      "reason": "duplicate_key",
+      "period": "2015-02",
+      "institution": "兆豐國際商業銀行#"
+    },
+    {
+      "line": 91,
+      "reason": "duplicate_key",
+      "period": "2015-02",
+      "institution": "花旗(台灣)商業銀行"
+    },
+    {
+      "line": 92,
+      "reason": "duplicate_key",
+      "period": "2015-02",
+      "institution": "澳盛(台灣)商業銀行"
+    },
+    {
+      "line": 93,
+      "reason": "duplicate_key",
+      "period": "2015-02",
+      "institution": "臺灣中小企業銀行"
+    },
+    {
+      "line": 94,
+      "reason": "duplicate_key",
+      "period": "2015-02",
+      "institution": "渣打國際商業銀行"
+    },
+    {
+      "line": 95,
+      "reason": "duplicate_key",
+      "period": "2015-02",
+      "institution": "台中商業銀行"
+    },
+    {
+      "line": 96,
+      "reason": "duplicate_key",
+      "period": "2015-02",
+      "institution": "滙豐(台灣)商業銀行"
+    },
+    {
+      "line": 97,
+      "reason": "duplicate_key",
+      "period": "2015-02",
+      "institution": "華泰商業銀行"
+    },
+    {
+      "line": 98,
+      "reason": "duplicate_key",
+      "period": "2015-02",
+      "institution": "臺灣新光商業銀行#"
+    },
+    {
+      "line": 99,
+      "reason": "duplicate_key",
+      "period": "2015-02",
+      "institution": "陽信商業銀行"
+    },
+    {
+      "line": 100,
+      "reason": "duplicate_key",
+      "period": "2015-02",
+      "institution": "三信商業銀行"
+    },
+    {
+      "line": 101,
+      "reason": "duplicate_key",
+      "period": "2015-02",
+      "institution": "聯邦商業銀行"
+    },
+    {
+      "line": 102,
+      "reason": "duplicate_key",
+      "period": "2015-02",
+      "institution": "遠東國際商業銀行"
+    },
+    {
+      "line": 103,
+      "reason": "duplicate_key",
+      "period": "2015-02",
+      "institution": "元大商業銀行#"
+    },
+    {
+      "line": 104,
+      "reason": "duplicate_key",
+      "period": "2015-02",
+      "institution": "永豐商業銀行#"
+    },
+    {
+      "line": 105,
+      "reason": "duplicate_key",
+      "period": "2015-02",
+      "institution": "玉山商業銀行#"
+    },
+    {
+      "line": 106,
+      "reason": "duplicate_key",
+      "period": "2015-02",
+      "institution": "凱基商業銀行#"
+    },
+    {
+      "line": 107,
+      "reason": "duplicate_key",
+      "period": "2015-02",
+      "institution": "星展(台灣)商業銀行"
+    },
+    {
+      "line": 108,
+      "reason": "duplicate_key",
+      "period": "2015-02",
+      "institution": "台新國際商業銀行#"
+    },
+    {
+      "line": 109,
+      "reason": "duplicate_key",
+      "period": "2015-02",
+      "institution": "大眾商業銀行"
+    },
+    {
+      "line": 110,
+      "reason": "duplicate_key",
+      "period": "2015-02",
+      "institution": "日盛國際商業銀行#"
+    },
+    {
+      "line": 111,
+      "reason": "duplicate_key",
+      "period": "2015-02",
+      "institution": "安泰商業銀行"
+    },
+    {
+      "line": 112,
+      "reason": "duplicate_key",
+      "period": "2015-02",
+      "institution": "中國信託商業銀行#"
+    },
+    {
+      "line": 113,
+      "reason": "duplicate_key",
+      "period": "2015-02",
+      "institution": "台灣樂天信用卡股份有限公司"
+    },
+    {
+      "line": 114,
+      "reason": "duplicate_key",
+      "period": "2015-02",
+      "institution": "台灣美國運通國際(股)公司"
+    },
+    {
+      "line": 115,
+      "reason": "duplicate_key",
+      "period": "2015-02",
+      "institution": "台灣永旺信用卡(股)公司"
+    },
+    {
+      "line": 116,
+      "reason": "duplicate_key",
+      "period": "2015-02",
+      "institution": "香港商台灣環滙亞太信用卡"
+    },
+    {
+      "line": 117,
+      "reason": "duplicate_key",
+      "period": "2015-02",
+      "institution": "財團法人聯合信用卡處理中心"
+    },
+    {
+      "line": 3664,
+      "reason": "invalid_period",
+      "raw_period": [
+        "112112",
+        "0504"
+      ]
+    },
+    {
+      "line": 3699,
+      "reason": "invalid_period",
+      "raw_period": [
+        "112112",
+        "0605"
+      ]
+    },
+    {
+      "line": 3731,
+      "reason": "invalid_period",
+      "raw_period": [
+        "112112",
+        "0706"
+      ]
+    },
+    {
+      "line": 3763,
+      "reason": "invalid_period",
+      "raw_period": [
+        "112112",
+        "0807"
+      ]
+    },
+    {
+      "line": 3832,
+      "reason": "invalid_period",
+      "raw_period": [
+        "112112",
+        "1009"
+      ]
+    },
+    {
+      "line": 3864,
+      "reason": "invalid_period",
+      "raw_period": [
+        "112112",
+        "1110"
+      ]
+    },
+    {
+      "line": 3896,
+      "reason": "invalid_period",
+      "raw_period": [
+        "112112",
+        "1211"
+      ]
+    },
+    {
+      "line": 3965,
+      "reason": "invalid_period",
+      "raw_period": [
+        "113113",
+        "0201"
+      ]
+    },
+    {
+      "line": 3997,
+      "reason": "invalid_period",
+      "raw_period": [
+        "113113",
+        "0302"
+      ]
+    },
+    {
+      "line": 4029,
+      "reason": "invalid_period",
+      "raw_period": [
+        "113113",
+        "0403"
+      ]
+    },
+    {
+      "line": 4098,
+      "reason": "invalid_period",
+      "raw_period": [
+        "113113",
+        "0605"
+      ]
+    },
+    {
+      "line": 4130,
+      "reason": "invalid_period",
+      "raw_period": [
+        "113113",
+        "0706"
+      ]
+    },
+    {
+      "line": 4162,
+      "reason": "invalid_period",
+      "raw_period": [
+        "113113",
+        "0807"
+      ]
+    },
+    {
+      "line": 4231,
+      "reason": "invalid_period",
+      "raw_period": [
+        "113113",
+        "1009"
+      ]
+    },
+    {
+      "line": 4263,
+      "reason": "invalid_period",
+      "raw_period": [
+        "113113",
+        "1110"
+      ]
+    },
+    {
+      "line": 4295,
+      "reason": "invalid_period",
+      "raw_period": [
+        "113113",
+        "1211"
+      ]
+    },
+    {
+      "line": 4364,
+      "reason": "invalid_period",
+      "raw_period": [
+        "114114",
+        "0201"
+      ]
+    },
+    {
+      "line": 4395,
+      "reason": "invalid_period",
+      "raw_period": [
+        "114114",
+        "0302"
+      ]
+    },
+    {
+      "line": 4464,
+      "reason": "invalid_period",
+      "raw_period": [
+        "114114",
+        "0504"
+      ]
+    },
+    {
+      "line": 4496,
+      "reason": "invalid_period",
+      "raw_period": [
+        "114114",
+        "0605"
+      ]
+    },
+    {
+      "line": 4528,
+      "reason": "invalid_period",
+      "raw_period": [
+        "114114",
+        "0706"
+      ]
+    },
+    {
+      "line": 4597,
+      "reason": "invalid_period",
+      "raw_period": [
+        "114114",
+        "0908"
+      ]
+    },
+    {
+      "line": 4629,
+      "reason": "invalid_period",
+      "raw_period": [
+        "114114",
+        "1009"
+      ]
+    },
+    {
+      "line": 4661,
+      "reason": "invalid_period",
+      "raw_period": [
+        "114114",
+        "1110"
+      ]
+    },
+    {
+      "line": 4730,
+      "reason": "invalid_period",
+      "raw_period": [
+        "115114",
+        "0112"
+      ]
+    },
+    {
+      "line": 4762,
+      "reason": "invalid_period",
+      "raw_period": [
+        "115115",
+        "0201"
+      ]
+    },
+    {
+      "line": 4794,
+      "reason": "invalid_period",
+      "raw_period": [
+        "115115",
+        "0302"
+      ]
+    },
+    {
+      "line": 4863,
+      "reason": "invalid_period",
+      "raw_period": [
+        "115115",
+        "0504"
+      ]
+    },
+    {
+      "line": 4895,
+      "reason": "invalid_period",
+      "raw_period": [
+        "115115",
+        "0605"
+      ]
+    },
+    {
+      "line": 4927,
+      "reason": "invalid_period",
+      "raw_period": [
+        "115115",
+        "0706"
+      ]
+    },
+    {
+      "line": 4996,
+      "reason": "invalid_period",
+      "raw_period": [
+        "115115",
+        "0908"
+      ]
+    }
+  ]
+}
