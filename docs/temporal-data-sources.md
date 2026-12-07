@@ -1,0 +1,27 @@
+# Later-cohort data assessment for uci350-xgb-raw-v1
+
+Reviewed 2026-12-07. No qualifying later cohort was acquired or scored. This is a review of provider documentation. The October 2005 result remains the historical benchmark.
+
+## Eligibility
+
+One observation needs a consistent existing card client or account unit, a genuine score date after the original outcome period, the credit limit at scoring, and six ordered monthly observations each of repayment status, billed amount and amount actually paid. UCI defines amounts in NT dollars and includes supplementary credit in its limit. Confirm coverage of shared limits and align statement cycles, payment posting dates, currency units and status definitions before scoring. The UCI dictionary names a binary payment-default outcome without specifying a universal days-past-due threshold. Obtain the operational rule from the original investigators or issuer and compare it with the proposed label. [UCI dictionary and creator record](https://archive.ics.uci.edu/dataset/350/defaultofcreditcardclients)
+
+## Candidate decisions
+
+| Provider | Evidence and access | Decision |
+| --- | --- | --- |
+| Original investigators or issuer | The UCI record identifies the creators and the 2005 observation months. No later release is identified in that record. | First route for the original label rule and a later comparable extract, subject to availability and approval. |
+| Taiwan Joint Credit Information Center and a participating issuer | K2 documents the billing date, TWD limit, statement amount and prior-cycle payment status. It distinguishes minimum-payment compliance and elapsed delinquency. Its published status bands end at six months or more. The public dictionary does not establish six exact monetary payments. Customized information products target member institutions. | Best alternative partnership lead. Confirm eligibility, dated historical coverage, actual payment amounts and status mapping before requesting records. [K2 dictionary](https://member.jcic.org.tw/report/report_K2.html) · [Member products](https://www.jcic.org.tw/main_en/docDetail.aspx?docid=155&pid=420&uid=422) |
+| Taiwan public banking statistics | The official payment dataset by age group is free, updated quarterly, and covered by the Open Government Data License 1.0. The bank-level series reports transaction and delinquency measures. | Market context. Neither release permits prediction-to-outcome matching by account. [Group statistics](https://data.gov.tw/en/datasets/21952) · [Bank of Taiwan](https://data.gov.tw/en/datasets/37268) |
+| Federal Reserve FR Y-14M | Monthly underlying US bankcard records. Philadelphia Fed publishes quarterly aggregates and explicitly restricts microdata access to the Federal Reserve System. | Useful reporting definitions. Public extracts cannot validate individual probabilities. [Access FAQ](https://www.philadelphiafed.org/surveys-and-data/y14-frequently-asked-questions) |
+| American Express Default Prediction | Issuer-sponsored competition with anonymized behavioral histories and downsampled negatives. A one-to-one mapping to the 19 AEGIS inputs and the one-month outcome has not been established. | Separate card-model benchmark with its own endpoint and sampling design. [Sponsor documentation](https://www.kaggle.com/competitions/amex-default-prediction) |
+| Home Credit Default Risk | The card file describes prior cards of applicants, indexed relative to an application. Competition access requires accepting the rules. | A previous card's monthly observations cannot be paired with the current application target as if it were that card's next statement outcome. [Provider data description](https://www.kaggle.com/competitions/home-credit-default-risk/data) |
+| Freddie Mac Single-Family Loan-Level Dataset | Registration-based access to real, dated mortgage performance histories and a documented sample. | Suitable for a separately scoped temporal mortgage study. The product and inputs differ from the card model. [Provider](https://www.freddiemac.com/research/datasets/sf-loanlevel-dataset) |
+
+## Evidence to request before acquiring microdata
+
+1. Request a blank data dictionary, a description of the sampling frame and available calendar months. Establish whether research use, aggregate publication and independent replication are permitted. Confirm whether evaluation must execute on the provider's premises.
+2. Reconcile customer, primary card, supplementary card and issuer account units. Ask for dates of statement close, payment posting, field availability and label finalization. Request exact paid amounts, currency and signed balances. A minimum-payment category cannot reconstruct a payment amount.
+3. Agree the next-month event definition, denominator, account closure treatment, missing labels and treatment of unknown status codes before observing outcomes. Include accounts below the review threshold. Record which accounts are unavailable and why.
+4. Freeze the model fingerprint, preprocessing, threshold and mapping before evaluating. Use a mature later cohort and disclose unmatched labels. For repeated observations, account for within-customer dependence in confidence intervals. Report ranking, probability calibration and fixed-threshold review coverage separately.
+5. Describe a later cohort from a different issuer as an external, later-period evaluation. Changes in issuer, population or policy can also explain observed performance differences.
