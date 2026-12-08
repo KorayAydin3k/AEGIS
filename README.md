@@ -113,6 +113,28 @@ Selection rule: advance XGBoost only if the upper endpoint of the paired 95% boo
 
 XGBoost advances for further validation. Its binned calibration error is higher, and the capture gain at fixed review capacity is modest. This selection used validation customers only. The [comparison report](reports/uci350-comparison.json) records all four training CV scores, validation metrics and per-band counts. The fitted challenger and its input contract are stored locally in `artifacts/xgboost-v1.joblib`.
 
+### CatBoost challenger study
+
+Four ordered-boosting configurations used the same 19 fields and three stratified training folds as the XGBoost search. CatBoost treated six repayment codes as native categories. Training CV selected depth 4 and 220 iterations. Both models were then scored on the same 6,000 development-validation accounts.
+
+| Validation measure | Frozen XGBoost | CatBoost |
+|---|---:|---:|
+| Log loss (primary) | 0.42532 | 0.42568 |
+| ROC-AUC | 0.78046 | 0.77960 |
+| Average precision | 0.56338 | 0.56836 |
+| Brier score | 0.13246 | 0.13250 |
+| Fixed-bin calibration error | 0.01789 | 0.01259 |
+| Events captured in 600 review slots | 429 | 429 |
+
+CatBoost minus XGBoost log loss was +0.00036 (paired 95% bootstrap interval −0.00181 to +0.00258, 2,000 draws). XGBoost remains the serving model. The comparison is exploratory because this validation cohort informed previous model choices. The experiment used training and validation partitions only. [Study results and parameters](reports/uci350-catboost-study.json)
+
+After preparing the split and selected XGBoost artifact, run:
+
+```sh
+.venv/bin/python -m pip install -e '.[research-catboost]'
+.venv/bin/python -m aegis.catboost_study
+```
+
 ## XGBoost probability calibration
 
 Run `make calibrate-xgb` after `make split`. The command reads the training-selected hyperparameters from the comparison report and checks the data, split, feature order and XGBoost version. Five stratified folds within the 18,000 training customers produce out-of-fold tree margins for the sigmoid fit. Each fold fits its own preprocessing. One base model is then refitted on all training customers and scored both ways on the same 6,000 validation customers.

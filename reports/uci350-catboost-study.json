@@ -1,0 +1,313 @@
+{
+  "partition": "validation",
+  "training_accounts": 18000,
+  "validation_accounts": 6000,
+  "validation_events": 1327,
+  "review_slots": 600,
+  "feature_order": [
+    "LIMIT_BAL",
+    "PAY_0",
+    "PAY_2",
+    "PAY_3",
+    "PAY_4",
+    "PAY_5",
+    "PAY_6",
+    "BILL_AMT1",
+    "BILL_AMT2",
+    "BILL_AMT3",
+    "BILL_AMT4",
+    "BILL_AMT5",
+    "BILL_AMT6",
+    "PAY_AMT1",
+    "PAY_AMT2",
+    "PAY_AMT3",
+    "PAY_AMT4",
+    "PAY_AMT5",
+    "PAY_AMT6"
+  ],
+  "categorical_fields": [
+    "PAY_0",
+    "PAY_2",
+    "PAY_3",
+    "PAY_4",
+    "PAY_5",
+    "PAY_6"
+  ],
+  "options": {
+    "learning_rate": 0.05,
+    "loss_function": "Logloss",
+    "random_seed": 42,
+    "task_type": "CPU",
+    "boosting_type": "Ordered",
+    "thread_count": 1,
+    "verbose": false,
+    "allow_writing_files": false
+  },
+  "source_archive_sha256": "56c885f84457f6680f8438f02bfcdac9579323d8a94465ee5f26e32baa727602",
+  "manifest_sha256": "dccf01813781a1d1acb9583df9ebb4438da3a1b118298623b58d65d827c0c46d",
+  "catboost_version": "1.2.8",
+  "reference_model": "uci350-xgb-raw-v1",
+  "training_cv": [
+    {
+      "params": {
+        "depth": 3,
+        "iterations": 100
+      },
+      "fold_log_losses": [
+        0.43196692223036826,
+        0.44169102131748833,
+        0.4337684108327953
+      ],
+      "mean_log_loss": 0.4358087847935506
+    },
+    {
+      "params": {
+        "depth": 3,
+        "iterations": 220
+      },
+      "fold_log_losses": [
+        0.4258304851204984,
+        0.4392624738350569,
+        0.4296789629950678
+      ],
+      "mean_log_loss": 0.43159064065020775
+    },
+    {
+      "params": {
+        "depth": 4,
+        "iterations": 100
+      },
+      "fold_log_losses": [
+        0.4302478249129565,
+        0.44122962361374174,
+        0.43249442249263015
+      ],
+      "mean_log_loss": 0.4346572903397761
+    },
+    {
+      "params": {
+        "depth": 4,
+        "iterations": 220
+      },
+      "fold_log_losses": [
+        0.4250803917643055,
+        0.43782183209084313,
+        0.42886215117948284
+      ],
+      "mean_log_loss": 0.4305881250115438
+    }
+  ],
+  "chosen_parameters": {
+    "depth": 4,
+    "iterations": 220
+  },
+  "bootstrap_draws": 2000,
+  "metrics": {
+    "xgboost": {
+      "roc_auc": 0.78045889,
+      "average_precision": 0.56338377,
+      "brier_score": 0.13245669,
+      "log_loss": 0.42531927,
+      "mean_prediction": 0.22065342,
+      "observed_fraction": 0.22116667,
+      "capture_at_10pct_capacity": 0.32328561,
+      "ece_10_fixed_bins": 0.01788694010612865,
+      "bands": [
+        {
+          "lower": 0.0,
+          "upper": 0.1,
+          "customers": 1627,
+          "events": 114,
+          "mean_prediction": 0.07117447457387906,
+          "observed_fraction": 0.07006760909649662
+        },
+        {
+          "lower": 0.1,
+          "upper": 0.2,
+          "customers": 2314,
+          "events": 324,
+          "mean_prediction": 0.14030710384314082,
+          "observed_fraction": 0.14001728608470182
+        },
+        {
+          "lower": 0.2,
+          "upper": 0.3,
+          "customers": 744,
+          "events": 144,
+          "mean_prediction": 0.2438539163439825,
+          "observed_fraction": 0.1935483870967742
+        },
+        {
+          "lower": 0.3,
+          "upper": 0.4,
+          "customers": 427,
+          "events": 171,
+          "mean_prediction": 0.3367139297849401,
+          "observed_fraction": 0.40046838407494145
+        },
+        {
+          "lower": 0.4,
+          "upper": 0.5,
+          "customers": 177,
+          "events": 73,
+          "mean_prediction": 0.4471561061797169,
+          "observed_fraction": 0.4124293785310734
+        },
+        {
+          "lower": 0.5,
+          "upper": 0.6,
+          "customers": 171,
+          "events": 115,
+          "mean_prediction": 0.5529727698766698,
+          "observed_fraction": 0.672514619883041
+        },
+        {
+          "lower": 0.6,
+          "upper": 0.7,
+          "customers": 267,
+          "events": 173,
+          "mean_prediction": 0.6520340996288628,
+          "observed_fraction": 0.6479400749063671
+        },
+        {
+          "lower": 0.7,
+          "upper": 0.8,
+          "customers": 212,
+          "events": 167,
+          "mean_prediction": 0.7526450868485108,
+          "observed_fraction": 0.7877358490566038
+        },
+        {
+          "lower": 0.8,
+          "upper": 0.9,
+          "customers": 60,
+          "events": 45,
+          "mean_prediction": 0.8330422759056091,
+          "observed_fraction": 0.75
+        },
+        {
+          "lower": 0.9,
+          "upper": 1.0,
+          "customers": 1,
+          "events": 1,
+          "mean_prediction": 0.90350341796875,
+          "observed_fraction": 1.0
+        }
+      ],
+      "queue": {
+        "event_capture": 0.32328560663149963,
+        "expected_events_reviewed": 429.0,
+        "expected_events_outside": 898.0,
+        "expected_queue_precision": 0.715
+      }
+    },
+    "catboost": {
+      "roc_auc": 0.77959831,
+      "average_precision": 0.5683627,
+      "brier_score": 0.13249523,
+      "log_loss": 0.42568262,
+      "mean_prediction": 0.22047838,
+      "observed_fraction": 0.22116667,
+      "capture_at_10pct_capacity": 0.32328561,
+      "ece_10_fixed_bins": 0.01258536127018664,
+      "bands": [
+        {
+          "lower": 0.0,
+          "upper": 0.1,
+          "customers": 1353,
+          "events": 99,
+          "mean_prediction": 0.07874656770725964,
+          "observed_fraction": 0.07317073170731707
+        },
+        {
+          "lower": 0.1,
+          "upper": 0.2,
+          "customers": 2728,
+          "events": 351,
+          "mean_prediction": 0.13898355176592173,
+          "observed_fraction": 0.12866568914956011
+        },
+        {
+          "lower": 0.2,
+          "upper": 0.3,
+          "customers": 660,
+          "events": 158,
+          "mean_prediction": 0.23897690180185166,
+          "observed_fraction": 0.23939393939393938
+        },
+        {
+          "lower": 0.3,
+          "upper": 0.4,
+          "customers": 382,
+          "events": 144,
+          "mean_prediction": 0.33834286411915215,
+          "observed_fraction": 0.3769633507853403
+        },
+        {
+          "lower": 0.4,
+          "upper": 0.5,
+          "customers": 161,
+          "events": 74,
+          "mean_prediction": 0.44673646828358776,
+          "observed_fraction": 0.45962732919254656
+        },
+        {
+          "lower": 0.5,
+          "upper": 0.6,
+          "customers": 188,
+          "events": 113,
+          "mean_prediction": 0.5636973387799243,
+          "observed_fraction": 0.601063829787234
+        },
+        {
+          "lower": 0.6,
+          "upper": 0.7,
+          "customers": 255,
+          "events": 177,
+          "mean_prediction": 0.6513242907660034,
+          "observed_fraction": 0.6941176470588235
+        },
+        {
+          "lower": 0.7,
+          "upper": 0.8,
+          "customers": 253,
+          "events": 193,
+          "mean_prediction": 0.7508996494517839,
+          "observed_fraction": 0.7628458498023716
+        },
+        {
+          "lower": 0.8,
+          "upper": 0.9,
+          "customers": 20,
+          "events": 18,
+          "mean_prediction": 0.8121180940291561,
+          "observed_fraction": 0.9
+        },
+        {
+          "lower": 0.9,
+          "upper": 1.0,
+          "customers": 0,
+          "events": 0,
+          "mean_prediction": null,
+          "observed_fraction": null
+        }
+      ],
+      "queue": {
+        "event_capture": 0.32328560663149963,
+        "expected_events_reviewed": 429.0,
+        "expected_events_outside": 898.0,
+        "expected_queue_precision": 0.715
+      }
+    }
+  },
+  "paired_log_loss": {
+    "mean_delta": 0.0003633483512223901,
+    "lower_95": -0.0018127722146746678,
+    "upper_95": 0.002581844268360098
+  },
+  "paired_capture": {
+    "delta": 0.0,
+    "lower_95": -0.006782215523737756,
+    "upper_95": 0.009042954031650341
+  }
+}
