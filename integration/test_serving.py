@@ -190,3 +190,20 @@ def test_dashboard_pages_revalidate_before_reuse(client, path):
     assert page.status_code == 200
     assert page.headers["cache-control"] == "no-cache"
     assert "/dashboard/assets/overview.css" in page.text
+
+
+@pytest.mark.parametrize(("endpoint", "source", "media_type"), [
+    ("model-card", "docs/model-card.md", "text/plain"),
+    ("demographics", "reports/uci350-demographics.json", "application/json"),
+])
+def test_governance_serves_published_evidence(client, endpoint, source, media_type):
+    response = client.get(f"/api/v1/governance/{endpoint}")
+    assert response.status_code == 200
+    assert response.headers["content-type"].split(";")[0] == media_type
+    assert response.content == Path(source).read_bytes()
+
+
+@pytest.mark.parametrize("endpoint", ["model-card", "demographics"])
+def test_missing_governance_evidence_returns_503(client, monkeypatch, tmp_path, endpoint):
+    monkeypatch.chdir(tmp_path)
+    assert client.get(f"/api/v1/governance/{endpoint}").status_code == 503
