@@ -6,6 +6,8 @@ from collections import Counter
 from collections.abc import Iterable, Mapping
 from pathlib import Path
 
+import yaml
+
 from .audit import (
     ARCHIVE_SHA, BILLS, PAYMENTS, STATUS_MONTH, TARGET,
     atomic_write, read_workbook, workbook_rows,
@@ -14,6 +16,13 @@ from .audit import (
 SEED = 42
 FEATURES = ("LIMIT_BAL", *STATUS_MONTH, *BILLS, *PAYMENTS)
 PARTITIONS = ("train", "validation", "test")
+REGISTRY = Path("config/datasets.yaml")
+
+
+def load_config() -> dict:
+    """Read the cohort registry that maps dataset names to their sources."""
+    with REGISTRY.open(encoding="utf-8") as stream:
+        return yaml.safe_load(stream)
 
 
 def assign(rows: Iterable[Mapping[str, object]], seed: int = SEED) -> dict[int, tuple[str, int]]:
@@ -49,8 +58,8 @@ def assign(rows: Iterable[Mapping[str, object]], seed: int = SEED) -> dict[int, 
     return assigned
 
 
-def main() -> None:
-    workbook = read_workbook(Path("data/raw/uci-350.zip"))
+def main(data_path: Path) -> None:
+    workbook = read_workbook(data_path)
     assignments = assign(workbook_rows(workbook))
     manifest = ["customer_id,partition\n"]
     counts = {name: Counter() for name in PARTITIONS}
@@ -75,4 +84,5 @@ def main() -> None:
 
 
 if __name__ == "__main__":
-    main()
+    registry = load_config()
+    main(Path(registry["uci350"]["path"]))

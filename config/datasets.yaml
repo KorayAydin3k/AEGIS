@@ -1,0 +1,14 @@
+uci350:
+  type: zip_archive
+  path: data/raw/uci-350.zip
+  source: "UCI 350 dataset archive"
+  cohort_id: "uci350-2005"
+  view: evidence
+
+taiwan_cards:
+  type: remote_csv
+  url: "https://data.gov.tw/dataset/45209"
+  path: data/reference/fsc45209.csv.gz
+  source: "Taiwan Banking Bureau FSC 45209"
+  cohort_id: "fsc-taiwan-2005"
+  view: market

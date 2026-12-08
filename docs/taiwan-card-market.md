@@ -1,9 +1,10 @@
 # Taiwan card market observations
 
 From the repository root, reproduce the published report with
-`python -m aegis.taiwan_cards` in the AEGIS environment. Select another
-period with `--month 2020-01`. Supply a local official CSV or gzip file as the
-positional argument to evaluate a different download.
+`make taiwan-cards`, or print it with `python -m aegis.taiwan_cards` in the
+AEGIS environment. Select another period with `--month 2020-01`. Supply a
+local official CSV or gzip file as the positional argument to evaluate a
+different download.
 
 Source: Taiwan Financial Supervisory Commission, Banking Bureau,
 [dataset 45209](https://data.gov.tw/dataset/45209), distributed under the

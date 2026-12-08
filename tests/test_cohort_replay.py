@@ -35,3 +35,10 @@ def test_replay_across_scoring_batches(monkeypatch):
     expected = replay(*args)
     monkeypatch.setattr("aegis.cohort_replay.BATCH_SIZE", 1)
     assert replay(*args) == expected
+
+
+def test_replay_records_the_supplied_cohort():
+    args = EXAMPLE / "metadata.csv", EXAMPLE / "accounts.jsonl", CUTOFF, "fsc-taiwan-2005"
+    cohort, = replay(*args)["cohorts"]
+    assert cohort["cohort_id"] == "fsc-taiwan-2005"
+    assert cohort["status"] == "complete" and cohort["metrics"]["captured"] == 1

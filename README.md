@@ -2,7 +2,7 @@
 
 # AEGIS · Credit Risk Modelling
 
-AEGIS studies one-month payment-default risk for existing credit card clients. AEGIS compares logistic regression and XGBoost, evaluates their probability calibration and explains the selected raw XGBoost model. The frozen model scored ROC-AUC 0.7753 on 6,000 held-out customers from the same historical cohort. [Final evaluation](#final-held-out-evaluation)
+AEGIS studies one-month payment-default risk for existing credit card clients. AEGIS compares logistic regression and XGBoost, evaluates their probability calibration and explains the selected raw XGBoost model. The frozen model scored ROC-AUC 0.7753 on 6,000 held-out customers from the same historical cohort. The published evidence remains anchored to that cohort. `config/datasets.yaml` registers each dated cohort with its source, and the outcome, intake and replay commands accept separately dated cohorts without changing the frozen model, threshold or policy digests. [Final evaluation](#final-held-out-evaluation) · [Later-cohort intake](#later-cohort-intake-and-cohort-replay)
 
 ## What the source audit found
 
@@ -25,9 +25,11 @@ Open the repository in a Python 3.12 Codespace. The included dev container runs 
 ```sh
 make test
 make audit
+make api-check
+make browser-check
 ```
 
-The first audit downloads the official UCI archive and verifies its pinned SHA-256 checksum. Subsequent runs use the verified local cache. The command rewrites `reports/uci350-audit.json` after a successful audit. CI repeats the checks and compares the generated report with the committed version. A clean checkout needs Python 3.12, make, and internet access for initial setup and data retrieval.
+The first audit downloads the official UCI archive and verifies its pinned SHA-256 checksum. Subsequent runs use the verified local cache. The command rewrites `reports/uci350-audit.json` after a successful audit. CI repeats the checks and compares the generated report with the committed version. A clean checkout needs Python 3.12, make, and internet access for initial setup and data retrieval. `make api-check` runs the HTTP integration suite against the published artifact. `make browser-check` runs the Chromium dashboard suite and needs the `browser` extra and a Chromium binary. The `ledger` extra and a local PostgreSQL instance are required only for the recorded prediction workflow described below.
 
 ## Freeze the modelling cohort
 
@@ -148,6 +150,11 @@ Open port 8000 through Codespaces and append `/docs`. The two risk endpoints inc
 | POST | `/api/v1/risk/explain` | Same prediction plus base margin and all 19 signed contributions in log-odds |
 | GET | `/api/v1/models` | Model ID, target, population and validation scope |
 | GET | `/api/v1/models/uci350-xgb-raw-v1/metrics` | Held-out cohort size, event count, discrimination, probability quality and review counts |
+| GET | `/api/v1/dashboard/evidence` | Versioned held-out evidence, portfolio aggregates, comparison metrics and score PSI |
+| GET | `/api/v1/dashboard/validation` | Development-cohort segment study under the frozen policy |
+| GET | `/api/v1/governance/model-card` | Published model card bytes from `docs/model-card.md` |
+| GET | `/api/v1/governance/demographics` | Published demographic audit bytes from `reports/uci350-demographics.json` |
+| GET | `/api/v1/market/taiwan-cards` | Institution-level card market observations for a registered cohort and observation month |
 
 The review flag includes equality at the threshold. Its use is a hypothetical review queue for existing card accounts. Validation errors return HTTP 422. Global explanations and complete band-level evaluation remain available in the versioned reports.
 
@@ -174,14 +181,14 @@ For an incoming batch, supply one JSON object per nonblank line with the same 19
 
 ## Performance after outcomes arrive
 
-Run `make outcomes` to reproduce the [historical outcome report](reports/uci350-outcomes.json) with the selected artifact. This September-to-October 2005 replay uses the same 6,000 held-out accounts as the published evaluation. Its prediction IDs are replay-only row keys. It provides an end-to-end reconciliation check. Evidence about later periods requires separate monthly snapshots.
+Run `make outcomes` to reproduce the [historical outcome report](reports/uci350-outcomes.json) with the selected artifact. This September-to-October 2005 replay uses the same 6,000 held-out accounts as the published evaluation. Its prediction IDs are replay-only row keys and its cohort identifier is `uci350-2005`. It provides an end-to-end reconciliation check. Evidence about later periods requires separate monthly snapshots.
 
-To evaluate your own snapshot, save the full-precision probability and model ID returned at scoring time. The caller supplies a unique prediction ID and a score month and retains the complete prediction ledger, including accounts below the review threshold. The standard prediction endpoint leaves storage to the caller. The optional recorded endpoint below can retain predictions in PostgreSQL. Final labels must describe the next calendar month's recorded payment event using the same target definition. Supply both exports as known at the end of the last fully closed calendar month.
+To evaluate your own snapshot, save the full-precision probability and model ID returned at scoring time. The caller supplies a unique prediction ID, a score month, the cohort identifier of the dated source and retains the complete prediction ledger, including accounts below the review threshold. The standard prediction endpoint leaves storage to the caller. The optional recorded endpoint below can retain predictions in PostgreSQL. Final labels must describe the next calendar month's recorded payment event using the same target definition. Supply both exports as known at the end of the last fully closed calendar month.
 
 Example line in `predictions.jsonl` (synthetic account):
 
 ```json
-{"prediction_id":"demo-1","model_id":"uci350-xgb-raw-v1","score_month":"2024-12","default_probability":0.5938276648521423}
+{"prediction_id":"demo-1","model_id":"uci350-xgb-raw-v1","score_month":"2024-12","cohort_id":"uci350-2005","default_probability":0.5938276648521423}
 ```
 
 Corresponding line in `outcomes.jsonl` (illustrative final label):
@@ -195,10 +202,18 @@ Corresponding line in `outcomes.jsonl` (illustrative final label):
   --outcomes outcomes.jsonl --closed-through 2025-01 > monthly-performance.json
 ```
 
-The command joins IDs regardless of file order and scores the saved probabilities against the original review threshold. It reports counts for cohorts awaiting their horizon and for closed cohorts with missing outcomes. It computes metrics only when every supplied prediction in that month has a final label. An empty outcome file represents zero received labels. Duplicate IDs, unmatched labels and labels from the wrong month fail validation.
+Every prediction carries the cohort identifier of its dated source, the model identifier, the score month and the full-precision probability. The cohort identifier is required and is not inferred from the file name. The command joins IDs regardless of file order and scores the saved probabilities against the original review threshold. It reports one row per score month, with the cohort identifier of that month, and rejects a score month that mixes cohort identifiers. A score month whose outcome month has not closed at the cutoff is reported as `awaiting_horizon` with null metrics. A closed score month with missing labels is reported as `incomplete`, with the matched count recorded and no performance estimated. Metrics are computed only when every supplied prediction in that month has a final label. An empty outcome file represents zero received labels. Duplicate IDs, unmatched labels and labels from the wrong month fail validation.
 
 Each complete cohort reports observed and predicted event rates, Brier score, log loss, ten-bin ECE and event capture. A cohort with both classes also receives ROC-AUC and average precision. Single-class cohorts return null for these ranking metrics. Recall is null when there are no events. Interpret month-to-month differences alongside cohort sizes and event counts. The report summarizes observed performance without an automatic degradation threshold.
 
+
+## Later-cohort intake and cohort replay
+
+Run `.venv/bin/python -m aegis.temporal_intake metadata.csv --as-of YYYY-MM-DD` on a candidate's timing manifest before any scoring. The required CSV columns are `account_key,score_date,inputs_available_on,outcome_month,label_finalized_on`. Use pseudonymous keys, month-end score dates, the latest availability date across all 19 inputs and the following calendar month in YYYY-MM form. Leave the finalization date empty for pending outcomes. Dates use YYYY-MM-DD. The command counts accounts and finalized labels by outcome month, reports `unique_accounts` and `accounts_in_multiple_score_months`, and counts each returning account key once. It checks declared timing and coverage only. Passing a synthetic fixture exercises the reader only. [Timing protocol](docs/temporal-validation.md)
+
+Run `.venv/bin/python -m aegis.cohort_replay metadata.csv accounts.jsonl --as-of YYYY-MM-DD --source "description" > monthly-demo.json` to score a supplied snapshot. Each JSONL row carries the pseudonymous key, score date, the 19 account inputs in serving order by month and a binary event or null while pending. Join keys must cover the timing manifest exactly once. The cutoff must be a month end and the source description must be non-empty. Rows are scored in bounded batches of 1,024 accounts and the batched scores are joined back to the manifest rows in file order. An unmatched, duplicated or inconsistent observation fails the run and identifies the input line.
+
+The output is the cohort report described above, with the cohort identifier set to the supplied source. Metrics are computed only when every prediction in a score month has a final label. A score month whose outcome month has not closed is reported as `awaiting_horizon` with null metrics. No later cohort has been acquired or scored. The October 2005 result remains the historical benchmark. [Later-cohort data sources](docs/temporal-data-sources.md)
 
 ## Portfolio risk summary
 
@@ -214,6 +229,19 @@ Run `make api` and open `/dashboard` on the forwarded port. The default view sho
 
 The default chart pairs the mean prediction with the observed next-month default rate in each of the ten frozen risk bands. Select a band to inspect its rates and account count. The review card shows event capture across the full cohort and the observed default rate among flagged accounts. For synthetic and imported accounts, the chart shows predicted risk and the card reports queue volume. The model evidence section stays tied to the historical evaluation as the selected portfolio changes. It includes validation model comparisons, held-out calibration and within-cohort score PSI. Prospective performance still requires later cohorts with observed outcomes.
 
+The navigation also links **Model validation**, **Taiwan card market** and **Governance**. The validation page serves the development-cohort segment study under the frozen policy. The market page lists institution-level card observations for the selected month with the number of excluded rows for that month and across the source file. The governance page serves the published model card and the demographic validation audit. Imported and submitted portfolios remain in page memory and are not sent to these pages.
+
+## Governance dashboard
+
+Open **Governance** in the dashboard navigation or visit `/dashboard/governance`. The page serves the published research model card and the demographic validation audit from the versioned repository files. The model card is returned as `text/plain` and the audit as `application/json`, so the browser reads the same bytes used by the release check. A missing or unreadable file returns HTTP 503 and the page reports the gap instead of substituting an empty panel.
+
+| Method | Path | Result |
+|---|---|---|
+| GET | `/api/v1/governance/model-card` | Published model card bytes from `docs/model-card.md` |
+| GET | `/api/v1/governance/demographics` | Published demographic audit bytes from `reports/uci350-demographics.json` |
+
+The audit panel groups the validation cohort by source-recorded sex, age and education. Each dimension partitions the same 6,000 accounts, and the table reports the flagged count, the selection rate and its 95% Wilson interval. The figures are the ones in the [demographic audit report](reports/uci350-demographics.json) and the model card. The page adds no new evidence and no new estimate.
+
 ## Validation by repayment status
 
 Open **Model validation** in the dashboard or visit `/dashboard/validation`. The study compares frozen XGBoost predictions with a benchmark trained on September repayment code alone. On the 6,000 development-validation accounts the benchmark and XGBoost achieved log loss of 0.44590 and 0.42532, respectively. At equal 10% review capacity their expected capture was 32.82% and 32.33%, respectively, with proportional credit for ties. The capture difference includes a paired outcome-stratified interval from 2,000 bootstrap samples (seed 42), rebuilding each queue on every sample. The paired log-loss comparison has a 95% customer bootstrap interval conditional on the fitted models.
@@ -225,6 +253,40 @@ The segment view uses the inclusive frozen XGBoost threshold. Exploratory groups
 ### Information availability study
 
 Run `make availability` after building the frozen model and customer split. Two refitted challengers measure sensitivity to unavailable September fields in the historical validation cohort. [Availability report](reports/uci350-availability.json) · [External data assessment and temporal protocol](docs/temporal-validation.md)
+
+### Later-cohort data sources
+
+Reviewed 2026-12-07. No qualifying later cohort was acquired or scored. The review covers provider documentation only. The October 2005 result remains the historical benchmark. [Later-cohort data assessment](docs/temporal-data-sources.md)
+
+| Provider | Decision |
+|---|---|
+| Original investigators or issuer | First route for the original label rule and a later comparable extract, subject to availability and approval. |
+| Taiwan Joint Credit Information Center and a participating issuer | Best alternative partnership lead. Confirm eligibility, dated historical coverage, actual payment amounts and status mapping before requesting records. |
+| Taiwan public banking statistics | Market context. Neither release permits prediction-to-outcome matching by account. |
+| Federal Reserve FR Y-14M | Useful reporting definitions. Public extracts cannot validate individual probabilities. |
+| American Express Default Prediction | Separate card-model benchmark with its own endpoint and sampling design. |
+| Home Credit Default Risk | A previous card's monthly observations cannot be paired with the current application target. |
+| Freddie Mac Single-Family Loan-Level Dataset | Suitable for a separately scoped temporal mortgage study. |
+
+Before acquiring microdata, request a blank data dictionary, the sampling frame and the available calendar months; reconcile account units and statement timing; agree the next-month event definition, the denominator and the missing-label policy before observing outcomes; freeze the model fingerprint, preprocessing, threshold and mapping; and describe a later cohort from a different issuer as an external, later-period evaluation.
+
+### Taiwan card market observations
+
+Run `make taiwan-cards` to reproduce the published report, or `python -m aegis.taiwan_cards` to print it. Select another period with `--month 2020-01` and evaluate a different download by passing a local official CSV or gzip file as the positional argument. [Market report](reports/fsc45209-market.json) · [Source notes](docs/taiwan-card-market.md)
+
+Source: Taiwan Financial Supervisory Commission, Banking Bureau, [dataset 45209](https://data.gov.tw/dataset/45209), distributed under the [Open Government Data License v1.0](https://data.gov.tw/license). The bundled gzip preserves the downloaded CSV bytes, including its BOM and line endings. The report records the SHA-256 of the uncompressed source, `d4fb2450509de48073eb972cb3e0d070e31f7a85384bba84842b049f499009fd`.
+
+| Snapshot measure | Value |
+|---|---:|
+| Source rows | 5,027 |
+| Accepted rows | 4,920 |
+| Excluded rows | 107 |
+| Observed months | 141 (2015-01 to 2026-09) |
+| Institutions reported for 2026-09 | 33 |
+
+The observation month comes from the period-end month and the ROC calendar year. The catalogue modification date describes metadata and is excluded from period selection. In 31 rows the period fields appear concatenated. Another 76 rows share a period, institution type and institution name with another row. All members of ambiguous groups are excluded and the report lists the original CSV line numbers. Cards are counts and revolving balances are millions of New Taiwan dollars. A reported zero is retained. The report supplies institution observations without computing a market total. Coverage may be incomplete, and differences in names over time may also reflect reporting changes.
+
+These data cannot be linked to the UCI account outcomes or used to evaluate the frozen model. They provide market context for a later cohort, not account-level evidence. The dashboard market page serves the same observations from the registered cohort and reports the same exclusions.
 
 ### Model card and demographic audit
 
@@ -277,9 +339,9 @@ export AEGIS_LEDGER_DSN="postgresql://aegis:${AEGIS_DB_PASSWORD}@127.0.0.1:55432
 AEGIS_TEST_LEDGER_DSN="$AEGIS_LEDGER_DSN" .venv/bin/python -m pytest -q integration/test_ledger.py
 ```
 
-POST to `/api/v1/risk/predict-recorded` with a caller-generated UUID in `prediction_id`, the observation month in `score_month` (YYYY-MM), and the standard prediction payload in `account`. Keep the UUID to join the finalized next-month outcome. Identical retries return the stored score and timestamp. Reusing the UUID with changed account inputs or month returns 409. A failed ledger write returns 503. The table stores the account input digest, score, threshold, model ID, score month and insertion time. It omits the raw financial inputs.
+POST to `/api/v1/risk/predict-recorded` with a caller-generated UUID in `prediction_id`, the observation month in `score_month` (YYYY-MM), and the standard prediction payload in `account`. The cohort identifier of the dated source may be supplied in `cohort_id`; it defaults to the registered research cohort. Keep the UUID to join the finalized next-month outcome. Identical retries return the stored score and timestamp. Reusing the UUID with changed account inputs, month or cohort returns 409. A failed ledger write returns 503. The table stores the account input digest, score, threshold, model ID, score month, cohort identifier and insertion time. It omits the raw financial inputs.
 
-Export a snapshot with `.venv/bin/python -m aegis.ledger export > predictions.jsonl` for the outcome reconciliation command above. The export streams all recorded predictions. For a historical as-of analysis use a snapshot taken at that cutoff. Replayed historical observations carry their actual insertion time.
+Export a snapshot with `.venv/bin/python -m aegis.ledger export > predictions.jsonl` for the outcome reconciliation command above. The export streams all recorded predictions with their cohort identifier. For a historical as-of analysis use a snapshot taken at that cutoff. Replayed historical observations carry their actual insertion time.
 
 To evaluate one score month directly from the current ledger, set `AEGIS_LEDGER_DSN` and run from the repository root after the following calendar month closes:
 
@@ -289,7 +351,7 @@ To evaluate one score month directly from the current ledger, set `AEGIS_LEDGER_
 
 For a snapshot before the outcome month closes, supply the last finalized month with
 `--closed-through YYYY-MM` and an empty outcomes file. The cohort is reported
-as `awaiting_horizon`. Omitting the option assumes the outcome month has closed.
+as `awaiting_horizon`, with no matched labels and null metrics. Omitting the option assumes the outcome month has closed. A label dated after the closed-through month fails the run, and a score month that mixes cohort identifiers is rejected.
 
 Supply finalized January 2025 labels for the December 2024 predictions using the JSONL format above. An empty file means zero labels received. Read coverage as `matched_final_outcomes / predictions`. Incomplete cohorts have null metrics. Rerun with the cumulative label file when more outcomes arrive. The query reads currently stored rows for that score month, including later inserts. Use a retained snapshot to reproduce what was known on an earlier date.
 

@@ -13,7 +13,6 @@ from .api import Account, MODEL_ID, load_serving_model
 from .outcomes import FinalOutcome, SavedPrediction, reconcile
 from .temporal_intake import checked_rows, parse_day
 
-
 BATCH_SIZE = 1024
 
 
@@ -61,7 +60,7 @@ def replay(metadata: Path, observations: Path, as_of: date, source: str) -> dict
     if inputs:
         score_batch()
     predictions = (SavedPrediction(prediction_id=str(i), model_id=MODEL_ID, score_month=month,
-                                   default_probability=float(score))
+                                   cohort_id=source, default_probability=float(score))
                    for i, (month, score) in enumerate(zip(months, scores, strict=True)))
     report = reconcile(predictions, labels, as_of.isoformat()[:7], model.threshold)
     report["source"] = source

@@ -9,17 +9,17 @@ from collections.abc import AsyncIterator
 from contextlib import asynccontextmanager
 from dataclasses import dataclass
 from pathlib import Path
-from typing import Annotated, Literal
+from typing import Annotated, Literal, Optional
 
 import numpy as np
 from fastapi import FastAPI, HTTPException, Request
 from fastapi.responses import HTMLResponse
 from fastapi.staticfiles import StaticFiles
-from pydantic import BaseModel, ConfigDict, Field
+from pydantic import BaseModel, ConfigDict, Field, StringConstraints
 from sklearn.pipeline import Pipeline
 
 from . import ledger
-from .dashboard import WEB, DashboardEvidence, read_evidence, router as dashboard_router
+from .dashboard import WEB, DashboardEvidence, cohort_view, read_evidence, router as dashboard_router
 from .explain import explain_rows
 from .holdout import HOLDOUT_SHA256, POLICY_SHA256, read_policy
 from .portfolio import PortfolioSummary, summarize_portfolio
@@ -224,8 +224,8 @@ def portfolio_summary(portfolio: PortfolioRequest, request: Request) -> Portfoli
 
 
 @app.get("/api/v1/dashboard/evidence")
-def dashboard_evidence() -> DashboardEvidence:
-    return read_evidence(MODEL_ID, HOLDOUT_SHA256, [EXAMPLE, EXAMPLE | {"PAY_0": -1}])
+def dashboard_evidence(cohort_id: Optional[str] = None) -> DashboardEvidence:
+    return read_evidence(MODEL_ID, HOLDOUT_SHA256, [EXAMPLE, EXAMPLE | {"PAY_0": -1}], cohort_id)
 
 
 @app.get("/api/v1/dashboard/validation")
@@ -244,11 +244,13 @@ class RecordingRequest(BaseModel):
     prediction_id: UUID
     score_month: Annotated[str, Field(pattern=r"^[0-9]{4}-(0[1-9]|1[0-2])$")]
     account: Account
+    cohort_id: Annotated[str, StringConstraints(strip_whitespace=True, min_length=1)] | None = None
 
 
 class RecordedPrediction(Prediction):
     prediction_id: str
     score_month: str
+    cohort_id: str
     scored_at: datetime
 
 
@@ -262,8 +264,9 @@ def predict_recorded(payload: RecordingRequest, request: Request) -> RecordedPre
         raise HTTPException(503, "Install the ledger extra") from None
     assessment = predict(payload.account, request)
     digest = hashlib.sha256(payload.account.model_dump_json().encode()).hexdigest()
+    cohort = payload.cohort_id or cohort_view("evidence")
     try:
-        return RecordedPrediction(**ledger.record(payload.prediction_id, payload.score_month, digest, assessment))
+        return RecordedPrediction(**ledger.record(payload.prediction_id, payload.score_month, digest, assessment, cohort))
     except ledger.ConflictingPrediction as exc:
         raise HTTPException(409, str(exc)) from exc
     except psycopg.Error:

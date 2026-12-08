@@ -5,45 +5,90 @@ import hashlib
 import json
 from math import fsum
 from pathlib import Path
-from typing import Literal
+from typing import Any, Dict, Literal, Optional
 
+import yaml
 from fastapi import APIRouter, HTTPException
-from fastapi.responses import FileResponse, RedirectResponse
+from fastapi.responses import FileResponse, RedirectResponse, Response
 from pydantic import BaseModel
 
 from .portfolio import RiskBand
-from .taiwan_cards import SNAPSHOT, UnknownMonth, report_with_months
-
+from .taiwan_cards import UnknownMonth, report_with_months
 
 WEB = Path(__file__).with_name("web")
+REGISTRY = Path("config/datasets.yaml")
 router = APIRouter()
 
 
-@router.get("/", include_in_schema=False)
-def home() -> RedirectResponse:
-    return RedirectResponse("/dashboard")
+# --- Cohort registry ---
+
+def load_registry() -> Dict[str, Any]:
+    """Read the registry that maps dataset names to cohorts and their sources."""
+    try:
+        registry = yaml.safe_load(REGISTRY.read_text(encoding="utf-8"))
+    except (OSError, yaml.YAMLError):
+        raise HTTPException(503, "Cohort registry unavailable") from None
+    if not isinstance(registry, dict) or not registry:
+        raise HTTPException(503, "Cohort registry unavailable")
+    return registry
 
 
-@router.get("/dashboard", include_in_schema=False)
-def dashboard() -> FileResponse:
-    return FileResponse(WEB / "index.html", headers={"Cache-Control": "no-cache"})
+def cohort_entry(cohort_id: str) -> Dict[str, Any]:
+    """Return the registry entry that owns a cohort identifier."""
+    for entry in load_registry().values():
+        if isinstance(entry, dict) and entry.get("cohort_id") == cohort_id:
+            return entry
+    raise HTTPException(404, f"Cohort {cohort_id} is not registered")
 
 
-@router.get("/dashboard/shield.png", include_in_schema=False)
-def shield() -> FileResponse:
-    return FileResponse("docs/assets/aegis-shield.png")
+def cohort_view(view: str) -> str:
+    """Return the cohort identifier registered for a dashboard view."""
+    for entry in load_registry().values():
+        if isinstance(entry, dict) and entry.get("view") == view:
+            return entry["cohort_id"]
+    raise HTTPException(503, f"No cohort is registered for the {view} view")
 
+
+def load_cohort_csv(cohort_id: str) -> bytes:
+    """Return the CSV bytes of a registered cohort, decompressing a stored gzip copy."""
+    entry = cohort_entry(cohort_id)
+    if entry.get("type") == "zip_archive":
+        raise HTTPException(404, "Cohort does not publish a CSV snapshot")
+    path = entry.get("path")
+    if not path:
+        raise HTTPException(503, "Cohort source is not stored locally")
+    source = Path(path)
+    if not source.is_file():
+        raise HTTPException(503, "Cohort source unavailable")
+    raw = source.read_bytes()
+    if source.suffix == ".gz":
+        try:
+            raw = gzip.decompress(raw)
+        except OSError:
+            raise HTTPException(503, "Cohort source unavailable") from None
+    return raw
+
+
+def published(path: str, media_type: str) -> Response:
+    """Return a committed evidence file unchanged, or report that it is unavailable."""
+    source = Path(path)
+    try:
+        content = source.read_bytes()
+    except OSError:
+        raise HTTPException(503, "Published evidence unavailable") from None
+    return Response(content=content, media_type=media_type)
+
+
+# --- Pydantic Models ---
 
 class HistoricalBand(RiskBand):
     observed_rate: float | None
-
 
 class ReviewOutcomes(BaseModel):
     true_positive: int
     false_negative: int
     precision: float
     recall: float
-
 
 class HistoricalPortfolio(BaseModel):
     model_id: str
@@ -60,15 +105,32 @@ class HistoricalPortfolio(BaseModel):
     bands: list[HistoricalBand]
     review: ReviewOutcomes
 
-
 class DashboardEvidence(BaseModel):
     model_id: str
+    cohort_id: str
     historical_portfolio: HistoricalPortfolio
     holdout: dict
     validation_comparison: dict
     score_psi: float
     example_accounts: list[dict[str, int]]
 
+class MarketInstitution(BaseModel):
+    institution: str
+    institution_type: str
+    source_line: int
+    cards_in_circulation: int
+    active_cards: int
+    revolving_balance: int
+
+class MarketMonth(BaseModel):
+    month: str
+    months: list[str]
+    institutions: list[MarketInstitution]
+    excluded_this_month: int
+    unassigned_across_snapshot: int
+    csv_sha256: str
+
+# --- Core Logic ---
 
 def historical_portfolio(report: dict, model_id: str) -> HistoricalPortfolio:
     review = report["review"]
@@ -83,7 +145,6 @@ def historical_portfolio(report: dict, model_id: str) -> HistoricalPortfolio:
         )
         for row in review["bands"]
     ]
-    # The frozen review bands retain more precision than the headline metrics.
     expected = fsum(b.accounts * b.mean_default_probability for b in bands if b.accounts)
     return HistoricalPortfolio(
         model_id=model_id, horizon_months=1, cohort=report["cohort"], partition=report["partition"],
@@ -93,91 +154,93 @@ def historical_portfolio(report: dict, model_id: str) -> HistoricalPortfolio:
         bands=bands, review=ReviewOutcomes.model_validate(review),
     )
 
+def read_evidence(model_id: str, holdout_sha: str, examples: list[dict],
+                  cohort_id: Optional[str] = None) -> DashboardEvidence:
+    """Load the published held-out evidence for the registered research cohort."""
+    cohort = cohort_id or cohort_view("evidence")
+    if cohort_entry(cohort).get("view") != "evidence":
+        raise HTTPException(404, "No published evidence for this cohort")
 
-def read_evidence(model_id: str, holdout_sha: str, examples: list[dict]) -> DashboardEvidence:
-
-    def report(name: str) -> bytes:
-        return Path(f"reports/uci350-{name}.json").read_bytes()
-
-    raw = report("holdout")
+    path = Path("reports/uci350-holdout.json")
+    try:
+        raw = path.read_bytes()
+    except OSError:
+        raise HTTPException(503, "Held-out evidence unavailable") from None
     if hashlib.sha256(raw).hexdigest() != holdout_sha:
         raise HTTPException(503, "Held-out evidence differs from the frozen report")
     held = json.loads(raw)
-    comparison = json.loads(report("comparison"))
-    monitor = json.loads(report("monitoring"))
+
+    def read_fixed_report(name: str) -> dict:
+        report_path = Path(f"reports/uci350-{name}.json")
+        if not report_path.is_file():
+            raise HTTPException(503, f"Fixed report {name} unavailable at {report_path}")
+        return json.loads(report_path.read_text(encoding="utf-8"))
+
+    comparison = read_fixed_report("comparison")
+    monitor = read_fixed_report("monitoring")
     if (monitor["model_id"] != model_id or monitor["policy_sha256"] != held["policy_sha256"]
             or monitor["booster_sha256"] != held["booster_sha256"]
             or any(r["manifest_sha256"] != held["manifest_sha256"] for r in (comparison, monitor))):
         raise HTTPException(503, "Research reports refer to different model or split versions")
+
     return DashboardEvidence(
-        model_id=model_id, historical_portfolio=historical_portfolio(held, model_id),
+        model_id=model_id, cohort_id=cohort, historical_portfolio=historical_portfolio(held, model_id),
         holdout=held, validation_comparison=comparison["metrics"],
         score_psi=monitor["score"]["psi"], example_accounts=examples,
     )
 
 
+# --- API Routes ---
+
+@router.get("/", include_in_schema=False)
+def home() -> RedirectResponse:
+    return RedirectResponse("/dashboard")
+
+@router.get("/dashboard", include_in_schema=False)
+def dashboard() -> FileResponse:
+    return FileResponse(WEB / "index.html", headers={"Cache-Control": "no-cache"})
+
 @router.get("/dashboard/validation", include_in_schema=False)
-def validation_view() -> FileResponse:
+def validation() -> FileResponse:
     return FileResponse(WEB / "validation.html", headers={"Cache-Control": "no-cache"})
 
-
-class MarketInstitution(BaseModel):
-    institution: str
-    institution_type: str
-    source_line: int
-    cards_in_circulation: int
-    active_cards: int
-    revolving_balance: int
-
-
-class MarketMonth(BaseModel):
-    month: str
-    months: list[str]
-    institutions: list[MarketInstitution]
-    excluded_this_month: int
-    unassigned_across_snapshot: int
-    csv_sha256: str
-
-
 @router.get("/dashboard/taiwan-cards", include_in_schema=False)
-def market_view() -> FileResponse:
+def taiwan_cards() -> FileResponse:
     return FileResponse(WEB / "market.html", headers={"Cache-Control": "no-cache"})
 
+@router.get("/dashboard/governance", include_in_schema=False)
+def governance() -> FileResponse:
+    return FileResponse(WEB / "governance.html", headers={"Cache-Control": "no-cache"})
+
+@router.get("/dashboard/shield.png", include_in_schema=False)
+def shield() -> FileResponse:
+    return FileResponse("docs/assets/aegis-shield.png")
+
+@router.get("/api/v1/governance/model-card")
+def model_card() -> Response:
+    return published("docs/model-card.md", "text/plain")
+
+@router.get("/api/v1/governance/demographics")
+def demographics() -> Response:
+    return published("reports/uci350-demographics.json", "application/json")
 
 @router.get("/api/v1/market/taiwan-cards")
-def market_month(month: str | None = None) -> MarketMonth:
+def market_month(cohort_id: Optional[str] = None, month: Optional[str] = None) -> MarketMonth:
+    raw_bytes = load_cohort_csv(cohort_id or cohort_view("market"))
+
     try:
-        summary, months = report_with_months(gzip.decompress(SNAPSHOT.read_bytes()), month)
+        summary, months = report_with_months(raw_bytes, month)
     except UnknownMonth as error:
         raise HTTPException(404, "Observation month unavailable") from error
-    except (ValueError, OSError, EOFError, csv.Error) as error:
-        raise HTTPException(503, "Market snapshot unavailable") from error
+    except (ValueError, OSError, EOFError, csv.Error):
+        raise HTTPException(503, "Market snapshot unavailable") from None
+
     selected = summary["selected_observation_month"]
     issues = summary["issues"]
+
     return MarketMonth(
         month=selected, months=months, institutions=summary["institutions"],
         excluded_this_month=sum(issue.get("period") == selected for issue in issues),
         unassigned_across_snapshot=sum("period" not in issue for issue in issues),
         csv_sha256=summary["csv_sha256"],
     )
-
-
-@router.get("/dashboard/governance", include_in_schema=False)
-def governance_view() -> FileResponse:
-    return FileResponse(WEB / "governance.html", headers={"Cache-Control": "no-cache"})
-
-
-@router.get("/api/v1/governance/model-card", include_in_schema=False)
-def governance_card() -> FileResponse:
-    path = Path("docs/model-card.md")
-    if not path.is_file():
-        raise HTTPException(503, "Published model card unavailable")
-    return FileResponse(path, media_type="text/plain", headers={"Cache-Control": "no-cache"})
-
-
-@router.get("/api/v1/governance/demographics", include_in_schema=False)
-def demographic_audit() -> FileResponse:
-    path = Path("reports/uci350-demographics.json")
-    if not path.is_file():
-        raise HTTPException(503, "Published demographic audit unavailable")
-    return FileResponse(path, media_type="application/json", headers={"Cache-Control": "no-cache"})

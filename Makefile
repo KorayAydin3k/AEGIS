@@ -89,6 +89,10 @@ release-check:
 demo-check:
 	.venv/bin/python -m pytest -q tests/test_release_model.py integration/test_serving.py::test_v1_synthetic_release_predictions
 
+.PHONY: taiwan-cards
+taiwan-cards:
+	.venv/bin/python -m aegis.taiwan_cards --output reports/fsc45209-market.json
+
 .PHONY: browser-check
 browser-check:
 	.venv/bin/python -m pytest -q integration/test_browser.py

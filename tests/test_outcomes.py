@@ -5,12 +5,12 @@ from aegis.api import MODEL_ID
 from aegis.outcomes import FinalOutcome, SavedPrediction, next_month, read_records, reconcile
 
 
-def score(key="a", p=.8, month="2024-12"):
-    return SavedPrediction(prediction_id=key, score_month=month, model_id=MODEL_ID, default_probability=p)
+def score(key="a", p=.8, month="2024-12", cohort="fsc-taiwan-2005"):
+    return SavedPrediction(prediction_id=key, score_month=month, model_id=MODEL_ID, cohort_id=cohort, default_probability=p)
 
 
 def label(key="a", y=1, month="2025-01"):
-    return FinalOutcome(prediction_id=key, event=y, outcome_month=month)
+    return FinalOutcome(prediction_id=key, outcome_month=month, event=y)
 
 
 def test_reordered_join_month_rollover_and_threshold_ties():
@@ -54,3 +54,20 @@ def test_invalid_input_has_line_number(tmp_path):
         list(read_records(path, FinalOutcome))
     with pytest.raises(ValidationError):
         score(month="2025-13")
+
+
+def test_cohort_identifier_is_reported_for_each_score_month():
+    row, = reconcile([score(key="a", month="2025-01")], [label(key="a", y=1, month="2025-02")],
+                     "2025-02", .8)["cohorts"]
+    assert row["cohort_id"] == "fsc-taiwan-2005"
+    assert row["score_month"] == "2025-01" and row["outcome_month"] == "2025-02"
+
+
+def test_predictions_require_a_cohort_identifier():
+    with pytest.raises(ValidationError):
+        SavedPrediction(prediction_id="a", score_month="2024-12", model_id=MODEL_ID, default_probability=.8)
+
+
+def test_one_score_month_cannot_mix_cohorts():
+    with pytest.raises(ValueError, match="cohort"):
+        reconcile([score("a"), score("b", cohort="uci350-2005")], [label("a"), label("b")], "2025-01", .5)

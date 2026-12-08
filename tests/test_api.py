@@ -1,8 +1,11 @@
+import json
+from pathlib import Path
+
 import numpy as np
 import pytest
 from pydantic import ValidationError
 
-from aegis.api import Account, EXAMPLE, ServingModel
+from aegis.api import Account, EXAMPLE, MODEL_ID, ServingModel, load_serving_model
 from aegis.split import FEATURES
 
 
@@ -28,3 +31,11 @@ def test_equality_means_review():
     model = ServingModel(pipeline=None, cutoffs=tuple(np.linspace(.1, .6, 9)), metrics=None)
     assert model.assessment(.6).flagged_for_review
     assert not model.assessment(.599).flagged_for_review
+
+
+def test_serving_model_reports_the_published_cohort():
+    metrics = json.loads(Path("reports/uci350-holdout.json").read_text(encoding="utf-8"))
+    model = load_serving_model()
+    assert model.metrics.cohort == metrics["cohort"]
+    assert model.metrics.model_id == MODEL_ID
+    assert model.metrics.customers == metrics["customers"]

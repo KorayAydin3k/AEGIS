@@ -19,27 +19,24 @@ from .holdout import POLICY_SHA256, read_policy
 Month = Annotated[str, StringConstraints(pattern=r"^[0-9]{4}-(0[1-9]|1[0-2])$")]
 Key = Annotated[str, StringConstraints(strip_whitespace=True, min_length=1)]
 
-
 class Record(BaseModel):
     model_config = ConfigDict(extra="forbid", strict=True)
-    prediction_id: Key
-
 
 class SavedPrediction(Record):
+    prediction_id: Key
     model_id: Literal["uci350-xgb-raw-v1"]
     score_month: Month
+    cohort_id: Key
     default_probability: Annotated[float, Field(ge=0, le=1, allow_inf_nan=False)]
 
-
 class FinalOutcome(Record):
+    prediction_id: Key
     outcome_month: Month
     event: Annotated[int, Field(ge=0, le=1)]
-
 
 def next_month(month: str) -> str:
     year, number = map(int, month.split("-"))
     return f"{year + number // 12:04d}-{number % 12 + 1:02d}"
-
 
 def read_records[T: Record](path: Path, schema: type[T]) -> Iterable[T]:
     with path.open(encoding="utf-8") as stream:
@@ -49,7 +46,6 @@ def read_records[T: Record](path: Path, schema: type[T]) -> Iterable[T]:
                     yield schema.model_validate_json(content)
                 except ValidationError as error:
                     raise ValueError(f"{path.name} line {line} fails the {schema.__name__} schema") from error
-
 
 def cohort_metrics(y: np.ndarray, scores: np.ndarray, threshold: float) -> dict:
     if np.unique(y).size == 2:
@@ -65,18 +61,21 @@ def cohort_metrics(y: np.ndarray, scores: np.ndarray, threshold: float) -> dict:
             "events": events, "reviewed": int(flagged.sum()), "captured": captured,
             "recall": captured / events if events else None}
 
-
 def reconcile(predictions: Iterable[SavedPrediction], outcomes: Iterable[FinalOutcome],
               closed_through: str, threshold: float) -> dict:
     cutoff = TypeAdapter(Month).validate_python(closed_through)
     by_id = {}
     cohorts = defaultdict(list)
+    cohort_of = {}
     for prediction in predictions:
         key = prediction.prediction_id
         if key in by_id or prediction.score_month > cutoff:
             raise ValueError("Duplicate prediction ID or score dated after the snapshot")
         by_id[key] = prediction
-        cohorts[prediction.score_month].append(key)
+        month = prediction.score_month
+        if cohort_of.setdefault(month, prediction.cohort_id) != prediction.cohort_id:
+            raise ValueError("Score month mixes cohort identifiers")
+        cohorts[month].append(key)
     if not by_id:
         raise ValueError("Expected at least one saved prediction")
     labels = {}
@@ -100,10 +99,10 @@ def reconcile(predictions: Iterable[SavedPrediction], outcomes: Iterable[FinalOu
             scores = np.array([by_id[k].default_probability for k in keys])
             metrics = cohort_metrics(y, scores, threshold)
         rows.append({"score_month": month, "outcome_month": horizon, "status": status,
-                     "predictions": len(keys), "matched_final_outcomes": matched, "metrics": metrics})
+                      "predictions": len(keys), "matched_final_outcomes": matched, "metrics": metrics,
+                      "cohort_id": cohort_of[month]})
     return {"model_id": MODEL_ID, "closed_through": cutoff, "policy_sha256": POLICY_SHA256,
             "threshold": threshold, "cohorts": rows}
-
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
@@ -128,6 +127,7 @@ def main() -> None:
     scores = model.pipeline.predict_proba(x)[:, 1].astype(float)
     # Replay-only row keys link the two exports without exposing borrower identifiers.
     predictions = (SavedPrediction(prediction_id=str(i), model_id=MODEL_ID, score_month="2005-09",
+                                   cohort_id="uci350-2005",
                                    default_probability=p) for i, p in enumerate(scores))
     outcomes = (FinalOutcome(prediction_id=str(i), outcome_month="2005-10", event=int(v)) for i, v in enumerate(y))
     result = reconcile(predictions, outcomes, "2005-10", threshold)
@@ -139,7 +139,6 @@ def main() -> None:
     atomic_write(Path("reports/uci350-outcomes.json"), (json.dumps(result, indent=2, allow_nan=False) + "\n").encode())
     print(f"October 2005 replay: {len(y)} matched; ROC-AUC {metrics['roc_auc']:.6f}; "
           f"captured {metrics['captured']}/{metrics['events']}")
-
 
 if __name__ == "__main__":
     main()
