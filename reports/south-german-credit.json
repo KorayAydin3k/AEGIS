@@ -1,0 +1,33 @@
+{
+  "source": "https://archive.ics.uci.edu/static/public/522/south+german+credit.zip",
+  "sha256": "0b40d40eb7321693d559e247a556f88a6cc8df8489c3cb2ae084db7592584551",
+  "target": "kredit == 0",
+  "inputs": [
+    "laufkont",
+    "moral",
+    "verw",
+    "sparkont",
+    "beszeit",
+    "buerge",
+    "verm",
+    "weitkred",
+    "wohn",
+    "beruf",
+    "telef",
+    "laufzeit",
+    "hoehe",
+    "rate",
+    "wohnzeit",
+    "bishkred",
+    "pers"
+  ],
+  "validation": "Five stratified folds, shuffled with seed 42. Pooled out-of-fold rankings; ties follow file order.",
+  "loans": 1000,
+  "bad": 300,
+  "reviewed": 100,
+  "bad_in_review": 67,
+  "random_expected": 30.0,
+  "roc_auc": 0.7707285714285713,
+  "log_loss": 0.5159970537070224,
+  "prior_log_loss": 0.6108643020548936
+}

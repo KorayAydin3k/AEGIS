@@ -4,6 +4,25 @@
 
 AEGIS estimates the probability that an existing Taiwanese credit card account records a payment default in the following month. It connects each prediction to a frozen model, its evaluation evidence and the review policy that flagged the account.
 
+## Independent credit benchmarks
+
+### SBA 7(a) small-business loans
+
+The study ranks funded loans by the risk of a recorded charge-off within 36 months of first disbursement. Each model trains on loans whose full outcome window closed before the evaluation year. Both models review the top 10% of that year's loans.
+
+| Disbursement year | Loans reviewed | Charge-offs in cohort | Caught using amount alone | Caught using five origination fields |
+|---|---:|---:|---:|---:|
+| 2017 | 5,838 | 1,157 | 218 | 331 |
+| 2018 | 5,352 | 932 | 166 | 248 |
+
+At the same review capacity, the five-field model identified 195 additional cases across both years. Absolute risk was underestimated in 2018 (1.11% predicted on average versus 1.74% observed). The retrospective snapshot cannot reconstruct historical field revisions or reporting delays. [SBA study](benchmarks/aegis_sba_batch.py) · [Results](reports/sba7a-36m.json)
+
+### South German Credit
+
+A logistic regression uses 17 inputs and five stratified folds. Each loan receives a prediction from a model fitted on the other folds. Reviewing the highest-scored 100 of 1,000 loans captured 67 of the 300 bad credits. Random selection would capture 30 on average. ROC-AUC was 0.771 and log loss was 0.516, compared with 0.611 for the training-fold event rate. Bad credits were oversampled, so review yield and probabilities describe this sample. This experiment measures within-sample generalization across loans and supplies no evidence of later-period performance.
+
+Run `python benchmarks/south_german.py` from the repository root using the project environment. The script downloads the original archive, verifies its checksum and regenerates the report. Source: Ulrike Grömping, *South German Credit*, UCI Machine Learning Repository, CC BY 4.0. [Dataset](https://doi.org/10.24432/C5X89F) · [License](https://creativecommons.org/licenses/by/4.0/) · [Results](reports/south-german-credit.json)
+
 ## Run the dashboard
 
 From the repository root in a Python 3.12 Linux x86-64 Codespace:
