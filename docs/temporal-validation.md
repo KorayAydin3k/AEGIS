@@ -33,7 +33,7 @@ Taiwan's Financial Supervisory Commission publishes monthly issuer-level credit 
 
 Run `.venv/bin/python -m aegis.temporal_intake metadata.csv --as-of YYYY-MM-DD` on a candidate's timing manifest. Supply one row per account and score month. The required CSV columns are `account_key,score_date,inputs_available_on,outcome_month,label_finalized_on`. Use pseudonymous keys, month-end score dates, the latest availability date across all 19 inputs, and the following calendar month in YYYY-MM form. Dates use YYYY-MM-DD. Leave the finalization date empty for pending outcomes. This intake uses month-close final labels and day-level cutoffs. Verify timestamps separately for intraday decisions.
 
-The output counts accounts and finalized labels by outcome month. It checks declared timing and coverage only. Before scoring, independently verify source release, units, status codes, observation availability and equivalence of the payment event. Passing a synthetic fixture exercises the reader only.
+The output counts accounts and finalized labels by outcome month. Across the full manifest, `unique_accounts` counts distinct keys and `accounts_in_multiple_score_months` counts each returning key once. These counts assume a stable pseudonymous key across months. It checks declared timing and coverage only. Before scoring, independently verify source release, units, status codes, observation availability and equivalence of the payment event. Passing a synthetic fixture exercises the reader only.
 
 ### Score a supplied snapshot
 

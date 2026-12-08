@@ -24,3 +24,15 @@ def test_reject_invalid_timing_or_duplicates(tmp_path, rows):
     path.write_text(HEADER + rows)
     with pytest.raises(ValueError, match="line"):
         audit(path, date(2025, 2, 1))
+
+
+def test_repeated_accounts_count_once_across_months(tmp_path):
+    path = tmp_path / "metadata.csv"
+    path.write_text(HEADER + ROW +
+                    "a,2025-01-31,2025-01-31,2025-02,\n"
+                    "b,2025-01-31,2025-01-31,2025-02,\n"
+                    "a,2025-02-28,2025-02-28,2025-03,\n")
+    report = audit(path, date(2025, 2, 28))
+    assert report["unique_accounts"] == 2
+    assert report["accounts_in_multiple_score_months"] == 1
+    assert sum(m["accounts"] for m in report["outcome_months"].values()) == 4

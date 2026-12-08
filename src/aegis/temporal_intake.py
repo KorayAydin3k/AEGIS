@@ -53,11 +53,18 @@ def checked_rows(path: Path, as_of: date):
 
 def audit(path: Path, as_of: date) -> dict:
     months = {}
-    for _, (month, finalized) in checked_rows(path, as_of):
+    account_keys = set()
+    repeated = set()
+    for (key, _), (month, finalized) in checked_rows(path, as_of):
+        if key in account_keys:
+            repeated.add(key)
+        account_keys.add(key)
         counts = months.setdefault(month, {"accounts": 0, "final_labels": 0})
         counts["accounts"] += 1
         counts["final_labels"] += finalized
-    return {"as_of": as_of.isoformat(), "outcome_months": dict(sorted(months.items()))}
+    return {"as_of": as_of.isoformat(), "unique_accounts": len(account_keys),
+            "accounts_in_multiple_score_months": len(repeated),
+            "outcome_months": dict(sorted(months.items()))}
 
 
 if __name__ == "__main__":
