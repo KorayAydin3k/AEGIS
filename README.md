@@ -1,8 +1,35 @@
 <p align="center"><img src="docs/assets/aegis-shield.png" width="108" height="108" alt="AEGIS gold shield with an A monogram on navy"></p>
 
-# AEGIS · Credit Risk Modelling
+# AEGIS · Credit Risk Research and Model Governance
 
-AEGIS studies one-month payment-default risk for existing credit card clients. AEGIS compares logistic regression and XGBoost, evaluates their probability calibration and explains the selected raw XGBoost model. The frozen model scored ROC-AUC 0.7753 on 6,000 held-out customers from the same historical cohort. [Final evaluation](#final-held-out-evaluation)
+AEGIS estimates the probability that an existing Taiwanese credit card account records a payment default in the following month. It connects each prediction to a frozen model, its evaluation evidence and the review policy that flagged the account.
+
+## Run the dashboard
+
+From the repository root in a Python 3.12 Linux x86-64 Codespace:
+
+```sh
+make setup && make demo-check && make api
+```
+
+Open forwarded port **8000** and go to `/dashboard`. The bundled model supports the demo without retraining. Explore a risk band, select an example account to download its explanation, or open **Governance** to inspect the model card and demographic review rates. The API documentation is at `/docs`.
+
+## What the evidence supports
+
+| Question | Evidence |
+|---|---|
+| How well did the model predict October 2005 defaults? | On 6,000 held-out accounts, raw XGBoost achieved ROC-AUC **0.7753** and log loss **0.4316**. The split evaluates customers within one historical cohort. [Holdout report](reports/uci350-holdout.json) |
+| What did the review threshold deliver? | The frozen 56.98% threshold flagged **580 of 6,000 accounts**. Those accounts contained **414 of 1,327 defaults** (31.20% capture). [Review policy](reports/uci350-operating-point.json) |
+| How does the policy affect different groups? | Group counts, selection rates and uncertainty describe 6,000 development-validation accounts. The audit supports investigation of disparities. [Model card](docs/model-card.md) · [Demographic audit](reports/uci350-demographics.json) |
+| What do later Taiwan observations measure? | Monthly Banking Bureau disclosures describe institutions, cards and revolving balances. Testing the model in a later period still requires linked account inputs and outcomes. [Market data and coverage](docs/taiwan-card-market.md) |
+| Can a later cohort be evaluated? | The intake checks score dates, input availability, label finalization and account overlap. The replay scores supplied accounts in batches. The bundled example uses synthetic accounts. [Temporal validation protocol](docs/temporal-validation.md) |
+
+## Explore the implementation
+
+- **Model research:** [source audit](#what-the-source-audit-found), [model comparison](#xgboost-comparison), [calibration](#xgboost-probability-calibration) and [local explanations](#explaining-the-selected-xgboost-model).
+- **Risk analysis:** [portfolio summary](#portfolio-risk-summary), [review capacity](#review-capacity-sensitivity) and [hypothetical loss scenarios](#hypothetical-one-month-loss-scenario). Monetary scenario results depend on supplied PD, LGD and EAD assumptions.
+- **Monitoring:** [batch score comparisons](#batch-monitoring), [optional PostgreSQL ledger](#recorded-predictions-in-postgresql) and [outcome reconciliation](#performance-after-outcomes-arrive). Monthly performance metrics require complete finalized labels.
+- **Reproducibility:** [rebuild the research cohort](#freeze-the-modelling-cohort) or [verify the published release](#verify-the-published-model-release).
 
 ## What the source audit found
 
