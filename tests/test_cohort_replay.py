@@ -28,3 +28,10 @@ def test_complete_and_partial(tmp_path):
     observations.write_text(json.dumps(rows[0]))
     with pytest.raises(ValueError, match="missing"):
         replay(pending, observations, CUTOFF, "Synthetic")
+
+
+def test_replay_across_scoring_batches(monkeypatch):
+    args = EXAMPLE / "metadata.csv", EXAMPLE / "accounts.jsonl", CUTOFF, "Synthetic"
+    expected = replay(*args)
+    monkeypatch.setattr("aegis.cohort_replay.BATCH_SIZE", 1)
+    assert replay(*args) == expected

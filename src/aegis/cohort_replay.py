@@ -14,6 +14,9 @@ from .outcomes import FinalOutcome, SavedPrediction, reconcile
 from .temporal_intake import checked_rows, parse_day
 
 
+BATCH_SIZE = 1024
+
+
 class Observation(BaseModel):
     model_config = ConfigDict(strict=True, extra="forbid")
     account_key: str
@@ -26,7 +29,16 @@ def replay(metadata: Path, observations: Path, as_of: date, source: str) -> dict
     if as_of.day != monthrange(as_of.year, as_of.month)[1] or not source.strip():
         raise ValueError("Supply a month-end cutoff and a source description")
     unmatched = dict(checked_rows(metadata, as_of))
-    inputs, months, labels = [], [], []
+    inputs, scores, months, labels = [], [], [], []
+    model = None
+
+    def score_batch():
+        nonlocal model
+        if model is None:
+            model = load_serving_model()
+        scores.extend(model.pipeline.predict_proba(np.concatenate(inputs))[:, 1])
+        inputs.clear()
+
     with observations.open(encoding="utf-8") as stream:
         for line, raw in enumerate(stream, 1):
             if not raw.strip():
@@ -39,13 +51,15 @@ def replay(metadata: Path, observations: Path, as_of: date, source: str) -> dict
             if timing is None or timing[1] != (row.event is not None):
                 raise ValueError(f"Observation line {line}: unmatched, duplicated or inconsistent with finalization")
             if row.event is not None:
-                labels.append(FinalOutcome(prediction_id=str(len(inputs)), outcome_month=timing[0], event=row.event))
+                labels.append(FinalOutcome(prediction_id=str(len(months)), outcome_month=timing[0], event=row.event))
             inputs.append(row.account.row())
             months.append(row.score_date[:7])
+            if len(inputs) == BATCH_SIZE:
+                score_batch()
     if unmatched:
         raise ValueError("Timing manifest contains accounts missing from the observations")
-    model = load_serving_model()
-    scores = model.pipeline.predict_proba(np.concatenate(inputs))[:, 1]
+    if inputs:
+        score_batch()
     predictions = (SavedPrediction(prediction_id=str(i), model_id=MODEL_ID, score_month=month,
                                    default_probability=float(score))
                    for i, (month, score) in enumerate(zip(months, scores, strict=True)))
