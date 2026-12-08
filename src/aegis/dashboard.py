@@ -173,3 +173,11 @@ def governance_card() -> FileResponse:
     if not path.is_file():
         raise HTTPException(503, "Published model card unavailable")
     return FileResponse(path, media_type="text/plain", headers={"Cache-Control": "no-cache"})
+
+
+@router.get("/api/v1/governance/demographics", include_in_schema=False)
+def demographic_audit() -> FileResponse:
+    path = Path("reports/uci350-demographics.json")
+    if not path.is_file():
+        raise HTTPException(503, "Published demographic audit unavailable")
+    return FileResponse(path, media_type="application/json", headers={"Cache-Control": "no-cache"})

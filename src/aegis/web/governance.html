@@ -26,5 +26,15 @@
       <p id="card-status" role="status">Loading model card…</p>
       <div id="sections"></div>
     </section>
+    <section class="panel"><h2>Demographic review audit</h2>
+      <p id="audit-status" role="status">Loading validation cohort…</p>
+      <div id="audit-data" hidden>
+        <label>Group by <select id="dimension"></select></label>
+        <div class="scroll"><table><caption>Selection for review · marginal 95% Wilson intervals</caption>
+          <thead><tr><th scope="col">Group</th><th scope="col">Flagged / accounts</th><th scope="col">Selection rate</th><th scope="col">95% interval</th></tr></thead>
+          <tbody id="audit-rows"></tbody></table></div>
+        <p>Each dimension partitions the same validation cohort. Rates describe the frozen review policy.</p>
+      </div>
+    </section>
   </main><footer>AEGIS · Model governance</footer>
 </body></html>

@@ -31,3 +31,41 @@ async function showCard() {
   }
 }
 showCard();
+
+async function showAudit() {
+  const status = document.querySelector("#audit-status");
+  const select = document.querySelector("#dimension");
+  const percent = new Intl.NumberFormat("en", {style: "percent", maximumFractionDigits: 2});
+  try {
+    const response = await fetch("/api/v1/governance/demographics");
+    if (!response.ok) throw new Error();
+    const data = await response.json();
+    for (const key of Object.keys(data.groups)) {
+      select.add(new Option(key.replaceAll("_", " "), key));
+    }
+    function render() {
+      const rows = Object.entries(data.groups[select.value]).map(([name, group]) => {
+        const row = document.createElement("tr");
+        const heading = document.createElement("th");
+        heading.scope = "row";
+        heading.textContent = name.replaceAll("_", " ");
+        row.append(heading);
+        const s = group.selection;
+        row.insertCell().textContent = s.count + " / " + s.denominator;
+        row.insertCell().textContent = s.rate == null ? "Undefined" : percent.format(s.rate);
+        row.insertCell().textContent = s.wilson_95?.every(x => x != null)
+          ? s.wilson_95.map(x => percent.format(x)).join(" – ") : "Undefined";
+        return row;
+      });
+      document.querySelector("#audit-rows").replaceChildren(...rows);
+    }
+    select.addEventListener("change", render);
+    render();
+    status.textContent = data.outcome_month + " · " + data.accounts.toLocaleString("en") +
+      " validation accounts · " + data.flagged + " flagged";
+    document.querySelector("#audit-data").hidden = false;
+  } catch {
+    status.textContent = "Published demographic audit unavailable.";
+  }
+}
+showAudit();
