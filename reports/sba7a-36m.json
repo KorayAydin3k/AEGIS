@@ -1,0 +1,87 @@
+{
+  "source": "https://data.sba.gov/sites/default/files/uploaded_resources/FOIA_7a_FY2010_FY2019_asof_260930.csv",
+  "sha256": "39aa32b71fb5dbb4bfb178c9b3d597c92bb6903622027c2f8360d13e57d0abb2",
+  "dataset": "SBA 7(a) FY2010-FY2019",
+  "snapshot": "2026-09-30",
+  "target": "Recorded charge-off by first disbursement + 36 calendar months (inclusive)",
+  "features": [
+    "log_approval",
+    "term_years",
+    "sector",
+    "ProcessingMethod",
+    "ProjectState"
+  ],
+  "counts": {
+    "source_rows": 545751,
+    "eligible": 478012,
+    "missing_disbursement": 67051,
+    "other_exclusions_after_disbursement": 688
+  },
+  "annual": [
+    {
+      "year": 2017,
+      "train": 166222,
+      "tested": 58374,
+      "events": 1157,
+      "observed_rate": 0.019820468016582726,
+      "random_expected_caught": 115.71189228080995,
+      "amount_only": {
+        "reviewed": 5838,
+        "caught": 218,
+        "capture": 0.18841832324978391,
+        "review_precision": 0.03734155532716684,
+        "roc_auc": 0.6674843798123534,
+        "average_precision": 0.03295153255727625,
+        "log_loss": 0.09503013279519687,
+        "brier": 0.01937710361356877,
+        "mean_prediction": 0.016366126346271253
+      },
+      "origination": {
+        "reviewed": 5838,
+        "caught": 331,
+        "capture": 0.28608470181503887,
+        "review_precision": 0.05669749914354231,
+        "roc_auc": 0.7240713450011661,
+        "average_precision": 0.04450828706299769,
+        "log_loss": 0.09336670595392416,
+        "brier": 0.019287213688245076,
+        "mean_prediction": 0.012349643045021749
+      }
+    },
+    {
+      "year": 2018,
+      "train": 213985,
+      "tested": 53515,
+      "events": 932,
+      "observed_rate": 0.017415677847332525,
+      "random_expected_caught": 93.20870783892367,
+      "amount_only": {
+        "reviewed": 5352,
+        "caught": 166,
+        "capture": 0.1781115879828326,
+        "review_precision": 0.03101644245142003,
+        "roc_auc": 0.6622005582182398,
+        "average_precision": 0.028053415851070757,
+        "log_loss": 0.08560331954166397,
+        "brier": 0.017081886624491227,
+        "mean_prediction": 0.015634183829361444
+      },
+      "origination": {
+        "reviewed": 5352,
+        "caught": 248,
+        "capture": 0.26609442060085836,
+        "review_precision": 0.04633781763826607,
+        "roc_auc": 0.7283826023995255,
+        "average_precision": 0.039619985486743343,
+        "log_loss": 0.08385765815254582,
+        "brier": 0.01699591366818388,
+        "mean_prediction": 0.011068969831204013
+      }
+    }
+  ],
+  "limitations": [
+    "Single retrospective snapshot. Historical field revisions and reporting lags are unavailable.",
+    "No dated charge-off through the horizon counts as zero, including EXEMPT records.",
+    "Evaluation covers funded SBA loans and a retrospective annual 10% review budget."
+  ]
+}
