@@ -21,8 +21,16 @@ Open forwarded port **8000** and go to `/dashboard`. The bundled model supports 
 | How well did the model predict October 2005 defaults? | On 6,000 held-out accounts, raw XGBoost achieved ROC-AUC **0.7753** and log loss **0.4316**. The split evaluates customers within one historical cohort. [Holdout report](reports/uci350-holdout.json) |
 | What did the review threshold deliver? | The frozen 56.98% threshold flagged **580 of 6,000 accounts**. Those accounts contained **414 of 1,327 defaults** (31.20% capture). [Review policy](reports/uci350-operating-point.json) |
 | How does the policy affect different groups? | Group counts, selection rates and uncertainty describe 6,000 development-validation accounts. The audit supports investigation of disparities. [Model card](docs/model-card.md) · [Demographic audit](reports/uci350-demographics.json) |
-| What do later Taiwan observations measure? | Monthly Banking Bureau disclosures describe institutions, cards and revolving balances. Testing the model in a later period still requires linked account inputs and outcomes. [Market data and coverage](docs/taiwan-card-market.md) |
+| What do later Taiwan observations measure? | Monthly Banking Bureau disclosures describe institutions, cards and revolving balances. Testing the model in a later period still requires linked account inputs and outcomes. [Taiwan card market](#taiwan-card-market) |
 | Can a later cohort be evaluated? | The intake checks score dates, input availability, label finalization and account overlap. The replay scores supplied accounts in batches. The bundled example uses synthetic accounts. [Temporal validation protocol](docs/temporal-validation.md) |
+
+## Taiwan card market
+
+Open **Taiwan card market** in the dashboard sidebar. Select an observation month and compare reporting institutions by cards in circulation, active cards or revolving balance (TWD million). **Source and coverage** shows exclusions and the source file fingerprint.
+
+The bundled Banking Bureau snapshot covers 141 months from January 2015 through September 2026. Of 5,027 source rows, 4,920 passed the intake checks. The report identifies 31 rows with unusable period fields and 76 with ambiguous institution-month keys. September 2026 has 33 usable institution records. Coverage can vary by month, so the dashboard reports institution observations individually.
+
+These disclosures describe the card market at the institution level. Evaluating AEGIS on a later period requires account-level model inputs linked to the following month's payment outcome. Reproduce the selected month's observations from the bundled source with `.venv/bin/python -m aegis.taiwan_cards --month 2026-09`. [Official dataset](https://data.gov.tw/dataset/45209) · [Source and methodology](docs/taiwan-card-market.md) · [Published report](reports/fsc45209-market.json)
 
 ## Explore the implementation
 
