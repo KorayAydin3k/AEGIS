@@ -160,3 +160,16 @@ def market_month(month: str | None = None) -> MarketMonth:
         unassigned_across_snapshot=sum("period" not in issue for issue in issues),
         csv_sha256=summary["csv_sha256"],
     )
+
+
+@router.get("/dashboard/governance", include_in_schema=False)
+def governance_view() -> FileResponse:
+    return FileResponse(WEB / "governance.html", headers={"Cache-Control": "no-cache"})
+
+
+@router.get("/api/v1/governance/model-card", include_in_schema=False)
+def governance_card() -> FileResponse:
+    path = Path("docs/model-card.md")
+    if not path.is_file():
+        raise HTTPException(503, "Published model card unavailable")
+    return FileResponse(path, media_type="text/plain", headers={"Cache-Control": "no-cache"})
