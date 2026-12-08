@@ -101,3 +101,28 @@ def test_market_month_from_sidebar(page):
     page.unroute("**/api/v1/market/taiwan-cards?*")
     page.get_by_role("button", name="Retry").click()
     expect(page.get_by_role("table", name="Institutions · January 2015").locator("tbody tr")).to_have_count(39)
+
+
+def test_governance_evidence_from_sidebar(page):
+    page.get_by_role("link", name="Governance").click()
+    expect(page.get_by_role("heading", name="Model card · uci350-xgb-raw-v1")).to_be_visible()
+    expect(page.get_by_role("heading", name="Research use", exact=True)).to_be_visible()
+    report = json.loads(Path("reports/uci350-demographics.json").read_text())
+    rows = page.locator("#audit-rows tr")
+    for dimension, groups in report["groups"].items():
+        page.get_by_label("Group by").select_option(dimension)
+        expect(rows).to_have_count(len(groups))
+        for name, group in groups.items():
+            row = rows.filter(has=page.get_by_role("rowheader", name=name.replace("_", " "), exact=True))
+            selection = group["selection"]
+            expect(row.get_by_role("cell").first).to_have_text(
+                f"{selection['count']} / {selection['denominator']}"
+            )
+
+
+def test_governance_card_remains_visible_when_audit_unavailable(page):
+    page.route("**/api/v1/governance/demographics", lambda route: route.fulfill(status=503))
+    page.get_by_role("link", name="Governance").click()
+    expect(page.locator("#audit-status")).to_have_text("Published demographic audit unavailable.")
+    expect(page.locator("#audit-data")).to_be_hidden()
+    expect(page.get_by_role("heading", name="Research use", exact=True)).to_be_visible()
