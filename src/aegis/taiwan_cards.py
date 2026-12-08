@@ -26,6 +26,15 @@ IDENTITY = ["年", "月-期底", "機構類型名稱", "機構名稱"]
 
 
 def report(raw: bytes, month: str | None = None) -> dict:
+    summary, _ = report_with_months(raw, month)
+    return summary
+
+
+class UnknownMonth(ValueError):
+    pass
+
+
+def report_with_months(raw: bytes, month: str | None = None) -> tuple[dict, list[str]]:
     reader = csv.DictReader(io.StringIO(raw.decode("utf-8-sig"), newline=""), strict=True)
     headers = reader.fieldnames or []
     required = {*IDENTITY, *FIELDS.values()}
@@ -57,7 +66,7 @@ def report(raw: bytes, month: str | None = None) -> dict:
         raise ValueError("No valid observation month")
     selected = max(periods) if month is None else month
     if selected not in periods:
-        raise ValueError(f"Month absent from source: {selected}")
+        raise UnknownMonth(f"Month absent from source: {selected}")
 
     institutions = []
     accepted = 0
@@ -85,7 +94,7 @@ def report(raw: bytes, month: str | None = None) -> dict:
         "source_rows": count, "accepted_rows": accepted, "excluded_rows": len(issues),
         "units": UNITS, "institutions": institutions,
         "issues": sorted(issues, key=lambda issue: issue["line"]),
-    }
+    }, sorted(periods, reverse=True)
 
 
 def main():

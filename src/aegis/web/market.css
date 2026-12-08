@@ -1,0 +1,14 @@
+#observations caption { text-align: left; font-size: 1.2rem; font-weight: 650; padding-bottom: 1rem; }
+#observations table { min-width: 36rem; font-variant-numeric: tabular-nums; }
+#observations tbody th { text-align: left; color: var(--ink); font-weight: 500; }
+#observations td, #observations thead th:not(:first-child) { text-align: right; }
+#observations tbody tr:hover { background: var(--raised); }
+#observations details { border-top: 1px solid var(--line); margin-top: 1rem; padding-top: 1rem; }
+#observations code { overflow-wrap: anywhere; }
+#observations a { color: var(--cyan); }
+#status { color: var(--muted); margin: 0 0 1rem; }
+.market-sort { display: flex; align-items: center; justify-content: flex-end; gap: .6rem; color: var(--muted); }
+#observations tbody td:last-child { color: var(--cyan); }
+@media (max-width: 650px) {
+  .market-sort { justify-content: flex-start; flex-wrap: wrap; margin-bottom: .8rem; }
+}

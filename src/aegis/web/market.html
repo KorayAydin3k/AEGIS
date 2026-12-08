@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Taiwan card market · AEGIS</title>
+  <link rel="stylesheet" href="/dashboard/assets/dashboard.css">
+  <link rel="stylesheet" href="/dashboard/assets/overview.css">
+  <script defer src="/dashboard/assets/market.js"></script>
+  <link rel="stylesheet" href="/dashboard/assets/market.css">
+</head>
+<body>
+  <header><div class="mast"><a class="brand" href="/dashboard"><img src="/dashboard/shield.png" alt="">AEGIS</a>
+    <span class="descriptor">Credit risk research</span><a class="docs" href="/docs">API documentation ↗</a></div></header>
+  <nav class="rail" aria-label="Research workspace">
+    <a href="/dashboard">Overview</a>
+    <a href="/dashboard#risk-bands">Portfolio analytics</a>
+    <a href="/dashboard#model-evidence">Model evidence</a>
+    <a href="/dashboard/validation?theme=2">Model validation</a>
+    <a href="/dashboard#monthly-outcomes">Monthly outcomes</a>
+    <a href="/dashboard/taiwan-cards" aria-current="page">Taiwan card market</a>
+  </nav>
+  <main>
+    <div class="heading"><div><h1>Taiwan card market</h1><p>Monthly institution disclosures from Taiwan’s Banking Bureau.</p></div>
+      <label for="month">Observation month <select id="month" disabled></select></label>
+    </div>
+    <p id="status" role="status">Loading market observations…</p>
+    <button id="retry" hidden>Retry</button>
+    <section class="panel" id="observations" hidden>
+      <label class="market-sort">Order by
+        <select id="order">
+          <option value="revolving_balance">Revolving balance · highest first</option>
+          <option value="active_cards">Active cards · highest first</option>
+          <option value="cards_in_circulation">Cards in circulation · highest first</option>
+          <option value="institution">Institution name</option>
+        </select>
+      </label>
+      <div class="scroll" tabindex="0" aria-label="Institution data">
+        <table><caption id="caption"></caption>
+          <thead><tr><th scope="col">Institution</th><th scope="col">Cards in circulation</th><th scope="col">Active cards</th><th scope="col">Revolving balance<br><small>TWD million</small></th></tr></thead>
+          <tbody id="institutions"></tbody>
+        </table>
+      </div>
+      <details><summary>Source and coverage</summary>
+        <p id="quality"></p><p>Source file SHA-256 <code id="fingerprint"></code></p>
+        <a href="https://data.gov.tw/dataset/45209">Banking Bureau · dataset 45209</a>
+      </details>
+    </section>
+  </main><footer>AEGIS · Taiwan market statistics</footer>
+</body></html>

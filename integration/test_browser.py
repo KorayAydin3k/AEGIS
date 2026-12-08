@@ -82,3 +82,22 @@ def test_monthly_coverage_replaces_previous_metrics(page):
     expect(page.locator("#monthly-coverage")).to_contain_text("1 / 2")
     expect(page.locator("#monthly-metrics")).to_be_empty()
     expect(page.locator("#monthly-note")).to_contain_text("Final outcomes are missing")
+
+
+def test_market_month_from_sidebar(page):
+    page.get_by_role("link", name="Taiwan card market").click()
+    table = page.get_by_role("table", name="Institutions · September 2026")
+    expect(table.locator("tbody tr")).to_have_count(33)
+    page.get_by_label("Observation month").select_option("2015-02")
+    table = page.get_by_role("table", name="Institutions · February 2015")
+    expect(table.locator("tbody tr")).to_have_count(1)
+    expect(page.get_by_role("status")).to_contain_text("76 rows excluded for this month")
+    page.get_by_text("Source and coverage", exact=True).click()
+    expect(page.locator("#quality")).to_contain_text("31 excluded rows could not be assigned")
+    page.route("**/api/v1/market/taiwan-cards?*", lambda route: route.fulfill(status=503))
+    page.get_by_label("Observation month").select_option("2015-01")
+    expect(page.get_by_role("status")).to_contain_text("could not be loaded")
+    expect(table).not_to_be_visible()
+    page.unroute("**/api/v1/market/taiwan-cards?*")
+    page.get_by_role("button", name="Retry").click()
+    expect(page.get_by_role("table", name="Institutions · January 2015").locator("tbody tr")).to_have_count(39)

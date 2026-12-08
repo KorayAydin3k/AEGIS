@@ -1,4 +1,6 @@
 """Read aggregate research evidence for the dashboard from versioned reports."""
+import csv
+import gzip
 import hashlib
 import json
 from math import fsum
@@ -10,6 +12,7 @@ from fastapi.responses import FileResponse, RedirectResponse
 from pydantic import BaseModel
 
 from .portfolio import RiskBand
+from .taiwan_cards import SNAPSHOT, UnknownMonth, report_with_months
 
 
 WEB = Path(__file__).with_name("web")
@@ -116,3 +119,44 @@ def read_evidence(model_id: str, holdout_sha: str, examples: list[dict]) -> Dash
 @router.get("/dashboard/validation", include_in_schema=False)
 def validation_view() -> FileResponse:
     return FileResponse(WEB / "validation.html", headers={"Cache-Control": "no-cache"})
+
+
+class MarketInstitution(BaseModel):
+    institution: str
+    institution_type: str
+    source_line: int
+    cards_in_circulation: int
+    active_cards: int
+    revolving_balance: int
+
+
+class MarketMonth(BaseModel):
+    month: str
+    months: list[str]
+    institutions: list[MarketInstitution]
+    excluded_this_month: int
+    unassigned_across_snapshot: int
+    csv_sha256: str
+
+
+@router.get("/dashboard/taiwan-cards", include_in_schema=False)
+def market_view() -> FileResponse:
+    return FileResponse(WEB / "market.html", headers={"Cache-Control": "no-cache"})
+
+
+@router.get("/api/v1/market/taiwan-cards")
+def market_month(month: str | None = None) -> MarketMonth:
+    try:
+        summary, months = report_with_months(gzip.decompress(SNAPSHOT.read_bytes()), month)
+    except UnknownMonth as error:
+        raise HTTPException(404, "Observation month unavailable") from error
+    except (ValueError, OSError, EOFError, csv.Error) as error:
+        raise HTTPException(503, "Market snapshot unavailable") from error
+    selected = summary["selected_observation_month"]
+    issues = summary["issues"]
+    return MarketMonth(
+        month=selected, months=months, institutions=summary["institutions"],
+        excluded_this_month=sum(issue.get("period") == selected for issue in issues),
+        unassigned_across_snapshot=sum("period" not in issue for issue in issues),
+        csv_sha256=summary["csv_sha256"],
+    )
