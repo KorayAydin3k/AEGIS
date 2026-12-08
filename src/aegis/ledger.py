@@ -62,7 +62,8 @@ def export(db: "psycopg.Connection") -> Iterator[dict]:
             yield dict(zip(fields, row, strict=True))
 
 
-def evaluate_month(db: "psycopg.Connection", score_month: str, outcomes: Path) -> dict:
+def evaluate_month(db: "psycopg.Connection", score_month: str, outcomes: Path,
+                   closed_through: str | None = None) -> dict:
     from pydantic import TypeAdapter
     from .holdout import read_policy
     from .outcomes import FinalOutcome, Month, SavedPrediction, next_month, read_records, reconcile
@@ -82,7 +83,8 @@ def evaluate_month(db: "psycopg.Connection", score_month: str, outcomes: Path) -
                 yield SavedPrediction(prediction_id=key, model_id=model, score_month=month,
                                       default_probability=score)
 
-        report = reconcile(predictions(), read_records(outcomes, FinalOutcome), next_month(month), threshold)
+        cutoff = next_month(month) if closed_through is None else closed_through
+        report = reconcile(predictions(), read_records(outcomes, FinalOutcome), cutoff, threshold)
     report["source"] = "Current PostgreSQL ledger for the selected score month"
     return report
 
@@ -95,6 +97,7 @@ def main() -> None:
     evaluate = actions.add_parser("evaluate", help="Evaluate one recorded cohort after its outcome month closes")
     evaluate.add_argument("--score-month", required=True, help="Recorded observation month (YYYY-MM)")
     evaluate.add_argument("--outcomes", required=True, type=Path, help="Final outcomes for this cohort (JSONL)")
+    evaluate.add_argument("--closed-through", help="Last finalized calendar month (YYYY-MM). Defaults to the outcome month.")
     args = parser.parse_args()
     if not os.environ.get("AEGIS_LEDGER_DSN", "").strip():
         parser.error("Set AEGIS_LEDGER_DSN to the connection string for your PostgreSQL ledger.")
@@ -106,7 +109,7 @@ def main() -> None:
                 print(json.dumps(item))
         else:
             try:
-                report = evaluate_month(db, args.score_month, args.outcomes)
+                report = evaluate_month(db, args.score_month, args.outcomes, args.closed_through)
             except (ValueError, OSError) as error:
                 parser.exit(1, f"Monthly evaluation failed: {error}\n")
             print(json.dumps(report, indent=2, allow_nan=False))

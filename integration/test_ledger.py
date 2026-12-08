@@ -72,6 +72,17 @@ def test_monthly_evaluation_cli(client, tmp_path):
     def label(key, event):
         return json.dumps({"prediction_id": key, "outcome_month": "2025-01", "event": event}) + "\n"
 
+    path.write_text("")
+    before_close = command + ["--closed-through", "2024-12"]
+    report = json.loads(subprocess.check_output(before_close, text=True))
+    assert report["closed_through"] == "2024-12"
+    cohort, = report["cohorts"]
+    assert cohort["status"] == "awaiting_horizon" and cohort["metrics"] is None
+    assert (cohort["matched_final_outcomes"], cohort["predictions"]) == (0, 2)
+    path.write_text(label(first, 1))
+    early = subprocess.run(before_close, text=True, capture_output=True)
+    assert early.returncode != 0 and "outside" in early.stderr and not early.stdout
+
     for contents, count in [("", 0), (label(first, 1), 1), (label(first, 1) + label(second, 0), 2)]:
         path.write_text(contents)
         report = json.loads(subprocess.check_output(command, text=True))
