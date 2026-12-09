@@ -6,3 +6,6 @@ data/raw/
 *.zip
 data/processed/
 artifacts/
+
+frontend/node_modules/
+frontend/dist/

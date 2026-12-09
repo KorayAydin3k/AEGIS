@@ -1,0 +1,87 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 210 40% 3%;
+    --foreground: 210 40% 98%;
+
+    --card: 210 40% 7%;
+    --card-foreground: 210 40% 98%;
+
+    --popover: 210 40% 7%;
+    --popover-foreground: 210 40% 98%;
+
+    --primary: 190 60% 45%;
+    --primary-foreground: 210 40% 98%;
+
+    --secondary: 210 40% 12%;
+    --secondary-foreground: 210 40% 98%;
+
+    --muted: 210 40% 12%;
+    --muted-foreground: 210 20% 65%;
+
+    --accent: 190 60% 45%;
+    --accent-foreground: 210 40% 98%;
+
+    --destructive: 0 62% 50%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 210 40% 14%;
+    --input: 210 40% 14%;
+    --ring: 190 60% 45%;
+
+    --radius: 0.5rem;
+
+    --font-sans: "Inter", system-ui, sans-serif;
+    --font-mono: "ui-monospace", SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  }
+
+  .dark {
+    --background: 210 40% 3%;
+    --foreground: 210 40% 98%;
+    --card: 210 40% 7%;
+    --card-foreground: 210 40% 98%;
+    --popover: 210 40% 7%;
+    --popover-foreground: 210 40% 98%;
+    --primary: 190 60% 45%;
+    --primary-foreground: 210 40% 98%;
+    --secondary: 210 40% 12%;
+    --secondary-foreground: 210 40% 98%;
+    --muted: 210 40% 12%;
+    --muted-foreground: 210 20% 65%;
+    --accent: 190 60% 45%;
+    --accent-foreground: 210 40% 98%;
+    --destructive: 0 62% 50%;
+    --destructive-foreground: 210 40% 98%;
+    --border: 210 40% 14%;
+    --input: 210 40% 14%;
+    --ring: 190 60% 45%;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: var(--font-sans);
+  }
+}
+
+@layer base {
+  h1, h2, h3, h4 {
+    @apply tracking-tight;
+  }
+
+  h1 {
+    @apply text-3xl font-semibold;
+  }
+  h2 {
+    @apply text-xl font-semibold;
+  }
+  h3 {
+    @apply text-lg font-semibold;
+  }
+}
