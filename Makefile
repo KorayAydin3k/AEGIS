@@ -41,6 +41,10 @@ operating-point:
 holdout:
 	.venv/bin/python -m aegis.holdout
 
+.PHONY: holdout-v2
+holdout-v2:
+	.venv/bin/python -m aegis.holdout_v2
+
 .PHONY: api api-check
 api:
 	.venv/bin/python -m uvicorn aegis.api:app --host 127.0.0.1 --port 8000

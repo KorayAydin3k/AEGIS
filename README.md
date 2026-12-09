@@ -136,6 +136,28 @@ At the fixed threshold of 0.5697740316390991, the test queue contained 414 custo
 
 The 95% bootstrap interval for test ROC-AUC was 0.7607–0.7893. Intervals use 2,000 customer resamples with replacement within each observed outcome class, seed 42, with the model and review policy held fixed. They describe sampling uncertainty within this cohort at its observed event frequency. All outcomes are from October 2005. Generalization to a later period requires a separately dated cohort. This holdout has now been evaluated and should no longer serve as an untouched benchmark for models changed using its results. [Full test metrics, risk bands and intervals](reports/uci350-holdout.json)
 
+## Retraining on all development data (v2 candidate)
+
+Run `make holdout-v2` to retrain the raw XGBoost pipeline on train + validation (24,000 customers instead of 18,000) and evaluate once on the frozen 6,000-customer test cohort. This measures whether using the validation customers for training too improves held-out discrimination, without changing the v1 release.
+
+The command uses identical frozen hyperparameters to v1 raw XGBoost (histogram trees, depth 3, 220 trees, learning rate 0.05, minimum child weight 5, L2 regularization 1, seed 42). The v1 review threshold 0.5697740316390991 is carried forward unchanged, so the review policy is identical between versions and no test data influences the threshold.
+
+| Measure | v1 (train 18,000) | v2 (train 24,000) |
+|---|---:|---:|
+| ROC-AUC | 0.775281 | 0.777336 |
+| Average precision | 0.551328 | 0.554840 |
+| Brier score | 0.135511 | 0.134898 |
+| Log loss | 0.431559 | 0.430094 |
+| Customers reviewed at frozen threshold | 580 / 6,000 | 591 / 6,000 |
+| Recorded events captured | 414 / 1,327 | 422 / 1,327 |
+| Recall at frozen threshold | 0.3120 | 0.3180 |
+
+The 95% bootstrap interval for v2 test ROC-AUC was 0.7624–0.7916 (2,000 customer resamples, seed 42). It overlaps the v1 interval 0.7607–0.7893, so the improvement from using validation customers for training too is small and not statistically significant at the 95% level. The model card and selected artefact remain v1.
+
+The evaluation saves `artifacts/selected-xgboost-v2.joblib` (local only, not committed) and writes [the v2 held-out report](reports/uci350-holdout-v2.json) with booster fingerprint `054de15dfb193876249b9d266bb7f3e0bc84038dca49985602760a746981be21`. The v1 report [`reports/uci350-holdout.json`](reports/uci350-holdout.json) and artefact are unchanged. CI recomputes the report and compares it byte for byte with `make holdout-v2 --check`.
+
+This is a candidate only: promotion to a release requires a separate governance decision, a new model ID, and an independent evaluation cohort. The v2 evaluation used the test cohort once; further iteration on v2 using these test results would require a new untouched cohort. [Research and engineering priorities](docs/research-roadmap.md)
+
 ## Prediction and explanation API
 
 From a fresh checkout on Linux x86-64 with Python 3.12, run `make setup && make demo-check && make api` at the repository root. Open port 8000 in Codespaces. The demo uses the versioned research pipeline in `src/aegis/models/` and the published reports. Startup verifies the complete model file before deserialization, then checks the booster and research policy. Rebuilding the research evaluation with `make release-check` also requires the training artifacts and dataset described below.
