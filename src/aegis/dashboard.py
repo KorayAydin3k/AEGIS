@@ -10,14 +10,20 @@ from typing import Any, Dict, Literal, Optional
 import yaml
 from fastapi import APIRouter, HTTPException
 from fastapi.responses import FileResponse, RedirectResponse, Response
+from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel
 
 from .portfolio import RiskBand
 from .taiwan_cards import UnknownMonth, report_with_months
 
 WEB = Path(__file__).with_name("web")
+DIST = Path(__file__).parent.parent.parent / "frontend" / "dist"
 REGISTRY = Path("config/datasets.yaml")
 router = APIRouter()
+
+# Serve built frontend static assets.
+if DIST.is_dir():
+    router.mount("/assets", StaticFiles(directory=DIST / "assets"), name="assets")
 
 
 # --- Cohort registry ---
@@ -196,21 +202,31 @@ def read_evidence(model_id: str, holdout_sha: str, examples: list[dict],
 def home() -> RedirectResponse:
     return RedirectResponse("/dashboard")
 
+
+def _spa_index() -> FileResponse:
+    if not DIST.is_dir():
+        raise HTTPException(503, "Frontend build not available. Run `cd frontend && npm run build`")
+    return FileResponse(DIST / "index.html", headers={"Cache-Control": "no-cache"})
+
+
 @router.get("/dashboard", include_in_schema=False)
 def dashboard() -> FileResponse:
-    return FileResponse(WEB / "index.html", headers={"Cache-Control": "no-cache"})
+    return _spa_index()
+
 
 @router.get("/dashboard/validation", include_in_schema=False)
 def validation() -> FileResponse:
-    return FileResponse(WEB / "validation.html", headers={"Cache-Control": "no-cache"})
+    return _spa_index()
+
 
 @router.get("/dashboard/taiwan-cards", include_in_schema=False)
 def taiwan_cards() -> FileResponse:
-    return FileResponse(WEB / "market.html", headers={"Cache-Control": "no-cache"})
+    return _spa_index()
+
 
 @router.get("/dashboard/governance", include_in_schema=False)
 def governance() -> FileResponse:
-    return FileResponse(WEB / "governance.html", headers={"Cache-Control": "no-cache"})
+    return _spa_index()
 
 @router.get("/dashboard/shield.png", include_in_schema=False)
 def shield() -> FileResponse:
@@ -244,3 +260,9 @@ def market_month(cohort_id: Optional[str] = None, month: Optional[str] = None) -
         unassigned_across_snapshot=sum("period" not in issue for issue in issues),
         csv_sha256=summary["csv_sha256"],
     )
+
+
+@router.get("/favicon.svg", include_in_schema=False)
+def favicon() -> FileResponse:
+    return FileResponse("docs/assets/aegis-shield.png")
+

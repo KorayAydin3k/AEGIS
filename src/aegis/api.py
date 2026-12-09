@@ -13,13 +13,16 @@ from typing import Annotated, Literal, Optional
 
 import numpy as np
 from fastapi import FastAPI, HTTPException, Request
-from fastapi.responses import HTMLResponse
+from fastapi.responses import HTMLResponse, FileResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, ConfigDict, Field, StringConstraints
 from sklearn.pipeline import Pipeline
 
 from . import ledger
-from .dashboard import WEB, DashboardEvidence, cohort_view, read_evidence, router as dashboard_router
+from .dashboard import (
+    WEB, DIST, DashboardEvidence, cohort_view, read_evidence,
+    _spa_index, router as dashboard_router,
+)
 from .explain import explain_rows
 from .holdout import HOLDOUT_SHA256, POLICY_SHA256, read_policy
 from .portfolio import PortfolioSummary, summarize_portfolio
@@ -163,7 +166,28 @@ app = FastAPI(title="AEGIS Credit Risk Research API", version="1.0", lifespan=li
 
 
 app.include_router(dashboard_router)
-app.mount("/dashboard/assets", StaticFiles(directory=WEB), name="dashboard-assets")
+app.mount("/dashboard/assets", StaticFiles(directory=DIST / "assets"), name="dashboard-assets")
+
+
+# SPA fallback: serve index.html for direct dashboard page navigation
+@app.get("/dashboard", include_in_schema=False)
+def spa_dashboard() -> FileResponse:
+    return _spa_index()
+
+
+@app.get("/dashboard/validation", include_in_schema=False)
+def spa_validation() -> FileResponse:
+    return _spa_index()
+
+
+@app.get("/dashboard/taiwan-cards", include_in_schema=False)
+def spa_taiwan_cards() -> FileResponse:
+    return _spa_index()
+
+
+@app.get("/dashboard/governance", include_in_schema=False)
+def spa_governance() -> FileResponse:
+    return _spa_index()
 
 
 @app.get("/health")
