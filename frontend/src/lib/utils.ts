@@ -50,7 +50,7 @@ export function truncate(str: string, length: number): string {
   return str.slice(0, length) + "…";
 }
 
-export const API_BASE = (import.meta as any).env?.VITE_API_BASE || "/api";
+export const API_BASE = (import.meta as any).env?.VITE_API_BASE || "";
 
 export async function apiFetch<T>(
   path: string,
