@@ -158,6 +158,32 @@ The evaluation saves `artifacts/selected-xgboost-v2.joblib` (local only, not com
 
 This is a candidate only: promotion to a release requires a separate governance decision, a new model ID, and an independent evaluation cohort. The v2 evaluation used the test cohort once; further iteration on v2 using these test results would require a new untouched cohort. [Research and engineering priorities](docs/research-roadmap.md)
 
+## Taiwan card market panel model (market-level, later cohort)
+
+Run `make taiwan-panel` to fit a market-level delinquency model on the Taiwan Banking Bureau FSC card statistics panel (dataset 45209). The bundled reference copy is `data/reference/fsc45209.csv.gz` (18 columns, monthly 2015-01 through 2026-09, 40 institutions). This is a **market-level institution-month panel regression**, not an account-level probability model. It predicts each institution's current-month delinquency ratio from that institution's previous-month aggregates only, so every feature is known at the previous month-end.
+
+The split is temporal: train <= 2022, validation 2023–24, test >= 2025. Institutions with fewer than 130 usable months are excluded.
+
+| Measure | Value |
+|---|---:|
+| Model id | fsc-taiwan-panel-v1 |
+| Source | Taiwan FSC Banking Bureau, dataset 45209 |
+| Licence | Open Government Data License v1.0 |
+| Observed months | 141 (2015-01 to 2026-09) |
+| Institutions in panel | 32 |
+| Panel rows | 4,458 |
+| Train rows (<= 2022) | 3,040 |
+| Validation rows (2023–24) | 757 |
+| Test rows (>= 2025) | 661 |
+| Test MAE | 0.0547 (baseline train mean 0.2106) |
+| Test R² | +0.9392 (baseline −0.0011) |
+
+The out-of-time test (2025–2026) beats the naive baseline that always predicts the training mean delinquency ratio. Features are lagged institution aggregates: revolving balance per active card, cash-advance share, new-card issuance rate, billing per active card, and the previous month's delinquency, allowance, interest income, merchant fee, charge-off and active-card counts.
+
+The evaluation writes [`reports/fsc-taiwan-panel-v1.json`](reports/fsc-taiwan-panel-v1.json) with the source CSV SHA-256 `d4fb2450509de48073eb972cb3e0d070e31f7a85384bba84842b049f499009fd`. CI regenerates the report and compares it byte for byte with `make taiwan-panel --check`.
+
+This model is a **market context indicator only**. It cannot be linked to the UCI account outcomes by account, cannot produce account-level probabilities, and cannot be used to evaluate or replace the frozen `uci350-xgb-raw-v1` card model. Account-level later-cohort evidence would require dated microdata with labels; no such cohort has been acquired or scored. [Taiwan card market observations](#taiwan-card-market-observations) · [Later-cohort data sources](#later-cohort-data-sources)
+
 ## Prediction and explanation API
 
 From a fresh checkout on Linux x86-64 with Python 3.12, run `make setup && make demo-check && make api` at the repository root. Open port 8000 in Codespaces. The demo uses the versioned research pipeline in `src/aegis/models/` and the published reports. Startup verifies the complete model file before deserialization, then checks the booster and research policy. Rebuilding the research evaluation with `make release-check` also requires the training artifacts and dataset described below.

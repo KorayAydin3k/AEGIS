@@ -1,0 +1,40 @@
+{
+  "model_id": "fsc-taiwan-panel-v1",
+  "source": "https://data.gov.tw/dataset/45209",
+  "publisher": "Financial Supervisory Commission, Banking Bureau, Taiwan",
+  "license": "Open Government Data License, version 1.0",
+  "csv_sha256": "d4fb2450509de48073eb972cb3e0d070e31f7a85384bba84842b049f499009fd",
+  "first_observation_month": "2015-01",
+  "last_observation_month": "2026-09",
+  "observed_month_count": 141,
+  "institutions_in_panel": 32,
+  "panel_rows": 4458,
+  "split": {
+    "train": "<=2022",
+    "validation": "2023-2024",
+    "test": ">=2025"
+  },
+  "train_rows": 3040,
+  "validation_rows": 757,
+  "test_rows": 661,
+  "features": [
+    "revolving_twd_per_active_card",
+    "cash_advance_share_of_revolving",
+    "new_card_issuance_rate",
+    "billing_twd_per_active_card",
+    "lag_delinquency_ratio",
+    "lag_allowance_ratio",
+    "lag_interest_income",
+    "lag_merchant_fee_income",
+    "lag_charge_off_amount",
+    "lag_active_cards"
+  ],
+  "target": "current_month delinquency_ratio (%)",
+  "metrics": {
+    "test_mae": 0.05468940482287444,
+    "test_r2": 0.9391912739915563,
+    "baseline_mae": 0.2105915379409189,
+    "baseline_r2": -0.0010651724692152253
+  },
+  "note": "Market-level institution-month panel regression. Predicts the current-month delinquency ratio from previous-month institution aggregates only. Cannot be linked to UCI account outcomes and cannot be used to evaluate the frozen card model."
+}
