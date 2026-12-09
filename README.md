@@ -17,6 +17,12 @@ The study ranks funded loans by the risk of a recorded charge-off within 36 mont
 
 At the same review capacity, the five-field model identified 195 additional cases across both years. Absolute risk was underestimated in 2018 (1.11% predicted on average versus 1.74% observed). The retrospective snapshot cannot reconstruct historical field revisions or reporting delays. [SBA study](benchmarks/aegis_sba_batch.py) · [Results](reports/sba7a-36m.json)
 
+#### SBA challenger results
+
+At a 10% review budget in each period (2017, 2018 and January–September 2019), histogram gradient boosting captured 619 recorded charge-offs versus 587 for logistic regression using the same four inputs and excluding loan term (+32 cases). The snapshot does not establish the loan term at origination. The term exclusion followed inspection of the results, so this gain awaits confirmation on a new cohort.
+
+[Comparison code](benchmarks/sba_challengers.py) · [Results by period](reports/sba-challengers.json)
+
 ### South German Credit
 
 A logistic regression uses 17 inputs and five stratified folds. Each loan receives a prediction from a model fitted on the other folds. Reviewing the highest-scored 100 of 1,000 loans captured 67 of the 300 bad credits. Random selection would capture 30 on average. ROC-AUC was 0.771 and log loss was 0.516, compared with 0.611 for the training-fold event rate. Bad credits were oversampled, so review yield and probabilities describe this sample. This experiment measures within-sample generalization across loans and supplies no evidence of later-period performance.

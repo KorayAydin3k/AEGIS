@@ -1,0 +1,209 @@
+{
+  "source": "https://data.sba.gov/sites/default/files/uploaded_resources/FOIA_7a_FY2010_FY2019_asof_260930.csv",
+  "sha256": "39aa32b71fb5dbb4bfb178c9b3d597c92bb6903622027c2f8360d13e57d0abb2",
+  "features": [
+    "log_approval",
+    "term_years",
+    "sector",
+    "ProcessingMethod",
+    "ProjectState"
+  ],
+  "periods": [
+    {
+      "start": "2017-01-01",
+      "stop_exclusive": "2018-01-01",
+      "train": 166222,
+      "tested": 58374,
+      "events": 1157,
+      "observed_rate": 0.019820468016582726,
+      "models": {
+        "logistic": {
+          "reviewed": 5838,
+          "caught": 331,
+          "capture": 0.28608470181503887,
+          "review_precision": 0.05669749914354231,
+          "roc_auc": 0.7240713450011661,
+          "average_precision": 0.04450828706299769,
+          "log_loss": 0.09336670595392416,
+          "brier": 0.019287213688245076,
+          "mean_prediction": 0.012349643045021749
+        },
+        "spline_logistic": {
+          "reviewed": 5838,
+          "caught": 359,
+          "capture": 0.31028522039757994,
+          "review_precision": 0.06149366221308667,
+          "roc_auc": 0.7305907641878742,
+          "average_precision": 0.04998195457044763,
+          "log_loss": 0.09311999129719156,
+          "brier": 0.019217886823984807,
+          "mean_prediction": 0.01235919504446714
+        },
+        "hist_boost": {
+          "reviewed": 5838,
+          "caught": 997,
+          "capture": 0.8617113223854796,
+          "review_precision": 0.17077766358341898,
+          "roc_auc": 0.9584951187890756,
+          "average_precision": 0.3621539435593187,
+          "log_loss": 0.05673485072443617,
+          "brier": 0.015521437055394162,
+          "mean_prediction": 0.013860399463370967
+        },
+        "hist_boost_without_term": {
+          "reviewed": 5838,
+          "caught": 243,
+          "capture": 0.21002592912705273,
+          "review_precision": 0.04162384378211716,
+          "roc_auc": 0.6686949072515316,
+          "average_precision": 0.0348833084036738,
+          "log_loss": 0.09570190496922279,
+          "brier": 0.01935339577143377,
+          "mean_prediction": 0.013172815288822573
+        },
+        "logistic_without_term": {
+          "reviewed": 5838,
+          "caught": 236,
+          "capture": 0.20397579948141745,
+          "review_precision": 0.04042480301473107,
+          "roc_auc": 0.646241048479874,
+          "average_precision": 0.03239185461922291,
+          "log_loss": 0.09745398610655948,
+          "brier": 0.019402455211937255,
+          "mean_prediction": 0.012987905742865324
+        }
+      }
+    },
+    {
+      "start": "2018-01-01",
+      "stop_exclusive": "2019-01-01",
+      "train": 213985,
+      "tested": 53515,
+      "events": 932,
+      "observed_rate": 0.017415677847332525,
+      "models": {
+        "logistic": {
+          "reviewed": 5352,
+          "caught": 248,
+          "capture": 0.26609442060085836,
+          "review_precision": 0.04633781763826607,
+          "roc_auc": 0.7283826023995255,
+          "average_precision": 0.039619985486743343,
+          "log_loss": 0.08385765815254582,
+          "brier": 0.01699591366818388,
+          "mean_prediction": 0.011068969831204013
+        },
+        "spline_logistic": {
+          "reviewed": 5352,
+          "caught": 219,
+          "capture": 0.2349785407725322,
+          "review_precision": 0.04091928251121076,
+          "roc_auc": 0.7381932928599535,
+          "average_precision": 0.03827095684627948,
+          "log_loss": 0.08530692976563065,
+          "brier": 0.017034741994882772,
+          "mean_prediction": 0.010488116682180644
+        },
+        "hist_boost": {
+          "reviewed": 5352,
+          "caught": 656,
+          "capture": 0.703862660944206,
+          "review_precision": 0.12257100149476831,
+          "roc_auc": 0.9336193529803976,
+          "average_precision": 0.17847966152587422,
+          "log_loss": 0.06147221652788487,
+          "brier": 0.015742311072199415,
+          "mean_prediction": 0.012370824993603445
+        },
+        "hist_boost_without_term": {
+          "reviewed": 5352,
+          "caught": 223,
+          "capture": 0.23927038626609443,
+          "review_precision": 0.041666666666666664,
+          "roc_auc": 0.6923570922699849,
+          "average_precision": 0.03520991612857007,
+          "log_loss": 0.08415371271280837,
+          "brier": 0.016995260327768033,
+          "mean_prediction": 0.013208059836107604
+        },
+        "logistic_without_term": {
+          "reviewed": 5352,
+          "caught": 215,
+          "capture": 0.23068669527896996,
+          "review_precision": 0.04017189835575486,
+          "roc_auc": 0.666990992127794,
+          "average_precision": 0.03253246855574014,
+          "log_loss": 0.08595751647536805,
+          "brier": 0.017037989237712898,
+          "mean_prediction": 0.012821052186225848
+        }
+      }
+    },
+    {
+      "start": "2019-01-01",
+      "stop_exclusive": "2019-10-01",
+      "train": 268191,
+      "tested": 35001,
+      "events": 614,
+      "observed_rate": 0.017542355932687638,
+      "models": {
+        "logistic": {
+          "reviewed": 3501,
+          "caught": 144,
+          "capture": 0.23452768729641693,
+          "review_precision": 0.04113110539845758,
+          "roc_auc": 0.7575413176462698,
+          "average_precision": 0.04365689893249623,
+          "log_loss": 0.08301257249170375,
+          "brier": 0.017082877514077957,
+          "mean_prediction": 0.010914598935058443
+        },
+        "spline_logistic": {
+          "reviewed": 3501,
+          "caught": 130,
+          "capture": 0.21172638436482086,
+          "review_precision": 0.037132247929163094,
+          "roc_auc": 0.7813011014976212,
+          "average_precision": 0.04124069432112168,
+          "log_loss": 0.0839063756320617,
+          "brier": 0.01714361199504616,
+          "mean_prediction": 0.009717584733171422
+        },
+        "hist_boost": {
+          "reviewed": 3501,
+          "caught": 398,
+          "capture": 0.6482084690553745,
+          "review_precision": 0.11368180519851472,
+          "roc_auc": 0.9241514883900998,
+          "average_precision": 0.13221729937686078,
+          "log_loss": 0.06608116967298398,
+          "brier": 0.016676174257694056,
+          "mean_prediction": 0.012782041721461638
+        },
+        "hist_boost_without_term": {
+          "reviewed": 3501,
+          "caught": 153,
+          "capture": 0.249185667752443,
+          "review_precision": 0.043701799485861184,
+          "roc_auc": 0.6950254807110747,
+          "average_precision": 0.036194472992166854,
+          "log_loss": 0.08442046372945416,
+          "brier": 0.017101233208885448,
+          "mean_prediction": 0.014098437307124834
+        },
+        "logistic_without_term": {
+          "reviewed": 3501,
+          "caught": 136,
+          "capture": 0.22149837133550487,
+          "review_precision": 0.03884604398743216,
+          "roc_auc": 0.663602064790601,
+          "average_precision": 0.03211046440937115,
+          "log_loss": 0.08642132409214472,
+          "brier": 0.017168868935669993,
+          "mean_prediction": 0.013643742094680373
+        }
+      }
+    }
+  ],
+  "note": "Models ending in without_term exclude term_years. Snapshot terms at origination are unverified. The ablation was added after inspecting results."
+}
