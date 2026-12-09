@@ -1,0 +1,92 @@
+{
+  "partition": "test",
+  "cohort": "October 2005",
+  "customers": 6000,
+  "events": 1327,
+  "manifest_sha256": "dccf01813781a1d1acb9583df9ebb4438da3a1b118298623b58d65d827c0c46d",
+  "source_archive_sha256": "56c885f84457f6680f8438f02bfcdac9579323d8a94465ee5f26e32baa727602",
+  "v1_model_id": "uci350-xgb-raw-v1",
+  "v1_booster_sha256": "56bd31d60babf2729a5c831bf878c7a0d7281ced5b119503e0e36f836dc0709e",
+  "v2_model_id": "uci350-xgb-raw-v2",
+  "v2_booster_sha256": "054de15dfb193876249b9d266bb7f3e0bc84038dca49985602760a746981be21",
+  "bootstrap_draws": 2000,
+  "seed": 42,
+  "tie_policy": "proportional credit among customers tied for the remaining slots",
+  "scenarios": [
+    {
+      "capacity_percent": 5.0,
+      "slots": 300,
+      "v1": {
+        "capacity_percent": 5.0,
+        "slots": 300,
+        "event_capture": 0.1721929163526752,
+        "expected_events_reviewed": 228.49999999999997,
+        "expected_events_outside": 1099,
+        "expected_queue_precision": 0.7616666666666666
+      },
+      "v2": {
+        "capacity_percent": 5.0,
+        "slots": 300,
+        "event_capture": 0.1710625470987189,
+        "expected_events_reviewed": 226.99999999999997,
+        "expected_events_outside": 1100,
+        "expected_queue_precision": 0.7566666666666666
+      },
+      "v2_minus_v1": {
+        "mean_delta": -0.0006225759859331827,
+        "lower_95": -0.007535795026375303,
+        "upper_95": 0.0060286360211002366
+      }
+    },
+    {
+      "capacity_percent": 10.0,
+      "slots": 600,
+      "v1": {
+        "capacity_percent": 10.0,
+        "slots": 600,
+        "event_capture": 0.32102486812358705,
+        "expected_events_reviewed": 426.0,
+        "expected_events_outside": 901,
+        "expected_queue_precision": 0.71
+      },
+      "v2": {
+        "capacity_percent": 10.0,
+        "slots": 600,
+        "event_capture": 0.3240391861341371,
+        "expected_events_reviewed": 429.99999999999994,
+        "expected_events_outside": 897,
+        "expected_queue_precision": 0.7166666666666666
+      },
+      "v2_minus_v1": {
+        "mean_delta": 0.0010699447375031388,
+        "lower_95": -0.0045214770158251705,
+        "upper_95": 0.007535795026375247
+      }
+    },
+    {
+      "capacity_percent": 20.0,
+      "slots": 1200,
+      "v1": {
+        "capacity_percent": 20.0,
+        "slots": 1200,
+        "event_capture": 0.5018839487565938,
+        "expected_events_reviewed": 666.0,
+        "expected_events_outside": 661,
+        "expected_queue_precision": 0.555
+      },
+      "v2": {
+        "capacity_percent": 20.0,
+        "slots": 1200,
+        "event_capture": 0.5026375282592314,
+        "expected_events_reviewed": 667.0,
+        "expected_events_outside": 660,
+        "expected_queue_precision": 0.5558333333333333
+      },
+      "v2_minus_v1": {
+        "mean_delta": 0.0011039124569325485,
+        "lower_95": -0.006028636021100264,
+        "upper_95": 0.008317386279408416
+      }
+    }
+  ]
+}

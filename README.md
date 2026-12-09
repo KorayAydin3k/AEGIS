@@ -227,6 +227,19 @@ For an incoming batch, supply one JSON object per nonblank line with the same 19
 .venv/bin/python -m aegis.monitor --input accounts.jsonl > batch-monitoring.json
 ```
 
+### Multi-cohort population-shift monitoring
+
+Run `make monitor-multi` to compare several dated incoming batches against the frozen validation cohort. Each `--input` is one unlabeled JSON Lines batch; pass `--cohort-id` for each batch in the same order. The command reports per-cohort score PSI against validation, mean prediction, implied event fraction, review-queue volume and the full score-bin comparison, ordered by cohort id. This monitors population shift for one fixed model and one historical outcome cohort; it does not validate labels.
+
+```sh
+.venv/bin/python -m aegis.monitor_multi \
+  --input batch-2025-01.jsonl --cohort-id 2025-01 \
+  --input batch-2025-02.jsonl --cohort-id 2025-02 \
+  --as-of 2025-03-01 > monitoring-2025-03.json
+```
+
+Each cohort's score PSI uses the frozen validation band cutoffs with a 0.5 pseudocount per bin, so small cohorts are smoothed before normalizing. Read PSI alongside cohort size: a large PSI on a small cohort is weaker evidence than a moderate PSI on a large cohort. No universal alert threshold is assumed.
+
 ## Performance after outcomes arrive
 
 Run `make outcomes` to reproduce the [historical outcome report](reports/uci350-outcomes.json) with the selected artifact. This September-to-October 2005 replay uses the same 6,000 held-out accounts as the published evaluation. Its prediction IDs are replay-only row keys and its cohort identifier is `uci350-2005`. It provides an end-to-end reconciliation check. Evidence about later periods requires separate monthly snapshots.
@@ -351,6 +364,20 @@ Run `make capacity` with the selected model artifact and frozen split. The [capa
 | 1,200 (20%) | 48.54% | 53.14% | +4.61 (+3.21 to +5.91) |
 
 Intervals are pointwise, conditional on the fitted models and observed event count, from 2,000 paired customer resamples stratified by outcome. Both queues are rebuilt for each resample. At 20% capacity XGBoost captures about 61 additional recorded events relative to the benchmark at the same workload. Review costs and intervention effects would be required to estimate savings or select an economically optimal capacity. The serving policy continues to use its published validation threshold.
+
+### v1 vs v2 at fixed review capacity (held-out test)
+
+Run `make capacity-v2` to compare v1 (`uci350-xgb-raw-v1`, trained on train 18,000) with v2 (`uci350-xgb-raw-v2`, trained on train + validation 24,000) at fixed 5%, 10% and 20% review capacity on the frozen 6,000-customer test cohort. Both models use identical hyperparameters and the frozen v1 review threshold, so only held-out discrimination differs.
+
+| Capacity | Slots | v1 capture | v2 capture | v2 minus v1 (95% interval) |
+|---|---:|---:|---:|---:|
+| 5% | 300 | 0.1722 | 0.1711 | −0.0006 (−0.0075 to +0.0060) |
+| 10% | 600 | 0.3210 | 0.3240 | +0.0011 (−0.0045 to +0.0075) |
+| 20% | 1,200 | 0.5019 | 0.5026 | +0.0011 (−0.0060 to +0.0083) |
+
+The paired bootstrap intervals all contain zero, so v2 does not meaningfully outperform v1 at fixed review capacity. The [capacity-v2 report](reports/uci350-capacity-v2.json) records booster fingerprints, slot counts and per-scenario metrics. CI regenerates it with `make capacity-v2 --check`.
+
+This is a candidate comparison only: v1 remains the released model. [Research and engineering priorities](docs/research-roadmap.md)
 
 ## Hypothetical one-month loss scenario
 

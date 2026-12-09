@@ -41,6 +41,10 @@ operating-point:
 holdout:
 	.venv/bin/python -m aegis.holdout
 
+.PHONY: monitor-multi
+monitor-multi:
+	.venv/bin/python -m aegis.monitor_multi
+
 .PHONY: taiwan-panel
 taiwan-panel:
 	.venv/bin/python -m aegis.taiwan_panel
