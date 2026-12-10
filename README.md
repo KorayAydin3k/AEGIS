@@ -19,9 +19,11 @@ At the same review capacity, the five-field model identified 195 additional case
 
 #### SBA challenger results
 
-At a 10% review budget in each period (2017, 2018 and January–September 2019), histogram gradient boosting captured 619 recorded charge-offs versus 587 for logistic regression using the same four inputs and excluding loan term (+32 cases). The snapshot does not establish the loan term at origination. The term exclusion followed inspection of the results, so this gain awaits confirmation on a new cohort.
+At a 10% review budget in each period (2017, 2018 and January–September 2019), histogram gradient boosting captured 619 recorded charge-offs versus 587 for logistic regression using the same four inputs and excluding loan term (+32 cases). The snapshot does not establish the loan term at origination. The term exclusion followed inspection of the results, making that comparison exploratory.
 
 [Comparison code](benchmarks/sba_challengers.py) · [Results by period](reports/sba-challengers.json)
+
+On the separately selected 2022 cohort (45,285 loans), the same four-input models reviewed 4,529 loans each. Boosting captured 343 of 992 recorded charge-offs versus 316 for logistic regression (+27, paired loan-bootstrap 95% interval +2 to +56). Boosting led in all four quarterly queues. Its mean predicted risk was 1.49% against 2.19% observed. Both models use retrospective SBA snapshots. [Holdout code](benchmarks/sba_holdout_2022.py) · [2022 report](reports/sba-holdout-2022.json)
 
 ### South German Credit
 

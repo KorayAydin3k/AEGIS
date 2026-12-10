@@ -1,0 +1,153 @@
+{
+  "train": 436404,
+  "source_hashes": [
+    "39aa32b71fb5dbb4bfb178c9b3d597c92bb6903622027c2f8360d13e57d0abb2",
+    "b56194df6da2c22c318fcfc9f8f087152bc54e2be391c4cc70316514c37ef8e6"
+  ],
+  "periods": {
+    "year": {
+      "loans": 45285,
+      "events": 992,
+      "models": {
+        "logistic_without_term": {
+          "reviewed": 4529,
+          "caught": 316,
+          "capture": 0.3185483870967742,
+          "review_precision": 0.06977257672775447,
+          "roc_auc": 0.7464352346143679,
+          "average_precision": 0.06060896160188348,
+          "log_loss": 0.09886434294149365,
+          "brier": 0.021134793211755036,
+          "mean_prediction": 0.014210253147633441
+        },
+        "hist_boost_without_term": {
+          "reviewed": 4529,
+          "caught": 343,
+          "capture": 0.34576612903225806,
+          "review_precision": 0.07573415765069552,
+          "roc_auc": 0.7604038343821896,
+          "average_precision": 0.0681195184391633,
+          "log_loss": 0.09717817757321301,
+          "brier": 0.021035283618464597,
+          "mean_prediction": 0.014870526515407167
+        }
+      }
+    },
+    "Q1": {
+      "loans": 9077,
+      "events": 135,
+      "models": {
+        "logistic_without_term": {
+          "reviewed": 908,
+          "caught": 48,
+          "capture": 0.35555555555555557,
+          "review_precision": 0.05286343612334802,
+          "roc_auc": 0.7753999022507186,
+          "average_precision": 0.04918460136170515,
+          "log_loss": 0.07044971761309035,
+          "brier": 0.014406225958484828,
+          "mean_prediction": 0.01414804501755962
+        },
+        "hist_boost_without_term": {
+          "reviewed": 908,
+          "caught": 53,
+          "capture": 0.3925925925925926,
+          "review_precision": 0.05837004405286344,
+          "roc_auc": 0.7853500335495416,
+          "average_precision": 0.05448469033929858,
+          "log_loss": 0.06955954784621397,
+          "brier": 0.014360446092042942,
+          "mean_prediction": 0.014142516922824092
+        }
+      }
+    },
+    "Q2": {
+      "loans": 11948,
+      "events": 227,
+      "models": {
+        "logistic_without_term": {
+          "reviewed": 1195,
+          "caught": 80,
+          "capture": 0.3524229074889868,
+          "review_precision": 0.06694560669456066,
+          "roc_auc": 0.7286990442622094,
+          "average_precision": 0.06261634279716179,
+          "log_loss": 0.08794799467006165,
+          "brier": 0.01834232074121415,
+          "mean_prediction": 0.013880229689063089
+        },
+        "hist_boost_without_term": {
+          "reviewed": 1195,
+          "caught": 85,
+          "capture": 0.3744493392070485,
+          "review_precision": 0.07112970711297072,
+          "roc_auc": 0.7473582751994142,
+          "average_precision": 0.06709870637113498,
+          "log_loss": 0.08705697748987005,
+          "brier": 0.01829653780759403,
+          "mean_prediction": 0.014267817026176367
+        }
+      }
+    },
+    "Q3": {
+      "loans": 12377,
+      "events": 318,
+      "models": {
+        "logistic_without_term": {
+          "reviewed": 1238,
+          "caught": 91,
+          "capture": 0.2861635220125786,
+          "review_precision": 0.07350565428109855,
+          "roc_auc": 0.7223726009593294,
+          "average_precision": 0.061691594446082756,
+          "log_loss": 0.11511697533723536,
+          "brier": 0.024807138453138984,
+          "mean_prediction": 0.014442452113226107
+        },
+        "hist_boost_without_term": {
+          "reviewed": 1238,
+          "caught": 102,
+          "capture": 0.32075471698113206,
+          "review_precision": 0.08239095315024232,
+          "roc_auc": 0.7381801008771861,
+          "average_precision": 0.06956218236651532,
+          "log_loss": 0.11300259519944958,
+          "brier": 0.02467428483695789,
+          "mean_prediction": 0.015439947066180914
+        }
+      }
+    },
+    "Q4": {
+      "loans": 11883,
+      "events": 312,
+      "models": {
+        "logistic_without_term": {
+          "reviewed": 1189,
+          "caught": 96,
+          "capture": 0.3076923076923077,
+          "review_precision": 0.08074011774600505,
+          "roc_auc": 0.7666087189680656,
+          "average_precision": 0.07401144179274341,
+          "log_loss": 0.11461703604011275,
+          "brier": 0.025257241161207797,
+          "mean_prediction": 0.014347748467210843
+        },
+        "hist_boost_without_term": {
+          "reviewed": 1189,
+          "caught": 106,
+          "capture": 0.33974358974358976,
+          "review_precision": 0.08915054667788057,
+          "roc_auc": 0.7742009200720634,
+          "average_precision": 0.08163913573866946,
+          "log_loss": 0.1119693568770776,
+          "brier": 0.025097399001307266,
+          "mean_prediction": 0.015439540896647565
+        }
+      }
+    }
+  },
+  "annual_extra_caught_paired_loan_bootstrap_95": [
+    2.0,
+    56.0
+  ]
+}
