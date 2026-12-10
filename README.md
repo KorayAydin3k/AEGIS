@@ -25,6 +25,10 @@ At a 10% review budget in each period (2017, 2018 and January–September 2019),
 
 On the separately selected 2022 cohort (45,285 loans), the same four-input models reviewed 4,529 loans each. Boosting captured 343 of 992 recorded charge-offs versus 316 for logistic regression (+27, paired loan-bootstrap 95% interval +2 to +56). Boosting led in all four quarterly queues. Its mean predicted risk was 1.49% against 2.19% observed. Both models use retrospective SBA snapshots. [Holdout code](benchmarks/sba_holdout_2022.py) · [2022 report](reports/sba-holdout-2022.json)
 
+#### SBA probability calibration
+
+An intercept-only adjustment fitted on mature 2019 loan outcomes was evaluated on 36,655 loans funded from January through September 2023. The base model followed the 2022 training specification. Mean predicted risk moved from 1.65% to 1.60% against 3.07% observed. Log loss moved from 0.13208 to 0.13255. Both scores captured 275 charge-offs at the same 10% review budget. These figures describe a retrospective cohort. [Calibration code](benchmarks/sba_calibration_2023.py) · [2023 results](reports/sba-calibration-2023.json)
+
 ### South German Credit
 
 A logistic regression uses 17 inputs and five stratified folds. Each loan receives a prediction from a model fitted on the other folds. Reviewing the highest-scored 100 of 1,000 loans captured 67 of the 300 bad credits. Random selection would capture 30 on average. ROC-AUC was 0.771 and log loss was 0.516, compared with 0.611 for the training-fold event rate. Bad credits were oversampled, so review yield and probabilities describe this sample. This experiment measures within-sample generalization across loans and supplies no evidence of later-period performance.

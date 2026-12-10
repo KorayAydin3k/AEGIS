@@ -1,0 +1,125 @@
+{
+  "model": "hist_boost_without_term",
+  "method": "intercept-only logistic recalibration",
+  "source_hashes": [
+    "39aa32b71fb5dbb4bfb178c9b3d597c92bb6903622027c2f8360d13e57d0abb2",
+    "b56194df6da2c22c318fcfc9f8f087152bc54e2be391c4cc70316514c37ef8e6"
+  ],
+  "train": 436404,
+  "calibration_year": 2019,
+  "calibration_loans": 46512,
+  "calibration_events": 751,
+  "log_odds_offset": -0.032280107539936265,
+  "test_start": "2023-01-01",
+  "test_stop_exclusive": "2023-10-01",
+  "periods": {
+    "all": {
+      "loans": 36655,
+      "events": 1125,
+      "observed_rate": 0.03069158368571818,
+      "raw": {
+        "reviewed": 3666,
+        "caught": 275,
+        "capture": 0.24444444444444444,
+        "review_precision": 0.07501363884342607,
+        "roc_auc": 0.7276980329611908,
+        "average_precision": 0.06720911780471675,
+        "log_loss": 0.13208188351515607,
+        "brier": 0.02947594053044676,
+        "mean_prediction": 0.016470012366144825
+      },
+      "calibrated": {
+        "reviewed": 3666,
+        "caught": 275,
+        "capture": 0.24444444444444444,
+        "review_precision": 0.07501363884342607,
+        "roc_auc": 0.7276980329611908,
+        "average_precision": 0.06720911780471675,
+        "log_loss": 0.1325492000531431,
+        "brier": 0.02949873143011889,
+        "mean_prediction": 0.015961890561744456
+      }
+    },
+    "Q1": {
+      "loans": 11418,
+      "events": 323,
+      "observed_rate": 0.028288667016990718,
+      "raw": {
+        "reviewed": 1142,
+        "caught": 85,
+        "capture": 0.2631578947368421,
+        "review_precision": 0.07443082311733801,
+        "roc_auc": 0.746181235236914,
+        "average_precision": 0.06977512158273783,
+        "log_loss": 0.12182918265587687,
+        "brier": 0.027153921790500593,
+        "mean_prediction": 0.01602406162893351
+      },
+      "calibrated": {
+        "reviewed": 1142,
+        "caught": 85,
+        "capture": 0.2631578947368421,
+        "review_precision": 0.07443082311733801,
+        "roc_auc": 0.746181235236914,
+        "average_precision": 0.06977512158273783,
+        "log_loss": 0.12223311319853801,
+        "brier": 0.027175072771731798,
+        "mean_prediction": 0.015529194098281142
+      }
+    },
+    "Q2": {
+      "loans": 12788,
+      "events": 392,
+      "observed_rate": 0.03065373787926181,
+      "raw": {
+        "reviewed": 1279,
+        "caught": 90,
+        "capture": 0.22959183673469388,
+        "review_precision": 0.07036747458952307,
+        "roc_auc": 0.719413582228632,
+        "average_precision": 0.06312010712045742,
+        "log_loss": 0.1326015211625169,
+        "brier": 0.02949183038677084,
+        "mean_prediction": 0.016514795476359
+      },
+      "calibrated": {
+        "reviewed": 1279,
+        "caught": 90,
+        "capture": 0.22959183673469388,
+        "review_precision": 0.07036747458952307,
+        "roc_auc": 0.719413582228632,
+        "average_precision": 0.06312010712045742,
+        "log_loss": 0.13306619239429943,
+        "brier": 0.029512971341784867,
+        "mean_prediction": 0.016005319454616442
+      }
+    },
+    "Q3": {
+      "loans": 12449,
+      "events": 410,
+      "observed_rate": 0.032934372238734036,
+      "raw": {
+        "reviewed": 1245,
+        "caught": 102,
+        "capture": 0.24878048780487805,
+        "review_precision": 0.0819277108433735,
+        "roc_auc": 0.7205096647278458,
+        "average_precision": 0.07141546714328448,
+        "log_loss": 0.1409516892968895,
+        "brier": 0.031589332006873215,
+        "mean_prediction": 0.01683302779742925
+      },
+      "calibrated": {
+        "reviewed": 1245,
+        "caught": 102,
+        "capture": 0.24878048780487805,
+        "review_precision": 0.0819277108433735,
+        "roc_auc": 0.7205096647278458,
+        "average_precision": 0.07141546714328448,
+        "log_loss": 0.14147985967617907,
+        "brier": 0.03161532188486057,
+        "mean_prediction": 0.016314140504533208
+      }
+    }
+  }
+}
