@@ -7,6 +7,8 @@
     <link rel="stylesheet" href="/dashboard/assets/dashboard.css" />
     <link rel="stylesheet" href="/dashboard/assets/overview.css?v=e2586665b4" />
     <script defer src="/dashboard/assets/dashboard.js?v=1e70e7e721"></script>
+    <link rel="stylesheet" href="/dashboard/assets/sba.css" />
+    <script type="module" src="/dashboard/assets/sba.js?v=en-1"></script>
     <script type="module" src="/dashboard/assets/monthly.js"></script>
   </head>
   <body>
@@ -23,6 +25,7 @@
       <a href="#risk-bands">Portfolio analytics</a>
       <a href="#model-evidence">Model evidence</a>
       <a href="/dashboard/validation?theme=2">Model validation</a>
+      <a href="#sba-2022">SBA 2022</a>
       <a href="#monthly-outcomes">Monthly outcomes</a>
     <a href="/dashboard/taiwan-cards">Taiwan card market</a>
     <a href="/dashboard/governance">Governance</a>
@@ -165,6 +168,27 @@
           </details>
         </section>
       </div>
+      <section class="panel" id="sba-2022" aria-labelledby="sba-title">
+        <h2 id="sba-title">SBA 2022 model comparison</h2>
+        <p>Business loans funded in 2022 · Charge-offs within 36 months · Loan term excluded</p>
+        <p id="sba-status" role="status">Loading report…</p>
+        <div id="sba-result" hidden>
+          <dl class="sba-metrics">
+            <div><dt>Loans reviewed</dt><dd id="sba-budget"></dd></div>
+            <div><dt>Logistic regression</dt><dd id="sba-logistic"></dd></div>
+            <div><dt>Boosting</dt><dd id="sba-boost"></dd></div>
+            <div><dt>Additional charge-offs captured</dt><dd id="sba-gain"></dd></div>
+          </dl>
+          <p id="sba-context"></p>
+          <details><summary>Quarterly results</summary>
+            <table><caption>Charge-offs captured when reviewing the highest-risk 10% of loans each quarter</caption>
+              <thead><tr><th scope="col">Quarter</th><th scope="col">Logistic regression</th><th scope="col">Boosting</th></tr></thead>
+              <tbody id="sba-quarters"></tbody>
+            </table>
+          </details>
+          <a href="/api/v1/benchmarks/sba-2022">Source report (JSON)</a>
+        </div>
+      </section>
       <section class="panel" id="monthly-outcomes" aria-labelledby="monthly-title">
         <div class="heading small">
           <div>
