@@ -76,3 +76,7 @@ def test_sba_capacity_rows(page):
     expect(rows).to_have_count(4)
     expect(rows.nth(1)).to_contain_text("+27")
     expect(rows.nth(1).get_by_role("cell").last).to_have_text("+2 to +56")
+    bands = panel.get_by_role("table", name="Additional reviews and captured charge-offs by rank band")
+    last = bands.locator("tbody tr").last
+    expect(last.get_by_role("rowheader")).to_have_text("15–20%")
+    expect(last.get_by_role("cell")).to_have_text(["2,264", "79", "28.7", "67", "33.8"])

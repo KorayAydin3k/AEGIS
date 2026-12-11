@@ -124,6 +124,22 @@ async function showReplay(pane, reportBytes, id) {
   }
 }
 
+function marginalCapture(rows) {
+  const zero = {capacity_percent: 0, reviewed_per_model: 0, logistic_caught: 0, boosting_caught: 0};
+  const bands = rows.map((row, index) => {
+    const previous = rows[index - 1] ?? zero;
+    const reviewed = row.reviewed_per_model - previous.reviewed_per_model;
+    const logistic = row.logistic_caught - previous.logistic_caught;
+    const boosting = row.boosting_caught - previous.boosting_caught;
+    return [previous.capacity_percent + "–" + row.capacity_percent + "%", fmt(reviewed),
+      fmt(logistic), logistic ? fmt(reviewed / logistic, 1) : "—",
+      fmt(boosting), boosting ? fmt(reviewed / boosting, 1) : "—"];
+  });
+  return table("Additional reviews and captured charge-offs by rank band",
+    ["Rank band", "Additional reviews per model", "Logistic cases", "Reviews per logistic case",
+      "Boosting cases", "Reviews per boosting case"], bands);
+}
+
 async function showCapacity(pane, reportBytes) {
   const detail = element("details");
   const status = element("p", "Loading annual review budgets…");
@@ -142,6 +158,8 @@ async function showCapacity(pane, reportBytes) {
       data.capacities.map(r => [r.capacity_percent + "%", fmt(r.reviewed_per_model),
         fmt(r.logistic_caught), fmt(r.boosting_caught), (r.difference > 0 ? "+" : "") + fmt(r.difference),
         r.paired_95_interval?.map(v => new Intl.NumberFormat("en-US", {signDisplay:"exceptZero", maximumFractionDigits:3}).format(v)).join(" to ") ?? "Unavailable"])),
+      marginalCapture(data.capacities),
+      element("p", "Each band uses the additional loans in each model’s own ranked queue. Reviews per case equals additional reviews divided by charge-offs captured in that band."),
       link("Open capacity study report", url), element("p", "Reproduce with python benchmarks/sba_capacity_2022.py"));
     status.textContent = data.scope;
   } catch {
