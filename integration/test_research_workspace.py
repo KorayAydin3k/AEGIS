@@ -130,3 +130,8 @@ def test_sba_snapshot_audit(page):
     report = json.loads(Path("reports/sba-snapshot-revisions.json").read_bytes())
     expect(audit).to_contain_text(f"{report['matched']:,}")
     expect(audit.get_by_role("link", name="Open snapshot audit")).to_be_visible()
+    queue = json.loads(Path("reports/sba-snapshot-queues.json").read_bytes())
+    rows = audit.get_by_role("table").locator("tbody tr")
+    expect(rows).to_have_count(2)
+    for i, model in enumerate(queue["models"].values()):
+        expect(rows.nth(i).get_by_role("cell").last).to_have_text(str(model["september_caught"]))

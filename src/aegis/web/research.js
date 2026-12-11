@@ -301,12 +301,25 @@ if (key === null) {
     fetch(url).then(response => {
       if (!response.ok) throw Error();
       return response.json();
-    }).then(d => {
+    }).then(async d => {
       note.textContent = d.limitation;
       audit.append(fields([["Eligible in June / September", fmt(d.june.eligible) + " / " + fmt(d.september.eligible)],
         ["Unique exact matches", fmt(d.matched)], ["Any model input changed", fmt(d.any_model_input_changed)],
         ["Recorded charge-off date changed", fmt(d.changed.ChargeOffDate)],
         ["36-month event changed", fmt(d.changed.target)]]), link("Open snapshot audit", url));
+      const queueUrl = rawURL("sba-snapshot-queues");
+      try {
+        const response = await fetch(queueUrl);
+        if (!response.ok) throw Error();
+        const q = await response.json();
+        if (q.matched !== d.matched) throw Error();
+        const models = [["Logistic regression", q.models.logistic_without_term],
+          ["Histogram boosting", q.models.hist_boost_without_term]];
+        audit.append(table("Fixed models · " + fmt(q.reviewed_per_model) + " reviews per queue",
+          ["Model", "Slots replaced", "June cases", "Queue effect", "Label effect", "September cases"],
+          models.map(([label, m]) => [label, m.replaced_slots, m.june_caught, m.queue_effect, m.label_effect, m.september_caught])),
+          element("p", q.design), link("Open matched queue report", queueUrl));
+      } catch { audit.append(element("p", "Matched queue comparison unavailable.")); }
     }).catch(() => { note.textContent = "Snapshot audit unavailable."; });
   }
   registry[key].forEach(renderExperiment);

@@ -1,0 +1,31 @@
+{
+  "matched": 39917,
+  "reviewed_per_model": 3992,
+  "training_loans": 436404,
+  "training_source_hashes": [
+    "39aa32b71fb5dbb4bfb178c9b3d597c92bb6903622027c2f8360d13e57d0abb2",
+    "b56194df6da2c22c318fcfc9f8f087152bc54e2be391c4cc70316514c37ef8e6"
+  ],
+  "parent_audit_sha256": "905b90f9cb18ca5c01af7a846e72c8aa2995158b9459f3dd736866aa6059c5f6",
+  "design": "September training snapshots, outcome windows closed before 2022. Fixed fits, common sorted composite keys, shared seeded tie order. Queue changes evaluated first at June labels.",
+  "models": {
+    "logistic_without_term": {
+      "scores_changed": 6,
+      "replaced_slots": 0,
+      "june_caught": 301,
+      "september_queue_june_labels": 301,
+      "september_caught": 299,
+      "queue_effect": 0,
+      "label_effect": -2
+    },
+    "hist_boost_without_term": {
+      "scores_changed": 6,
+      "replaced_slots": 0,
+      "june_caught": 328,
+      "september_queue_june_labels": 328,
+      "september_caught": 326,
+      "queue_effect": 0,
+      "label_effect": -2
+    }
+  }
+}
