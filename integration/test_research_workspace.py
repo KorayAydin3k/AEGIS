@@ -29,3 +29,22 @@ def test_institution_history(page):
     expect(page.locator("#history-table")).to_be_visible()
     selected = page.locator("#month").input_value()
     assert selected in page.locator("#history-table tbody").inner_text()
+
+
+def test_sba_replay_states(page):
+    url = page.url + "/benchmarks?study=sba"
+    record = json.loads(Path("reports/sba-holdout-2022.lineage.json").read_text())
+    pattern = "**/api/v1/research/reports/sba-holdout-2022.lineage"
+    for state, message in (("published", "matches the recorded replay"),
+                           ("stale", "differs from the recorded replay"),
+                           ("missing", "verification unavailable")):
+        if state == "stale":
+            page.route(pattern, lambda route: route.fulfill(json={**record, "report_sha256": "0" * 64}))
+        if state == "missing":
+            page.route(pattern, lambda route: route.fulfill(status=503))
+        page.goto(url)
+        panel = page.locator("#sba-holdout-2022")
+        panel.get_by_text("Replay verification", exact=True).click()
+        expect(panel.get_by_role("status")).to_contain_text(message)
+        expect(panel.get_by_role("link", name="Open source report")).to_be_visible()
+        page.unroute(pattern)

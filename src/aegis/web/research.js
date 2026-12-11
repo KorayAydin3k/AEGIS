@@ -92,6 +92,38 @@ const registry = {
     fields([["Model","Logistic regression"],["Loans / bad credits",fmt(d.loans)+" / "+fmt(d.bad)+" ("+pct(d.bad/d.loans)+")"],["Review budget",fmt(d.reviewed)],["Captured / random expectation",fmt(d.bad_in_review)+" / "+fmt(d.random_expected)],["ROC-AUC",fmt(d.roc_auc,4)],["Log loss / training-fold prior",fmt(d.log_loss,4)+" / "+fmt(d.prior_log_loss,4)],["Inputs ("+d.inputs.length+")",d.inputs.join(", ")],["Protocol",d.validation]])
   ]]]
 };
+async function showReplay(pane, reportBytes, id) {
+  const details = element("details");
+  const status = element("p", "Checking the published replay record…");
+  status.setAttribute("role", "status");
+  details.append(element("summary", "Replay verification"), status);
+  pane.append(details);
+  const url = rawURL(id + ".lineage");
+  try {
+    const response = await fetch(url);
+    if (!response.ok) throw Error();
+    const record = await response.json();
+    if (record.schema_version !== 1 || record.research_id !== id ||
+        record.evidence_type !== "verified replay of published JSON") throw Error();
+    details.append(link("Open replay record", url));
+    const bytes = new Uint8Array(await crypto.subtle.digest("SHA-256", reportBytes));
+    const digest = Array.from(bytes, byte => byte.toString(16).padStart(2, "0")).join("");
+    if (digest !== record.report_sha256) {
+      status.textContent = "The displayed report differs from the recorded replay.";
+      return;
+    }
+    details.append(fields([
+      ["Replay checkout", record.replay_checkout_head],
+      ["Report SHA-256", digest],
+      ...Object.entries(record.runtime),
+      ["Reproduce", record.reproduction_command]
+    ]));
+    status.textContent = "The displayed report matches the recorded replay.";
+  } catch {
+    status.textContent = "Replay verification unavailable.";
+  }
+}
+
 async function renderExperiment([id,title,command,render]) {
   const pane=element("article"); pane.id=id;
   document.querySelector("#experiments").append(pane);
@@ -100,7 +132,9 @@ async function renderExperiment([id,title,command,render]) {
   const url=rawURL(id);
   try {
     const response=await fetch(url); if(!response.ok) throw Error();
-    const d=await response.json();
+    const replay = id === "sba-holdout-2022";
+    const reportBytes = replay ? await response.arrayBuffer() : null;
+    const d = replay ? JSON.parse(new TextDecoder().decode(reportBytes)) : await response.json();
     pane.append(...render(d));
     const detail=element("details");
     detail.append(element("summary","Research evidence and reproduction"),fields([
@@ -113,6 +147,7 @@ async function renderExperiment([id,title,command,render]) {
       ["Report path","reports/"+id+".json"]
     ]),element("code",command));
     pane.append(detail,link("Open source report",url));status.remove();
+    if (replay) showReplay(pane, reportBytes, id);
   } catch {status.textContent="Report unavailable. Refresh to retry."; }
 }
 const key=new URLSearchParams(location.search).get("study") || "taiwan";
