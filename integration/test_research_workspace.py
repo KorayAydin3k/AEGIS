@@ -67,6 +67,24 @@ def test_taiwan_locked_review_matrix(page):
         expect(rows.nth(i).get_by_role("cell")).to_have_text([f"{review[key]:,}" for key in keys])
 
 
+def test_holdout_intervals_match_report(page):
+    page.goto(page.url + "/benchmarks?study=taiwan")
+    d = json.loads(Path("reports/uci350-holdout.json").read_bytes())
+    bootstrap = d["bootstrap"]
+    panel = page.locator("#uci350-holdout")
+    table = panel.get_by_role("table", name=f"Holdout bootstrap intervals ({bootstrap['coverage']:.0%})")
+    for label, key, point, spec in [
+        ("ROC-AUC", "roc_auc", d["metrics"]["roc_auc"], ".4f"),
+        ("Brier score", "brier_score", d["metrics"]["brier_score"], ".4f"),
+        ("Event capture", "recall", d["review"]["recall"], ".2%"),
+    ]:
+        bounds = bootstrap["intervals"][key]
+        row = table.get_by_role("row").filter(has=page.get_by_role("rowheader", name=label))
+        expect(row.get_by_role("cell")).to_have_text(
+            [format(value, spec) for value in (point, bounds["lower"], bounds["upper"])])
+    expect(panel).to_contain_text(f"{bootstrap['draws']:,} bootstrap draws · {bootstrap['method']}.")
+
+
 def test_taiwan_locked_holdout_replay(page):
     page.goto(page.url + "/benchmarks?study=taiwan")
     panel = page.locator("#uci350-holdout")

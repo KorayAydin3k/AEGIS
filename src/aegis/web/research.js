@@ -55,8 +55,17 @@ function comparison(d) {
 const registry = {
   taiwan: [
     ["uci350-holdout","Frozen test · raw XGBoost","make holdout", d => [
-      fields([["Cohort",d.cohort],["Customers",fmt(d.customers)],["Input fields",d.feature_order.join(", ")],["Threshold",pct(d.review.threshold)],["Queue",fmt(d.review.true_positive)+" events in "+fmt(d.review.reviewed)+" reviewed accounts"],["Capture",pct(d.review.recall)],["ROC-AUC 95% interval",Object.values(d.bootstrap.intervals.roc_auc).map(x=>fmt(x,4)).join(" – ")]]),
+      fields([["Cohort",d.cohort],["Customers",fmt(d.customers)],["Input fields",d.feature_order.join(", ")],["Threshold",pct(d.review.threshold)],["Queue",fmt(d.review.true_positive)+" events in "+fmt(d.review.reviewed)+" reviewed accounts"],["Capture",pct(d.review.recall)]]),
       table("Locked customer holdout",["ROC-AUC","AP","Brier","Log loss","ECE"],[[d.metrics.roc_auc,d.metrics.average_precision,d.metrics.brier_score,d.metrics.log_loss,d.calibration.ece_10_fixed_bins].map(x=>fmt(x,5))]),
+      table("Holdout bootstrap intervals (" + fmt(d.bootstrap.coverage * 100) + "%)",
+        ["Measure", "Estimate", "Lower bound", "Upper bound"],
+        [["ROC-AUC", "roc_auc", d.metrics.roc_auc], ["Brier score", "brier_score", d.metrics.brier_score],
+         ["Event capture", "recall", d.review.recall]].map(([label, key, estimate]) => {
+          const interval = d.bootstrap.intervals[key];
+          const format = key === "recall" ? pct : value => fmt(value, 4);
+          return [label, format(estimate), format(interval?.lower), format(interval?.upper)];
+        })),
+      element("p", fmt(d.bootstrap.draws) + " bootstrap draws · " + d.bootstrap.method + "."),
       table("Frozen review policy · observed outcomes", ["Queue", "Recorded event", "No recorded event"],
         [["Flagged for review", fmt(d.review.true_positive), fmt(d.review.false_positive)],
          ["Below review threshold", fmt(d.review.false_negative), fmt(d.review.true_negative)]]),
