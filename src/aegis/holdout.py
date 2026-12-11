@@ -3,6 +3,11 @@ import argparse
 import hashlib
 import json
 from pathlib import Path
+import platform
+import subprocess
+from importlib.metadata import version
+
+import xgboost
 
 import numpy as np
 from sklearn.metrics import roc_auc_score
@@ -54,6 +59,8 @@ def verify_report(path: Path, rebuilt: bytes) -> None:
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--check", action="store_true", help="Verify the published report in place without writing")
+    parser.add_argument("--record-replay", action="store_true",
+                        help="Verify the locked report and write its replay evidence")
     args = parser.parse_args()
     policy = read_policy(Path("reports/uci350-operating-point.json").read_bytes())
     contract, groups = load_groups(("test",))
@@ -84,11 +91,33 @@ def main() -> None:
     }
     path = Path("reports/uci350-holdout.json")
     contents = (json.dumps(report, indent=2) + "\n").encode()
-    if args.check:
+    if args.check or args.record_replay:
         verify_report(path, contents)
         print(f"Verified published holdout SHA-256: {HOLDOUT_SHA256}")
     else:
         atomic_write(path, contents)
+    if args.record_replay:
+        record = {
+            "schema_version": 1, "research_id": "uci350-holdout",
+            "evidence_type": "verified replay of published JSON",
+            "verification": "Byte-for-byte rebuild and pinned release SHA-256",
+            "replay_checkout_head": subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip(),
+            "evaluator_sha256": hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
+            "report_path": str(path), "report_sha256": HOLDOUT_SHA256,
+            "source_archive_sha256": report["source_archive_sha256"],
+            "manifest_sha256": report["manifest_sha256"], "booster_sha256": booster_hash,
+            "policy_sha256": POLICY_SHA256, "feature_contract": report["feature_order"],
+            "evaluation_cohort": report["cohort"], "partition": report["partition"],
+            "validation": "Stratified customer holdout within one historical cohort",
+            "prediction_horizon": "Following month", "training_cutoff": None,
+            "limitation": "Later customer cohorts were not evaluated.",
+            "runtime": {"python": platform.python_version(), "numpy": np.__version__,
+                        "scikit-learn": version("scikit-learn"), "xgboost": xgboost.__version__},
+            "reproduction_command": "python -m aegis.holdout --record-replay",
+        }
+        dest = path.with_suffix(".lineage.json")
+        atomic_write(dest, (json.dumps(record, indent=2) + "\n").encode())
+        print(f"Wrote {dest}")
     print(f"Held out: {len(y)} customers; ROC-AUC {metrics['roc_auc']:.6f}; "
           f"log loss {metrics['log_loss']:.6f}")
     print(f"Frozen threshold {review['threshold']:.8f}; reviewed {review['reviewed']}; "

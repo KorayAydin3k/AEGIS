@@ -57,3 +57,12 @@ def test_german_replay_matches_published_report(page):
     expect(panel.get_by_role("status")).to_contain_text("matches the recorded replay")
     expect(panel.get_by_role("link", name="Open replay record")).to_have_attribute(
         "href", "/api/v1/research/reports/south-german-credit.lineage")
+
+
+def test_taiwan_locked_holdout_replay(page):
+    page.goto(page.url + "/benchmarks?study=taiwan")
+    panel = page.locator("#uci350-holdout")
+    panel.get_by_text("Replay verification", exact=True).click()
+    expect(panel.get_by_role("status")).to_contain_text("matches the recorded replay")
+    expect(panel.get_by_role("link", name="Open replay record")).to_have_attribute(
+        "href", "/api/v1/research/reports/uci350-holdout.lineage")

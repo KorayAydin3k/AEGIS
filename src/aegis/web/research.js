@@ -132,7 +132,7 @@ async function renderExperiment([id,title,command,render]) {
   const url=rawURL(id);
   try {
     const response=await fetch(url); if(!response.ok) throw Error();
-    const replay = id === "sba-holdout-2022" || id === "south-german-credit";
+    const replay = ["uci350-holdout", "sba-holdout-2022", "south-german-credit"].includes(id);
     const reportBytes = replay ? await response.arrayBuffer() : null;
     const d = replay ? JSON.parse(new TextDecoder().decode(reportBytes)) : await response.json();
     pane.append(...render(d));
