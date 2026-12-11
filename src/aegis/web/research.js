@@ -95,7 +95,13 @@ const registry = {
     ]],
     ["sba-challengers","Four-input challengers · 2017–September 2019","python benchmarks/sba_challengers.py",d=>[
       element("p","Logistic regression and histogram boosting use loan amount, sector, processing method and state. Loan term was removed after inspecting results. This comparison is exploratory."),
-      pairTable(d.periods.map(x=>[x.start+" to "+x.stop_exclusive+" (exclusive)",x.models.logistic_without_term,x.models.hist_boost_without_term]))
+      pairTable(d.periods.map(x=>[x.start+" to "+x.stop_exclusive+" (exclusive)",x.models.logistic_without_term,x.models.hist_boost_without_term])),
+      table("36-month charge-off risk by disbursement cohort",
+        ["Disbursement dates (end exclusive)", "Loans", "Charge-offs", "Observed rate",
+         "Logistic mean risk", "Boosting mean risk"],
+        d.periods.map(p => [p.start + " to " + p.stop_exclusive, fmt(p.tested), fmt(p.events),
+          pct(p.observed_rate), pct(p.models.logistic_without_term.mean_prediction),
+          pct(p.models.hist_boost_without_term.mean_prediction)]))
     ]],
     ["sba-holdout-2022","Separate cohort · 2022","python benchmarks/sba_holdout_2022.py",d=>{
       const year=d.periods.year, m=year.models;

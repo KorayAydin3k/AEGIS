@@ -217,6 +217,22 @@ def test_sba_calibration_replay(page):
         "href", "/api/v1/research/reports/sba-calibration-2023.lineage")
 
 
+def test_sba_four_input_cohort_risk(page):
+    page.goto(page.url + "/benchmarks?study=sba")
+    table = page.locator("#sba-challengers").get_by_role("table", name="36-month charge-off risk by disbursement cohort")
+    periods = json.loads(Path("reports/sba-challengers.json").read_bytes())["periods"]
+    expect(table.locator("tbody tr")).to_have_count(len(periods))
+    for p in periods:
+        label = f"{p['start']} to {p['stop_exclusive']}"
+        row = table.get_by_role("row").filter(has=page.get_by_role("rowheader", name=label, exact=True))
+        models = p["models"]
+        expect(row.get_by_role("cell")).to_have_text([
+            f"{p['tested']:,}", f"{p['events']:,}", f"{p['observed_rate']:.2%}",
+            f"{models['logistic_without_term']['mean_prediction']:.2%}",
+            f"{models['hist_boost_without_term']['mean_prediction']:.2%}",
+        ])
+
+
 def test_sba_quarterly_calibration(page):
     page.goto(page.url + "/benchmarks?study=sba")
     table = page.get_by_role("table", name="Quarterly calibration by first disbursement")
