@@ -312,3 +312,20 @@ def test_shared_workspace_navigation(page):
     expect(page.locator("#sba-result")).to_be_visible()
     rail.get_by_text("Portfolio analytics").click()
     expect(rail.locator("[aria-current=location]")).to_have_text("Portfolio analytics")
+
+
+def test_band_distribution_switch(page):
+    page.locator("#chart button").first.click()
+    page.get_by_role("button", name="Account share").click()
+    expect(page.locator("#chart button").first).to_have_attribute("aria-pressed", "true")
+    expect(page.locator("#observedLegend")).to_be_hidden()
+    expect(page.locator("#bandReadout")).to_contain_text("10.35%")
+    page.select_option("#portfolio", "example")
+    expect(page.locator("#source")).to_contain_text("Synthetic example")
+    expect(page.locator("#chart .bar")).to_have_count(10)
+    expect(page.locator("#bandReadout")).to_contain_text("50.00%")
+    page.get_by_role("button", name="Default risk", exact=True).click()
+    expect(page.locator("#chart .bar")).to_have_count(2)
+    expect(page.locator("#observedLegend")).to_be_hidden()
+    page.locator("#chart button").first.focus()
+    expect(page.locator("#bandReadout")).to_contain_text("—")

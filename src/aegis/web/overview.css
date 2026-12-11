@@ -144,3 +144,15 @@ main :is(section,article)[id] { scroll-margin-top: 1rem; }
   html { scroll-behavior: auto; }
   .rail *, main * { transition: none !important; animation: none !important; }
 }
+
+.band-heading { align-items: center; gap: .7rem; }
+.band-mode { display: flex; border: 1px solid var(--line); border-radius: 5px; }
+.band-mode button {
+  background: transparent; color: var(--muted); padding: .5rem .75rem;
+  font: 600 .8rem/1.4 system-ui; border: 0; cursor: pointer;
+}
+.band-mode [aria-pressed=true] { background: var(--raised); color: var(--cyan); }
+.band-mode button:focus-visible { outline: 2px solid var(--cyan); }
+.band[aria-pressed=true] .band-label { color: var(--gold); font-weight: 700; }
+.marks .bar:only-child { width: 52%; max-width: 32px; }
+#bandReadout { gap: .55rem 1.1rem; }

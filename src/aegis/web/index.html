@@ -74,10 +74,16 @@
         ></section>
         <div class="layout">
           <section class="panel" id="risk-bands">
-            <h2>Default risk by band</h2>
+            <div class="heading band-heading">
+              <h2>Risk bands</h2>
+              <div class="band-mode" role="group" aria-label="Band measure">
+                <button type="button" aria-pressed="true" id="bandRisk">Default risk</button>
+                <button type="button" aria-pressed="false" id="bandShare">Account share</button>
+              </div>
+            </div>
             <p id="chartNote"></p>
             <div class="legend">
-              <span>Mean prediction</span
+              <span id="bandMeasure">Mean prediction</span
               ><span id="observedLegend">Observed default rate</span>
             </div>
             <div class="plot">

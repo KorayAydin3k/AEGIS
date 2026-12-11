@@ -85,8 +85,9 @@ function showRiskBands(bands, hasOutcomes) {
     : "Mean one-month prediction across occupied bands. Outcomes are unavailable.";
   el("observedLegend").hidden = el("observedHeader").hidden = !hasOutcomes;
   const chart = el("chart");
-  const first = [...bands].reverse().find((b) => b.accounts > 0);
+  let selected = [...bands].reverse().find((b) => b.accounts > 0);
   function select(b) {
+    selected = b;
     for (const button of chart.children) {
       button.setAttribute(
         "aria-pressed",
@@ -96,6 +97,7 @@ function showRiskBands(bands, hasOutcomes) {
     const values = [
       ["Band", b.band_low_to_high],
       ["Accounts", integer(b.accounts)],
+      ["Share", pct(b.share)],
       ["Predicted", pct(b.mean_default_probability)],
     ];
     if (hasOutcomes) values.push(["Observed", pct(b.observed_rate)]);
@@ -107,32 +109,53 @@ function showRiskBands(bands, hasOutcomes) {
       }),
     );
   }
-  chart.replaceChildren(
-    ...bands.map((b) => {
-      const button = node("button", undefined, "band");
-      button.type = "button";
-      button.value = b.band_low_to_high;
-      button.setAttribute(
-        "aria-label",
-        "Band " + b.band_low_to_high + ", " + integer(b.accounts) + " accounts",
-      );
-      const marks = node("span", undefined, "marks");
-      const rates = hasOutcomes
-        ? [b.mean_default_probability, b.observed_rate]
-        : [b.mean_default_probability];
-      for (const rate of rates) {
-        if (rate == null) continue;
-        const bar = node("span", undefined, "bar");
-        bar.style.height = 100 * rate + "%";
-        marks.append(bar);
-      }
-      button.append(marks, node("span", b.band_low_to_high, "band-label"));
-      button.addEventListener("click", () => select(b));
-      button.addEventListener("focus", () => select(b));
-      return button;
-    }),
-  );
-  select(first);
+  const riskNote = el("chartNote").textContent;
+  function draw(share) {
+    el("bandRisk").setAttribute("aria-pressed", String(!share));
+    el("bandShare").setAttribute("aria-pressed", String(share));
+    el("bandMeasure").textContent = share ? "Share of accounts" : "Mean prediction";
+    el("observedLegend").hidden = share || !hasOutcomes;
+    el("chartNote").textContent = share
+      ? "Fraction of the selected portfolio in each frozen risk band." : riskNote;
+    const ceiling = share ? Math.max(...bands.map(b => b.share)) : 1;
+    const scale = Math.min(1, Math.max(0.2, Math.ceil(ceiling * 5) / 5));
+    document.querySelectorAll("#risk-bands .axis span").forEach((tick, index) => {
+      tick.textContent = Math.round(scale * (4 - index) * 25) + "%";
+    });
+    chart.replaceChildren(
+      ...bands.map((b) => {
+        const button = node("button", undefined, "band");
+        button.type = "button";
+        button.value = b.band_low_to_high;
+        button.setAttribute(
+          "aria-label",
+          "Band " + b.band_low_to_high + ", " + integer(b.accounts) + " accounts",
+        );
+        const marks = node("span", undefined, "marks");
+        const rates = share ? [b.share] : hasOutcomes
+          ? [b.mean_default_probability, b.observed_rate]
+          : [b.mean_default_probability];
+        for (const rate of rates) {
+          if (rate == null) continue;
+          const bar = node("span", undefined, "bar");
+          bar.style.height = 100 * rate / scale + "%";
+          marks.append(bar);
+        }
+        button.title = button.getAttribute("aria-label") + " · " +
+          (share ? "Account share " + pct(b.share) : "Mean risk " + pct(b.mean_default_probability) +
+            (hasOutcomes ? " · Observed " + pct(b.observed_rate) : ""));
+        button.setAttribute("aria-label", button.title);
+        button.append(marks, node("span", b.band_low_to_high, "band-label"));
+        button.addEventListener("click", () => select(b));
+        button.addEventListener("focus", () => select(b));
+        return button;
+      }),
+    );
+    select(selected);
+  }
+  el("bandRisk").onclick = () => draw(false);
+  el("bandShare").onclick = () => draw(true);
+  draw(el("bandShare").getAttribute("aria-pressed") === "true");
   rows(
     "bands",
     bands.map((b) => {
