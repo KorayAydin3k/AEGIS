@@ -218,6 +218,24 @@ def test_annual_result_from_command_center(page):
             assert label.evaluate("el => el.offsetLeft === el.nextElementSibling.offsetLeft")
 
 
+def test_account_waterfall_uses_api_contributions(page):
+    with page.expect_response("**/api/v1/risk/explain") as response:
+        page.select_option("#portfolio", "example")
+    data = response.value.json()
+    chart = page.locator("#waterfall")
+    expect(chart).to_be_visible()
+    steps = chart.locator("li:not(.total)")
+    expect(steps.locator("span:first-child").filter(has_text="PAY_0")).to_have_count(1)
+    expect(steps.locator("b")).to_have_text([
+        ("+" if c["log_odds"] > 0 else "") + f"{c['log_odds']:.4f}" for c in data["contributions"]
+    ])
+    expect(chart.locator("#reconstructed")).to_contain_text(f"{data['default_probability']:.2%}")
+    page.locator("#accountIndex").fill("2")
+    expect(chart.locator("#reconstructed")).to_contain_text("14.94%")
+    page.locator("#accountIndex").fill("3")
+    expect(chart).to_be_hidden()
+
+
 def test_sba_interval_chart(page):
     page.goto(page.url + "/benchmarks?study=sba")
     page.get_by_text("Annual review capacity sensitivity", exact=True).click()

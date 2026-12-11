@@ -131,7 +131,7 @@
           <div class="heading small">
             <div>
               <h2>Account explanation</h2>
-              <p>Five largest signed contributions in log-odds</p>
+              <p>TreeSHAP · Contributions are grouped by input field and ordered by absolute size.</p>
             </div>
             <label
               >Account number<input
@@ -142,9 +142,14 @@
                 step="1"
             /></label>
           </div>
-          <p id="localScore"></p>
+          <p id="localScore" role="status"></p>
           <p id="marginSummary"></p>
-          <details><summary>Signed feature contributions</summary><p>Contributions explain model log-odds. They do not establish causality.</p><ol id="reasons"></ol></details>
+          <figure id="waterfall" hidden>
+            <figcaption>Signed feature contributions · log-odds</figcaption>
+            <p>Positive values increase predicted risk. Negative values decrease it. Contributions do not establish causality.</p>
+            <ol id="reasons"></ol>
+            <p id="reconstructed"></p>
+          </figure>
           <button type="button" id="downloadReport" disabled>Download account report</button>
           <span id="reportStatus" role="status"></span>
         </section>

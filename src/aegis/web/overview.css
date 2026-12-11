@@ -94,6 +94,31 @@ footer, th, .kpi small, .kpi span { color: var(--muted); }
 #downloadReport:disabled { opacity: .55; cursor: default; }
 #reportStatus { margin-inline-start: .6rem; color: var(--muted); }
 
+#account #localScore { color: var(--gold); font-size: 1.12rem; font-weight: 600; margin-top: .8rem; }
+#marginSummary { overflow-wrap: anywhere; }
+#waterfall { margin: 1rem 0; border-block: 1px solid var(--line); padding: .9rem 0; }
+#waterfall figcaption { font-weight: 600; }
+#waterfall p { font-size: .82rem; color: var(--muted); }
+#reasons { padding: 0; margin: .8rem 0; }
+#reasons li {
+  display: grid; grid-template-columns: 8rem 1fr 5rem; gap: .75rem; align-items: center;
+  font: .8rem/1.65 ui-monospace, monospace; margin: 0; padding: .13rem .45rem;
+}
+#reasons li:hover, #reasons .total { background: var(--raised); }
+#reasons b { text-align: right; }
+#reasons .increase { color: var(--gold); }
+#reasons .decrease { color: var(--cyan); }
+#reasons li > span:first-child { color: var(--ink); }
+.step-track { height: .7rem; position: relative; }
+.step-track::before {
+  content: ""; position: absolute; left: var(--zero); inset-block: -.4rem;
+  border-left: 1px dashed var(--muted);
+}
+.step-track span { position: absolute; height: 100%; background: currentColor; }
+@media (max-width: 600px) {
+  #reasons li { grid-template-columns: 6.4rem 1fr 3.8rem; gap: .3rem; font-size: .72rem; padding-inline: 0; }
+}
+
 /* Shared workspace */
 :root {
   --canvas: #0a111d;

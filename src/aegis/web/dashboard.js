@@ -241,6 +241,41 @@ function showEvidence(data) {
     ]),
   );
 }
+function showWaterfall(result) {
+  // The API supplies the grouped, ranked TreeSHAP values. Accumulate only for plotting.
+  let running = result.base_log_odds;
+  const steps = result.contributions.map(({feature, log_odds}) => {
+    const start = running;
+    running += log_odds;
+    return {label: feature, start, end: running, value: log_odds};
+  });
+  const points = [0, result.base_log_odds, result.model_log_odds, ...steps.map(step => step.end)];
+  const min = Math.min(...points);
+  const range = Math.max(...points) - min || 1;
+  const position = x => 100 * (x - min) / range + "%";
+  const rows = [
+    {label: "Base", start: 0, end: result.base_log_odds, value: result.base_log_odds, total: true},
+    ...steps,
+    {label: "Final", start: 0, end: result.model_log_odds, value: result.model_log_odds, total: true},
+  ];
+  const list = el("reasons");
+  list.style.setProperty("--zero", position(0));
+  for (const {label, start, end, value, total} of rows) {
+    const row = node("li", undefined, total ? "total" : value < 0 ? "decrease" : "increase");
+    const track = node("span", undefined, "step-track");
+    track.setAttribute("aria-hidden", "true");
+    const bar = node("span");
+    bar.style.left = position(Math.min(start, end));
+    bar.style.width = 100 * Math.abs(end - start) / range + "%";
+    track.append(bar);
+    row.title = label + " · " + start.toFixed(4) + " → " + end.toFixed(4) + " log-odds";
+    row.append(node("span", label), track, node("b", (value > 0 ? "+" : "") + value.toFixed(4)));
+    list.append(row);
+  }
+  el("reconstructed").textContent = "Reconstructed one-month risk · " + pct(1 / (1 + Math.exp(-running)));
+  el("waterfall").hidden = false;
+}
+
 async function showAccount() {
   const request = ++explanationRevision,
     index = Number(el("accountIndex").value) - 1;
@@ -250,6 +285,7 @@ async function showAccount() {
     el("reportStatus").textContent = "";
   }
   el("marginSummary").textContent = "";
+  el("waterfall").hidden = true;
   el("reasons").replaceChildren();
   if (!Number.isInteger(index) || !activeAccounts[index]) {
     el("localScore").textContent = "Select an account in this portfolio.";
@@ -270,18 +306,7 @@ async function showAccount() {
       result.model_id + " · Frozen threshold " + pct(result.review_threshold) +
       " · Base log-odds " + result.base_log_odds.toFixed(4) +
       " · Final log-odds " + result.model_log_odds.toFixed(4);
-    el("reasons").replaceChildren(
-      ...result.contributions
-        .map((c) =>
-          node(
-            "li",
-            c.feature +
-              "   " +
-              (c.log_odds >= 0 ? "+" : "") +
-              c.log_odds.toFixed(4),
-          ),
-        ),
-    );
+    showWaterfall(result);
   } catch (e) {
     if (request === explanationRevision)
       el("localScore").textContent = e.message;
