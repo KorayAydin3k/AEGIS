@@ -85,7 +85,12 @@ const registry = {
       element("p",`The four-input boosting model used training windows closed before January 2022. An intercept-only adjustment fitted on ${fmt(d.calibration_loans)} mature ${d.calibration_year} loans lowered absolute risk estimates. Underprediction persisted and log loss increased.`),
       table("Evaluation cohort · "+fmt(d.periods.all.loans)+" loans",["Score","Mean predicted","Observed","Log loss","Captured"],["raw","calibrated"].map(k=>{
         const p=d.periods.all,v=p[k];return [k,pct(v.mean_prediction),pct(p.observed_rate),fmt(v.log_loss,5),fmt(v.caught)];
-      }))
+      })),
+      table("Quarterly calibration by first disbursement", ["Quarter", "Loans", "Observed risk",
+        "Base risk", "Adjusted risk", "Base log loss", "Adjusted log loss"],
+        Object.entries(d.periods).filter(([period]) => /^Q[1-4]$/.test(period)).map(([period, p]) =>
+          [period, fmt(p.loans), pct(p.observed_rate), pct(p.raw.mean_prediction),
+            pct(p.calibrated.mean_prediction), fmt(p.raw.log_loss, 5), fmt(p.calibrated.log_loss, 5)]))
     ]]
   ],
   german: [["south-german-credit","Out-of-fold credit classification","python benchmarks/south_german.py",d=>[

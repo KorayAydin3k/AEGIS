@@ -157,3 +157,18 @@ def test_sba_calibration_replay(page):
     expect(panel.get_by_role("status")).to_contain_text("matches the recorded replay")
     expect(panel.get_by_role("link", name="Open replay record")).to_have_attribute(
         "href", "/api/v1/research/reports/sba-calibration-2023.lineage")
+
+
+def test_sba_quarterly_calibration(page):
+    page.goto(page.url + "/benchmarks?study=sba")
+    table = page.get_by_role("table", name="Quarterly calibration by first disbursement")
+    periods = json.loads(Path("reports/sba-calibration-2023.json").read_bytes())["periods"]
+    expect(table.locator("tbody tr")).to_have_count(3)
+    for quarter in ("Q1", "Q2", "Q3"):
+        p = periods[quarter]
+        row = table.get_by_role("row").filter(has=page.get_by_role("rowheader", name=quarter, exact=True))
+        expect(row.get_by_role("cell")).to_have_text([
+            f"{p['loans']:,}", f"{p['observed_rate']:.2%}", f"{p['raw']['mean_prediction']:.2%}",
+            f"{p['calibrated']['mean_prediction']:.2%}", f"{p['raw']['log_loss']:.5f}",
+            f"{p['calibrated']['log_loss']:.5f}",
+        ])
