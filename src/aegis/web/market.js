@@ -59,7 +59,10 @@ async function load() {
     statusText.textContent = data.institutions.length
       ? data.institutions.length + " institution records shown · " + data.excluded_this_month + " rows excluded for this month"
       : "No institution records passed validation for this month.";
-    document.querySelector("#quality").textContent = data.excluded_this_month +
+    document.querySelector("#quality").textContent =
+      numbers.format(data.accepted_rows) + " of " + numbers.format(data.source_rows) +
+      " source rows accepted across " + numbers.format(data.months.length) + " observation months. " +
+      data.excluded_this_month +
       " rows excluded for the selected month. Across the full source file, " +
       data.unassigned_across_snapshot + " excluded rows could not be assigned to a month. Coverage may be incomplete.";
     document.querySelector("#fingerprint").textContent = data.csv_sha256;

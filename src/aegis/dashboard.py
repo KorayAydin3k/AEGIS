@@ -134,6 +134,8 @@ class MarketMonth(BaseModel):
     month: str
     months: list[str]
     institutions: list[MarketInstitution]
+    source_rows: int
+    accepted_rows: int
     excluded_this_month: int
     unassigned_across_snapshot: int
     csv_sha256: str
@@ -156,6 +158,7 @@ def market_month(month: str | None = None) -> MarketMonth:
     issues = summary["issues"]
     return MarketMonth(
         month=selected, months=months, institutions=summary["institutions"],
+        source_rows=summary["source_rows"], accepted_rows=summary["accepted_rows"],
         excluded_this_month=sum(issue.get("period") == selected for issue in issues),
         unassigned_across_snapshot=sum("period" not in issue for issue in issues),
         csv_sha256=summary["csv_sha256"],

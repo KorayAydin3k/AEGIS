@@ -93,6 +93,7 @@ def test_market_month_from_sidebar(page):
     expect(table.locator("tbody tr")).to_have_count(1)
     expect(page.get_by_role("status")).to_contain_text("76 rows excluded for this month")
     page.get_by_text("Source and coverage", exact=True).click()
+    expect(page.locator("#quality")).to_contain_text("4,920 of 5,027 source rows accepted across 141 observation months")
     expect(page.locator("#quality")).to_contain_text("31 excluded rows could not be assigned")
     page.route("**/api/v1/market/taiwan-cards?*", lambda route: route.fulfill(status=503))
     page.get_by_label("Observation month").select_option("2015-01")
