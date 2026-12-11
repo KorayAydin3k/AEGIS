@@ -31,6 +31,26 @@ def test_institution_history(page):
     assert selected in page.locator("#history-table tbody").inner_text()
 
 
+def test_registry_evaluation_cohorts(page):
+    root = page.url
+    for study, experiment, expected in [
+        ("taiwan", "uci350-holdout", "6,000 customers · locked test · October 2005"),
+        ("taiwan", "uci350-catboost-study", "6,000 customers · development validation · October 2005"),
+        ("taiwan", "uci350-monitoring", "Reference partition"),
+        ("german", "south-german-credit", "1,000 historical loans with pooled out-of-fold predictions"),
+        ("sba", "sba-challengers", "2019-01-01 to 2019-10-01 (exclusive)"),
+        ("sba", "sba-holdout-2022", "45,285 loans in calendar 2022"),
+        ("sba", "sba-calibration-2023", "2023-01-01 to 2023-10-01 (exclusive)"),
+    ]:
+        page.goto(root + "/benchmarks?study=" + study)
+        detail = page.locator("#" + experiment + " details").filter(has_text="Research evidence and reproduction")
+        detail.get_by_text("Research evidence and reproduction").click()
+        expect(detail).to_contain_text(expected)
+        if experiment == "sba-calibration-2023":
+            d = json.loads(Path("reports/sba-calibration-2023.json").read_bytes())
+            expect(detail).to_contain_text(f"{d['calibration_loans']:,} loans first disbursed in {d['calibration_year']}")
+
+
 def test_sba_replay_states(page):
     url = page.url + "/benchmarks?study=sba"
     record = json.loads(Path("reports/sba-holdout-2022.lineage.json").read_text())

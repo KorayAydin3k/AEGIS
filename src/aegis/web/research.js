@@ -279,6 +279,38 @@ async function showCapacity(pane, reportBytes) {
   }
 }
 
+function evaluationFields(id, d) {
+  if (id === "south-german-credit") {
+    return [["Evaluation cohort", fmt(d.loans) + " historical loans with pooled out-of-fold predictions"],
+      ["Training design", d.validation]];
+  }
+  if (id === "uci350-monitoring") {
+    return [["Reference partition", d.reference], ["Comparison partition", d.comparison]];
+  }
+  if (id.startsWith("uci350-")) {
+    const cohort = id === "uci350-holdout"
+      ? fmt(d.customers) + " customers · locked test · " + d.cohort
+      : fmt(d.validation_customers ?? d.validation_accounts ?? d.customers) + " customers · development validation · October 2005";
+    return [["Evaluation cohort", cohort], ["Split design", "Stratified customer partitions within one outcome month"]];
+  }
+  if (id === "sba7a-36m" || id === "sba-challengers") {
+    const cohorts = id === "sba7a-36m" ? d.annual.map(p => String(p.year))
+      : d.periods.map(p => p.start + " to " + p.stop_exclusive + " (exclusive)");
+    return [["First-disbursement cohorts", cohorts.join(" / ")],
+      ["Training cutoff", "Outcome windows closed before the start of each evaluation year"]];
+  }
+  const base = [["Base model training cutoff", "36-month outcome windows closed before January 1, 2022"]];
+  if (id === "sba-calibration-2023") {
+    return [...base, ["Calibration cohort", fmt(d.calibration_loans) + " loans first disbursed in " +
+      d.calibration_year + " with outcome windows closed before January 1, 2023"],
+      ["First-disbursement cohort", d.test_start + " to " + d.test_stop_exclusive + " (exclusive)"]];
+  }
+  if (id === "sba-holdout-2022") {
+    return [...base, ["First-disbursement cohort", fmt(d.periods.year.loans) + " loans in calendar 2022"]];
+  }
+  return [];
+}
+
 async function renderExperiment([id,title,command,render]) {
   const pane=element("article"); pane.id=id;
   document.querySelector("#experiments").append(pane);
@@ -296,7 +328,7 @@ async function renderExperiment([id,title,command,render]) {
       ["Research ID",id],["Source SHA-256",d.source_archive_sha256 || d.sha256 || d.source_hashes?.join(" / ") || "See dataset audit"],
       ["Evaluation", title],
       ["Dataset", study[key][1]],
-      ["Training cutoff", key === "sba" ? (id.endsWith("2022") || id.endsWith("2023") ? "Outcome windows closed before January 2022" : "Outcome windows closed before each evaluation year") : "Customer partition within the study sample"],
+      ...evaluationFields(id, d),
       ["Feature contract", (d.feature_order || d.inputs || (key==="sba" && id!=="sba7a-36m" ? ["log_approval","sector","ProcessingMethod","ProjectState"] : (Array.isArray(d.features) ? d.features : Object.keys(d.features || {}))) || []).join(", ") || "See linked source report and generator"],
       ...Object.entries({ "Model configuration": d.chosen_parameters || d.parameters, "Split manifest SHA-256": d.manifest_sha256, "Booster SHA-256": d.booster_sha256, "Policy SHA-256": d.policy_sha256 }).filter(([,v])=>v!=null).map(([k,v])=>[k,typeof v==="string"?v:JSON.stringify(v)]),
       ["Report path","reports/"+id+".json"]
