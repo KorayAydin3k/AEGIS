@@ -131,13 +131,48 @@ function marginalCapture(rows) {
     const reviewed = row.reviewed_per_model - previous.reviewed_per_model;
     const logistic = row.logistic_caught - previous.logistic_caught;
     const boosting = row.boosting_caught - previous.boosting_caught;
-    return [previous.capacity_percent + "–" + row.capacity_percent + "%", fmt(reviewed),
-      fmt(logistic), logistic ? fmt(reviewed / logistic, 1) : "—",
-      fmt(boosting), boosting ? fmt(reviewed / boosting, 1) : "—"];
+    return {label: previous.capacity_percent + "–" + row.capacity_percent + "%", reviewed, logistic, boosting};
   });
-  return table("Additional reviews and captured charge-offs by rank band",
+  const panel = element("div");
+  panel.append(table("Additional reviews and captured charge-offs by rank band",
     ["Rank band", "Additional reviews per model", "Logistic cases", "Reviews per logistic case",
-      "Boosting cases", "Reviews per boosting case"], bands);
+      "Boosting cases", "Reviews per boosting case"], bands.map(b => [b.label, fmt(b.reviewed),
+        fmt(b.logistic), b.logistic ? fmt(b.reviewed / b.logistic, 1) : "—",
+        fmt(b.boosting), b.boosting ? fmt(b.reviewed / b.boosting, 1) : "—"])));
+  const scenario = element("details");
+  const costLabel = element("label", "Cost per additional review (USD) ");
+  const cost = element("input");
+  cost.type = "number";
+  cost.min = "0";
+  cost.step = "0.01";
+  costLabel.append(cost);
+  const bandLabel = element("label", "Review band ");
+  const select = element("select");
+  for (const b of bands) select.add(new Option(b.label));
+  bandLabel.append(select);
+  const output = element("p");
+  output.setAttribute("role", "status");
+  const money = new Intl.NumberFormat("en-US", {style: "currency", currency: "USD"});
+  function update() {
+    const b = bands[select.selectedIndex];
+    const total = cost.valueAsNumber * b.reviewed;
+    if (!cost.validity.valid || !Number.isFinite(total)) {
+      output.textContent = "Enter a nonnegative cost in USD, to the nearest cent.";
+      return;
+    }
+    const threshold = cases => cases ? money.format(total / cases) : "Unavailable (zero cases)";
+    output.textContent = "Additional review cost: " + money.format(total) +
+      ". Required average benefit per captured case: logistic regression " + threshold(b.logistic) +
+      ", histogram boosting " + threshold(b.boosting) + ".";
+  }
+  cost.addEventListener("input", update);
+  select.addEventListener("change", update);
+  update();
+  scenario.append(element("summary", "Break-even review cost scenario"),
+    element("p", "Divide the additional review cost by historical charge-offs captured in the selected band. Actual intervention benefits are unknown."),
+    bandLabel, costLabel, output);
+  panel.append(scenario);
+  return panel;
 }
 
 async function showCapacity(pane, reportBytes) {

@@ -80,3 +80,16 @@ def test_sba_capacity_rows(page):
     last = bands.locator("tbody tr").last
     expect(last.get_by_role("rowheader")).to_have_text("15–20%")
     expect(last.get_by_role("cell")).to_have_text(["2,264", "79", "28.7", "67", "33.8"])
+
+
+def test_sba_break_even_scenario(page):
+    page.goto(page.url + "/benchmarks?study=sba")
+    page.get_by_text("Annual review capacity sensitivity", exact=True).click()
+    page.get_by_text("Break-even review cost scenario", exact=True).click()
+    cost = page.get_by_label("Cost per additional review (USD)")
+    page.get_by_label("Review band").select_option(label="15–20%")
+    cost.fill("10")
+    expect(page.get_by_text("Additional review cost:", exact=False)).to_contain_text(
+        "$22,640.00. Required average benefit per captured case: logistic regression $286.58, histogram boosting $337.91.")
+    cost.fill("-1")
+    expect(page.get_by_text("Enter a nonnegative cost", exact=False)).to_be_visible()
