@@ -206,6 +206,18 @@ def test_registry_experiment_links(page):
     expect(page.locator("#experiments article")).to_have_count(0)
 
 
+def test_annual_result_from_command_center(page):
+    page.get_by_role("link", name="Explore review capacity and evidence").click()
+    panel = page.locator("#sba-holdout-2022")
+    expect(panel.locator(".annual-result dd")).to_have_text(["4,529", "316", "343", "+27"])
+    expect(panel).to_contain_text("+2 to +56")
+    for width in (1440, 1280, 1024, 768, 390):
+        page.set_viewport_size({"width": width, "height": 940})
+        assert page.evaluate("document.documentElement.scrollWidth") <= width
+        for label in panel.locator(".annual-result dt").all():
+            assert label.evaluate("el => el.offsetLeft === el.nextElementSibling.offsetLeft")
+
+
 def test_sba_interval_chart(page):
     page.goto(page.url + "/benchmarks?study=sba")
     page.get_by_text("Annual review capacity sensitivity", exact=True).click()

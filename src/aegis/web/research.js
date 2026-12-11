@@ -104,9 +104,30 @@ const registry = {
           pct(p.models.hist_boost_without_term.mean_prediction)]))
     ]],
     ["sba-holdout-2022","Separate cohort · 2022","python benchmarks/sba_holdout_2022.py",d=>{
-      const year=d.periods.year, m=year.models;
-      return [element("p","Logistic regression and histogram boosting use amount, sector, processing method and state. Training outcome windows closed before January 2022. Quarterly queues are ranked independently."),
-        fields([["Training loans",fmt(d.train)],["Test loans / events",fmt(year.loans)+" / "+fmt(year.events)],["Paired bootstrap 95% interval for extra cases",d.annual_extra_caught_paired_loan_bootstrap_95.join(" to ")],["Boosting predicted / observed",pct(m.hist_boost_without_term.mean_prediction)+" / "+pct(year.events/year.loans)]]),
+      const year = d.periods.year;
+      const logistic = year.models.logistic_without_term;
+      const boosting = year.models.hist_boost_without_term;
+      if (![logistic.reviewed, boosting.reviewed, logistic.caught, boosting.caught].every(Number.isSafeInteger)
+          || logistic.reviewed !== boosting.reviewed) {
+        throw new Error("Inconsistent annual review counts");
+      }
+      const signed = value => value > 0 ? "+" + fmt(value) : fmt(value);
+      const summary = fields([
+        ["Reviewed per model", fmt(logistic.reviewed)],
+        ["Logistic captures", fmt(logistic.caught)],
+        ["Boosting captures", fmt(boosting.caught)],
+        ["Difference", signed(boosting.caught - logistic.caught)]
+      ]);
+      summary.className = "annual-result";
+      const interval = d.annual_extra_caught_paired_loan_bootstrap_95;
+      const bounds = Array.isArray(interval) && interval.length === 2 && interval.every(Number.isFinite)
+        ? interval.map(signed).join(" to ") : "Unavailable";
+      return [element("p", "Recorded charge-offs within 36 months · annual review queue"),
+        summary, element("p", "Paired loan-bootstrap 95% interval for the difference in captures · " + bounds),
+        link("Open source report", rawURL("sba-holdout-2022")),
+        fields([["Training loans", fmt(d.train)], ["Test loans / events", fmt(year.loans) + " / " + fmt(year.events)],
+          ["Boosting predicted / observed", pct(boosting.mean_prediction) + " / " + pct(year.events / year.loans)]]),
+        element("p", "Both models use amount, sector, processing method and state. Training outcome windows closed before January 2022. Each quarterly queue is ranked independently."),
         pairTable(Object.entries(d.periods).map(([k,x])=>[k,x.models.logistic_without_term,x.models.hist_boost_without_term]), "Logistic regression", "Histogram boosting", false)];
     }],
     ["sba-calibration-2023","Probability calibration · January–September 2023","python benchmarks/sba_calibration_2023.py",d=>[
@@ -333,7 +354,9 @@ async function renderExperiment([id,title,command,render]) {
       ...Object.entries({ "Model configuration": d.chosen_parameters || d.parameters, "Split manifest SHA-256": d.manifest_sha256, "Booster SHA-256": d.booster_sha256, "Policy SHA-256": d.policy_sha256 }).filter(([,v])=>v!=null).map(([k,v])=>[k,typeof v==="string"?v:JSON.stringify(v)]),
       ["Report path","reports/"+id+".json"]
     ]),element("code",command));
-    pane.append(detail,link("Open source report",url));status.remove();
+    pane.append(detail);
+    if (id !== "sba-holdout-2022") pane.append(link("Open source report", url));
+    status.remove();
     if (replay) showReplay(pane, reportBytes, id);
     if (id === "sba-holdout-2022") showCapacity(pane, reportBytes);
   } catch {status.textContent="Report unavailable. Refresh to retry."; }
