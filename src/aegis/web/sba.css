@@ -1,0 +1,12 @@
+#sba-2022 { margin-block: 1.25rem; scroll-margin-top: 1rem; }
+.sba-metrics { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 1rem; margin-block: 1.25rem; }
+.sba-metrics div { border-top: 2px solid var(--line); padding-top: .65rem; }
+.sba-metrics dt, #sba-2022 caption { color: var(--muted); }
+.sba-metrics dd { margin: .25rem 0; font-size: clamp(1.6rem,3vw,2.5rem); font-weight: 650; font-variant-numeric: tabular-nums; }
+.sba-metrics div:last-child { border-color: var(--gold); color: var(--gold); }
+#sba-2022 details { margin-block: 1rem; }
+#sba-2022 table { width: 100%; min-width: 0; }
+#sba-2022 caption { text-align: left; padding-block: .75rem; }
+#sba-2022 :is(th,td):not(:first-child) { text-align: right; }
+#sba-2022 a { color: var(--cyan); }
+@media (max-width: 750px) { .sba-metrics { grid-template-columns: repeat(2, minmax(0,1fr)); } }
