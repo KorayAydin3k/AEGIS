@@ -59,6 +59,14 @@ def test_german_replay_matches_published_report(page):
         "href", "/api/v1/research/reports/south-german-credit.lineage")
 
 
+def test_taiwan_locked_review_matrix(page):
+    page.goto(page.url + "/benchmarks?study=taiwan")
+    rows = page.get_by_role("table", name="Frozen review policy · observed outcomes").locator("tbody tr")
+    review = json.loads(Path("reports/uci350-holdout.json").read_bytes())["review"]
+    for i, keys in enumerate([("true_positive", "false_positive"), ("false_negative", "true_negative")]):
+        expect(rows.nth(i).get_by_role("cell")).to_have_text([f"{review[key]:,}" for key in keys])
+
+
 def test_taiwan_locked_holdout_replay(page):
     page.goto(page.url + "/benchmarks?study=taiwan")
     panel = page.locator("#uci350-holdout")

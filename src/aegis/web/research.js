@@ -57,6 +57,9 @@ const registry = {
     ["uci350-holdout","Frozen test · raw XGBoost","make holdout", d => [
       fields([["Cohort",d.cohort],["Customers",fmt(d.customers)],["Input fields",d.feature_order.join(", ")],["Threshold",pct(d.review.threshold)],["Queue",fmt(d.review.true_positive)+" events in "+fmt(d.review.reviewed)+" reviewed accounts"],["Capture",pct(d.review.recall)],["ROC-AUC 95% interval",Object.values(d.bootstrap.intervals.roc_auc).map(x=>fmt(x,4)).join(" – ")]]),
       table("Locked customer holdout",["ROC-AUC","AP","Brier","Log loss","ECE"],[[d.metrics.roc_auc,d.metrics.average_precision,d.metrics.brier_score,d.metrics.log_loss,d.calibration.ece_10_fixed_bins].map(x=>fmt(x,5))]),
+      table("Frozen review policy · observed outcomes", ["Queue", "Recorded event", "No recorded event"],
+        [["Flagged for review", fmt(d.review.true_positive), fmt(d.review.false_positive)],
+         ["Below review threshold", fmt(d.review.false_negative), fmt(d.review.true_negative)]]),
       link("Inspect risk bands and account explanations","/dashboard#risk-bands")
     ]],
     ["uci350-comparison","Logistic regression and XGBoost","make compare",d=>[comparison(d)]],
