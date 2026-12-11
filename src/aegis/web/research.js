@@ -106,7 +106,12 @@ const registry = {
     ]]
   ],
   german: [["south-german-credit","Out-of-fold credit classification","python benchmarks/south_german.py",d=>[
-    fields([["Model","Logistic regression"],["Loans / bad credits",fmt(d.loans)+" / "+fmt(d.bad)+" ("+pct(d.bad/d.loans)+")"],["Review budget",fmt(d.reviewed)],["Captured / random expectation",fmt(d.bad_in_review)+" / "+fmt(d.random_expected)],["ROC-AUC",fmt(d.roc_auc,4)],["Log loss / training-fold prior",fmt(d.log_loss,4)+" / "+fmt(d.prior_log_loss,4)],["Inputs ("+d.inputs.length+")",d.inputs.join(", ")],["Protocol",d.validation]])
+    fields([["Model","Logistic regression"],["Loans / bad credits",fmt(d.loans)+" / "+fmt(d.bad)+" ("+pct(d.bad/d.loans)+")"],["Review budget",fmt(d.reviewed)],["Captured / random expectation",fmt(d.bad_in_review)+" / "+fmt(d.random_expected)],["ROC-AUC",fmt(d.roc_auc,4)],["Log loss / training-fold prior",fmt(d.log_loss,4)+" / "+fmt(d.prior_log_loss,4)],["Inputs ("+d.inputs.length+")",d.inputs.join(", ")],["Protocol",d.validation]]),
+    table("Out-of-fold review outcomes", ["Queue", "Loans", "Bad credits", "Bad-credit rate"],
+      [["Selected for review", d.reviewed, d.bad_in_review],
+       ["Outside review queue", d.loans - d.reviewed, d.bad - d.bad_in_review]].map(([label, loans, bad]) =>
+        [label, fmt(loans), fmt(bad), pct(loans > 0 ? bad / loans : null)])),
+    element("p", "Rates describe the historical sample, which oversampled bad credits.")
   ]]]
 };
 async function reportDigest(reportBytes) {

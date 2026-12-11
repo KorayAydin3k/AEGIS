@@ -50,6 +50,19 @@ def test_sba_replay_states(page):
         page.unroute(pattern)
 
 
+def test_german_review_outcomes_match_report(page):
+    page.goto(page.url + "/benchmarks?study=german")
+    d = json.loads(Path("reports/south-german-credit.json").read_bytes())
+    table = page.get_by_role("table", name="Out-of-fold review outcomes")
+    for label, loans, bad in [
+        ("Selected for review", d["reviewed"], d["bad_in_review"]),
+        ("Outside review queue", d["loans"] - d["reviewed"], d["bad"] - d["bad_in_review"]),
+    ]:
+        row = table.get_by_role("row").filter(has=page.get_by_role("rowheader", name=label))
+        expect(row.get_by_role("cell")).to_have_text([f"{loans:,}", f"{bad:,}", f"{bad / loans:.2%}"])
+    expect(page.locator("#south-german-credit")).to_contain_text("oversampled bad credits.")
+
+
 def test_german_replay_matches_published_report(page):
     page.goto(page.url + "/benchmarks?study=german")
     panel = page.locator("#south-german-credit")
