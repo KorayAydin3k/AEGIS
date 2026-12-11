@@ -66,3 +66,12 @@ def test_taiwan_locked_holdout_replay(page):
     expect(panel.get_by_role("status")).to_contain_text("matches the recorded replay")
     expect(panel.get_by_role("link", name="Open replay record")).to_have_attribute(
         "href", "/api/v1/research/reports/uci350-holdout.lineage")
+
+
+def test_sba_capacity_rows(page):
+    page.goto(page.url + "/benchmarks?study=sba")
+    panel = page.locator("#sba-holdout-2022")
+    panel.get_by_text("Annual review capacity sensitivity", exact=True).click()
+    rows = panel.get_by_role("table", name="Recorded charge-offs in each annual queue").locator("tbody tr")
+    expect(rows).to_have_count(4)
+    expect(rows.nth(1)).to_contain_text("+27")

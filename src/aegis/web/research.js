@@ -124,6 +124,30 @@ async function showReplay(pane, reportBytes, id) {
   }
 }
 
+async function showCapacity(pane, reportBytes) {
+  const detail = element("details");
+  const status = element("p", "Loading annual review budgets…");
+  detail.append(element("summary", "Annual review capacity sensitivity"), status);
+  pane.append(detail);
+  const url = rawURL("sba-capacity-2022");
+  try {
+    const response = await fetch(url);
+    if (!response.ok) throw Error();
+    const data = await response.json();
+    const bytes = new Uint8Array(await crypto.subtle.digest("SHA-256", reportBytes));
+    const digest = Array.from(bytes, b => b.toString(16).padStart(2, "0")).join("");
+    if (digest !== data.parent_report_sha256) throw Error();
+    detail.append(table("Recorded charge-offs in each annual queue",
+      ["Budget", "Reviewed per model", "Logistic regression", "Histogram boosting", "Difference"],
+      data.capacities.map(r => [r.capacity_percent + "%", fmt(r.reviewed_per_model),
+        fmt(r.logistic_caught), fmt(r.boosting_caught), (r.difference > 0 ? "+" : "") + fmt(r.difference)])),
+      link("Open capacity study report", url), element("p", "Reproduce with python benchmarks/sba_capacity_2022.py"));
+    status.textContent = data.scope;
+  } catch {
+    status.textContent = "Matching capacity study unavailable.";
+  }
+}
+
 async function renderExperiment([id,title,command,render]) {
   const pane=element("article"); pane.id=id;
   document.querySelector("#experiments").append(pane);
@@ -148,6 +172,7 @@ async function renderExperiment([id,title,command,render]) {
     ]),element("code",command));
     pane.append(detail,link("Open source report",url));status.remove();
     if (replay) showReplay(pane, reportBytes, id);
+    if (id === "sba-holdout-2022") showCapacity(pane, reportBytes);
   } catch {status.textContent="Report unavailable. Refresh to retry."; }
 }
 const key=new URLSearchParams(location.search).get("study") || "taiwan";

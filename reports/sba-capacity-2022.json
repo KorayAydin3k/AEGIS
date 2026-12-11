@@ -1,0 +1,42 @@
+{
+  "study": "SBA 2022 annual capacity sensitivity",
+  "loans": 45285,
+  "events": 992,
+  "train": 436404,
+  "source_hashes": [
+    "39aa32b71fb5dbb4bfb178c9b3d597c92bb6903622027c2f8360d13e57d0abb2",
+    "b56194df6da2c22c318fcfc9f8f087152bc54e2be391c4cc70316514c37ef8e6"
+  ],
+  "parent_report_sha256": "bff74a91e2180edf9c48f08e9890002359a8cad2d278b121490db2d3c3c1a1c4",
+  "scope": "Exploratory follow-up on the same retrospective cohort. Counts are descriptive.",
+  "capacities": [
+    {
+      "capacity_percent": 5,
+      "reviewed_per_model": 2265,
+      "logistic_caught": 199,
+      "boosting_caught": 210,
+      "difference": 11
+    },
+    {
+      "capacity_percent": 10,
+      "reviewed_per_model": 4529,
+      "logistic_caught": 316,
+      "boosting_caught": 343,
+      "difference": 27
+    },
+    {
+      "capacity_percent": 15,
+      "reviewed_per_model": 6793,
+      "logistic_caught": 424,
+      "boosting_caught": 459,
+      "difference": 35
+    },
+    {
+      "capacity_percent": 20,
+      "reviewed_per_model": 9057,
+      "logistic_caught": 503,
+      "boosting_caught": 526,
+      "difference": 23
+    }
+  ]
+}
