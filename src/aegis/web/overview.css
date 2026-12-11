@@ -93,3 +93,54 @@ footer, th, .kpi small, .kpi span { color: var(--muted); }
 }
 #downloadReport:disabled { opacity: .55; cursor: default; }
 #reportStatus { margin-inline-start: .6rem; color: var(--muted); }
+
+/* Shared workspace */
+:root {
+  --canvas: #0a111d;
+  --surface: #111d2e;
+  --raised: #192a40;
+  --line: #2b3b50;
+  --muted: #afbed0;
+  --gold: #edc47c;
+  --cyan: #7ad4e7;
+  --gutter: clamp(1rem, 2.25vw, 2.5rem);
+}
+.skip { position: absolute; top: -8rem; left: 1rem; z-index: 5; color: var(--ink); padding: .8rem; background: var(--raised); }
+.skip:focus { top: .5rem; }
+.mast { height: 58px; gap: 1.2rem; }
+.descriptor, .docs { font-size: .82rem; color: var(--muted); }
+.docs { text-decoration: none; }
+.docs:hover { color: var(--cyan); text-decoration: underline; }
+main, footer { padding-inline: var(--gutter); }
+main { padding-top: 1.55rem; }
+main h1 { font-size: clamp(1.7rem, 2.2vw, 2.2rem); letter-spacing: -.035em; }
+main h2 { font-size: 1.15rem; letter-spacing: -.02em; }
+.rail { background: #0e1827; position: relative; }
+.workspace-menu > span {
+  display: block; color: var(--muted); font-size: .67rem; font-weight: 650;
+  text-transform: uppercase; letter-spacing: .105em; padding: .4rem .9rem;
+}
+.rail a { font-size: .85rem; font-weight: 500; padding: .62rem .78rem; }
+.rail a[aria-current] { font-weight: 650; background: #262a30; border-color: var(--gold); }
+.rail a:focus-visible, .skip:focus-visible { outline: 2px solid var(--cyan); outline-offset: -2px; }
+main table { font-size: .855rem; }
+main thead th { background: var(--raised); color: var(--ink); font-weight: 550; }
+main tbody tr:hover { background: var(--raised); }
+main :is(section,article)[id] { scroll-margin-top: 1rem; }
+@media (min-width: 901px) {
+  body { grid-template-columns: 13.5rem minmax(0,1fr); }
+  .rail { padding: 0 .7rem; }
+  .workspace-menu { position: sticky; top: 0; max-height: 100vh; overflow-y: auto; padding-block: 1.35rem; }
+  .workspace-menu a + span { margin-top: 1.25rem; border-top: 1px solid var(--line); padding-top: 1.15rem; }
+}
+@media (max-width: 900px) {
+  .workspace-menu { display: flex; white-space: nowrap; }
+  .workspace-menu > span { display: none; }
+  .rail { padding: .25rem .5rem; }
+  .rail a { padding-block: .72rem; }
+  .mast { padding-inline: 1rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .rail *, main * { transition: none !important; animation: none !important; }
+}

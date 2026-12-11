@@ -1,12 +1,14 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Benchmark Explorer · AEGIS</title>
-<link rel="stylesheet" href="/dashboard/assets/dashboard.css"><link rel="stylesheet" href="/dashboard/assets/overview.css"><link rel="stylesheet" href="/dashboard/assets/research.css"><script type="module" src="/dashboard/assets/research.js"></script></head><body><header>
+<link rel="stylesheet" href="/dashboard/assets/dashboard.css"><link rel="stylesheet" href="/dashboard/assets/overview.css"><link rel="stylesheet" href="/dashboard/assets/research.css"><script type="module" src="/dashboard/assets/research.js"></script></head><body>
+    <a class="skip" href="#workspace">Skip to content</a><header>
       <div class="mast">
         <a class="brand" href="/dashboard"
           ><img src="/dashboard/shield.png" alt="" />AEGIS</a
-        ><span class="descriptor">Credit risk research</span
+        ><span class="descriptor">Credit Risk Research &amp; Model Governance</span
         ><a class="docs" href="/docs">API documentation ↗</a>
       </div>
     </header>
+    <script type="module" src="/dashboard/assets/workspace.js"></script>
     <nav class="rail" aria-label="Research workspace">
       <a href="/dashboard/benchmarks" aria-current="page">Benchmark Explorer</a>
       <a href="/dashboard">Overview</a>
@@ -18,6 +20,6 @@
     <a href="/dashboard/taiwan-cards">Taiwan card market</a>
     <a href="/dashboard/governance">Governance</a>
     </nav>
-<main class="explorer"><a href="/dashboard">Research Command Center</a><h1>Benchmark Explorer</h1><p>Compare methods within each study. Targets, horizons and populations differ across datasets.</p>
+<main id="workspace" tabindex="-1" class="explorer"><a href="/dashboard">Research Command Center</a><h1>Benchmark Explorer</h1><p>Compare methods within each study. Targets, horizons and populations differ across datasets.</p>
 <nav class="study-switch" aria-label="Select research study"><a href="/dashboard/benchmarks">Study overview</a><a href="?study=taiwan">Taiwan credit cards</a><a href="?study=sba">SBA 7(a)</a><a href="?study=german">South German Credit</a></nav>
 <section id="study-intro"></section><div id="experiments"></div></main><footer>AEGIS · Research Evidence Registry</footer></body></html>

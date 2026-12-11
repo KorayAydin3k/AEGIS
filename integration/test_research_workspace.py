@@ -282,3 +282,21 @@ def test_sba_quarterly_calibration(page):
             f"{p['calibrated']['mean_prediction']:.2%}", f"{p['raw']['log_loss']:.5f}",
             f"{p['calibrated']['log_loss']:.5f}",
         ])
+
+
+def test_shared_workspace_navigation(page):
+    root = page.url
+    rail = page.locator("nav.rail")
+    for path in ("", "/benchmarks", "/validation", "/governance", "/taiwan-cards"):
+        page.goto(root + path)
+        expect(rail.locator(".workspace-menu a")).to_have_count(9)
+        expect(rail.locator("[aria-current]")).to_have_count(1)
+        page.keyboard.press("Tab")
+        expect(page.get_by_text("Skip to content")).to_be_focused()
+        page.keyboard.press("Enter")
+        expect(page.locator("main")).to_be_focused()
+    rail.get_by_text("SBA 2022").click()
+    expect(rail.locator("[aria-current=location]")).to_have_text("SBA 2022")
+    expect(page.locator("#sba-result")).to_be_visible()
+    rail.get_by_text("Portfolio analytics").click()
+    expect(rail.locator("[aria-current=location]")).to_have_text("Portfolio analytics")

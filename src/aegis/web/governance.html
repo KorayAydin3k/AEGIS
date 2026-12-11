@@ -9,9 +9,11 @@
   <style>.panel article {overflow-wrap:anywhere;} .panel article p {max-width:82ch;line-height:1.6;} .panel a {color:var(--cyan);} .panel article + article {border-top:1px solid var(--line);margin-top:1rem;padding-top:1rem;}</style>
 </head>
 <body>
+    <a class="skip" href="#workspace">Skip to content</a>
   <header><div class="mast"><a class="brand" href="/dashboard"><img src="/dashboard/shield.png" alt="">AEGIS</a>
-    <span class="descriptor">Credit risk research</span><a class="docs" href="/docs">API documentation ↗</a></div></header>
-  <nav class="rail" aria-label="Research workspace">
+    <span class="descriptor">Credit Risk Research &amp; Model Governance</span><a class="docs" href="/docs">API documentation ↗</a></div></header>
+  <script type="module" src="/dashboard/assets/workspace.js"></script>
+    <nav class="rail" aria-label="Research workspace">
       <a href="/dashboard/benchmarks">Benchmark Explorer</a>
     <a href="/dashboard">Overview</a>
     <a href="/dashboard#risk-bands">Portfolio analytics</a>
@@ -21,7 +23,7 @@
     <a href="/dashboard/taiwan-cards">Taiwan card market</a>
     <a href="/dashboard/governance" aria-current="page">Governance</a>
   </nav>
-  <main>
+  <main id="workspace" tabindex="-1">
     <div class="heading"><div><h1>Model governance</h1><p>Published research model card</p></div></div>
     <section class="panel"><h2 id="model">Model card</h2>
       <p id="card-status" role="status">Loading model card…</p>

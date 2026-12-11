@@ -13,14 +13,16 @@
   <link rel="stylesheet" href="/dashboard/assets/research.css">
   </head>
   <body>
+    <a class="skip" href="#workspace">Skip to content</a>
     <header>
       <div class="mast">
         <a class="brand" href="/dashboard"
           ><img src="/dashboard/shield.png" alt="" />AEGIS</a
-        ><span class="descriptor">Credit risk research</span
+        ><span class="descriptor">Credit Risk Research &amp; Model Governance</span
         ><a class="docs" href="/docs">API documentation ↗</a>
       </div>
     </header>
+    <script type="module" src="/dashboard/assets/workspace.js"></script>
     <nav class="rail" aria-label="Research workspace">
       <a href="/dashboard/benchmarks">Benchmark Explorer</a>
       <a href="/dashboard" aria-current="page">Overview</a>
@@ -32,7 +34,7 @@
     <a href="/dashboard/taiwan-cards">Taiwan card market</a>
     <a href="/dashboard/governance">Governance</a>
     </nav>
-    <main>
+    <main id="workspace" tabindex="-1">
       <section class="command" aria-labelledby="command-title">
         <h1 id="command-title">Research Command Center</h1>
         <p>Independent credit risk research, model governance and financial intelligence.</p>
