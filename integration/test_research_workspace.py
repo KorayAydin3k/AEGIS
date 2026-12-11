@@ -110,3 +110,14 @@ def test_methodology_overview_and_drilldown(page):
         expect(page.get_by_role("link", name="Open source report")).to_have_count(count)
         page.get_by_role("link", name="Study overview").click()
         expect(grid).to_be_visible()
+
+
+def test_sba_interval_chart(page):
+    page.goto(page.url + "/benchmarks?study=sba")
+    page.get_by_text("Annual review capacity sensitivity", exact=True).click()
+    chart = page.locator("figure.capture-intervals")
+    expect(chart).to_be_visible()
+    expect(chart.locator(".interval-row")).to_have_count(4)
+    expect(chart.locator(".interval-row > :last-child")).to_have_text(["+11", "+27", "+35", "+23"])
+    page.set_viewport_size({"width": 390, "height": 900})
+    assert chart.evaluate("el => el.scrollWidth <= el.clientWidth")

@@ -31,3 +31,12 @@
 .explorer .methodology-grid article {border:0;border-top:2px solid var(--gold);margin:.5rem 0 0;padding:1rem 0}
 .explorer .methodology-grid dl {display:block}
 .methodology-grid dd {margin:.15rem 0 .8rem}
+
+.capture-intervals {margin:1.5rem 0;padding:1rem;border-block:1px solid var(--line)}
+.capture-intervals figcaption {font-weight:600;margin-bottom:.6rem}
+.interval-row {display:grid;grid-template-columns:6rem minmax(0,1fr) 3rem;gap:.75rem;align-items:center}
+.interval-row > :last-child {text-align:right}
+.interval-track {position:relative;height:2rem}
+.interval-track::before {content:"";position:absolute;left:var(--zero);height:100%;border-left:1px dashed var(--muted)}
+.interval-track i {position:absolute;top:50%;border-top:2px solid var(--cyan)}
+.interval-track b {position:absolute;top:50%;transform:translate(-50%,-40%);width:.65rem;height:.65rem;background:var(--gold);border-radius:50%}

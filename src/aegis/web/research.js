@@ -175,6 +175,41 @@ function marginalCapture(rows) {
   return panel;
 }
 
+function captureIntervals(rows) {
+  const figure = element("figure");
+  figure.className = "capture-intervals";
+  figure.append(element("figcaption", "Additional charge-offs captured by boosting · pointwise 95% intervals"));
+  if (!rows.length || rows.some(r => !Array.isArray(r.paired_95_interval) ||
+      r.paired_95_interval.length !== 2 || ![r.difference, ...r.paired_95_interval].every(Number.isFinite))) {
+    figure.append(element("p", "Interval data unavailable."));
+    return figure;
+  }
+  const values = rows.flatMap(r => [r.difference, ...r.paired_95_interval]);
+  const low = Math.floor(Math.min(0, ...values) / 10) * 10;
+  const high = Math.max(low + 10, Math.ceil(Math.max(0, ...values) / 10) * 10);
+  const position = v => ((v - low) / (high - low) * 100) + "%";
+  for (const r of rows) {
+    const [lower, upper] = r.paired_95_interval;
+    const row = element("div");
+    row.className = "interval-row";
+    const track = element("span");
+    track.className = "interval-track";
+    track.setAttribute("aria-hidden", "true");
+    const line = element("i");
+    const point = element("b");
+    line.style.left = position(lower);
+    line.style.right = (100 - parseFloat(position(upper))) + "%";
+    point.style.left = position(r.difference);
+    track.style.setProperty("--zero", position(0));
+    track.append(line, point);
+    row.append(element("span", r.capacity_percent + "% budget"), track,
+      element("span", (r.difference > 0 ? "+" : "") + fmt(r.difference)));
+    figure.append(row);
+  }
+  figure.append(element("p", "The vertical mark indicates zero extra cases. Each dot shows the observed difference. Lines show uncertainty on the same scale across budgets. Exact limits appear in the table."));
+  return figure;
+}
+
 async function showCapacity(pane, reportBytes) {
   const detail = element("details");
   const status = element("p", "Loading annual review budgets…");
@@ -193,6 +228,7 @@ async function showCapacity(pane, reportBytes) {
       data.capacities.map(r => [r.capacity_percent + "%", fmt(r.reviewed_per_model),
         fmt(r.logistic_caught), fmt(r.boosting_caught), (r.difference > 0 ? "+" : "") + fmt(r.difference),
         r.paired_95_interval?.map(v => new Intl.NumberFormat("en-US", {signDisplay:"exceptZero", maximumFractionDigits:3}).format(v)).join(" to ") ?? "Unavailable"])),
+      captureIntervals(data.capacities),
       marginalCapture(data.capacities),
       element("p", "Each band uses the additional loans in each model’s own ranked queue. Reviews per case equals additional reviews divided by charge-offs captured in that band."),
       link("Open capacity study report", url), element("p", "Reproduce with python benchmarks/sba_capacity_2022.py"));
