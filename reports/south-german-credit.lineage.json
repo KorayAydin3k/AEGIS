@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "research_id": "south-german-credit",
+  "evidence_type": "verified replay of published JSON",
+  "report_path": "reports/south-german-credit.json",
+  "report_sha256": "a86bbbb1c7ca95a1698bf832fbb71b66db0ecdc28c40d5b991952f660dfb7638",
+  "replay_checkout_head": "9ca6cc16fe34835a4b36bef32b4cd0055bf87c82",
+  "replay_source_sha256": {
+    "benchmarks/south_german.py": "70819545a8e235aa0961ca32fea763a24b9dde40f697b2e8ed336d01f0b3a542"
+  },
+  "runtime": {
+    "python": "3.12.11",
+    "numpy": "2.3.5",
+    "scikit-learn": "1.8.0",
+    "scipy": "1.17.0"
+  },
+  "dataset_source": "https://archive.ics.uci.edu/static/public/522/south+german+credit.zip",
+  "dataset_sha256": "0b40d40eb7321693d559e247a556f88a6cc8df8489c3cb2ae084db7592584551",
+  "target": "kredit == 0",
+  "feature_contract": [
+    "laufkont",
+    "moral",
+    "verw",
+    "sparkont",
+    "beszeit",
+    "buerge",
+    "verm",
+    "weitkred",
+    "wohn",
+    "beruf",
+    "telef",
+    "laufzeit",
+    "hoehe",
+    "rate",
+    "wohnzeit",
+    "bishkred",
+    "pers"
+  ],
+  "validation": "Five stratified folds, shuffled with seed 42. Pooled out-of-fold rankings; ties follow file order.",
+  "training_cutoff": null,
+  "prediction_horizon": null,
+  "limitation": "Oversampled bad credits. Evaluation is within this historical sample.",
+  "reproduction_command": "python benchmarks/south_german.py --verify-replay"
+}
