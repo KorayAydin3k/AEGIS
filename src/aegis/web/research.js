@@ -229,8 +229,28 @@ async function renderExperiment([id,title,command,render]) {
     if (id === "sba-holdout-2022") showCapacity(pane, reportBytes);
   } catch {status.textContent="Report unavailable. Refresh to retry."; }
 }
-const key=new URLSearchParams(location.search).get("study") || "taiwan";
-if (Object.hasOwn(study,key)) {
+const key=new URLSearchParams(location.search).get("study");
+if (key === null) {
+  document.querySelector(".study-switch a").setAttribute("aria-current", "page");
+  const intro = document.querySelector("#study-intro");
+  intro.append(element("h2", "Study methodology"));
+  const grid = element("div");
+  grid.className = "methodology-grid";
+  for (const [id, [title, source, population, target, design, url]] of Object.entries(study)) {
+    const card = element("article");
+    const heading = element("h3");
+    heading.append(link(title, "?study=" + id));
+    card.append(heading, fields([["Population", population], ["Target and horizon", target],
+      ["Evaluation design", design]]), link(source, url));
+    grid.append(card);
+  }
+  intro.append(grid);
+  const market = element("aside");
+  market.append(element("h2", "Market intelligence"),
+    element("p", "Monthly institution disclosures on card circulation, active cards and revolving balances."),
+    link("Explore Taiwan card market", "/dashboard/taiwan-cards"));
+  intro.after(market);
+} else if (Object.hasOwn(study,key)) {
   const [title,source,population,target,design,url]=study[key];
   document.querySelector(`.study-switch a[href="?study=${key}"]`).setAttribute("aria-current","page");
   const intro=document.querySelector("#study-intro");

@@ -26,3 +26,8 @@
 .explorer code {overflow-wrap:anywhere}
 @media(max-width:1000px){.domains{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:550px){.domains a{padding:.7rem}.explorer dl{grid-template-columns:1fr}.explorer dd{margin-bottom:.5rem}.explorer article{padding:.8rem}}
+
+.methodology-grid {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,15rem),1fr));gap:1rem}
+.explorer .methodology-grid article {border:0;border-top:2px solid var(--gold);margin:.5rem 0 0;padding:1rem 0}
+.explorer .methodology-grid dl {display:block}
+.methodology-grid dd {margin:.15rem 0 .8rem}

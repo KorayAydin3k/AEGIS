@@ -93,3 +93,20 @@ def test_sba_break_even_scenario(page):
         "$22,640.00. Required average benefit per captured case: logistic regression $286.58, histogram boosting $337.91.")
     cost.fill("-1")
     expect(page.get_by_text("Enter a nonnegative cost", exact=False)).to_be_visible()
+
+
+def test_methodology_overview_and_drilldown(page):
+    page.goto(page.url + "/benchmarks")
+    grid = page.locator(".methodology-grid")
+    expect(grid.get_by_role("article")).to_have_count(3)
+    expect(grid).to_contain_text("A fixed calendar horizon is unspecified")
+    expect(page.get_by_role("complementary")).to_contain_text("Explore Taiwan card market")
+    for width in (1440, 1280, 1024, 768, 390):
+        page.set_viewport_size({"width": width, "height": 900})
+        assert page.evaluate("document.documentElement.scrollWidth") <= width
+    for name, count in (("Taiwan credit card default", 6), ("SBA 7(a) small-business loans", 4),
+                        ("South German Credit", 1)):
+        grid.get_by_role("link", name=name, exact=True).first.click()
+        expect(page.get_by_role("link", name="Open source report")).to_have_count(count)
+        page.get_by_role("link", name="Study overview").click()
+        expect(grid).to_be_visible()
