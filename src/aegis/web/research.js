@@ -319,6 +319,16 @@ if (key === null) {
     heading.append(link(title, "?study=" + id));
     card.append(heading, fields([["Population", population], ["Target and horizon", target],
       ["Evaluation design", design]]), link(source, url));
+    const experiments = element("details");
+    experiments.append(element("summary", "Browse experiments"));
+    const list = element("ul");
+    for (const [experiment, label] of registry[id]) {
+      const item = element("li");
+      item.append(link(label, "?study=" + id + "&experiment=" + experiment));
+      list.append(item);
+    }
+    experiments.append(list);
+    card.append(experiments);
     grid.append(card);
   }
   intro.append(grid);
@@ -333,7 +343,15 @@ if (key === null) {
   const intro=document.querySelector("#study-intro");
   intro.append(element("h2",title),fields([["Population",population],["Target and horizon",target],["Evaluation design",design]]),link(source,url));
   if(key==="taiwan") intro.append(document.createTextNode(" · "),link("Data source audit",rawURL("uci350-audit")),document.createTextNode(" · "),link("Governance and demographic audit","/dashboard/governance"));
-  if (key === "sba") {
+  const requested = new URLSearchParams(location.search).get("experiment");
+  const selected = registry[key].find(([id]) => id === requested);
+  if (requested !== null) {
+    const back = element("p");
+    back.append(link("View all experiments in this study", "?study=" + key));
+    intro.append(back);
+    if (!selected) intro.append(element("p", "Unknown experiment for this study."));
+  }
+  if (key === "sba" && requested === null) {
     const audit = element("details");
     const note = element("p", "Loading snapshot comparison…");
     const url = rawURL("sba-snapshot-revisions");
@@ -367,5 +385,6 @@ if (key === null) {
       } catch { audit.append(element("p", "Matched queue comparison unavailable.")); }
     }).catch(() => { note.textContent = "Snapshot audit unavailable."; });
   }
-  registry[key].forEach(renderExperiment);
+  if (requested === null) registry[key].forEach(renderExperiment);
+  else if (selected) renderExperiment(selected);
 } else document.querySelector("#study-intro").textContent="Unknown study. Choose a dataset above.";

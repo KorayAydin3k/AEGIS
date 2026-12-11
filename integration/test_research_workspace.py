@@ -170,6 +170,22 @@ def test_methodology_overview_and_drilldown(page):
         expect(grid).to_be_visible()
 
 
+def test_registry_experiment_links(page):
+    page.goto(page.url + "/benchmarks")
+    card = page.locator(".methodology-grid article").filter(has_text="SBA 7(a)")
+    card.get_by_text("Browse experiments").click()
+    card.get_by_role("link", name="Separate cohort · 2022").click()
+    expect(page.locator("#experiments article")).to_have_count(1)
+    expect(page.locator("#sba-holdout-2022").get_by_role("link", name="Open source report")).to_be_visible()
+    page.reload()
+    expect(page.locator("#sba-holdout-2022")).to_be_visible()
+    page.get_by_role("link", name="View all experiments in this study").click()
+    expect(page.locator("#experiments article")).to_have_count(4)
+    page.goto(page.url + "&experiment=uci350-holdout")
+    expect(page.get_by_text("Unknown experiment for this study.")).to_be_visible()
+    expect(page.locator("#experiments article")).to_have_count(0)
+
+
 def test_sba_interval_chart(page):
     page.goto(page.url + "/benchmarks?study=sba")
     page.get_by_text("Annual review capacity sensitivity", exact=True).click()
