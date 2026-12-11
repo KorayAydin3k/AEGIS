@@ -29,3 +29,12 @@ def test_published_replay_matches_report(study):
     else:
         assert manifest["dataset_sha256"] == report["sha256"]
         assert manifest["feature_contract"] == report["inputs"]
+
+
+@pytest.mark.parametrize(("child", "parent", "fingerprint"), [
+    ("sba-snapshot-queues", "sba-snapshot-revisions", "parent_audit_sha256"),
+    ("sba-capacity-2022", "sba-holdout-2022", "parent_report_sha256"),
+])
+def test_followup_references_published_parent(child, parent, fingerprint):
+    followup = json.loads((REPORTS / f"{child}.json").read_bytes())
+    assert followup[fingerprint] == hashlib.sha256((REPORTS / f"{parent}.json").read_bytes()).hexdigest()

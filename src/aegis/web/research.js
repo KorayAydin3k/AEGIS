@@ -92,6 +92,11 @@ const registry = {
     fields([["Model","Logistic regression"],["Loans / bad credits",fmt(d.loans)+" / "+fmt(d.bad)+" ("+pct(d.bad/d.loans)+")"],["Review budget",fmt(d.reviewed)],["Captured / random expectation",fmt(d.bad_in_review)+" / "+fmt(d.random_expected)],["ROC-AUC",fmt(d.roc_auc,4)],["Log loss / training-fold prior",fmt(d.log_loss,4)+" / "+fmt(d.prior_log_loss,4)],["Inputs ("+d.inputs.length+")",d.inputs.join(", ")],["Protocol",d.validation]])
   ]]]
 };
+async function reportDigest(reportBytes) {
+  const bytes = new Uint8Array(await crypto.subtle.digest("SHA-256", reportBytes));
+  return Array.from(bytes, byte => byte.toString(16).padStart(2, "0")).join("");
+}
+
 async function showReplay(pane, reportBytes, id) {
   const details = element("details");
   const status = element("p", "Checking the published replay record…");
@@ -106,8 +111,7 @@ async function showReplay(pane, reportBytes, id) {
     if (record.schema_version !== 1 || record.research_id !== id ||
         record.evidence_type !== "verified replay of published JSON") throw Error();
     details.append(link("Open replay record", url));
-    const bytes = new Uint8Array(await crypto.subtle.digest("SHA-256", reportBytes));
-    const digest = Array.from(bytes, byte => byte.toString(16).padStart(2, "0")).join("");
+    const digest = await reportDigest(reportBytes);
     if (digest !== record.report_sha256) {
       status.textContent = "The displayed report differs from the recorded replay.";
       return;
@@ -220,8 +224,7 @@ async function showCapacity(pane, reportBytes) {
     const response = await fetch(url);
     if (!response.ok) throw Error();
     const data = await response.json();
-    const bytes = new Uint8Array(await crypto.subtle.digest("SHA-256", reportBytes));
-    const digest = Array.from(bytes, b => b.toString(16).padStart(2, "0")).join("");
+    const digest = await reportDigest(reportBytes);
     if (digest !== data.parent_report_sha256) throw Error();
     detail.append(table("Recorded charge-offs in each annual queue",
       ["Budget", "Reviewed per model", "Logistic regression", "Histogram boosting", "Difference", "Pointwise 95% interval"],
@@ -300,8 +303,9 @@ if (key === null) {
     intro.append(audit);
     fetch(url).then(response => {
       if (!response.ok) throw Error();
-      return response.json();
-    }).then(async d => {
+      return response.arrayBuffer();
+    }).then(async auditBytes => {
+      const d = JSON.parse(new TextDecoder().decode(auditBytes));
       note.textContent = d.limitation;
       audit.append(fields([["Eligible in June / September", fmt(d.june.eligible) + " / " + fmt(d.september.eligible)],
         ["Unique exact matches", fmt(d.matched)], ["Any model input changed", fmt(d.any_model_input_changed)],
@@ -312,7 +316,10 @@ if (key === null) {
         const response = await fetch(queueUrl);
         if (!response.ok) throw Error();
         const q = await response.json();
-        if (q.matched !== d.matched) throw Error();
+        if (q.matched !== d.matched || q.parent_audit_sha256 !== await reportDigest(auditBytes)) {
+          audit.append(element("p", "Queue results withheld: the comparison references a different snapshot audit."));
+          return;
+        }
         const models = [["Logistic regression", q.models.logistic_without_term],
           ["Histogram boosting", q.models.hist_boost_without_term]];
         audit.append(table("Fixed models · " + fmt(q.reviewed_per_model) + " reviews per queue",

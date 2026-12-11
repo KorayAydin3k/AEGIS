@@ -135,3 +135,16 @@ def test_sba_snapshot_audit(page):
     expect(rows).to_have_count(2)
     for i, model in enumerate(queue["models"].values()):
         expect(rows.nth(i).get_by_role("cell").last).to_have_text(str(model["september_caught"]))
+
+
+def test_changed_snapshot_with_same_count_withholds_queue(page):
+    audit = json.loads(Path("reports/sba-snapshot-revisions.json").read_bytes())
+    audit["changed"]["sector"] += 1
+    page.route("**/api/v1/research/reports/sba-snapshot-revisions",
+               lambda route: route.fulfill(json=audit))
+    page.goto(page.url + "/benchmarks?study=sba")
+    page.get_by_text("June to September 2026 snapshot audit", exact=True).click()
+    panel = page.locator("#study-intro details")
+    expect(panel).to_contain_text("Queue results withheld")
+    expect(panel.get_by_role("table")).to_have_count(0)
+    expect(panel.get_by_role("link", name="Open snapshot audit")).to_be_visible()
