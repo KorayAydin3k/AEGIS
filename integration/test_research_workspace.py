@@ -121,3 +121,12 @@ def test_sba_interval_chart(page):
     expect(chart.locator(".interval-row > :last-child")).to_have_text(["+11", "+27", "+35", "+23"])
     page.set_viewport_size({"width": 390, "height": 900})
     assert chart.evaluate("el => el.scrollWidth <= el.clientWidth")
+
+
+def test_sba_snapshot_audit(page):
+    page.goto(page.url + "/benchmarks?study=sba")
+    page.get_by_text("June to September 2026 snapshot audit", exact=True).click()
+    audit = page.locator("#study-intro details")
+    report = json.loads(Path("reports/sba-snapshot-revisions.json").read_bytes())
+    expect(audit).to_contain_text(f"{report['matched']:,}")
+    expect(audit.get_by_role("link", name="Open snapshot audit")).to_be_visible()

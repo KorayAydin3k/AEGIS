@@ -292,5 +292,22 @@ if (key === null) {
   const intro=document.querySelector("#study-intro");
   intro.append(element("h2",title),fields([["Population",population],["Target and horizon",target],["Evaluation design",design]]),link(source,url));
   if(key==="taiwan") intro.append(document.createTextNode(" · "),link("Data source audit",rawURL("uci350-audit")),document.createTextNode(" · "),link("Governance and demographic audit","/dashboard/governance"));
+  if (key === "sba") {
+    const audit = element("details");
+    const note = element("p", "Loading snapshot comparison…");
+    const url = rawURL("sba-snapshot-revisions");
+    audit.append(element("summary", "June to September 2026 snapshot audit"), note);
+    intro.append(audit);
+    fetch(url).then(response => {
+      if (!response.ok) throw Error();
+      return response.json();
+    }).then(d => {
+      note.textContent = d.limitation;
+      audit.append(fields([["Eligible in June / September", fmt(d.june.eligible) + " / " + fmt(d.september.eligible)],
+        ["Unique exact matches", fmt(d.matched)], ["Any model input changed", fmt(d.any_model_input_changed)],
+        ["Recorded charge-off date changed", fmt(d.changed.ChargeOffDate)],
+        ["36-month event changed", fmt(d.changed.target)]]), link("Open snapshot audit", url));
+    }).catch(() => { note.textContent = "Snapshot audit unavailable."; });
+  }
   registry[key].forEach(renderExperiment);
 } else document.querySelector("#study-intro").textContent="Unknown study. Choose a dataset above.";

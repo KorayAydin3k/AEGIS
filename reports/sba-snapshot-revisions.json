@@ -1,0 +1,41 @@
+{
+  "study": "SBA FY2020+ snapshot revision audit",
+  "source_urls": [
+    "https://data.sba.gov/sites/default/files/uploaded_resources/FOIA_7a_FY2020_Present_asof_260630.csv",
+    "https://data.sba.gov/sites/default/files/uploaded_resources/FOIA_7a_FY2020_Present_asof_260930.csv"
+  ],
+  "source_hashes": [
+    "6c1e9132b5141a19f82bdc8ccafb86c9a01662461cad41ddb36a3cf409d8a4fe",
+    "b56194df6da2c22c318fcfc9f8f087152bc54e2be391c4cc70316514c37ef8e6"
+  ],
+  "composite_key": [
+    "BorrName",
+    "BorrStreet",
+    "BorrZip",
+    "LocationID",
+    "ApprovalDate"
+  ],
+  "june": {
+    "eligible": 45210,
+    "missing_or_nonunique_key": 4895,
+    "unique_without_counterpart": 398
+  },
+  "september": {
+    "eligible": 45209,
+    "missing_or_nonunique_key": 4901,
+    "unique_without_counterpart": 391
+  },
+  "matched": 39917,
+  "changed": {
+    "GrossApproval": 0,
+    "sector": 2,
+    "ProcessingMethod": 4,
+    "ProjectState": 0,
+    "ChargeOffDate": 238,
+    "target": 2
+  },
+  "any_model_input_changed": 6,
+  "target_zero_to_one": 0,
+  "target_one_to_zero": 2,
+  "limitation": "Exact composite linkage among eligible 2022 disbursements in both FY2020+ releases. A changed key can prevent matching. Historical origination values remain unverified."
+}
