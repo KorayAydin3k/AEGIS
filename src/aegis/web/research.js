@@ -138,9 +138,10 @@ async function showCapacity(pane, reportBytes) {
     const digest = Array.from(bytes, b => b.toString(16).padStart(2, "0")).join("");
     if (digest !== data.parent_report_sha256) throw Error();
     detail.append(table("Recorded charge-offs in each annual queue",
-      ["Budget", "Reviewed per model", "Logistic regression", "Histogram boosting", "Difference"],
+      ["Budget", "Reviewed per model", "Logistic regression", "Histogram boosting", "Difference", "Pointwise 95% interval"],
       data.capacities.map(r => [r.capacity_percent + "%", fmt(r.reviewed_per_model),
-        fmt(r.logistic_caught), fmt(r.boosting_caught), (r.difference > 0 ? "+" : "") + fmt(r.difference)])),
+        fmt(r.logistic_caught), fmt(r.boosting_caught), (r.difference > 0 ? "+" : "") + fmt(r.difference),
+        r.paired_95_interval?.map(v => new Intl.NumberFormat("en-US", {signDisplay:"exceptZero", maximumFractionDigits:3}).format(v)).join(" to ") ?? "Unavailable"])),
       link("Open capacity study report", url), element("p", "Reproduce with python benchmarks/sba_capacity_2022.py"));
     status.textContent = data.scope;
   } catch {

@@ -75,3 +75,4 @@ def test_sba_capacity_rows(page):
     rows = panel.get_by_role("table", name="Recorded charge-offs in each annual queue").locator("tbody tr")
     expect(rows).to_have_count(4)
     expect(rows.nth(1)).to_contain_text("+27")
+    expect(rows.nth(1).get_by_role("cell").last).to_have_text("+2 to +56")
