@@ -49,8 +49,18 @@ function pairTable(rows, first = "Logistic regression", second = "Histogram boos
   }
   return table("Charge-offs captured at equal review capacity",["Period","Reviewed per model",first,second,"Difference"], rows.map(([p,a,b])=>[p,fmt(a.reviewed),fmt(a.caught),fmt(b.caught),(b.caught>a.caught?"+":"")+fmt(b.caught-a.caught)]));
 }
-function comparison(d) {
-  return table("Development validation",["Model","ROC-AUC","AP","Log loss"],Object.entries(d.metrics).map(([k,v])=>[k,fmt(v.roc_auc,4),fmt(v.average_precision,4),fmt(v.log_loss,5)]));
+function comparison(d, direction) {
+  const scores = table("Development validation", ["Model", "ROC-AUC", "AP", "Log loss"],
+    Object.entries(d.metrics).map(([model, v]) => [model, fmt(v.roc_auc, 4), fmt(v.average_precision, 4), fmt(v.log_loss, 5)]));
+  const loss = d.paired_log_loss ?? d.paired_log_loss_xgb_minus_logistic;
+  const rows = [["Log loss (lower is better)", ...[loss.mean_delta, loss.lower_95, loss.upper_95].map(v => fmt(v, 5))]];
+  if (d.paired_capture) {
+    const capture = d.paired_capture;
+    rows.push(["Event capture (percentage points, higher is better)",
+      ...[capture.delta, capture.lower_95, capture.upper_95].map(v => v == null ? "Unavailable" : fmt(100 * v, 2))]);
+  }
+  return [scores, table("Paired differences · " + direction,
+    ["Validation measure", "Difference", "Lower 95% bound", "Upper 95% bound"], rows)];
 }
 const registry = {
   taiwan: [
@@ -71,9 +81,9 @@ const registry = {
          ["Below review threshold", fmt(d.review.false_negative), fmt(d.review.true_negative)]]),
       link("Inspect risk bands and account explanations","/dashboard#risk-bands")
     ]],
-    ["uci350-comparison","Logistic regression and XGBoost","make compare",d=>[comparison(d)]],
-    ["uci350-catboost-study","CatBoost challenger","python -m aegis.catboost_study",d=>[comparison(d)]],
-    ["uci350-forest-study","Random forest challenger","python -m aegis.forest_study",d=>[comparison(d)]],
+    ["uci350-comparison","Logistic regression and XGBoost","make compare",d=>comparison(d, "XGBoost minus logistic regression")],
+    ["uci350-catboost-study","CatBoost challenger","python -m aegis.catboost_study",d=>comparison(d, "CatBoost minus XGBoost")],
+    ["uci350-forest-study","Random forest challenger","python -m aegis.forest_study",d=>comparison(d, "Random forest minus XGBoost")],
     ["uci350-capacity","Review capacity sensitivity","make capacity",d=>[table("Validation queues",["Capacity","Slots","XGBoost capture","Status-only capture"],d.scenarios.map(x=>[x.capacity_percent+"%",fmt(x.slots),pct(x.xgboost.event_capture),pct(x.status_only.event_capture)]))]],
     ["uci350-monitoring","Batch distribution monitoring","make monitor",d=>[fields([["Reference",d.reference],["Comparison",d.comparison],["Score PSI",fmt(d.score.psi,5)]]),element("p","Both partitions share an outcome month. PSI measures their distribution difference.")]]
   ],

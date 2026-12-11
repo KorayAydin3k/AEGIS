@@ -50,6 +50,25 @@ def test_sba_replay_states(page):
         page.unroute(pattern)
 
 
+def test_taiwan_paired_model_differences(page):
+    page.goto(page.url + "/benchmarks?study=taiwan")
+    for study_id, direction in [
+        ("uci350-comparison", "XGBoost minus logistic regression"),
+        ("uci350-catboost-study", "CatBoost minus XGBoost"),
+        ("uci350-forest-study", "Random forest minus XGBoost"),
+    ]:
+        report = json.loads(Path(f"reports/{study_id}.json").read_bytes())
+        table = page.locator("#" + study_id).get_by_role("table", name="Paired differences · " + direction)
+        loss = report.get("paired_log_loss") or report["paired_log_loss_xgb_minus_logistic"]
+        rows = table.locator("tbody tr")
+        expect(rows.first.get_by_role("cell")).to_have_text(
+            [f"{loss[k]:.5f}" for k in ("mean_delta", "lower_95", "upper_95")])
+        expect(rows).to_have_count(2 if "paired_capture" in report else 1)
+        if "paired_capture" in report:
+            expect(rows.last.get_by_role("cell")).to_have_text(
+                [f"{100 * report['paired_capture'][k]:.2f}" for k in ("delta", "lower_95", "upper_95")])
+
+
 def test_german_review_outcomes_match_report(page):
     page.goto(page.url + "/benchmarks?study=german")
     d = json.loads(Path("reports/south-german-credit.json").read_bytes())
