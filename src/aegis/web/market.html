@@ -12,6 +12,7 @@
   <header><div class="mast"><a class="brand" href="/dashboard"><img src="/dashboard/shield.png" alt="">AEGIS</a>
     <span class="descriptor">Credit risk research</span><a class="docs" href="/docs">API documentation ↗</a></div></header>
   <nav class="rail" aria-label="Research workspace">
+      <a href="/dashboard/benchmarks">Benchmark Explorer</a>
     <a href="/dashboard">Overview</a>
     <a href="/dashboard#risk-bands">Portfolio analytics</a>
     <a href="/dashboard#model-evidence">Model evidence</a>
@@ -41,6 +42,14 @@
           <tbody id="institutions"></tbody>
         </table>
       </div>
+      <details id="history"><summary>Institution history</summary>
+        <label>Institution <select id="history-name"></select></label>
+        <p id="history-status" role="status"></p>
+        <div class="scroll" tabindex="0" aria-label="Historical observations"><table hidden id="history-table">
+          <caption>Accepted monthly observations</caption>
+          <thead><tr><th scope="col">Month</th><th scope="col">Cards in circulation</th><th scope="col">Active cards</th><th scope="col">Revolving balance (TWD million)</th></tr></thead>
+          <tbody></tbody></table></div>
+      </details>
       <details><summary>Source and coverage</summary>
         <p id="quality"></p><p>Source file SHA-256 <code id="fingerprint"></code></p>
         <a href="https://data.gov.tw/dataset/45209">Banking Bureau · dataset 45209</a>

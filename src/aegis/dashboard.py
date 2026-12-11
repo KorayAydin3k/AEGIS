@@ -181,3 +181,43 @@ def demographic_audit() -> FileResponse:
     if not path.is_file():
         raise HTTPException(503, "Published demographic audit unavailable")
     return FileResponse(path, media_type="application/json", headers={"Cache-Control": "no-cache"})
+
+
+@router.get("/api/v1/benchmarks/sba-2022")
+def sba_2022_report() -> FileResponse:
+    path = Path("reports/sba-holdout-2022.json")
+    if not path.is_file():
+        raise HTTPException(status_code=404, detail="SBA report unavailable")
+    return FileResponse(path, media_type="application/json", headers={"Cache-Control": "no-cache"})
+
+
+@router.get("/dashboard/benchmarks", include_in_schema=False)
+def benchmark_explorer() -> FileResponse:
+    return FileResponse(WEB / "benchmarks.html", headers={"Cache-Control": "no-cache"})
+
+
+PUBLISHED_EVIDENCE = frozenset({
+    "uci350-holdout", "uci350-monitoring", "uci350-audit", "uci350-capacity",
+    "uci350-comparison", "uci350-catboost-study", "uci350-forest-study",
+    "sba7a-36m", "sba-challengers", "sba-calibration-2023", "south-german-credit",
+})
+
+
+@router.get("/api/v1/research/reports/{report_id}")
+def research_report(report_id: str) -> FileResponse:
+    if report_id not in PUBLISHED_EVIDENCE:
+        raise HTTPException(status_code=404, detail="Unknown research report")
+    path = Path("reports") / f"{report_id}.json"
+    if not path.is_file():
+        raise HTTPException(status_code=503, detail="Published report unavailable")
+    return FileResponse(path, media_type="application/json", headers={"Cache-Control": "no-cache"})
+
+
+@router.get("/api/v1/market/taiwan-cards/history")
+def institution_history(kind: str, institution: str) -> dict:
+    try:
+        data, _ = report_with_months(gzip.decompress(SNAPSHOT.read_bytes()),
+                                     institution_key=(kind, institution))
+    except (ValueError, OSError, EOFError, csv.Error) as error:
+        raise HTTPException(503, "Market snapshot unavailable") from error
+    return {"observations": data["history"], "csv_sha256": data["csv_sha256"]}

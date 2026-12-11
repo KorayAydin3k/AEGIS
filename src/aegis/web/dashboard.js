@@ -226,6 +226,7 @@ async function showAccount() {
     reportButton.disabled = true;
     el("reportStatus").textContent = "";
   }
+  el("marginSummary").textContent = "";
   el("reasons").replaceChildren();
   if (!Number.isInteger(index) || !activeAccounts[index]) {
     el("localScore").textContent = "Select an account in this portfolio.";
@@ -242,9 +243,12 @@ async function showAccount() {
       (result.flagged_for_review
         ? "Flagged for review"
         : "Below review threshold");
+    el("marginSummary").textContent =
+      result.model_id + " · Frozen threshold " + pct(result.review_threshold) +
+      " · Base log-odds " + result.base_log_odds.toFixed(4) +
+      " · Final log-odds " + result.model_log_odds.toFixed(4);
     el("reasons").replaceChildren(
       ...result.contributions
-        .slice(0, 5)
         .map((c) =>
           node(
             "li",

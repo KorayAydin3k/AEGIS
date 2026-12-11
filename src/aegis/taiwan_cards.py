@@ -34,7 +34,8 @@ class UnknownMonth(ValueError):
     pass
 
 
-def report_with_months(raw: bytes, month: str | None = None) -> tuple[dict, list[str]]:
+def report_with_months(raw: bytes, month: str | None = None, *,
+                       institution_key: tuple[str, str] | None = None) -> tuple[dict, list[str]]:
     reader = csv.DictReader(io.StringIO(raw.decode("utf-8-sig"), newline=""), strict=True)
     headers = reader.fieldnames or []
     required = {*IDENTITY, *FIELDS.values()}
@@ -68,6 +69,7 @@ def report_with_months(raw: bytes, month: str | None = None) -> tuple[dict, list
     if selected not in periods:
         raise UnknownMonth(f"Month absent from source: {selected}")
 
+    history = []
     institutions = []
     accepted = 0
     for (period, kind, name), entries in sorted(groups.items()):
@@ -80,6 +82,8 @@ def report_with_months(raw: bytes, month: str | None = None) -> tuple[dict, list
             issues.append({"line": line, "reason": "invalid_measure", "period": period, "institution": name})
             continue
         accepted += 1
+        if (kind, name) == institution_key:
+            history.append({"month": period, **{key: int(row[column]) for key, column in FIELDS.items()}})
         if period == selected:
             institutions.append({
                 "institution": name, "institution_type": kind, "source_line": line,
@@ -92,6 +96,7 @@ def report_with_months(raw: bytes, month: str | None = None) -> tuple[dict, list
         "first_observation_month": min(periods), "last_observation_month": max(periods),
         "observed_month_count": len(periods), "selected_observation_month": selected,
         "source_rows": count, "accepted_rows": accepted, "excluded_rows": len(issues),
+        **({"history": history} if institution_key is not None else {}),
         "units": UNITS, "institutions": institutions,
         "issues": sorted(issues, key=lambda issue: issue["line"]),
     }, sorted(periods, reverse=True)

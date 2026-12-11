@@ -3,13 +3,14 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>AEGIS · Portfolio risk</title>
+    <title>AEGIS · Research Command Center</title>
     <link rel="stylesheet" href="/dashboard/assets/dashboard.css" />
     <link rel="stylesheet" href="/dashboard/assets/overview.css?v=e2586665b4" />
-    <script defer src="/dashboard/assets/dashboard.js?v=1e70e7e721"></script>
+    <script defer src="/dashboard/assets/dashboard.js?v=research-2"></script>
     <link rel="stylesheet" href="/dashboard/assets/sba.css" />
     <script type="module" src="/dashboard/assets/sba.js?v=en-1"></script>
     <script type="module" src="/dashboard/assets/monthly.js"></script>
+  <link rel="stylesheet" href="/dashboard/assets/research.css">
   </head>
   <body>
     <header>
@@ -21,6 +22,7 @@
       </div>
     </header>
     <nav class="rail" aria-label="Research workspace">
+      <a href="/dashboard/benchmarks">Benchmark Explorer</a>
       <a href="/dashboard" aria-current="page">Overview</a>
       <a href="#risk-bands">Portfolio analytics</a>
       <a href="#model-evidence">Model evidence</a>
@@ -31,9 +33,18 @@
     <a href="/dashboard/governance">Governance</a>
     </nav>
     <main>
+      <section class="command" aria-labelledby="command-title">
+        <h1 id="command-title">Research Command Center</h1>
+        <p>Independent credit risk research, model governance and financial intelligence.</p>
+        <nav class="domains" aria-label="Research domains"><a href="/dashboard/benchmarks?study=taiwan"><small>Customer holdout</small><strong>Taiwan credit cards</strong><span>One-month payment risk ↗</span></a>
+<a href="/dashboard/benchmarks?study=sba"><small>Later cohorts</small><strong>SBA 7(a) loans</strong><span>36-month charge-off risk ↗</span></a>
+<a href="/dashboard/benchmarks?study=german"><small>Stratified folds</small><strong>South German Credit</strong><span>Credit classification ↗</span></a>
+<a href="/dashboard/taiwan-cards"><small>Monthly observations</small><strong>Taiwan market intelligence</strong><span>Institution-level disclosures ↗</span></a>
+</nav>
+      </section>
       <div class="heading">
         <div>
-          <h1>Portfolio risk overview</h1>
+          <h2 id="taiwan-portfolio">Portfolio risk overview</h2>
           <p id="source" role="status">Loading portfolio…</p>
         </div>
         <div class="controls">
@@ -124,7 +135,8 @@
             /></label>
           </div>
           <p id="localScore"></p>
-          <ol id="reasons"></ol>
+          <p id="marginSummary"></p>
+          <details><summary>Signed feature contributions</summary><p>Contributions explain model log-odds. They do not establish causality.</p><ol id="reasons"></ol></details>
           <button type="button" id="downloadReport" disabled>Download account report</button>
           <span id="reportStatus" role="status"></span>
         </section>

@@ -36,6 +36,7 @@ async function load() {
   request?.abort();
   const current = new AbortController();
   request = current;
+  historyRequest?.abort();
   panel.hidden = true;
   retry.hidden = true;
   statusText.textContent = "Loading market observations…";
@@ -52,6 +53,8 @@ async function load() {
     month.disabled = false;
     document.querySelector("#caption").textContent = "Institutions · " + monthLabel(data.month);
     records = data.institutions;
+    historyName.replaceChildren(...records.map((r,i) => new Option(r.institution, i)));
+    if (historyPanel.open) loadHistory();
     renderRows();
     statusText.textContent = data.institutions.length
       ? data.institutions.length + " institution records shown · " + data.excluded_this_month + " rows excluded for this month"
@@ -69,4 +72,46 @@ async function load() {
 }
 month.addEventListener("change", load);
 retry.addEventListener("click", load);
+const historyPanel = document.querySelector("#history");
+const historyName = document.querySelector("#history-name");
+const historyTable = document.querySelector("#history-table");
+const historyStatus = document.querySelector("#history-status");
+let historyRequest;
+
+async function loadHistory() {
+  historyRequest?.abort();
+  const current = new AbortController();
+  historyRequest = current;
+  historyTable.hidden = true;
+  const institution = records[historyName.selectedIndex];
+  if (!institution) {
+    historyStatus.textContent = "No institution available for this month.";
+    return;
+  }
+  historyStatus.textContent = "Loading institution history…";
+  try {
+    const query = new URLSearchParams({kind: institution.institution_type, institution: institution.institution});
+    const response = await fetch("/api/v1/market/taiwan-cards/history?" + query, {signal: current.signal});
+    if (!response.ok) throw Error();
+    const {observations} = await response.json();
+    if (current.signal.aborted) return;
+    historyTable.tBodies[0].replaceChildren(...observations.slice().reverse().map(item => {
+      const row = document.createElement("tr");
+      const date = document.createElement("th");
+      date.scope = "row";
+      date.textContent = item.month;
+      row.append(date);
+      for (const key of ["cards_in_circulation", "active_cards", "revolving_balance"]) {
+        row.insertCell().textContent = numbers.format(item[key]);
+      }
+      return row;
+    }));
+    historyStatus.textContent = observations.length + " accepted months in the full snapshot. Months without accepted observations are omitted.";
+    historyTable.hidden = !observations.length;
+  } catch {
+    if (!current.signal.aborted) historyStatus.textContent = "History unavailable. Reopen this section to retry.";
+  }
+}
+historyPanel.addEventListener("toggle", () => { if (historyPanel.open) loadHistory(); });
+historyName.addEventListener("change", loadHistory);
 load();

@@ -1,0 +1,126 @@
+// Study descriptors identify the experimental design. All numerical results come from reports.
+const fmt = (v, digits = 0) => v == null ? "Unavailable" : v.toLocaleString("en-US", {
+  minimumFractionDigits: digits, maximumFractionDigits: digits
+});
+const pct = v => v == null ? "Unavailable" : fmt(100 * v, 2) + "%";
+function element(tag, text) {
+  const node = document.createElement(tag);
+  if (text !== undefined) node.textContent = text;
+  return node;
+}
+function link(label, href) {
+  const node = element("a", label);
+  node.href = href;
+  return node;
+}
+function fields(items) {
+  const dl = element("dl");
+  for (const [label, value] of items) dl.append(element("dt", label), element("dd", value));
+  return dl;
+}
+function table(caption, columns, rows) {
+  const wrap = element("div");
+  wrap.className = "table-wrap";
+  const t = element("table");
+  t.createCaption().textContent = caption;
+  const head = t.createTHead().insertRow();
+  for (const title of columns) {
+    const th = element("th", title); th.scope = "col"; head.append(th);
+  }
+  const body = t.createTBody();
+  for (const values of rows) {
+    const row = body.insertRow();
+    const th = element("th", values[0]); th.scope = "row"; row.append(th);
+    for (const value of values.slice(1)) row.insertCell().textContent = value;
+  }
+  wrap.append(t);
+  return wrap;
+}
+const rawURL = id => id === "sba-holdout-2022" ? "/api/v1/benchmarks/sba-2022" : "/api/v1/research/reports/" + id;
+const study = {
+  taiwan: ["Taiwan credit card default","UCI Default of Credit Card Clients","Existing card accounts · April–September 2005 statements","Recorded payment default in the following month","Stratified customer holdout within October 2005. Later-cohort performance remains untested.","https://doi.org/10.24432/C55S3H"],
+  sba: ["SBA 7(a) small-business loans","U.S. Small Business Administration","Funded U.S. small-business loans","Recorded charge-off within 36 months of first disbursement","Year-separated evaluations. Only mature training outcomes enter each fit. The retrospective snapshot cannot establish historical field revisions or reporting delays.","https://data.sba.gov/dataset/7a-504-foia"],
+  german: ["South German Credit","UCI South German Credit","Historical, stratified sample of German loans","Bad credit (kredit = 0). A fixed calendar horizon is unspecified.","Five stratified folds with pooled out-of-fold scores. Bad credits were oversampled. Probabilities and review yield describe this sample.","https://doi.org/10.24432/C5X89F"]
+};
+function pairTable(rows, first = "Logistic regression", second = "Histogram boosting", total = true) {
+  if (total) {
+    const sum = i => rows.reduce((a,r) => ({reviewed:a.reviewed+r[i].reviewed,caught:a.caught+r[i].caught}), {reviewed:0,caught:0});
+    rows = [...rows, ["All periods", sum(1), sum(2)]];
+  }
+  return table("Charge-offs captured at equal review capacity",["Period","Reviewed per model",first,second,"Difference"], rows.map(([p,a,b])=>[p,fmt(a.reviewed),fmt(a.caught),fmt(b.caught),(b.caught>a.caught?"+":"")+fmt(b.caught-a.caught)]));
+}
+function comparison(d) {
+  return table("Development validation",["Model","ROC-AUC","AP","Log loss"],Object.entries(d.metrics).map(([k,v])=>[k,fmt(v.roc_auc,4),fmt(v.average_precision,4),fmt(v.log_loss,5)]));
+}
+const registry = {
+  taiwan: [
+    ["uci350-holdout","Frozen test · raw XGBoost","make holdout", d => [
+      fields([["Cohort",d.cohort],["Customers",fmt(d.customers)],["Input fields",d.feature_order.join(", ")],["Threshold",pct(d.review.threshold)],["Queue",fmt(d.review.true_positive)+" events in "+fmt(d.review.reviewed)+" reviewed accounts"],["Capture",pct(d.review.recall)],["ROC-AUC 95% interval",Object.values(d.bootstrap.intervals.roc_auc).map(x=>fmt(x,4)).join(" – ")]]),
+      table("Locked customer holdout",["ROC-AUC","AP","Brier","Log loss","ECE"],[[d.metrics.roc_auc,d.metrics.average_precision,d.metrics.brier_score,d.metrics.log_loss,d.calibration.ece_10_fixed_bins].map(x=>fmt(x,5))]),
+      link("Inspect risk bands and account explanations","/dashboard#risk-bands")
+    ]],
+    ["uci350-comparison","Logistic regression and XGBoost","make compare",d=>[comparison(d)]],
+    ["uci350-catboost-study","CatBoost challenger","python -m aegis.catboost_study",d=>[comparison(d)]],
+    ["uci350-forest-study","Random forest challenger","python -m aegis.forest_study",d=>[comparison(d)]],
+    ["uci350-capacity","Review capacity sensitivity","make capacity",d=>[table("Validation queues",["Capacity","Slots","XGBoost capture","Status-only capture"],d.scenarios.map(x=>[x.capacity_percent+"%",fmt(x.slots),pct(x.xgboost.event_capture),pct(x.status_only.event_capture)]))]],
+    ["uci350-monitoring","Batch distribution monitoring","make monitor",d=>[fields([["Reference",d.reference],["Comparison",d.comparison],["Score PSI",fmt(d.score.psi,5)]]),element("p","Both partitions share an outcome month. PSI measures their distribution difference.")]]
+  ],
+  sba: [
+    ["sba7a-36m","Origination fields · 2017–2018","python benchmarks/aegis_sba_batch.py",d=>[
+      element("p","Two logistic regressions: amount alone and five origination fields including snapshot term."),
+      pairTable(d.annual.map(x=>[x.year,x.amount_only,x.origination]), "Amount only", "Five fields"),
+      table("Five-field risk estimates",["Year","Mean predicted","Observed"],d.annual.map(x=>[x.year,pct(x.origination.mean_prediction),pct(x.observed_rate)]))
+    ]],
+    ["sba-challengers","Four-input challengers · 2017–September 2019","python benchmarks/sba_challengers.py",d=>[
+      element("p","Logistic regression and histogram boosting use loan amount, sector, processing method and state. Loan term was removed after inspecting results. This comparison is exploratory."),
+      pairTable(d.periods.map(x=>[x.start+" to "+x.stop_exclusive+" (exclusive)",x.models.logistic_without_term,x.models.hist_boost_without_term]))
+    ]],
+    ["sba-holdout-2022","Separate cohort · 2022","python benchmarks/sba_holdout_2022.py",d=>{
+      const year=d.periods.year, m=year.models;
+      return [element("p","Logistic regression and histogram boosting use amount, sector, processing method and state. Training outcome windows closed before January 2022. Quarterly queues are ranked independently."),
+        fields([["Training loans",fmt(d.train)],["Test loans / events",fmt(year.loans)+" / "+fmt(year.events)],["Paired bootstrap 95% interval for extra cases",d.annual_extra_caught_paired_loan_bootstrap_95.join(" to ")],["Boosting predicted / observed",pct(m.hist_boost_without_term.mean_prediction)+" / "+pct(year.events/year.loans)]]),
+        pairTable(Object.entries(d.periods).map(([k,x])=>[k,x.models.logistic_without_term,x.models.hist_boost_without_term]), "Logistic regression", "Histogram boosting", false)];
+    }],
+    ["sba-calibration-2023","Probability calibration · January–September 2023","python benchmarks/sba_calibration_2023.py",d=>[
+      element("p",`The four-input boosting model used training windows closed before January 2022. An intercept-only adjustment fitted on ${fmt(d.calibration_loans)} mature ${d.calibration_year} loans lowered absolute risk estimates. Underprediction persisted and log loss increased.`),
+      table("Evaluation cohort · "+fmt(d.periods.all.loans)+" loans",["Score","Mean predicted","Observed","Log loss","Captured"],["raw","calibrated"].map(k=>{
+        const p=d.periods.all,v=p[k];return [k,pct(v.mean_prediction),pct(p.observed_rate),fmt(v.log_loss,5),fmt(v.caught)];
+      }))
+    ]]
+  ],
+  german: [["south-german-credit","Out-of-fold credit classification","python benchmarks/south_german.py",d=>[
+    fields([["Model","Logistic regression"],["Loans / bad credits",fmt(d.loans)+" / "+fmt(d.bad)+" ("+pct(d.bad/d.loans)+")"],["Review budget",fmt(d.reviewed)],["Captured / random expectation",fmt(d.bad_in_review)+" / "+fmt(d.random_expected)],["ROC-AUC",fmt(d.roc_auc,4)],["Log loss / training-fold prior",fmt(d.log_loss,4)+" / "+fmt(d.prior_log_loss,4)],["Inputs ("+d.inputs.length+")",d.inputs.join(", ")],["Protocol",d.validation]])
+  ]]]
+};
+async function renderExperiment([id,title,command,render]) {
+  const pane=element("article"); pane.id=id;
+  document.querySelector("#experiments").append(pane);
+  const status=element("p","Loading report…");status.setAttribute("role","status");
+  pane.append(element("h3",title),status);
+  const url=rawURL(id);
+  try {
+    const response=await fetch(url); if(!response.ok) throw Error();
+    const d=await response.json();
+    pane.append(...render(d));
+    const detail=element("details");
+    detail.append(element("summary","Research evidence and reproduction"),fields([
+      ["Research ID",id],["Source SHA-256",d.source_archive_sha256 || d.sha256 || d.source_hashes?.join(" / ") || "See dataset audit"],
+      ["Evaluation", title],
+      ["Dataset", study[key][1]],
+      ["Training cutoff", key === "sba" ? (id.endsWith("2022") || id.endsWith("2023") ? "Outcome windows closed before January 2022" : "Outcome windows closed before each evaluation year") : "Customer partition within the study sample"],
+      ["Feature contract", (d.feature_order || d.inputs || (key==="sba" && id!=="sba7a-36m" ? ["log_approval","sector","ProcessingMethod","ProjectState"] : (Array.isArray(d.features) ? d.features : Object.keys(d.features || {}))) || []).join(", ") || "See linked source report and generator"],
+      ...Object.entries({ "Model configuration": d.chosen_parameters || d.parameters, "Split manifest SHA-256": d.manifest_sha256, "Booster SHA-256": d.booster_sha256, "Policy SHA-256": d.policy_sha256 }).filter(([,v])=>v!=null).map(([k,v])=>[k,typeof v==="string"?v:JSON.stringify(v)]),
+      ["Report path","reports/"+id+".json"]
+    ]),element("code",command));
+    pane.append(detail,link("Open source report",url));status.remove();
+  } catch {status.textContent="Report unavailable. Refresh to retry."; }
+}
+const key=new URLSearchParams(location.search).get("study") || "taiwan";
+if (Object.hasOwn(study,key)) {
+  const [title,source,population,target,design,url]=study[key];
+  document.querySelector(`.study-switch a[href="?study=${key}"]`).setAttribute("aria-current","page");
+  const intro=document.querySelector("#study-intro");
+  intro.append(element("h2",title),fields([["Population",population],["Target and horizon",target],["Evaluation design",design]]),link(source,url));
+  if(key==="taiwan") intro.append(document.createTextNode(" · "),link("Data source audit",rawURL("uci350-audit")),document.createTextNode(" · "),link("Governance and demographic audit","/dashboard/governance"));
+  registry[key].forEach(renderExperiment);
+} else document.querySelector("#study-intro").textContent="Unknown study. Choose a dataset above.";

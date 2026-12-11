@@ -2,7 +2,9 @@
 
 # AEGIS · Credit Risk Research and Model Governance
 
-AEGIS estimates the probability that an existing Taiwanese credit card account records a payment default in the following month. It connects each prediction to a frozen model, its evaluation evidence and the review policy that flagged the account.
+The Research Command Center at `/dashboard` connects three independent credit studies and Taiwan institutional card statistics. Open `/dashboard/benchmarks` for study-specific results, methodology, source fingerprints and reproduction commands. [Platform review](docs/research-platform-review.md)
+
+The Taiwan serving model estimates the probability that an existing Taiwanese credit card account records a payment default in the following month. It connects each prediction to a frozen model, its evaluation evidence and the review policy that flagged the account.
 
 ## Independent credit benchmarks
 
