@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "research_id": "sba-holdout-2022",
+  "evidence_type": "verified replay of published JSON",
+  "replay_checkout_head": "68ba84480ef833a6f4a14591032aba90484a45cf",
+  "replay_source_sha256": {
+    "benchmarks/sba_holdout_2022.py": "b08f8ffe9d4bb768f2dad130fe6526d8cc63ee5577bd4787be078353c9b3d5bf",
+    "benchmarks/sba_challengers.py": "f63a420475d1643d53d32cc2d4c752e3e75fda067b55ab0f7d101f9add3d0d28",
+    "benchmarks/aegis_sba_batch.py": "5303fc5d74cf0e32c4b28bff46ed9dcf20afeb1cef3435be7858df498820db85",
+    "benchmarks/record_sba_2022.py": "a4289f04bf655010b3f5b14efbd28ca01515511179d8a6c55dfb84d2fa2dcbfb"
+  },
+  "runtime": {
+    "python": "3.12.11",
+    "numpy": "2.3.5",
+    "pandas": "3.1.2",
+    "scikit-learn": "1.8.0",
+    "scipy": "1.18.1"
+  },
+  "target": "Recorded charge-off within 36 months of first disbursement",
+  "training_cutoff": "Outcome windows closed before 2022-01-01",
+  "evaluation_cohort": "First disbursement in calendar year 2022",
+  "feature_contract": [
+    "log_approval",
+    "sector",
+    "ProcessingMethod",
+    "ProjectState"
+  ],
+  "dataset_sha256_in_generator_order": [
+    "39aa32b71fb5dbb4bfb178c9b3d597c92bb6903622027c2f8360d13e57d0abb2",
+    "b56194df6da2c22c318fcfc9f8f087152bc54e2be391c4cc70316514c37ef8e6"
+  ],
+  "report_path": "reports/sba-holdout-2022.json",
+  "report_sha256": "bff74a91e2180edf9c48f08e9890002359a8cad2d278b121490db2d3c3c1a1c4",
+  "reproduction_command": "python benchmarks/record_sba_2022.py",
+  "limitation": "Retrospective snapshots cannot establish historical field availability."
+}
