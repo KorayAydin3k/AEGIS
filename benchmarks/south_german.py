@@ -1,4 +1,9 @@
 """Reproduce the South German Credit pilot from the AEGIS repository root."""
+import platform
+import subprocess
+from importlib.metadata import version
+from tempfile import NamedTemporaryFile
+
 import argparse
 import hashlib
 import io
@@ -53,7 +58,12 @@ def evaluate(raw):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--archive", type=Path, help="Use a local copy of the original UCI ZIP")
+    parser.add_argument("--verify-replay", action="store_true",
+                        help="Compare with the published JSON and write a replay manifest on equality")
     args = parser.parse_args()
+    generator = Path(__file__).resolve()
+    repo = generator.parents[1]
+    source_hash = hashlib.sha256(generator.read_bytes()).hexdigest()
     if args.archive:
         raw = args.archive.read_bytes()
     else:
@@ -61,6 +71,39 @@ def main():
             raw = response.read()
     report = json.dumps(evaluate(raw), indent=2, allow_nan=False) + "\n"
     path = Path("reports/south-german-credit.json")
+    if args.verify_replay:
+        published = (repo / path).read_bytes()
+        result = json.loads(report)
+        if result != json.loads(published):
+            raise SystemExit("Replay differs from the published report.")
+        if hashlib.sha256(generator.read_bytes()).hexdigest() != source_hash:
+            raise SystemExit("Generator changed during replay.")
+        manifest = {
+            "schema_version": 1, "research_id": "south-german-credit",
+            "evidence_type": "verified replay of published JSON",
+            "report_path": str(path), "report_sha256": hashlib.sha256(published).hexdigest(),
+            "replay_checkout_head": subprocess.check_output(
+                ["git", "rev-parse", "HEAD"], cwd=repo, text=True).strip(),
+            "replay_source_sha256": {generator.relative_to(repo).as_posix(): source_hash},
+            "runtime": {"python": platform.python_version(),
+                        **{p: version(p) for p in ("numpy", "scikit-learn", "scipy")}},
+            "dataset_source": URL, "dataset_sha256": result["sha256"],
+            "target": result["target"], "feature_contract": result["inputs"],
+            "validation": result["validation"], "training_cutoff": None,
+            "prediction_horizon": None,
+            "limitation": "Oversampled bad credits. Evaluation is within this historical sample.",
+            "reproduction_command": "python benchmarks/south_german.py --verify-replay",
+        }
+        dest = (repo / path).with_suffix(".lineage.json")
+        with NamedTemporaryFile(dir=dest.parent, delete=False) as f:
+            temp = Path(f.name)
+        try:
+            temp.write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
+            temp.replace(dest)
+        finally:
+            temp.unlink(missing_ok=True)
+        print(f"Verified {path} and wrote {dest.name}")
+        return
     path.parent.mkdir(exist_ok=True)
     path.write_text(report)
     print(report, end="")

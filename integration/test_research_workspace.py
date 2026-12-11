@@ -48,3 +48,12 @@ def test_sba_replay_states(page):
         expect(panel.get_by_role("status")).to_contain_text(message)
         expect(panel.get_by_role("link", name="Open source report")).to_be_visible()
         page.unroute(pattern)
+
+
+def test_german_replay_matches_published_report(page):
+    page.goto(page.url + "/benchmarks?study=german")
+    panel = page.locator("#south-german-credit")
+    panel.get_by_text("Replay verification", exact=True).click()
+    expect(panel.get_by_role("status")).to_contain_text("matches the recorded replay")
+    expect(panel.get_by_role("link", name="Open replay record")).to_have_attribute(
+        "href", "/api/v1/research/reports/south-german-credit.lineage")
