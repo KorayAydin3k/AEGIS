@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "research_id": "sba-calibration-2023",
+  "evidence_type": "verified replay of published JSON",
+  "replay_checkout_head": "81e88e72aeaea6a0ee898c76832df697cae5b72a",
+  "replay_source_sha256": {
+    "benchmarks/sba_holdout_2022.py": "b08f8ffe9d4bb768f2dad130fe6526d8cc63ee5577bd4787be078353c9b3d5bf",
+    "benchmarks/sba_challengers.py": "f63a420475d1643d53d32cc2d4c752e3e75fda067b55ab0f7d101f9add3d0d28",
+    "benchmarks/aegis_sba_batch.py": "5303fc5d74cf0e32c4b28bff46ed9dcf20afeb1cef3435be7858df498820db85",
+    "benchmarks/record_sba_2022.py": "918b07a4d187af3868127b2b12c4864d150dfda29cb7edd74e13280cf86ecdad",
+    "benchmarks/sba_calibration_2023.py": "3dd4bcd6e60c3ab1f19ddd293ce8396c0d0b106bf08af06d3f79c1e9607e57ea",
+    "benchmarks/record_sba_calibration_2023.py": "313bd93a54c29dd6b213cc8847e8256e961b10c4164c230422c4b7940ed88b10"
+  },
+  "runtime": {
+    "python": "3.12.11",
+    "numpy": "2.3.5",
+    "pandas": "3.1.2",
+    "scikit-learn": "1.8.0",
+    "scipy": "1.18.1"
+  },
+  "target": "Recorded charge-off within 36 months of first disbursement",
+  "training_cutoff": "Outcome windows closed before 2022-01-01",
+  "evaluation_cohort": "First disbursement from January through September 2023",
+  "feature_contract": [
+    "log_approval",
+    "sector",
+    "ProcessingMethod",
+    "ProjectState"
+  ],
+  "dataset_sha256_in_generator_order": [
+    "39aa32b71fb5dbb4bfb178c9b3d597c92bb6903622027c2f8360d13e57d0abb2",
+    "b56194df6da2c22c318fcfc9f8f087152bc54e2be391c4cc70316514c37ef8e6"
+  ],
+  "report_path": "reports/sba-calibration-2023.json",
+  "report_sha256": "612c45e9e587e294a3f21d9edb93cf77cca65a5aa6704e1000f10e7f78007dd6",
+  "reproduction_command": "python benchmarks/record_sba_calibration_2023.py",
+  "limitation": "Retrospective snapshots cannot establish historical field availability.",
+  "calibration": {
+    "method": "intercept-only logistic recalibration",
+    "calibration_year": 2019,
+    "calibration_loans": 46512,
+    "log_odds_offset": -0.032280107539936265
+  }
+}
