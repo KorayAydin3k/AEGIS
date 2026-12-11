@@ -148,3 +148,12 @@ def test_changed_snapshot_with_same_count_withholds_queue(page):
     expect(panel).to_contain_text("Queue results withheld")
     expect(panel.get_by_role("table")).to_have_count(0)
     expect(panel.get_by_role("link", name="Open snapshot audit")).to_be_visible()
+
+
+def test_sba_calibration_replay(page):
+    page.goto(page.url + "/benchmarks?study=sba")
+    panel = page.locator("#sba-calibration-2023")
+    panel.get_by_text("Replay verification", exact=True).click()
+    expect(panel.get_by_role("status")).to_contain_text("matches the recorded replay")
+    expect(panel.get_by_role("link", name="Open replay record")).to_have_attribute(
+        "href", "/api/v1/research/reports/sba-calibration-2023.lineage")

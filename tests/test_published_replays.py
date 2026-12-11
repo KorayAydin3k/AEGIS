@@ -9,7 +9,7 @@ import pytest
 REPORTS = Path(__file__).resolve().parents[1] / "reports"
 
 
-@pytest.mark.parametrize("study", ["uci350-holdout", "sba-holdout-2022", "south-german-credit"])
+@pytest.mark.parametrize("study", ["sba-calibration-2023", "uci350-holdout", "sba-holdout-2022", "south-german-credit"])
 def test_published_replay_matches_report(study):
     report_path = REPORTS / f"{study}.json"
     manifest = json.loads((REPORTS / f"{study}.lineage.json").read_bytes())
@@ -24,7 +24,7 @@ def test_published_replay_matches_report(study):
         for key in ("source_archive_sha256", "manifest_sha256", "booster_sha256", "policy_sha256"):
             assert manifest[key] == report[key]
         assert manifest["feature_contract"] == report["feature_order"]
-    elif study == "sba-holdout-2022":
+    elif study.startswith("sba-"):
         assert manifest["dataset_sha256_in_generator_order"] == report["source_hashes"]
     else:
         assert manifest["dataset_sha256"] == report["sha256"]
