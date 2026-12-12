@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "research_id": "sba7a-36m",
+  "evidence_type": "verified replay of published JSON",
+  "replay_checkout_head": "eeab73a7b3ecb19ff54ae674ac6b8704877b66e6",
+  "replay_source_sha256": {
+    "benchmarks/aegis_sba_batch.py": "5303fc5d74cf0e32c4b28bff46ed9dcf20afeb1cef3435be7858df498820db85"
+  },
+  "report_path": "reports/sba7a-36m.json",
+  "report_sha256": "65bb1979ba9e07829f65832dea2920f3bc5091d3e61e35ef68c600711741f07d",
+  "dataset_sha256": "39aa32b71fb5dbb4bfb178c9b3d597c92bb6903622027c2f8360d13e57d0abb2",
+  "feature_contract": [
+    "log_approval",
+    "term_years",
+    "sector",
+    "ProcessingMethod",
+    "ProjectState"
+  ],
+  "comparison": "bytes",
+  "rebuilt_sha256": "65bb1979ba9e07829f65832dea2920f3bc5091d3e61e35ef68c600711741f07d",
+  "differences": [],
+  "absolute_tolerance": 0,
+  "runtime": {
+    "python": "3.12.16",
+    "numpy": "2.3.5",
+    "scipy": "1.17.0",
+    "scikit-learn": "1.8.0",
+    "pandas": "3.1.2"
+  },
+  "reproduction_command": "python benchmarks/replay_registry.py sba7a-36m",
+  "limitation": "Local working tree over the recorded Git base. Use the listed file digests for identity. This replay checks reproducibility only. It supplies no new evaluation cohort."
+}

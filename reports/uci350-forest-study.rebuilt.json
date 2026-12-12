@@ -1,0 +1,247 @@
+{
+  "partition": "validation",
+  "train_accounts": 18000,
+  "validation_accounts": 6000,
+  "review_slots": 600,
+  "events": 1327,
+  "parameters": {
+    "n_estimators": 400,
+    "min_samples_leaf": 20,
+    "max_features": "sqrt",
+    "random_state": 42,
+    "n_jobs": 2
+  },
+  "sklearn_version": "1.8.0",
+  "feature_order": [
+    "LIMIT_BAL",
+    "PAY_0",
+    "PAY_2",
+    "PAY_3",
+    "PAY_4",
+    "PAY_5",
+    "PAY_6",
+    "BILL_AMT1",
+    "BILL_AMT2",
+    "BILL_AMT3",
+    "BILL_AMT4",
+    "BILL_AMT5",
+    "BILL_AMT6",
+    "PAY_AMT1",
+    "PAY_AMT2",
+    "PAY_AMT3",
+    "PAY_AMT4",
+    "PAY_AMT5",
+    "PAY_AMT6"
+  ],
+  "source_archive_sha256": "56c885f84457f6680f8438f02bfcdac9579323d8a94465ee5f26e32baa727602",
+  "manifest_sha256": "dccf01813781a1d1acb9583df9ebb4438da3a1b118298623b58d65d827c0c46d",
+  "bootstrap_draws": 2000,
+  "paired_log_loss": {
+    "mean_delta": 0.002667224135320692,
+    "lower_95": 0.00015498411623793856,
+    "upper_95": 0.005310666368720962
+  },
+  "paired_capture": {
+    "delta": -0.0045214770158251705,
+    "lower_95": -0.011303692539562926,
+    "upper_95": 0.005275056518462717
+  },
+  "metrics": {
+    "xgboost": {
+      "roc_auc": 0.78045889,
+      "average_precision": 0.56338377,
+      "brier_score": 0.13245669,
+      "log_loss": 0.42531927,
+      "mean_prediction": 0.22065342,
+      "observed_fraction": 0.22116667,
+      "capture_at_10pct_capacity": 0.32328561,
+      "ece_10_fixed_bins": 0.01788694010612865,
+      "bands": [
+        {
+          "lower": 0.0,
+          "upper": 0.1,
+          "customers": 1627,
+          "events": 114,
+          "mean_prediction": 0.07117447457387906,
+          "observed_fraction": 0.07006760909649662
+        },
+        {
+          "lower": 0.1,
+          "upper": 0.2,
+          "customers": 2314,
+          "events": 324,
+          "mean_prediction": 0.14030710384314082,
+          "observed_fraction": 0.14001728608470182
+        },
+        {
+          "lower": 0.2,
+          "upper": 0.3,
+          "customers": 744,
+          "events": 144,
+          "mean_prediction": 0.2438539163439825,
+          "observed_fraction": 0.1935483870967742
+        },
+        {
+          "lower": 0.3,
+          "upper": 0.4,
+          "customers": 427,
+          "events": 171,
+          "mean_prediction": 0.3367139297849401,
+          "observed_fraction": 0.40046838407494145
+        },
+        {
+          "lower": 0.4,
+          "upper": 0.5,
+          "customers": 177,
+          "events": 73,
+          "mean_prediction": 0.4471561061797169,
+          "observed_fraction": 0.4124293785310734
+        },
+        {
+          "lower": 0.5,
+          "upper": 0.6,
+          "customers": 171,
+          "events": 115,
+          "mean_prediction": 0.5529727698766698,
+          "observed_fraction": 0.672514619883041
+        },
+        {
+          "lower": 0.6,
+          "upper": 0.7,
+          "customers": 267,
+          "events": 173,
+          "mean_prediction": 0.6520340996288628,
+          "observed_fraction": 0.6479400749063671
+        },
+        {
+          "lower": 0.7,
+          "upper": 0.8,
+          "customers": 212,
+          "events": 167,
+          "mean_prediction": 0.7526450868485108,
+          "observed_fraction": 0.7877358490566038
+        },
+        {
+          "lower": 0.8,
+          "upper": 0.9,
+          "customers": 60,
+          "events": 45,
+          "mean_prediction": 0.8330422759056091,
+          "observed_fraction": 0.75
+        },
+        {
+          "lower": 0.9,
+          "upper": 1.0,
+          "customers": 1,
+          "events": 1,
+          "mean_prediction": 0.90350341796875,
+          "observed_fraction": 1.0
+        }
+      ],
+      "queue": {
+        "event_capture": 0.32328560663149963,
+        "expected_events_reviewed": 429.0,
+        "expected_events_outside": 898.0,
+        "expected_queue_precision": 0.715
+      }
+    },
+    "forest": {
+      "roc_auc": 0.78079287,
+      "average_precision": 0.56070625,
+      "brier_score": 0.13378352,
+      "log_loss": 0.4279865,
+      "mean_prediction": 0.22108151,
+      "observed_fraction": 0.22116667,
+      "capture_at_10pct_capacity": 0.31876413,
+      "ece_10_fixed_bins": 0.020724608033968684,
+      "bands": [
+        {
+          "lower": 0.0,
+          "upper": 0.1,
+          "customers": 1423,
+          "events": 97,
+          "mean_prediction": 0.07253505851468418,
+          "observed_fraction": 0.06816584680252986
+        },
+        {
+          "lower": 0.1,
+          "upper": 0.2,
+          "customers": 2419,
+          "events": 320,
+          "mean_prediction": 0.14315503196105425,
+          "observed_fraction": 0.1322860686233981
+        },
+        {
+          "lower": 0.2,
+          "upper": 0.3,
+          "customers": 800,
+          "events": 166,
+          "mean_prediction": 0.24426116167293316,
+          "observed_fraction": 0.2075
+        },
+        {
+          "lower": 0.3,
+          "upper": 0.4,
+          "customers": 440,
+          "events": 157,
+          "mean_prediction": 0.3484736562780811,
+          "observed_fraction": 0.3568181818181818
+        },
+        {
+          "lower": 0.4,
+          "upper": 0.5,
+          "customers": 224,
+          "events": 109,
+          "mean_prediction": 0.4497768604033222,
+          "observed_fraction": 0.48660714285714285
+        },
+        {
+          "lower": 0.5,
+          "upper": 0.6,
+          "customers": 336,
+          "events": 209,
+          "mean_prediction": 0.5519635255520252,
+          "observed_fraction": 0.6220238095238095
+        },
+        {
+          "lower": 0.6,
+          "upper": 0.7,
+          "customers": 242,
+          "events": 176,
+          "mean_prediction": 0.6470497780413264,
+          "observed_fraction": 0.7272727272727273
+        },
+        {
+          "lower": 0.7,
+          "upper": 0.8,
+          "customers": 116,
+          "events": 93,
+          "mean_prediction": 0.7366075461253361,
+          "observed_fraction": 0.8017241379310345
+        },
+        {
+          "lower": 0.8,
+          "upper": 0.9,
+          "customers": 0,
+          "events": 0,
+          "mean_prediction": null,
+          "observed_fraction": null
+        },
+        {
+          "lower": 0.9,
+          "upper": 1.0,
+          "customers": 0,
+          "events": 0,
+          "mean_prediction": null,
+          "observed_fraction": null
+        }
+      ],
+      "queue": {
+        "event_capture": 0.31876412961567446,
+        "expected_events_reviewed": 423.0,
+        "expected_events_outside": 904.0,
+        "expected_queue_precision": 0.705
+      }
+    }
+  }
+}

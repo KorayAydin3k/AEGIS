@@ -257,6 +257,9 @@ async function reportDigest(reportBytes) {
 }
 
 function featureContract(id, report) {
+  if (id === "uci350-capacity") return ["LIMIT_BAL", "PAY_0", "PAY_2", "PAY_3", "PAY_4", "PAY_5", "PAY_6",
+    ...["BILL_AMT", "PAY_AMT"].flatMap(prefix => Array.from({length: 6}, (_, i) => prefix + (i + 1)))];
+  if (id === "sba-challengers") return report.features;
   if (id.startsWith("sba-")) return ["log_approval", "sector", "ProcessingMethod", "ProjectState"];
   return report.feature_order || report.inputs ||
     (Array.isArray(report.features) ? report.features : Object.keys(report.features || {}));
@@ -267,11 +270,11 @@ function lineageConflicts(id, report, record) {
     ["report path", record.report_path, "reports/" + id + ".json"],
     ["feature order", record.feature_contract, featureContract(id, report)]
   ];
-  if (id === "uci350-holdout") {
+  if (id.startsWith("uci350-")) {
     for (const field of ["source_archive_sha256", "manifest_sha256", "booster_sha256", "policy_sha256"]) {
-      checks.push([field, record[field], report[field]]);
+      if (id === "uci350-holdout" || Object.hasOwn(report, field)) checks.push([field, record[field], report[field]]);
     }
-  } else if (id.startsWith("sba-")) {
+  } else if (id.startsWith("sba-") && id !== "sba-challengers") {
     checks.push(["source order", record.dataset_sha256_in_generator_order, report.source_hashes]);
   } else {
     checks.push(["dataset", record.dataset_sha256, report.sha256]);
@@ -280,7 +283,28 @@ function lineageConflicts(id, report, record) {
     JSON.stringify(actual) !== JSON.stringify(expected)).map(([name]) => name);
 }
 
-const replayIds = new Set(["sba-calibration-2023", "uci350-holdout", "sba-holdout-2022", "south-german-credit"]);
+const rebuildModes = {
+  "uci350-comparison": "bytes", "uci350-capacity": "bytes", "uci350-monitoring": "bytes",
+  "uci350-forest-study": "numeric", "uci350-catboost-study": "bytes",
+  "sba7a-36m": "bytes", "sba-challengers": "json"
+};
+const modeLabel = {bytes: "Byte-identical", json: "JSON equal", numeric: "Within tolerance"};
+
+function validRebuild(id, record) {
+  if (!Object.hasOwn(rebuildModes, id)) return true;
+  const mode = rebuildModes[id];
+  if (record.comparison !== mode || !/^[a-f0-9]{64}$/.test(record.rebuilt_sha256) ||
+      !Array.isArray(record.differences)) return false;
+  if ((mode === "bytes") !== (record.rebuilt_sha256 === record.report_sha256)) return false;
+  if (mode !== "numeric") return record.differences.length === 0 && record.absolute_tolerance === 0;
+  return record.absolute_tolerance === 1e-12 && record.differences.length > 0 &&
+    record.differences.every(({path, published, rebuilt}) =>
+      /^\/(metrics|paired_capture|paired_log_loss)\//.test(path) &&
+      Number.isFinite(published) && Number.isFinite(rebuilt) && published !== rebuilt &&
+      Math.abs(published - rebuilt) <= record.absolute_tolerance);
+}
+
+const replayIds = new Set([...Object.keys(rebuildModes), "sba-calibration-2023", "uci350-holdout", "sba-holdout-2022", "south-german-credit"]);
 
 async function inspectReplay(id, reportBytes, report) {
   try {
@@ -292,6 +316,7 @@ async function inspectReplay(id, reportBytes, report) {
         !/^[a-f0-9]{64}$/.test(record.report_sha256)) return {state: "Invalid record"};
     const digest = await reportDigest(reportBytes);
     if (digest !== record.report_sha256) return {state: "Digest mismatch", record};
+    if (!validRebuild(id, record)) return {state: "Invalid rebuild evidence"};
     const conflicts = lineageConflicts(id, report, record);
     if (conflicts.length) return {state: "Metadata conflict", conflicts, record};
     const sources = id === "uci350-holdout" ? {"src/aegis/holdout.py": record.evaluator_sha256}
@@ -379,7 +404,9 @@ function evidenceCoverage() {
       const source = row.insertCell();
       if (readable) source.append(link("JSON", rawURL(id)));
       else source.textContent = "—";
-      row.insertCell().textContent = conflicts ? state + " · " + conflicts.join(", ") : state;
+      const mode = modeLabel[rebuildModes[id]];
+      row.insertCell().textContent = conflicts ? state + " · " + conflicts.join(", ") :
+        kind === "match" && mode ? state + " · " + mode : state;
     });
     status.textContent = results.filter(r => r.readable).length + "/" + entries.length +
       " readable reports · Replay matches " + counts.match + " · Report only " + counts.only + " · Needs attention " + counts.issue;
@@ -412,13 +439,17 @@ async function showReplay(pane, reportBytes, id, report) {
     }
     if (state !== "Replay match") throw Error();
     details.append(fields([
+      ...(record.comparison ? [["Rebuild comparison", modeLabel[record.comparison]],
+        ["Rebuilt SHA-256", record.rebuilt_sha256],
+        ...(record.comparison === "numeric" ? [["Absolute tolerance", record.absolute_tolerance],
+          ["Floating-point differences", record.differences.length]] : [])] : []),
       ["Replay checkout", record.replay_checkout_head],
       ["Report SHA-256", digest],
       ...Object.entries(record.runtime),
       ["Reproduce", record.reproduction_command],
       ["Limitation", record.limitation]
     ]), element("h4", "Recorded source files · SHA-256"),
-    fields(hashes), element("p", "Source fingerprints describe the recorded checkout. The browser checks the report and its metadata. It does not run the training code."));
+    fields(hashes), element("p", "Source fingerprints identify the files used in the recorded run. The browser checks the report and its metadata. It does not run the training code."));
     status.textContent = "The displayed report matches the recorded replay.";
   } catch {
     status.textContent = "Replay verification unavailable.";

@@ -195,9 +195,9 @@ def test_registry_coverage_and_filter(page):
     panel = page.locator("#evidence-coverage")
     panel.locator("summary").click()
     expect(panel.get_by_role("status")).to_contain_text(
-        "11/11 readable reports · Replay matches 4 · Report only 7 · Needs attention 0"
+        "11/11 readable reports · Replay matches 11 · Report only 0 · Needs attention 0"
     )
-    for kind, count in (("only", 7), ("issue", 0), ("all", 11), ("match", 4)):
+    for kind, count in (("only", 0), ("issue", 0), ("all", 11), ("match", 11)):
         panel.locator("select").select_option(kind)
         expect(panel.locator("tbody tr:visible")).to_have_count(count)
     for width in (1440, 1280, 1024, 768, 390):
@@ -205,6 +205,24 @@ def test_registry_coverage_and_filter(page):
         assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
     panel.get_by_role("link", name="uci350-holdout", exact=True).click()
     expect(page.locator("#uci350-holdout")).to_be_visible()
+
+
+def test_rebuild_comparison_modes(page):
+    page.goto(page.url + "/benchmarks")
+    panel = page.locator("#evidence-coverage")
+    panel.locator("summary").click()
+    record = json.loads(Path("reports/uci350-forest-study.lineage.json").read_bytes())
+    labels = {"bytes": "Byte-identical", "json": "JSON equal", "numeric": "Within tolerance"}
+    for mode, count in (("bytes", 5), ("json", 1), ("numeric", 0)):
+        expected = count + int(record["comparison"] == mode)
+        expect(panel.get_by_text("Replay match · " + labels[mode], exact=True)).to_have_count(expected)
+    forest = panel.locator("tr").filter(has_text="uci350-forest-study")
+    expect(forest).to_contain_text("Replay match · " + labels[record["comparison"]])
+    panel.get_by_role("link", name="uci350-forest-study").click()
+    page.get_by_text("Replay verification", exact=True).click()
+    expect(page.locator("#uci350-forest-study")).to_contain_text(labels[record["comparison"]])
+    if record["comparison"] == "numeric":
+        expect(page.locator("#uci350-forest-study")).to_contain_text("Absolute tolerance")
 
 
 def test_registry_coverage_recheck(page):

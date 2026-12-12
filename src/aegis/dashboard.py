@@ -202,6 +202,14 @@ def benchmark_explorer() -> FileResponse:
 
 
 PUBLISHED_EVIDENCE = frozenset({
+    "uci350-comparison.lineage",
+    "uci350-capacity.lineage",
+    "uci350-monitoring.lineage",
+    "uci350-forest-study.lineage",
+    "uci350-catboost-study.lineage",
+    "sba7a-36m.lineage",
+    "sba-challengers.lineage",
+
     "uci350-threshold-stability",
     "sba-temporal-sensitivity",
     "sba-capacity-2022", "sba-snapshot-revisions", "sba-snapshot-queues",
