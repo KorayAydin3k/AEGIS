@@ -616,3 +616,27 @@ def test_registry_search_by_id_and_method(page):
     panel.get_by_text("Research evidence and reproduction").click()
     expect(panel).to_contain_text("Separately selected cohort")
     expect(panel).to_contain_text("36 months")
+
+
+def test_temporal_sensitivity(page):
+    page.goto(page.url + "/benchmarks?study=sba&experiment=sba-challengers")
+    panel = page.locator("#temporal-sensitivity")
+    panel.locator("summary").click()
+    expect(panel).to_contain_text("+15 to +25")
+    expect(panel.get_by_role("row").filter(has_text="2019 Jan–Sep").first).to_contain_text("+0.72")
+    expect(panel).to_contain_text("+754")
+    for width in (1440, 1280, 1024, 768, 390):
+        page.set_viewport_size({"width": width, "height": 950})
+        assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+
+
+def test_stale_temporal_sensitivity(page):
+    data = json.loads(Path("reports/sba-temporal-sensitivity.json").read_bytes())
+    data["parent_sha256"] = "0" * 64
+    page.route("**/reports/sba-temporal-sensitivity", lambda route: route.fulfill(json=data))
+    page.goto(page.url + "/benchmarks?study=sba&experiment=sba-challengers")
+    panel = page.locator("#temporal-sensitivity")
+    panel.locator("summary").click()
+    expect(panel).to_contain_text("results withheld")
+    expect(panel.locator("table")).to_have_count(0)
+    expect(page.locator("#sba-challengers table").first).to_be_visible()

@@ -431,6 +431,46 @@ function evaluationFields(id, d) {
   return [];
 }
 
+async function showSensitivity(pane, bytes, parent) {
+  const url = rawURL("sba-temporal-sensitivity");
+  const panel = element("details");
+  panel.id = "temporal-sensitivity";
+  const status = element("p", "Checking source report…");
+  status.setAttribute("role", "status");
+  panel.append(element("summary", "Temporal robustness and loan-term sensitivity"), status);
+  pane.append(panel);
+  try {
+    const response = await fetch(url);
+    if (!response.ok) throw Error();
+    const d = await response.json();
+    if (d.parent_sha256 !== await reportDigest(bytes) || d.source_sha256 !== parent.sha256 ||
+        d.parent !== "reports/sba-challengers.json" || d.research_id !== "sba-temporal-sensitivity") {
+      status.textContent = "Sensitivity results withheld. Source fingerprints do not match.";
+      return;
+    }
+    const signed = (v, digits = 0) => (v > 0 ? "+" : "") + fmt(v, digits);
+    const windowLabel = p => p.start.slice(0, 4) + (p.stop_exclusive.endsWith("-10-01") ? " Jan–Sep" : "");
+    const gaps = d.omissions.map(r => r.gap);
+    if (gaps.length !== 3 || !gaps.every(Number.isInteger)) throw Error();
+    const omissionTable = table("Four inputs · boosting minus logistic regression in the two retained windows",
+      ["Omitted", "Reviews per model", "Charge-offs", "Extra cases", "Capture gap (pp)"],
+      d.omissions.map(r => [windowLabel(d.periods.find(p => p.start === r.omitted)), fmt(r.reviewed),
+        fmt(r.events), signed(r.gap), signed(r.capture_gap_pp, 2)]));
+    const termTable = table("Cases captured with snapshot term minus cases captured without it",
+      ["Window", "Reviews per model", "Logistic change", "Boosting change"],
+      d.periods.map(p => [windowLabel(p), fmt(p.reviewed), signed(p.logistic_term_gain), signed(p.hist_boost_term_gain)]));
+    status.textContent = "Across the three omissions, the difference ranges from " +
+      signed(Math.min(...gaps)) + " to " + signed(Math.max(...gaps)) + " captured charge-offs.";
+    panel.append(element("p", d.design), omissionTable,
+      element("p", "The gap in percentage points uses all recorded events in the retained windows. These overlapping comparisons do not provide a confidence interval."),
+      element("h4", "Sensitivity to loan term"), termTable,
+      element("p", d.limitation + " A large change warrants a field-history audit. It cannot establish leakage or prospective performance."),
+      link("Open sensitivity report", url), element("code", "python benchmarks/sba_temporal_sensitivity.py"));
+  } catch {
+    status.textContent = "Sensitivity report unavailable. The original cohort results remain available.";
+  }
+}
+
 async function renderExperiment([id,title,command,render]) {
   const pane=element("article"); pane.id=id;
   document.querySelector("#experiments").append(pane);
@@ -440,8 +480,8 @@ async function renderExperiment([id,title,command,render]) {
   try {
     const response=await fetch(url); if(!response.ok) throw Error();
     const replay = ["sba-calibration-2023", "uci350-holdout", "sba-holdout-2022", "south-german-credit"].includes(id);
-    const reportBytes = replay ? await response.arrayBuffer() : null;
-    const d = replay ? JSON.parse(new TextDecoder().decode(reportBytes)) : await response.json();
+    const reportBytes = replay || id === "sba-challengers" ? await response.arrayBuffer() : null;
+    const d = reportBytes ? JSON.parse(new TextDecoder().decode(reportBytes)) : await response.json();
     pane.append(...render(d));
     const detail=element("details");
     detail.append(element("summary","Research evidence and reproduction"),fields([
@@ -458,6 +498,7 @@ async function renderExperiment([id,title,command,render]) {
     pane.append(detail);
     if (id !== "sba-holdout-2022") pane.append(link("Open source report", url));
     status.remove();
+    if (id === "sba-challengers") showSensitivity(pane, reportBytes, d);
     if (replay) showReplay(pane, reportBytes, id, d);
     if (id === "sba-holdout-2022") showCapacity(pane, reportBytes);
   } catch {status.textContent="Report unavailable. Refresh to retry."; }
