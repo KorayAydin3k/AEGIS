@@ -213,3 +213,11 @@ main :is(section,article)[id] { scroll-margin-top: 1rem; }
   .queue-line { grid-template-columns: 1fr auto; gap: .25rem; }
   .queue-line > span:nth-child(2) { grid-area: 2 / 1 / 3 / 3; }
 }
+
+#card-panel { margin-top: 1.25rem; border-top: 2px solid var(--gold); }
+#card-panel .heading { gap: .75rem; }
+#card-panel label { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem; }
+#card-panel #sections article { margin-top: 1rem; border-top: 1px solid var(--line); padding-top: .9rem; }
+#card-panel #sections p { max-width: 96ch; margin-top: .45rem; color: var(--muted); }
+.card-evidence { display: flex; flex-wrap: wrap; gap: .5rem 1.2rem; margin-top: 1rem; }
+.card-evidence a { font-size: .85rem; text-underline-offset: .2rem; }

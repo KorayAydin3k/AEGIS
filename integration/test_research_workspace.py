@@ -395,3 +395,26 @@ def test_wrong_capacity_booster_is_isolated(page):
     expect(page.locator("#capacityStatus")).to_contain_text("unavailable")
     expect(page.locator("#capacityBudget")).to_be_disabled()
     expect(page.locator("#segments")).to_be_visible()
+
+
+def test_governance_card_sections(page):
+    page.goto(page.url + "/governance")
+    picker = page.locator("#card-section")
+    cards = page.locator("#sections article:visible")
+    expect(cards).to_have_count(1)
+    picker.select_option(label="Identity")
+    expect(cards).to_contain_text(["booster SHA-256"])
+    picker.select_option(label="Governance")
+    expect(cards).to_contain_text(["Independent approval"])
+    picker.select_option(label="All sections")
+    expect(cards).to_have_count(6)
+    page.get_by_role("link", name="Locked test and replay").click()
+    expect(page.locator("#uci350-holdout")).to_be_visible()
+
+
+def test_audit_survives_unavailable_model_card(page):
+    page.route("**/governance/model-card", lambda route: route.fulfill(status=503))
+    page.goto(page.url + "/governance")
+    expect(page.locator("#card-status")).to_contain_text("unavailable")
+    expect(page.locator("#card-section")).to_be_disabled()
+    expect(page.locator("#audit-data")).to_be_visible()

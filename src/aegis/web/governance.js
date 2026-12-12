@@ -25,6 +25,21 @@ async function showCard() {
     }
     document.querySelector("#model").textContent = title.replace(/^# /, "");
     document.querySelector("#sections").replaceChildren(sections);
+    const cards = Array.from(document.querySelectorAll("#sections article"));
+    const picker = document.querySelector("#card-section");
+    cards.forEach((card, i) => {
+      const label = card.querySelector("h3")?.textContent || "Section " + (i + 1);
+      picker.add(new Option(label, String(i)));
+    });
+    picker.add(new Option("All sections", "all"));
+    function showSection() {
+      cards.forEach((card, i) => {
+        card.hidden = picker.value !== "all" && i !== picker.selectedIndex;
+      });
+    }
+    picker.addEventListener("change", showSection);
+    showSection();
+    picker.disabled = false;
     status.hidden = true;
   } catch {
     status.textContent = "Published model card unavailable.";

@@ -24,10 +24,19 @@
     <a href="/dashboard/governance" aria-current="page">Governance</a>
   </nav>
   <main id="workspace" tabindex="-1">
-    <div class="heading"><div><h1>Model governance</h1><p>Published research model card</p></div></div>
-    <section class="panel"><h2 id="model">Model card</h2>
+    <div class="heading"><div><h1>Model governance</h1><p>Taiwan credit cards · Research model and frozen review policy</p></div></div>
+    <section class="panel" id="card-panel">
+      <div class="heading small">
+        <h2 id="model">Model card</h2>
+        <label>Card section <select id="card-section" disabled></select></label>
+      </div>
       <p id="card-status" role="status">Loading model card…</p>
       <div id="sections"></div>
+      <nav aria-label="Governance evidence" class="card-evidence">
+        <a href="/api/v1/governance/model-card">Source model card</a>
+        <a href="/dashboard/validation">Development validation</a>
+        <a href="/dashboard/benchmarks?study=taiwan&amp;experiment=uci350-holdout">Locked test and replay</a>
+      </nav>
     </section>
     <section class="panel"><h2>Demographic review audit</h2>
       <p id="audit-status" role="status">Loading validation cohort…</p>
