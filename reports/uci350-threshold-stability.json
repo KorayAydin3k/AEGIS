@@ -1,0 +1,179 @@
+{
+  "research_id": "uci350-threshold-stability",
+  "partition": "validation",
+  "outcome_month": "2005-10",
+  "source_archive_sha256": "56c885f84457f6680f8438f02bfcdac9579323d8a94465ee5f26e32baa727602",
+  "policy_sha256": "fad514ed4f0e193fcd8feed2f9c15ee2442b071f7ef8517a3cad26258d2a9b8e",
+  "manifest_sha256": "dccf01813781a1d1acb9583df9ebb4438da3a1b118298623b58d65d827c0c46d",
+  "booster_sha256": "c90a99e6fe68c09e2f57060c963d0c89e391139ec4f9ab5880b39cdc557b9d8f",
+  "capacity_sha256": "e2d9484ed1955acd337b349713567537ccebbce0f936ee4a53f210f9407a5df8",
+  "design": "Resample validation customers with replacement. Recompute the top-decile cutoff and apply it to the original validation scores including ties. The fitted model stays fixed.",
+  "percentiles": [
+    2.5,
+    50,
+    97.5
+  ],
+  "draws": 2000,
+  "seed": 42,
+  "threshold": 0.5697740316390991,
+  "groups": {
+    "all": {
+      "customers": 6000,
+      "events": 1327,
+      "shifts": [
+        {
+          "shift_pp": -2,
+          "cutoff": 0.5497740316390991,
+          "reviewed": 635,
+          "captured": 450,
+          "changed": 35,
+          "capture": 0.33911077618688773
+        },
+        {
+          "shift_pp": -1,
+          "cutoff": 0.5597740316390991,
+          "reviewed": 620,
+          "captured": 443,
+          "changed": 20,
+          "capture": 0.333835719668425
+        },
+        {
+          "shift_pp": 0,
+          "cutoff": 0.5697740316390991,
+          "reviewed": 600,
+          "captured": 429,
+          "changed": 0,
+          "capture": 0.32328560663149963
+        },
+        {
+          "shift_pp": 1,
+          "cutoff": 0.5797740316390991,
+          "reviewed": 586,
+          "captured": 419,
+          "changed": 14,
+          "capture": 0.31574981160512433
+        },
+        {
+          "shift_pp": 2,
+          "cutoff": 0.5897740316390991,
+          "reviewed": 569,
+          "captured": 406,
+          "changed": 31,
+          "capture": 0.3059532780708365
+        }
+      ],
+      "reviewed_percentiles": [
+        557,
+        601,
+        648
+      ]
+    },
+    "below_2": {
+      "customers": 5377,
+      "events": 878,
+      "shifts": [
+        {
+          "shift_pp": -2,
+          "cutoff": 0.5497740316390991,
+          "reviewed": 93,
+          "captured": 46,
+          "changed": 11,
+          "capture": 0.05239179954441914
+        },
+        {
+          "shift_pp": -1,
+          "cutoff": 0.5597740316390991,
+          "reviewed": 85,
+          "captured": 43,
+          "changed": 3,
+          "capture": 0.0489749430523918
+        },
+        {
+          "shift_pp": 0,
+          "cutoff": 0.5697740316390991,
+          "reviewed": 82,
+          "captured": 42,
+          "changed": 0,
+          "capture": 0.04783599088838269
+        },
+        {
+          "shift_pp": 1,
+          "cutoff": 0.5797740316390991,
+          "reviewed": 80,
+          "captured": 40,
+          "changed": 2,
+          "capture": 0.04555808656036447
+        },
+        {
+          "shift_pp": 2,
+          "cutoff": 0.5897740316390991,
+          "reviewed": 73,
+          "captured": 35,
+          "changed": 9,
+          "capture": 0.03986332574031891
+        }
+      ],
+      "reviewed_percentiles": [
+        67,
+        82,
+        95
+      ]
+    },
+    "at_least_2": {
+      "customers": 623,
+      "events": 449,
+      "shifts": [
+        {
+          "shift_pp": -2,
+          "cutoff": 0.5497740316390991,
+          "reviewed": 542,
+          "captured": 404,
+          "changed": 24,
+          "capture": 0.8997772828507795
+        },
+        {
+          "shift_pp": -1,
+          "cutoff": 0.5597740316390991,
+          "reviewed": 535,
+          "captured": 400,
+          "changed": 17,
+          "capture": 0.89086859688196
+        },
+        {
+          "shift_pp": 0,
+          "cutoff": 0.5697740316390991,
+          "reviewed": 518,
+          "captured": 387,
+          "changed": 0,
+          "capture": 0.8619153674832962
+        },
+        {
+          "shift_pp": 1,
+          "cutoff": 0.5797740316390991,
+          "reviewed": 506,
+          "captured": 379,
+          "changed": 12,
+          "capture": 0.844097995545657
+        },
+        {
+          "shift_pp": 2,
+          "cutoff": 0.5897740316390991,
+          "reviewed": 496,
+          "captured": 371,
+          "changed": 22,
+          "capture": 0.8262806236080178
+        }
+      ],
+      "reviewed_percentiles": [
+        490,
+        519,
+        553
+      ]
+    }
+  },
+  "cutoff_percentiles": [
+    0.5433841347694397,
+    0.5687680840492249,
+    0.5952340364456177
+  ]
+}
