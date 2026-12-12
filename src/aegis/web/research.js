@@ -818,6 +818,60 @@ async function renderExperiment([id,title,command,render]) {
     if (id === "sba-holdout-2022") showCapacity(pane, reportBytes);
   } catch {status.textContent="Report unavailable. Refresh to retry."; }
 }
+function autoPilot() {
+  const panel = element("article");
+  panel.id = "auto-pilot";
+  const fold = element("details");
+  const status = element("p", "Loading filed evidence…");
+  status.setAttribute("role", "status");
+  fold.append(element("summary", "Inspect the later cohort and monthly coverage"), status);
+  panel.append(element("h2", "Auto loan performance · Research pilot"),
+    element("p", "Bridgecrest 2024-1 · One securitized pool followed over time. Separate from the replay registry."), fold);
+  const id = "bridgecrest-2024-1-pilot";
+  fold.addEventListener("toggle", async () => {
+    if (!fold.open) return;
+    try {
+      const response = await fetch(rawURL(id));
+      if (!response.ok) throw Error();
+      const d = await response.json();
+      const t = d.test;
+      const models = [d.models.status, d.models.status_balance];
+      if (d.research_id !== id || !t.labeled || t.labeled + t.unknown !== t.positive_balance ||
+          !models.every(m => m.review_slots === Math.ceil(t.labeled / 10)) ||
+          !d.monthly.some(m => m.month === t.outcome)) throw Error();
+      const summary = fields([["Labeled assets", fmt(t.labeled)], ["Positive charge-offs", fmt(t.events)],
+        ["Review slots", fmt(models[0].review_slots)], ["Observed rate", pct(t.events / t.labeled)]]);
+      summary.className = "annual-result";
+      const metrics = table("Logistic regression · " + t.outcome + " outcomes · top 10% of labeled assets",
+        ["Inputs", "Expected caught", "Capture", "ROC-AUC", "AP", "Mean risk", "Log loss", "Brier"],
+        models.map((m,i) => [i ? "Status + log balance" : "Delinquency status", fmt(m.expected_caught,2),
+          pct(m.capture), fmt(m.roc_auc,4), fmt(m.average_precision,4), pct(m.mean_prediction),
+          fmt(m.log_loss,6), fmt(m.brier,6)]));
+      const history = table("SEC EX-102 · All disclosed assets", ["Month", "Filed", "Rows", "Missing balance",
+        "Positive balance", "Positive charge-offs"], d.monthly.map(m => [m.month,m.filed,fmt(m.rows),
+          fmt(m.missing_balance),fmt(m.positive_balance),fmt(m.positive_chargeoffs)]));
+      for (const grid of [metrics,history]) grid.tabIndex = 0;
+      const filing = d.monthly.find(m => m.month === t.anchor);
+      const content = document.createDocumentFragment();
+      content.append(element("p", "Training " + d.train.anchor + " → " + d.train.outcome +
+        " · Evaluation " + t.anchor + " (filed " + filing.filed + ") → " + t.outcome +
+        ". Target: positive principal charged off during the first full calendar month after filing."),
+        summary, metrics, element("p", "Fractional counts reflect random allocation at tied scores. " +
+        fmt(t.unknown) + " unknown outcomes excluded. " + fmt(d.repeated_assets) + " evaluated assets also appeared in training. " +
+        "This single later month cannot establish generalization to new loans or other trusts."),
+        history, element("p", "An intervening charge-off is not a target-month event. Assets remain eligible based on the anchor balance."),
+        link("Open pilot report", rawURL(id)), document.createTextNode(" · "),
+        link("SEC filings", "https://www.sec.gov/edgar/browse/?CIK=2006743"),
+        element("p", "Replay from cached filings: python benchmarks/auto_panel.py --check"));
+      fold.append(content);
+      status.remove();
+    } catch {
+      status.textContent = "Pilot evidence unavailable or inconsistent. Reload to retry.";
+    }
+  }, {once: true});
+  return panel;
+}
+
 const key=new URLSearchParams(location.search).get("study");
 if (key === null) {
   document.querySelector(".study-switch a").setAttribute("aria-current", "page");
@@ -880,7 +934,7 @@ if (key === null) {
   market.append(element("h2", "Market intelligence"),
     element("p", "Monthly institution disclosures on card circulation, active cards and revolving balances."),
     link("Explore Taiwan card market", "/dashboard/taiwan-cards"));
-  intro.after(market);
+  intro.after(autoPilot(), market);
 } else if (Object.hasOwn(study,key)) {
   const [title,source,population,target,design,url]=study[key];
   document.querySelector(`.study-switch a[href="?study=${key}"]`).setAttribute("aria-current","page");

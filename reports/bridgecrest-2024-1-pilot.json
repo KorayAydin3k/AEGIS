@@ -1,0 +1,100 @@
+{
+  "research_id": "bridgecrest-2024-1-pilot",
+  "source_manifest_sha256": "dfe290b786e93b83b52c31658f8f8599e20c434289ddabcc96bdba3b5e54f9e3",
+  "target": "Positive chargedoffPrincipalAmount in the first full calendar month after filing",
+  "monthly": [
+    {
+      "month": "2026-05",
+      "filed": "2026-06-15",
+      "rows": 30070,
+      "missing_balance": 176,
+      "positive_balance": 14479,
+      "positive_chargeoffs": 367
+    },
+    {
+      "month": "2026-06",
+      "filed": "2026-07-15",
+      "rows": 30070,
+      "missing_balance": 179,
+      "positive_balance": 14098,
+      "positive_chargeoffs": 308
+    },
+    {
+      "month": "2026-07",
+      "filed": "2026-08-17",
+      "rows": 30070,
+      "missing_balance": 184,
+      "positive_balance": 13659,
+      "positive_chargeoffs": 352
+    },
+    {
+      "month": "2026-08",
+      "filed": "2026-09-15",
+      "rows": 30070,
+      "missing_balance": 188,
+      "positive_balance": 13257,
+      "positive_chargeoffs": 315
+    },
+    {
+      "month": "2026-09",
+      "filed": "2026-10-15",
+      "rows": 30070,
+      "missing_balance": 197,
+      "positive_balance": 12824,
+      "positive_chargeoffs": 343
+    },
+    {
+      "month": "2026-10",
+      "filed": "2026-11-16",
+      "rows": 30070,
+      "missing_balance": 198,
+      "positive_balance": 12414,
+      "positive_chargeoffs": 338
+    }
+  ],
+  "train": {
+    "anchor": "2026-05",
+    "outcome": "2026-07",
+    "positive_balance": 14479,
+    "unknown": 5,
+    "intervening_positive_chargeoffs": 307,
+    "labeled": 14474,
+    "events": 352,
+    "missing_delinquency": 3
+  },
+  "test": {
+    "anchor": "2026-08",
+    "outcome": "2026-10",
+    "positive_balance": 13257,
+    "unknown": 2,
+    "intervening_positive_chargeoffs": 343,
+    "labeled": 13255,
+    "events": 338,
+    "missing_delinquency": 37
+  },
+  "repeated_assets": 13255,
+  "models": {
+    "status": {
+      "review_slots": 1326,
+      "cutoff_ties": 92,
+      "expected_caught": 99.1739,
+      "capture": 0.29341394,
+      "roc_auc": 0.8088972,
+      "average_precision": 0.07600287,
+      "mean_prediction": 0.02598258,
+      "log_loss": 0.10666771,
+      "brier": 0.02442628
+    },
+    "status_balance": {
+      "review_slots": 1326,
+      "cutoff_ties": 1,
+      "expected_caught": 99.0,
+      "capture": 0.29289941,
+      "roc_auc": 0.80813792,
+      "average_precision": 0.07768851,
+      "mean_prediction": 0.02636078,
+      "log_loss": 0.10661261,
+      "brier": 0.02443437
+    }
+  }
+}
