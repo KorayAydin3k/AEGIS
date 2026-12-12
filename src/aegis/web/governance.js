@@ -4,7 +4,8 @@ async function showCard() {
   try {
     const response = await fetch("/api/v1/governance/model-card");
     if (!response.ok) throw new Error();
-    const [title, ...paragraphs] = (await response.text()).trim().split(/\n\s*\n/);
+    const rawCard = await response.text();
+    const [title, ...paragraphs] = rawCard.trim().split(/\n\s*\n/);
     const sections = document.createDocumentFragment();
     let article;
     for (const paragraph of paragraphs) {
@@ -41,11 +42,12 @@ async function showCard() {
     showSection();
     picker.disabled = false;
     status.hidden = true;
+    return rawCard;
   } catch {
     status.textContent = "Published model card unavailable.";
   }
 }
-showCard();
+
 
 async function showAudit() {
   const status = document.querySelector("#audit-status");
@@ -66,6 +68,7 @@ async function showAudit() {
       select.add(new Option(key.replaceAll("_", " "), key));
     }
     function render() {
+      renderCalibration(data.groups[select.value]);
       const [countLabel, explanation] = definitions[measure.value];
       document.querySelector("#audit-count").textContent = countLabel;
       document.querySelector("#audit-rate").textContent = measure.selectedOptions[0].textContent;
@@ -123,8 +126,75 @@ async function showAudit() {
     status.textContent = data.outcome_month + " · " + data.accounts.toLocaleString("en") +
       " validation accounts · " + data.flagged + " flagged · frozen threshold " + percent.format(data.threshold);
     document.querySelector("#audit-data").hidden = false;
+    return data;
   } catch {
     status.textContent = "Published demographic audit unavailable.";
   }
 }
-showAudit();
+// Compare published identifiers only. This does not hash the live serving model.
+function compareEvidence(card, audit) {
+  const status = document.querySelector("#identity-status");
+  const fields = [
+    ["Booster", /booster SHA-256 is `([a-f0-9]{64})`/i, audit?.booster_sha256],
+    ["Policy", /policy file SHA-256 is `([a-f0-9]{64})`/i, audit?.policy_sha256],
+  ];
+  const rows = fields.map(([name, pattern, digest]) => {
+    const expected = card?.match(pattern)?.[1];
+    const state = !expected || !/^[a-f0-9]{64}$/i.test(digest || "") ? "Unavailable" :
+      expected.toLowerCase() === digest.toLowerCase() ? "Match" : "Mismatch";
+    const row = document.createElement("tr");
+    const label = document.createElement("th");
+    label.scope = "row";
+    label.textContent = name;
+    row.append(label);
+    for (const value of [expected, digest, state]) row.insertCell().textContent = value || "Unavailable";
+    document.querySelector("#identity-rows").append(row);
+    return state;
+  });
+  const mismatch = rows.includes("Mismatch");
+  status.dataset.warning = String(mismatch);
+  status.textContent = mismatch ? "Fingerprint mismatch. Treat the model card and audit as separate evidence." :
+    rows.includes("Unavailable") ? "Fingerprint comparison incomplete." :
+    "Booster and policy fingerprints match across both documents.";
+}
+
+function renderCalibration(groups) {
+  const format = (n, precision) => Number.isFinite(n) ? n.toFixed(precision) : "—";
+  const rate = n => Number.isFinite(n) ? (100 * n).toFixed(2) + "%" : "—";
+  const limit = Math.max(1, ...Object.values(groups).map(g =>
+    Number.isFinite(g.mean_prediction_minus_observed) ? Math.ceil(Math.abs(g.mean_prediction_minus_observed) * 100) : 0));
+  document.querySelector("#gap-scale").textContent =
+    "Mean prediction minus observed rate · ±" + limit + " percentage points (pp). Left of zero indicates underprediction.";
+  const rows = Object.entries(groups).map(([name, group]) => {
+    const row = document.createElement("tr");
+    const heading = document.createElement("th");
+    heading.scope = "row";
+    heading.textContent = name.replaceAll("_", " ");
+    row.append(heading);
+    for (const value of [group.accounts, group.events, rate(group.mean_prediction), rate(group.observed_rate)]) {
+      row.insertCell().textContent = value ?? "—";
+    }
+    const gap = group.mean_prediction_minus_observed;
+    const cell = row.insertCell();
+    cell.className = "group-gap";
+    cell.textContent = "—";
+    if (Number.isFinite(gap)) {
+      cell.textContent = (gap > 0 ? "+" : "") + (100 * gap).toFixed(2) + " pp";
+      const track = document.createElement("span");
+      const bar = document.createElement("i");
+      const width = 50 * Math.abs(gap * 100) / limit;
+      bar.style.width = width + "%";
+      bar.style.left = (gap < 0 ? 50 - width : 50) + "%";
+      bar.style.background = gap < 0 ? "var(--cyan)" : "var(--gold)";
+      track.append(bar);
+      cell.prepend(track);
+    }
+    row.insertCell().textContent = rate(group.ece_10_fixed_bins);
+    row.insertCell().textContent = format(group.brier_score, 4);
+    row.insertCell().textContent = format(group.roc_auc, 4);
+    return row;
+  });
+  document.querySelector("#group-metrics").replaceChildren(...rows);
+}
+
+Promise.all([showCard(), showAudit()]).then(([card, audit]) => compareEvidence(card, audit));

@@ -338,3 +338,18 @@ main :is(section,article)[id] { scroll-margin-top: 1rem; }
   #reasons { max-height: 19rem; overflow-y: auto; }
   #reasons li { min-height: 2rem; padding-inline: .4rem; }
 }
+
+#identity-check, #calibration-heading { margin-top: 1rem; border-top: 1px solid var(--line); padding-top: .9rem; }
+#identity-check summary { color: var(--cyan); cursor: pointer; font-size: .9rem; }
+#identity-status, #identity-check p { font-size: .84rem; color: var(--muted); margin-top: .5rem; }
+#identity-status[data-warning=true] { color: var(--gold); font-weight: 600; }
+#identity-check table, #audit-data table { width: 100%; font-variant-numeric: tabular-nums; }
+#identity-rows td:not(:last-child) { min-width: 15rem; white-space: normal; overflow-wrap: anywhere;
+  font: .8rem/1.45 ui-monospace, monospace; text-align: left; }
+#group-metrics td { text-align: right; white-space: nowrap; }
+#group-metrics tr:hover { background: var(--raised); }
+#group-metrics .group-gap { min-width: 13rem; }
+.group-gap span { display: inline-block; position: relative; width: 6rem; height: .72rem;
+  background: var(--canvas); float: left; margin-top: .3rem; }
+.group-gap span::after { content: ""; position: absolute; left: 50%; inset-block: -.12rem; border-left: 1px solid var(--muted); }
+.group-gap i { position: absolute; top: 0; height: 100%; }

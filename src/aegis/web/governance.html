@@ -32,6 +32,14 @@
       </div>
       <p id="card-status" role="status">Loading model card…</p>
       <div id="sections"></div>
+      <details id="identity-check">
+        <summary>Model card and audit fingerprints</summary>
+        <p>These SHA-256 values identify the published artifacts. This comparison does not verify the running service.</p>
+        <div class="scroll" tabindex="0" aria-label="Published fingerprints"><table>
+          <thead><tr><th>Artifact</th><th>Model card</th><th>Audit</th><th>Result</th></tr></thead>
+          <tbody id="identity-rows"></tbody></table></div>
+      </details>
+      <p id="identity-status" role="status">Comparing published fingerprints…</p>
       <nav aria-label="Governance evidence" class="card-evidence">
         <a href="/api/v1/governance/model-card">Source model card</a>
         <a href="/dashboard/validation">Development validation</a>
@@ -59,6 +67,17 @@
           <thead><tr><th scope="col">Group</th><th scope="col" id="audit-count"></th><th scope="col" id="audit-rate"></th><th scope="col">95% interval</th></tr></thead>
           <tbody id="audit-rows"></tbody></table></div>
         <p>Each dimension partitions the same validation cohort. Intervals are unadjusted for multiple comparisons. Small denominators can produce wide intervals.</p>
+        <h3 id="calibration-heading">Group calibration and discrimination</h3>
+        <p id="gap-scale"></p>
+        <div class="scroll" tabindex="0" aria-labelledby="calibration-heading">
+          <table aria-label="Group calibration and discrimination">
+            <thead><tr><th scope="col">Group</th><th scope="col">Accounts</th><th scope="col">Events</th>
+              <th scope="col">Predicted</th><th scope="col">Observed</th><th scope="col">Mean gap</th>
+              <th scope="col">ECE</th><th scope="col">Brier</th><th scope="col">ROC-AUC</th></tr></thead>
+            <tbody id="group-metrics"></tbody>
+          </table>
+        </div>
+        <p>Validation estimates by group. ECE uses ten fixed probability bins. A small mean gap can hide errors within bins. A dash marks an unavailable estimate. These results alone cannot establish fairness.</p>
         <a href="/api/v1/governance/demographics">Demographic audit (JSON)</a>
       </div>
     </section>

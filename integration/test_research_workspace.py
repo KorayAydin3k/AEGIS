@@ -293,6 +293,39 @@ def test_validation_rejects_wrong_calibration_split(page):
     expect(page.locator("#capacityBudget")).to_be_enabled()
 
 
+def test_audit_group_metrics_and_identity(page):
+    page.goto(page.url + "/governance")
+    expect(page.locator("#identity-status")).to_contain_text("match across both documents")
+    page.locator("#identity-check summary").click()
+    expect(page.locator("#identity-rows tr td:last-child")).to_have_text(["Match", "Match"])
+    report = json.loads(Path("reports/uci350-demographics.json").read_bytes())
+    for dimension, groups in report["groups"].items():
+        page.select_option("#dimension", dimension)
+        rows = page.locator("#group-metrics tr")
+        expect(rows).to_have_count(len(groups))
+        for i, group in enumerate(groups.values()):
+            gap = group["mean_prediction_minus_observed"]
+            cells = rows.nth(i).locator("td")
+            expect(cells.nth(4)).to_have_text(f"{gap * 100:+.2f} pp")
+            expect(cells.nth(2)).to_have_text(f"{group['mean_prediction']:.2%}")
+    for width in (1440, 1280, 1024, 768, 390):
+        page.set_viewport_size({"width": width, "height": 930})
+        assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+
+
+def test_audit_identity_mismatch_and_missing_metrics(page):
+    data = json.loads(Path("reports/uci350-demographics.json").read_bytes())
+    data["policy_sha256"] = "0" * 64
+    data["groups"]["recorded_sex"]["female"].update(mean_prediction_minus_observed=None, roc_auc=None)
+    page.route("**/governance/demographics", lambda route: route.fulfill(json=data))
+    page.goto(page.url + "/governance")
+    expect(page.locator("#identity-status")).to_contain_text("Fingerprint mismatch")
+    cells = page.locator("#group-metrics tr").first.locator("td")
+    expect(cells.nth(4)).to_have_text("—")
+    expect(cells.nth(4).locator("i")).to_have_count(0)
+    expect(cells.last).to_have_text("—")
+
+
 def test_audit_measure_intervals(page):
     page.goto(page.url + "/governance")
     data = json.loads(Path("reports/uci350-demographics.json").read_bytes())
