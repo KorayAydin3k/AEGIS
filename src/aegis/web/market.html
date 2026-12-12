@@ -44,7 +44,11 @@
         <div id="leader-rows"></div>
       </section>
       <details id="history"><summary>Institution history</summary>
-        <label>Institution <select id="history-name"></select></label>
+        <div class="pair-controls">
+          <label>Institution <select id="history-name"></select></label>
+          <label>Compare with <select id="peer"></select></label>
+        </div>
+        <p id="peer-status" role="status"></p>
         <p id="history-status" role="status"></p>
         <figure id="trend" hidden>
           <figcaption>
@@ -55,12 +59,17 @@
             </select></label>
             <output id="trend-value" for="trend-month"></output>
           </figcaption>
+          <div id="comparison" hidden>
+            <div><span id="primary-label"></span><b id="primary-reading"></b></div>
+            <div><span id="peer-label"></span><b id="peer-reading"></b></div>
+            <div><span>First minus second</span><b id="spread"></b></div>
+          </div>
           <canvas id="trend-chart" aria-hidden="true"></canvas>
           <input type="range" id="trend-month" aria-label="Inspect history month" min="0" step="1">
           <div id="trend-dates"></div>
         </figure>
         <div class="scroll" tabindex="0" aria-label="Historical observations"><table hidden id="history-table">
-          <caption>Accepted monthly observations</caption>
+          <caption>Accepted monthly observations · First institution</caption>
           <thead><tr><th scope="col">Month</th><th scope="col">Cards in circulation</th><th scope="col">Active cards</th><th scope="col">Revolving balance (TWD million)</th></tr></thead>
           <tbody></tbody></table></div>
       </details>

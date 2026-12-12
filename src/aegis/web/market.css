@@ -41,3 +41,18 @@
   #leader-rows button { grid-template-columns: 1fr auto; gap: .4rem; }
   #leader-rows button span:nth-child(2) { grid-area: 2 / 1 / 3 / 3; }
 }
+
+.pair-controls { display: flex; flex-wrap: wrap; gap: .8rem 1.4rem; margin-top: 1rem; }
+.pair-controls label { display: grid; gap: .35rem; min-width: 0; color: var(--muted); }
+#peer-status { margin-top: .75rem; color: var(--muted); font-size: .85rem; }
+#peer-status:empty { display: none; }
+#comparison:not([hidden]) { display: grid; grid-template-columns: repeat(3,1fr); gap: .85rem; margin-top: 1rem;
+  font-variant-numeric: tabular-nums; font-size: .88rem; }
+#comparison span { display: block; color: var(--muted); margin-bottom: .25rem; overflow-wrap: anywhere; }
+#primary-label::before, #peer-label::before { content: ""; display: inline-block; width: 1.65rem;
+  vertical-align: middle; border-top: 2px solid var(--cyan); margin-right: .55rem; }
+#peer-label::before { border-top: 2px dashed var(--gold); }
+@media (max-width: 800px) {
+  #comparison:not([hidden]) { grid-template-columns: 1fr; }
+  .pair-controls label { width: 100%; }
+}

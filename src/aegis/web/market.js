@@ -71,6 +71,7 @@ async function load() {
   const current = new AbortController();
   request = current;
   historyRequest?.abort();
+  clearPeer();
   panel.hidden = true;
   retry.hidden = true;
   statusText.textContent = "Loading market observations…";
@@ -120,6 +121,52 @@ const canvas = document.querySelector("#trend-chart");
 const metric = document.querySelector("#trend-key");
 const cursor = document.querySelector("#trend-month");
 let timeline = [];
+const peer = document.querySelector("#peer");
+const peerStatus = document.querySelector("#peer-status");
+const comparison = document.querySelector("#comparison");
+let peerRequest;
+let second;
+
+function clearPeer() {
+  peerRequest?.abort();
+  second = null;
+  peerStatus.textContent = "";
+  comparison.hidden = true;
+}
+
+function resetChoices() {
+  clearPeer();
+  peer.replaceChildren(new Option("Single institution", ""));
+  records.forEach((item, index) => {
+    if (index !== historyName.selectedIndex) peer.add(new Option(item.institution, index));
+  });
+  peer.disabled = peer.options.length < 2;
+}
+
+peer.addEventListener("change", async () => {
+  clearPeer();
+  drawTrend();
+  if (!peer.value) return;
+  const item = records[Number(peer.value)];
+  const current = new AbortController();
+  peerRequest = current;
+  peerStatus.textContent = "Loading comparison…";
+  try {
+    const params = new URLSearchParams({kind: item.institution_type, institution: item.institution});
+    const response = await fetch("/api/v1/market/taiwan-cards/history?" + params, {signal: current.signal});
+    if (!response.ok) throw Error();
+    const data = await response.json();
+    if (current.signal.aborted) return;
+    if (!data.csv_sha256 || data.csv_sha256 !== document.querySelector("#fingerprint").textContent) {
+      peerStatus.textContent = "Comparison withheld because the source snapshots differ.";
+      return;
+    }
+    second = new Map(data.observations.map(row => [row.month, row]));
+    drawTrend();
+  } catch {
+    if (!current.signal.aborted) peerStatus.textContent = "Comparison unavailable. Select a different institution or retry.";
+  }
+});
 
 function showTrend(observations) {
   const byDate = new Map(observations.map(row => [row.month, row]));
@@ -153,7 +200,24 @@ function drawTrend() {
   ctx.scale(ratio, ratio);
   const styles = getComputedStyle(canvas);
   const color = name => styles.getPropertyValue("--" + name).trim();
-  const maximum = Math.max(1, ...timeline.map(item => item.row?.[key] ?? 0));
+  const series = timeline.map(item => item.row?.[key]);
+  const other = timeline.map(item => second?.get(item.date)?.[key]);
+  const maximum = Math.max(1, ...series.filter(Number.isFinite), ...other.filter(Number.isFinite));
+  comparison.hidden = !second;
+  if (second) {
+    const a = selected.row?.[key], b = second.get(selected.date)?.[key];
+    const matched = series.filter((v,i) => Number.isFinite(v) && Number.isFinite(other[i])).length;
+    peerStatus.textContent = matched + " shared months out of " + timeline.length + " · Gaps represent missing observations.";
+    const format = v => Number.isFinite(v) ? numbers.format(v) + unit : "Unavailable";
+    document.querySelector("#primary-label").textContent = historyName.selectedOptions[0].text;
+    document.querySelector("#peer-label").textContent = peer.selectedOptions[0].text;
+    document.querySelector("#primary-reading").textContent = format(a);
+    document.querySelector("#peer-reading").textContent = format(b);
+    const diff = Number.isFinite(a) && Number.isFinite(b) ? (a > b ? "+" : "") + format(a-b) : "Unavailable";
+    document.querySelector("#spread").textContent = diff;
+    cursor.setAttribute("aria-valuetext", monthLabel(selected.date) + " · First " + format(a) + " · Second " + format(b) + " · Difference " + diff);
+    document.querySelector("#trend-value").textContent = monthLabel(selected.date);
+  }
   const x = index => 8 + index * (width - 16) / Math.max(1, timeline.length - 1);
   const y = value => 22 + (1 - value / maximum) * (height - 36);
   ctx.font = "12px system-ui";
@@ -167,25 +231,29 @@ function drawTrend() {
     ctx.stroke();
   }
   ctx.lineWidth = 2;
-  ctx.strokeStyle = color("cyan");
-  ctx.fillStyle = color("cyan");
-  ctx.beginPath();
-  timeline.forEach(({row}, i) => {
-    if (!row) return;
-    const top = y(row[key]);
-    if (timeline[i - 1]?.row) ctx.lineTo(x(i), top);
-    else ctx.moveTo(x(i), top);
-    ctx.fillRect(x(i) - 1.5, top - 1.5, 3, 3);
-  });
-  ctx.stroke();
   const pos = x(cursor.valueAsNumber);
-  ctx.fillStyle = color("gold");
+  ctx.fillStyle = color("muted");
   ctx.fillRect(pos, 10, 1, height - 18);
-  if (selected.row) {
+  function line(values, ink, dashed) {
+    ctx.strokeStyle = ctx.fillStyle = color(ink);
+    ctx.setLineDash(dashed ? [7, 4] : []);
     ctx.beginPath();
-    ctx.arc(pos, y(selected.row[key]), 4, 0, 2 * Math.PI);
+    values.forEach((value, i) => {
+      if (!Number.isFinite(value)) return;
+      if (Number.isFinite(values[i-1])) ctx.lineTo(x(i), y(value));
+      else ctx.moveTo(x(i), y(value));
+      if (!Number.isFinite(values[i-1]) && !Number.isFinite(values[i+1]))
+        ctx.fillRect(x(i)-2, y(value)-2, 4, 4);
+    });
+    ctx.stroke();
+    const value = values[cursor.valueAsNumber];
+    if (!Number.isFinite(value)) return;
+    ctx.beginPath();
+    ctx.arc(pos, y(value), 4, 0, 2 * Math.PI);
     ctx.fill();
   }
+  line(series, "cyan", false);
+  if (second) line(other, "gold", true);
 }
 
 metric.addEventListener("change", drawTrend);
@@ -197,6 +265,7 @@ canvas.addEventListener("click", event => {
 new ResizeObserver(drawTrend).observe(canvas);
 
 async function loadHistory() {
+  resetChoices();
   historyRequest?.abort();
   const current = new AbortController();
   historyRequest = current;

@@ -320,6 +320,45 @@ def test_monthly_outcome_status_switch(page):
     expect(metrics).to_contain_text("31.20%")
 
 
+def test_market_comparison(page):
+    page.goto(page.url + "/taiwan-cards")
+    page.locator("#history summary").click()
+    expect(page.locator("#trend")).to_be_visible()
+    page.select_option("#peer", index=1)
+    expect(page.locator("#comparison")).to_be_visible()
+    for key, column in [("revolving_balance", 3), ("active_cards", 2), ("cards_in_circulation", 1)]:
+        page.select_option("#trend-key", key)
+        values = {}
+        for row in page.locator("#institutions tr").all():
+            cells = row.locator("th,td").all_text_contents()
+            values[cells[0]] = int(cells[column].replace(",", ""))
+        a, b = [values[page.locator(selector).text_content()] for selector in ("#primary-label", "#peer-label")]
+        unit = "TWD million" if column == 3 else "cards"
+        expected = ("+" if a > b else "") + f"{a-b:,} {unit}"
+        expect(page.locator("#spread")).to_have_text(expected)
+    for width in (1440, 1280, 1024, 768, 390):
+        page.set_viewport_size({"width": width, "height": 930})
+        assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+    page.select_option("#peer", "")
+    expect(page.locator("#comparison")).to_be_hidden()
+
+
+def test_market_comparison_gaps_and_snapshot(page):
+    page.goto(page.url + "/taiwan-cards")
+    page.locator("#history summary").click()
+    expect(page.locator("#trend")).to_be_visible()
+    data = {"csv_sha256": page.locator("#fingerprint").text_content(), "observations": []}
+    page.route("**/taiwan-cards/history?*", lambda route: route.fulfill(json=data))
+    page.select_option("#peer", index=1)
+    expect(page.locator("#spread")).to_have_text("Unavailable")
+    expect(page.locator("#peer-status")).to_contain_text("0 shared months")
+    data["csv_sha256"] = "other"
+    page.select_option("#peer", index=2)
+    expect(page.locator("#peer-status")).to_contain_text("Comparison withheld")
+    expect(page.locator("#comparison")).to_be_hidden()
+    expect(page.locator("#trend")).to_be_visible()
+
+
 def test_market_history_missing_month_and_units(page):
     page.goto(page.url + "/taiwan-cards")
     expect(page.locator("#observations")).to_be_visible()
