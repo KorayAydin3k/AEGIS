@@ -698,3 +698,30 @@ def test_sba_review_economics(page):
     submit.click()
     expect(panel.get_by_role("status")).to_contain_text("Could not verify")
     expect(panel.locator("table")).to_have_count(0)
+
+
+def test_threshold_stability_panel(page):
+    page.goto(page.url + "/benchmarks?study=taiwan&experiment=uci350-capacity")
+    panel = page.locator("#threshold-stability")
+    panel.locator("summary").click()
+    expect(panel.get_by_role("status")).to_contain_text("6,000 validation customers")
+    frozen = panel.get_by_role("row").filter(has_text="Frozen")
+    expect(frozen.get_by_role("cell")).to_have_text(["56.98%", "600", "0", "429", "32.33%"])
+    for code, expected in (("below_2", "42"), ("at_least_2", "387")):
+        panel.get_by_label("September repayment code").select_option(code)
+        expect(frozen.get_by_role("cell").nth(3)).to_have_text(expected)
+    for width in (1440, 1280, 1024, 768, 390):
+        page.set_viewport_size({"width": width, "height": 950})
+        assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+
+
+def test_threshold_stability_stale_parent(page):
+    data = json.loads(Path("reports/uci350-threshold-stability.json").read_bytes())
+    data["capacity_sha256"] = "0" * 64
+    page.route("**/reports/uci350-threshold-stability", lambda route: route.fulfill(json=data))
+    page.goto(page.url + "/benchmarks?study=taiwan&experiment=uci350-capacity")
+    panel = page.locator("#threshold-stability")
+    panel.locator("summary").click()
+    expect(panel).to_contain_text("results withheld")
+    expect(panel.locator("table")).to_have_count(0)
+    expect(page.get_by_role("table", name="Validation queues")).to_be_visible()

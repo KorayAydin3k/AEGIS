@@ -557,6 +557,57 @@ async function showSensitivity(pane, bytes, parent) {
   }
 }
 
+async function showThresholdStability(pane, bytes, capacity) {
+  const panel = element("details");
+  panel.id = "threshold-stability";
+  const status = element("p", "Checking validation evidence…");
+  status.setAttribute("role", "status");
+  panel.append(element("summary", "Threshold stability and subgroup sensitivity"), status);
+  pane.append(panel);
+  const url = rawURL("uci350-threshold-stability");
+  try {
+    const response = await fetch(url);
+    if (!response.ok) throw Error();
+    const d = await response.json();
+    if (d.capacity_sha256 !== await reportDigest(bytes) || d.partition !== "validation" ||
+        d.research_id !== "uci350-threshold-stability" || d.outcome_month !== capacity.outcome_month ||
+        d.manifest_sha256 !== capacity.manifest_sha256 || d.booster_sha256 !== capacity.booster_sha256 ||
+        d.groups.all.customers !== capacity.customers || d.groups.all.events !== capacity.events) {
+      status.textContent = "Stability results withheld. Validation evidence does not match.";
+      return;
+    }
+    const label = element("label", "September repayment code ");
+    const select = element("select");
+    select.add(new Option("All customers", "all"));
+    select.add(new Option("PAY_0 below 2", "below_2"));
+    select.add(new Option("PAY_0 at least 2", "at_least_2"));
+    label.append(select);
+    const results = element("div");
+    function render() {
+      const g = d.groups[select.value];
+      status.textContent = fmt(g.customers) + " validation customers · " + fmt(g.events) +
+        " recorded events · October 2005. All groups use the same overall cutoff.";
+      const [low, middle, high] = d.percentiles;
+      results.replaceChildren(
+        table("Customer bootstrap · " + fmt(d.draws) + " draws",
+          ["Measure", low + "th percentile", "Median", high + "th percentile"],
+          [["Overall cutoff", ...d.cutoff_percentiles.map(pct)],
+           ["Customers reviewed in selection", ...g.reviewed_percentiles.map(n => fmt(n))]]),
+        table("Cutoff sensitivity · percentage points from the frozen threshold",
+          ["Shift", "Cutoff", "Reviewed", "Flags changed", "Events captured", "Capture"],
+          g.shifts.map(r => [r.shift_pp === 0 ? "Frozen" : (r.shift_pp > 0 ? "+" : "") + r.shift_pp + " pp",
+            pct(r.cutoff), fmt(r.reviewed), fmt(r.changed), fmt(r.captured), pct(r.capture)])));
+    }
+    select.addEventListener("change", render);
+    render();
+    panel.append(label, results, element("p", d.design),
+      element("p", "Percentiles describe sampling variability within this cohort. They do not forecast later workloads. Lower codes include undocumented values. The serving threshold is unchanged."),
+      link("Open threshold stability report", url), element("p", "Reproduce with python -m aegis.threshold_stability"));
+  } catch {
+    status.textContent = "Threshold stability report unavailable. The capacity study remains available.";
+  }
+}
+
 async function renderExperiment([id,title,command,render]) {
   const pane=element("article"); pane.id=id;
   document.querySelector("#experiments").append(pane);
@@ -566,7 +617,7 @@ async function renderExperiment([id,title,command,render]) {
   try {
     const response=await fetch(url); if(!response.ok) throw Error();
     const replay = ["sba-calibration-2023", "uci350-holdout", "sba-holdout-2022", "south-german-credit"].includes(id);
-    const reportBytes = replay || id === "sba-challengers" ? await response.arrayBuffer() : null;
+    const reportBytes = replay || id === "sba-challengers" || id === "uci350-capacity" ? await response.arrayBuffer() : null;
     const d = reportBytes ? JSON.parse(new TextDecoder().decode(reportBytes)) : await response.json();
     pane.append(...render(d));
     const detail=element("details");
@@ -585,6 +636,7 @@ async function renderExperiment([id,title,command,render]) {
     if (id !== "sba-holdout-2022") pane.append(link("Open source report", url));
     status.remove();
     if (id === "sba-challengers") showSensitivity(pane, reportBytes, d);
+    if (id === "uci350-capacity") showThresholdStability(pane, reportBytes, d);
     if (replay) showReplay(pane, reportBytes, id, d);
     if (id === "sba-holdout-2022") showCapacity(pane, reportBytes);
   } catch {status.textContent="Report unavailable. Refresh to retry."; }
