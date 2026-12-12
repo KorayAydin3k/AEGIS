@@ -53,8 +53,54 @@ async function loadStudy() {
     byId("captureDifference").textContent = "XGBoost capture difference: " + points(gap.delta) +
       " percentage points (95% paired interval " + points(gap.lower_95) + " to " + points(gap.upper_95) + ").";
     byId("study").hidden = false;
+    loadCapacity(study);
   } catch {
     byId("scope").textContent = "Validation evidence could not be loaded. Refresh to retry.";
   }
 }
 loadStudy();
+
+async function loadCapacity(study) {
+  const select = byId("capacityBudget");
+  const status = byId("capacityStatus");
+  try {
+    const response = await fetch("/api/v1/research/reports/uci350-capacity");
+    if (!response.ok) throw Error();
+    const report = await response.json();
+    const keys = ["partition", "manifest_sha256", "booster_sha256", "customers", "outcome_month"];
+    if (keys.some(key => !study[key] || report[key] !== study[key])) throw Error();
+    const scenarios = report.scenarios;
+    if (!scenarios.length || !scenarios.every(s => s.status_only && s.xgboost && s.capture_difference)) throw Error();
+    for (const s of scenarios) {
+      select.add(new Option(s.capacity_percent + "%", s.capacity_percent, false, s.capacity_percent === 10));
+    }
+    const points = v => v == null ? "—" : (v > 0 ? "+" : "") + (100 * v).toFixed(2);
+    function render() {
+      const s = scenarios[select.selectedIndex];
+      status.textContent = count(s.slots) + " reviews per model · share of " + count(report.events) +
+        " defaults captured. Tied scores receive proportional credit.";
+      const bars = byId("capacityBars");
+      bars.replaceChildren();
+      for (const [label, model] of [["Repayment code only", s.status_only], ["XGBoost", s.xgboost]]) {
+        const line = element("div", undefined, "queue-line");
+        const track = element("span");
+        track.setAttribute("aria-hidden", "true");
+        if (model.event_capture != null) {
+          const fill = element("i");
+          fill.style.width = percent(model.event_capture);
+          track.append(fill);
+        }
+        line.append(element("span", label), track, element("b", percent(model.event_capture)));
+        bars.append(line);
+      }
+      const gap = s.capture_difference;
+      byId("capacityGap").textContent = "XGBoost minus repayment code · " + points(gap.delta) +
+        " percentage points · paired 95% interval " + points(gap.lower_95) + " to " + points(gap.upper_95);
+    }
+    render();
+    select.addEventListener("change", render);
+    select.disabled = false;
+  } catch {
+    status.textContent = "Matching validation capacity report unavailable.";
+  }
+}

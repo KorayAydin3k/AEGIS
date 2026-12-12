@@ -347,3 +347,25 @@ def test_band_distribution_switch(page):
     expect(page.locator("#observedLegend")).to_be_hidden()
     page.locator("#chart button").first.focus()
     expect(page.locator("#bandReadout")).to_contain_text("—")
+
+
+def test_validation_capacity_switch(page):
+    page.goto(page.url + "/validation")
+    report = json.loads(Path("reports/uci350-capacity.json").read_bytes())
+    expect(page.locator("#capacityBudget")).to_have_value("10")
+    for scenario in report["scenarios"]:
+        page.select_option("#capacityBudget", str(scenario["capacity_percent"]))
+        expect(page.locator("#capacityStatus")).to_contain_text(f"{scenario['slots']:,} reviews")
+        expect(page.locator("#capacityBars b")).to_have_text([
+            f"{scenario[key]['event_capture']:.2%}" for key in ("status_only", "xgboost")
+        ])
+
+
+def test_wrong_capacity_booster_is_isolated(page):
+    report = json.loads(Path("reports/uci350-capacity.json").read_bytes())
+    report["booster_sha256"] = "0" * 64
+    page.route("**/reports/uci350-capacity", lambda route: route.fulfill(json=report))
+    page.goto(page.url + "/validation")
+    expect(page.locator("#capacityStatus")).to_contain_text("unavailable")
+    expect(page.locator("#capacityBudget")).to_be_disabled()
+    expect(page.locator("#segments")).to_be_visible()

@@ -25,8 +25,18 @@
   <main id="workspace" tabindex="-1">
     <div class="heading"><div><h1>Model validation</h1><p id="scope" role="status">Loading validation evidence…</p></div></div>
     <div id="study" hidden>
+      <section class="panel" id="capacityPanel">
+        <div class="heading small">
+          <h2>Review capacity · development validation</h2>
+          <label>Review budget <select id="capacityBudget" disabled></select></label>
+        </div>
+        <p id="capacityStatus" role="status">Loading review queues…</p>
+        <div id="capacityBars"></div>
+        <p id="capacityGap" aria-live="polite"></p>
+        <a href="/api/v1/research/reports/uci350-capacity">Capacity report (JSON)</a>
+      </section>
       <div class="study-layout">
-        <section class="panel"><h2>Which defaults reached review?</h2>
+        <section class="panel"><h2>Frozen threshold · segment capture</h2>
           <p id="rule"></p><div id="segments"></div>
           <details><summary>Segment counts and probability calibration</summary><div class="scroll">
             <table><thead><tr><th>September code</th><th>Accounts</th><th>Flagged</th><th>Mean risk</th><th>Observed</th></tr></thead>
@@ -37,7 +47,7 @@
           <p class="method-note">Lower values favour XGBoost. The interval reflects paired resampling of validation accounts with both models held fixed.</p>
         </aside>
       </div>
-      <section class="panel"><h2>What do the additional inputs buy?</h2>
+      <section class="panel"><h2>Model comparison · 10% review capacity</h2>
         <p>Both models use the same validation accounts. Review capacity is fixed at 10% for this comparison.</p>
         <div class="scroll"><table><thead><tr><th>Validation measure</th><th>Repayment code only</th><th>XGBoost · 19 inputs</th></tr></thead>
           <tbody id="models"></tbody></table></div>
