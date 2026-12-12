@@ -46,20 +46,20 @@
 .command h1, .explorer h1 { margin-block: .2rem .4rem; }
 .command p, .explorer p, .explorer dl, .explorer > a, .explorer article > a,
 .explorer #study-intro > a, .heading p { font-size: .88rem; }
-.domains { gap: .75rem; background: transparent; border: 0; }
-.domains a {
-  padding: .85rem 1rem; gap: .22rem; border: 1px solid var(--line);
-  border-top: 2px solid var(--cyan); border-radius: 4px;
-}
-.domains a:last-child { border-top-color: var(--gold); background: #1b2331; }
-.domains a:hover { border-color: var(--cyan); background: var(--raised); }
+.domains { margin-top: .9rem; border-inline: 0; }
+.domains a { padding: .68rem .85rem; gap: .1rem; position: relative; }
+.domains a::after { content: "→"; position: absolute; right: .75rem; top: .55rem; color: var(--muted); }
+.domains a:is(:focus-visible,:hover) { background: var(--raised); outline-offset: -2px; }
+.domains a:hover::after { color: var(--gold); }
+.domains strong { letter-spacing: -.015em; }
+.domains small { padding-right: 1rem; }
 .domains small { color: var(--cyan); font-weight: 600; font-size: .74rem; }
 .domains a:last-child small { color: var(--gold); }
 .domains strong { font-size: 1rem; }
 .domains span { font-size: .8rem; }
 .kpis { margin-block: .95rem; }
-.kpi { padding: .8rem 1rem; }
-.kpi b { font-size: clamp(1.4rem, 2.2vw, 2.1rem); letter-spacing: -.035em; font-weight: 550; }
+.kpi { padding: .65rem 1rem; }
+.kpi b { font-size: clamp(1.35rem, 2vw, 1.85rem); letter-spacing: -.035em; font-weight: 550; }
 .contrast strong { font-size: clamp(2.3rem, 3.2vw, 3rem); }
 .study-switch { border-bottom: 1px solid var(--line); gap: 0; }
 .study-switch a {
@@ -94,8 +94,10 @@
   .study-switch a { padding: .6rem .3rem; text-align: center; font-size: .8rem; }
   .annual-result dt:nth-of-type(n+3) { grid-row: 3; }
   .annual-result dt { font-size: .78rem; }
-  .domains { gap: .5rem; }
+  .domains { gap: 1px; }
   .domains a { padding: .65rem; }
+  .domains a::after { display: none; }
+  .domains small { padding: 0; }
   .domains strong { font-size: .9rem; }
   .kpi { padding: .7rem; }
 }
@@ -136,3 +138,24 @@
 #review-economics .table-wrap + .table-wrap { margin-top: .8rem; }
 #review-economics p { margin: .65rem 0; line-height: 1.5; }
 #review-economics form { margin-block: 1rem; }
+
+.psi-controls { display: flex; flex-wrap: wrap; column-gap: 1.5rem; margin-block: .75rem; }
+#uci350-monitoring .psi-controls label { margin: .35rem 0; min-width: 0; }
+.psi-controls select { width: auto; min-width: 0; }
+.psi-change { display: grid; grid-template-columns: minmax(7rem, 1fr) 6rem; align-items: center; gap: .65rem; }
+.psi-change span { position: relative; height: 1.15rem; background: var(--canvas); }
+.psi-change span::before { content: ""; position: absolute; left: 50%; top: 0; bottom: 0; border-left: 1px solid var(--muted); }
+.psi-change i { position: absolute; inset-block: .28rem; background: var(--gold); }
+.psi-change i.negative { background: var(--cyan); }
+.psi-change b { font-weight: 500; }
+@media (min-width: 1001px) {
+  .command { border-bottom: 0; margin-bottom: 1.25rem; padding-bottom: 0; }
+  .command h1 { font-size: 1.8rem; }
+  .domains { margin-top: .85rem; }
+  .domains a { padding-block: .5rem; }
+  .kpis { margin-block: .75rem; }
+  .kpi b { margin: .12rem 0; line-height: 1.2; font-weight: 600; }
+  .kpi { padding-block: .5rem; }
+  #content .layout > .panel { padding: 1rem 1.15rem; }
+}
+.psi-panel > small { display: block; color: var(--muted); margin-top: .6rem; }

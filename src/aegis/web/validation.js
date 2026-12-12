@@ -29,6 +29,65 @@ function segment(label, s) {
   byId("segments").append(section);
   row("segmentRows", [label, count(s.accounts), count(s.flagged), percent(s.mean_prediction), percent(s.observed_rate)]);
 }
+// Plot only populated report bins. Table buttons provide the keyboard equivalent.
+function drawReliability(bands) {
+  const figure = byId("reliability");
+  const rows = Array.from(byId("calibrationRows").rows);
+  const svg = (name, attrs) => {
+    const node = document.createElementNS("http://www.w3.org/2000/svg", name);
+    for (const [key, value] of Object.entries(attrs)) node.setAttribute(key, value);
+    return node;
+  };
+  const plot = svg("svg", {viewBox: "0 0 350 333", "aria-hidden": true});
+  const readout = element("output");
+  readout.setAttribute("aria-live", "polite");
+  const x = v => 46 + 280 * v;
+  const y = v => 296 - 280 * v;
+  function note(a, b, label, anchor) {
+    const text = svg("text", {x: a, y: b, "text-anchor": anchor});
+    text.textContent = label;
+    plot.append(text);
+  }
+  for (const v of [0, .25, .5, .75, 1]) {
+    plot.append(svg("path", {d: `M46 ${y(v)}H326 M${x(v)} 16V296`, stroke: "var(--line)"}));
+    note(38, y(v) + 4, v * 100 + "%", "end");
+    note(x(v), 315, v * 100 + "%", "middle");
+  }
+  plot.append(svg("path", {d: "M46 296L326 16", stroke: "var(--muted)", "stroke-dasharray": "5 5"}));
+  const marks = new Map();
+  function inspect(i) {
+    for (const [index, mark] of marks) {
+      mark.classList.toggle("active", index === i);
+      rows[index].querySelector("button").setAttribute("aria-pressed", String(index === i));
+      rows[index].classList.toggle("selected-bin", index === i);
+    }
+    const b = bands[i];
+    const gap = (b.observed_fraction - b.mean_prediction) * 100;
+    const signed = (gap > 0 ? "+" : "") + gap.toFixed(2) + " pp";
+    readout.replaceChildren(element("strong", rows[i].cells[0].textContent + " · " + count(b.customers) +
+      (b.customers === 1 ? " account" : " accounts")),
+      element("span", percent(b.observed_fraction) + " observed − " + percent(b.mean_prediction) + " predicted"),
+      element("b", "Gap " + signed));
+  }
+  bands.forEach((b, i) => {
+    if (!b.customers) return;
+    const button = element("button", rows[i].cells[0].textContent);
+    button.type = "button";
+    rows[i].cells[0].replaceChildren(button);
+    const dot = svg("circle", {cx: x(b.mean_prediction), cy: y(b.observed_fraction), r: 5});
+    const title = svg("title", {});
+    title.textContent = button.textContent + " · " + count(b.customers) + " accounts";
+    dot.append(title);
+    plot.append(dot);
+    marks.set(i, dot);
+    for (const target of [button, dot]) target.addEventListener("click", () => inspect(i));
+  });
+  figure.replaceChildren(element("figcaption", "Observed rate vs. mean prediction"), plot,
+    element("small", "X · Mean prediction    Y · Observed rate"), readout);
+  const largest = bands.reduce((best, b, i) => b.customers > bands[best].customers ? i : best, 0);
+  inspect(largest);
+}
+
 async function loadCalibration(study) {
   const status = byId("calibrationStatus");
   const select = byId("calibrationModel");
@@ -41,6 +100,11 @@ async function loadCalibration(study) {
         report.training_customers !== study.training_customers) throw Error();
     for (const key of ["xgboost", "logistic"]) {
       const bins = report.metrics[key].bands;
+      if (bins.some(b => !Number.isInteger(b.customers) || b.customers < 0 ||
+          !Number.isInteger(b.events) || b.events < 0 || b.events > b.customers ||
+          (b.customers > 0 && (![b.mean_prediction, b.observed_fraction].every(
+            v => Number.isFinite(v) && v >= 0 && v <= 1) ||
+            Math.abs(b.events / b.customers - b.observed_fraction) > 1e-6)))) throw Error();
       if (bins.length !== 10 || bins.reduce((sum, b) => sum + b.customers, 0) !== study.customers) throw Error();
     }
     function render() {
@@ -63,11 +127,13 @@ async function loadCalibration(study) {
         }
         body.lastElementChild.cells[3].append(tracks);
       }
+      drawReliability(model.bands);
     }
     render();
     select.addEventListener("change", render);
     select.disabled = false;
     byId("calibrationBody").hidden = false;
+    if (location.hash === "#calibrationPanel") byId("calibrationPanel").scrollIntoView();
   } catch {
     status.textContent = "Matching validation calibration report unavailable.";
   }

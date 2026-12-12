@@ -41,3 +41,78 @@ function updateLocation() {
 }
 window.addEventListener("hashchange", updateLocation);
 updateLocation();
+
+// Keep the sidebar as the source of page routes. These deep links open published studies.
+const destinations = [
+  ...groups.flatMap(([section, names]) => names.map(name => [section, name, links.get(name).href])),
+  ["Validation", "Probability calibration", "/dashboard/validation#calibrationPanel"],
+  ["Taiwan", "Frozen XGBoost holdout", "/dashboard/benchmarks?study=taiwan&experiment=uci350-holdout"],
+  ["Taiwan", "Threshold stability and capacity", "/dashboard/benchmarks?study=taiwan&experiment=uci350-capacity"],
+  ["Taiwan", "Score and input distributions · PSI", "/dashboard/benchmarks?study=taiwan&experiment=uci350-monitoring"],
+  ["SBA 7(a)", "Review economics · 2022", "/dashboard/benchmarks?study=sba&experiment=sba-holdout-2022#review-economics"],
+  ["SBA 7(a)", "Calibration · 2023", "/dashboard/benchmarks?study=sba&experiment=sba-calibration-2023"],
+  ["Credit research", "South German Credit", "/dashboard/benchmarks?study=german"]
+];
+const launcher = document.createElement("button");
+launcher.className = "find-view";
+launcher.type = "button";
+launcher.setAttribute("aria-haspopup", "dialog");
+launcher.setAttribute("aria-keyshortcuts", "Control+k Meta+k");
+launcher.textContent = "Find a view";
+const keyHint = document.createElement("kbd");
+keyHint.textContent = /Mac|iPhone|iPad/.test(navigator.platform) ? "⌘ K" : "Ctrl K";
+launcher.append(keyHint);
+document.querySelector(".mast .docs").before(launcher);
+const finder = document.createElement("dialog");
+finder.id = "view-finder";
+finder.setAttribute("aria-label", "Workspace navigation");
+finder.innerHTML = '<form method="dialog"><input type="search" aria-label="Find a view" placeholder="Search pages and studies" autofocus><button>Close</button></form><div role="status"></div><nav aria-label="Matching views"></nav>';
+document.body.append(finder);
+const input = finder.querySelector("input");
+const list = finder.querySelector("nav");
+function filterViews() {
+  const words = input.value.toLowerCase().trim().split(/\s+/);
+  list.replaceChildren();
+  for (const [section, title, href] of destinations) {
+    if (!words.every(w => (section + " " + title).toLowerCase().includes(w))) continue;
+    const a = document.createElement("a");
+    const context = document.createElement("small");
+    context.textContent = section;
+    a.href = href;
+    a.append(title, context);
+    a.addEventListener("click", () => finder.close());
+    list.append(a);
+  }
+  list.scrollTop = 0;
+  finder.querySelector('[role="status"]').textContent = list.childElementCount ?
+    list.childElementCount + " results · Enter opens the first match" : "No matches. Try another study or page.";
+}
+function openFinder() {
+  input.value = "";
+  filterViews();
+  finder.showModal();
+  input.focus();
+}
+launcher.addEventListener("click", openFinder);
+input.addEventListener("input", filterViews);
+finder.addEventListener("keydown", event => {
+  if (event.isComposing) return;
+  if (event.key === "Escape") {
+    event.preventDefault();
+    finder.close();
+  } else if (event.key === "Enter" && event.target === input) {
+    event.preventDefault();
+    list.firstElementChild?.click();
+  } else if (["ArrowDown", "ArrowUp"].includes(event.key) && list.childElementCount) {
+    event.preventDefault();
+    const next = event.target === input ? null :
+      event.key === "ArrowDown" ? event.target.nextElementSibling : event.target.previousElementSibling;
+    (next || (event.key === "ArrowDown" ? list.firstElementChild : list.lastElementChild)).focus();
+  }
+});
+document.addEventListener("keydown", event => {
+  if ((event.ctrlKey || event.metaKey) && !event.altKey && event.key.toLowerCase() === "k") {
+    event.preventDefault();
+    if (!finder.open) openFinder();
+  }
+});

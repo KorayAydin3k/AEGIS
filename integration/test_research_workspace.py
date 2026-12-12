@@ -725,3 +725,51 @@ def test_threshold_stability_stale_parent(page):
     expect(panel).to_contain_text("results withheld")
     expect(panel.locator("table")).to_have_count(0)
     expect(page.get_by_role("table", name="Validation queues")).to_be_visible()
+
+
+def test_find_view_keyboard_and_deep_link(page):
+    opener = page.locator(".find-view")
+    opener.click()
+    dialog = page.get_by_role("dialog", name="Workspace navigation")
+    query = dialog.get_by_role("searchbox")
+    expect(query).to_be_focused()
+    query.fill("no such study")
+    expect(dialog.get_by_role("status")).to_contain_text("No matches")
+    page.keyboard.press("Escape")
+    expect(opener).to_be_focused()
+    page.keyboard.press("Control+k")
+    query.fill("sba economics")
+    page.keyboard.press("ArrowDown")
+    expect(dialog.get_by_role("link")).to_be_focused()
+    page.keyboard.press("Enter")
+    expect(page.locator("#review-economics input").first).to_be_visible()
+
+
+def test_reliability_linked_table(page):
+    page.goto(page.url + "/validation#calibrationPanel")
+    report = json.loads(Path("reports/uci350-comparison.json").read_bytes())
+    for model in ("logistic", "xgboost"):
+        page.select_option("#calibrationModel", model)
+        bins = report["metrics"][model]["bands"]
+        points = page.locator("#reliability circle")
+        expect(points).to_have_count(sum(b["customers"] > 0 for b in bins))
+        points.nth(5).click()
+        expect(page.locator("#calibrationRows tr").nth(5).locator("button")).to_have_attribute("aria-pressed", "true")
+        gap = 100 * (bins[5]["observed_fraction"] - bins[5]["mean_prediction"])
+        expect(page.locator("#reliability output")).to_contain_text(f"{gap:+.2f} pp")
+        page.locator("#calibrationRows button").first.press("Enter")
+        expect(points.first).to_have_class("active")
+    for width in (1440, 1280, 1024, 768, 390):
+        page.set_viewport_size({"width": width, "height": 930})
+        assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+
+
+def test_distribution_change_and_original_shares(page):
+    page.goto(page.url + "/benchmarks?study=taiwan&experiment=uci350-monitoring")
+    expect(page.locator(".psi-change b").first).to_have_text("+0.35 pp")
+    expect(page.locator(".psi-change b").nth(3)).to_have_text("-1.50 pp")
+    page.select_option("#psi-mode", "share")
+    expect(page.locator(".psi-bars i")).to_have_count(20)
+    expect(page.locator(".psi-change")).to_have_count(0)
+    page.select_option("#psi-mode", "gap")
+    expect(page.locator(".psi-change b")).to_have_count(10)

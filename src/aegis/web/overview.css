@@ -263,3 +263,58 @@ main :is(section,article)[id] { scroll-margin-top: 1rem; }
 @media (max-width: 900px) {
   #monthly-metrics:not(:empty) { grid-template-columns: 1fr; }
 }
+
+/* Workspace navigation */
+.find-view, #view-finder {
+  font: inherit; color: var(--ink); background: var(--surface);
+  border: 1px solid var(--line); border-radius: 5px;
+}
+.mast .find-view { margin-left: auto; cursor: pointer; display: flex; gap: 1.6rem; align-items: center;
+  padding: .4rem .65rem; color: var(--muted); font-size: .82rem; min-height: 34px; }
+.mast .docs { margin-left: 0; }
+.find-view kbd { font: .72rem ui-monospace, monospace; color: var(--cyan); }
+.find-view:hover { border-color: var(--cyan); color: var(--ink); }
+#view-finder { width: min(34rem,94vw); padding: 0; margin: 10vh auto auto; }
+#view-finder::backdrop { background: rgb(2 8 17 / 72%); }
+#view-finder form, #view-finder a { display: flex; gap: 1rem; align-items: center; padding: .7rem 1rem; }
+#view-finder input { min-width: 0; flex: 1; background: var(--canvas); border: 1px solid var(--line);
+  padding: .65rem; font: inherit; color: var(--ink); }
+#view-finder button { background: transparent; border: 0; color: var(--cyan); cursor: pointer; padding: .45rem; }
+#view-finder [role=status] { font-size: .8rem; color: var(--muted); padding: 0 1rem .65rem; }
+#view-finder nav { max-height: 55vh; overflow: auto; }
+#view-finder a { justify-content: space-between; font-size: .88rem; text-decoration: none; color: var(--ink); border-top: 1px solid var(--line); }
+#view-finder small { color: var(--muted); text-align: right; }
+#view-finder a:is(:hover,:focus) { background: var(--raised); color: var(--gold); outline-offset: -2px; }
+@media(max-width: 980px) { .mast .descriptor { display: none; } }
+@media(max-width: 540px) {
+  .mast { gap: .6rem; padding-inline: .65rem; }
+  .mast .brand { gap: .45rem; font-size: .82rem; }
+  .mast .brand img { width: 32px; height: 32px; }
+  .mast .docs { font-size: .73rem; line-height: 1.15; max-width: 6.2rem; }
+  .mast .find-view { white-space: nowrap; font-size: .78rem; }
+  .find-view kbd { display: none; }
+}
+
+.reliability-layout { display: grid; grid-template-columns: minmax(16rem, 32%) minmax(0, 1fr);
+  align-items: center; gap: 1.25rem; margin: 1rem 0; }
+#reliability { min-width: 0; margin: 0; padding: .85rem; background: var(--canvas); }
+#reliability figcaption { font-size: .86rem; font-weight: 600; }
+#reliability svg { width: 100%; max-height: 21rem; display: block; margin: .5rem auto 0; }
+#reliability text { fill: var(--muted); font: 12px system-ui; }
+#reliability circle { fill: var(--cyan); stroke: var(--canvas); stroke-width: 2;
+  cursor: pointer; }
+#reliability circle:hover, #reliability .active { fill: var(--gold); stroke: var(--ink); r: 7px; }
+#reliability small { display: block; color: var(--muted); font-size: .76rem; white-space: pre-wrap; text-align: center; }
+#reliability output { display: grid; margin-top: .75rem; padding-top: .6rem; gap: .1rem;
+  border-top: 1px solid var(--line); font-size: .8rem; }
+#reliability output span { color: var(--muted); }
+#reliability output b { color: var(--gold); }
+#calibrationPanel .reliability-layout :is(td,th):nth-child(4) { min-width: 6rem; width: 30%; }
+#calibrationRows button { color: var(--ink); padding: .22rem .32rem; border: 0; font: inherit;
+  background: transparent; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--line); }
+#calibrationRows .selected-bin { background: var(--raised); box-shadow: inset 2px 0 var(--gold); }
+#calibrationRows .selected-bin button { color: var(--gold); }
+@media(max-width: 1240px) {
+  .reliability-layout { grid-template-columns: minmax(0,1fr); }
+  #reliability { max-width: 28rem; width: 100%; justify-self: center; }
+}

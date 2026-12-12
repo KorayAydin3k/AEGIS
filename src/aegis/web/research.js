@@ -70,6 +70,15 @@ function monitoringPanel(report) {
     select.add(new Option(key + " · PSI " + fmt(feature.psi, 5), key));
   }
   label.append(select);
+  const controls = element("div");
+  controls.className = "psi-controls";
+  const display = element("label", "Display ");
+  const mode = element("select");
+  mode.id = "psi-mode";
+  mode.add(new Option("Test minus validation", "gap"));
+  mode.add(new Option("Absolute shares", "share"));
+  display.append(mode);
+  controls.append(label, display);
   const content = element("div");
   content.className = "psi-panel";
   const number = value => value.toLocaleString("en-US", {maximumSignificantDigits: 6});
@@ -85,9 +94,34 @@ function monitoringPanel(report) {
       return [interval, fmt(ref), fmt(current), pct(ref / report.reference_customers),
         pct(current / report.current_customers), ""];
     });
+    const differences = series.reference_counts.map((ref, i) =>
+      100 * (series.current_counts[i] / report.current_customers - ref / report.reference_customers));
+    const limit = Math.max(1, Math.ceil(Math.max(...differences.map(Math.abs))));
+    const gap = mode.value === "gap";
     const grid = table("Validation and test distributions · raw counts and shares",
-      ["Range", "Validation", "Test", "Validation %", "Test %", "Share · 0–100%"], rows);
+      ["Range", "Validation", "Test", "Validation %", "Test %", gap ? "Change · ±" + limit + " pp" : "Share · 0–100%"], rows);
+    grid.tabIndex = 0;
+    grid.setAttribute("role", "region");
+    grid.setAttribute("aria-label", "Distribution comparison");
     grid.querySelectorAll("tbody tr").forEach((row, i) => {
+      if (gap) {
+        const delta = differences[i];
+        const mark = element("div");
+        mark.className = "psi-change";
+        const track = element("span");
+        track.setAttribute("aria-hidden", "true");
+        const bar = element("i");
+        const width = Math.abs(delta) * 50 / limit;
+        bar.style.width = width + "%";
+        bar.style.left = (delta < 0 ? 50 - width : 50) + "%";
+        bar.classList.toggle("negative", delta < 0);
+        track.append(bar);
+        const signed = new Intl.NumberFormat("en-US", {signDisplay: "exceptZero",
+          minimumFractionDigits: 2, maximumFractionDigits: 2});
+        mark.append(track, element("b", signed.format(delta) + " pp"));
+        row.lastElementChild.append(mark);
+        return;
+      }
       const bars = element("div");
       bars.className = "psi-bars";
       bars.setAttribute("aria-hidden", "true");
@@ -103,13 +137,15 @@ function monitoringPanel(report) {
       (score ? "" : " · Test values outside validation range · " + fmt(series.current_outside_reference_range)));
     summary.setAttribute("role", "status");
     content.replaceChildren(summary, grid);
+    if (gap) content.append(element("small", "Percentage points (pp) · Left means a smaller test share. The scale adjusts to the selected distribution."));
   }
+  mode.addEventListener("change", draw);
   select.addEventListener("change", draw);
   draw();
   return [fields([["Reference", report.reference], ["Comparison", report.comparison],
     ["Flagged · validation / test", fmt(report.reference_reviewed) + " / " + fmt(report.current_reviewed)]]),
     element("p", "Both partitions share the October 2005 outcome month. PSI measures distribution differences within that cohort. Temporal drift remains untested."),
-    label, content, element("p", "PSI uses a pseudocount of " + fmt(report.pseudocount_per_bin, 1) +
+    controls, content, element("p", "PSI uses a pseudocount of " + fmt(report.pseudocount_per_bin, 1) +
       " per bin. Ranges include the lower bound and exclude the upper bound. Displayed cutoffs are rounded.")];
 }
 
@@ -480,7 +516,14 @@ async function showCapacity(pane, reportBytes) {
       element("p", "Each band uses the additional loans in each model’s own ranked queue. Reviews per case equals additional reviews divided by charge-offs captured in that band."),
       link("Open capacity study report", url), element("p", "Reproduce with python benchmarks/sba_capacity_2022.py"));
     status.textContent = data.scope;
+    if (location.hash === "#review-economics") {
+      const scenario = detail.querySelector("#review-economics");
+      detail.open = scenario.open = true;
+      scenario.querySelector("summary").focus();
+      scenario.scrollIntoView({block: "center"});
+    }
   } catch {
+    if (location.hash === "#review-economics") detail.open = true;
     status.textContent = "Matching capacity study unavailable.";
   }
 }

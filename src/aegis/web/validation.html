@@ -64,13 +64,16 @@
         </div>
         <p id="calibrationStatus" role="status">Loading calibration evidence…</p>
         <div id="calibrationBody" hidden>
-          <p>Each row groups accounts by predicted probability. Rates in small groups can vary widely.</p>
-          <div class="scroll">
+          <p>Select a point or probability bin. Above the dashed line, observed risk exceeds the prediction. Small groups can vary widely.</p>
+          <div class="reliability-layout">
+          <figure id="reliability"></figure>
+          <div class="scroll" role="region" aria-label="Calibration data" tabindex="0">
             <table aria-label="Validation calibration by probability bin">
               <thead><tr><th>Probability</th><th>Accounts</th><th>Defaults</th>
                 <th>0–100% scale</th><th>Mean prediction</th><th>Observed</th></tr></thead>
               <tbody id="calibrationRows"></tbody>
             </table>
+          </div>
           </div>
           <a href="/api/v1/research/reports/uci350-comparison">Model comparison report (JSON)</a>
         </div>
