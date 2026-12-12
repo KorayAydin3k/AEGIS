@@ -280,6 +280,118 @@ function lineageConflicts(id, report, record) {
     JSON.stringify(actual) !== JSON.stringify(expected)).map(([name]) => name);
 }
 
+const replayIds = new Set(["sba-calibration-2023", "uci350-holdout", "sba-holdout-2022", "south-german-credit"]);
+
+async function inspectReplay(id, reportBytes, report) {
+  try {
+    const response = await fetch(rawURL(id + ".lineage"), {cache: "no-store", signal: AbortSignal.timeout(15000)});
+    if (!response.ok) return {state: "Record unavailable"};
+    const record = await response.json();
+    if (record.schema_version !== 1 || record.research_id !== id ||
+        record.evidence_type !== "verified replay of published JSON" ||
+        !/^[a-f0-9]{64}$/.test(record.report_sha256)) return {state: "Invalid record"};
+    const digest = await reportDigest(reportBytes);
+    if (digest !== record.report_sha256) return {state: "Digest mismatch", record};
+    const conflicts = lineageConflicts(id, report, record);
+    if (conflicts.length) return {state: "Metadata conflict", conflicts, record};
+    const sources = id === "uci350-holdout" ? {"src/aegis/holdout.py": record.evaluator_sha256}
+      : record.replay_source_sha256;
+    const hashes = Object.entries(sources || {});
+    if (!hashes.length || !hashes.every(([, hash]) => /^[a-f0-9]{64}$/.test(hash)) ||
+        !record.runtime || !record.reproduction_command || !record.replay_checkout_head)
+      return {state: "Invalid record"};
+    return {state: "Replay match", record, digest, hashes};
+  } catch {
+    return {state: "Check unavailable"};
+  }
+}
+
+async function checkReport(id) {
+  try {
+    const response = await fetch(rawURL(id), {cache: "no-store", signal: AbortSignal.timeout(15000)});
+    if (!response.ok) return {state: "Report unavailable"};
+    const bytes = await response.arrayBuffer();
+    const data = JSON.parse(new TextDecoder().decode(bytes));
+    if (!data || typeof data !== "object" || Array.isArray(data) || !Object.keys(data).length)
+      return {state: "Invalid report"};
+    const check = replayIds.has(id) ? await inspectReplay(id, bytes, data) : {state: "Report only"};
+    return {...check, readable: true};
+  } catch (error) {
+    return {state: error instanceof SyntaxError ? "Invalid report" : "Report unavailable"};
+  }
+}
+
+function evidenceCoverage() {
+  const panel = element("details");
+  panel.id = "evidence-coverage";
+  const entries = Object.entries(registry).flatMap(([key, experiments]) =>
+    experiments.map(([id, label]) => ({key, id, label})));
+  const summary = element("summary", "Research evidence coverage · " + entries.length + " experiments");
+  const status = element("p");
+  status.setAttribute("role", "status");
+  const tools = element("div");
+  const label = element("label", "Show evidence ");
+  const filter = element("select");
+  for (const [name, key] of [["All experiments", "all"], ["Replay match", "match"],
+    ["Report only", "only"], ["Needs attention", "issue"]]) filter.add(new Option(name, key));
+  label.append(filter);
+  const refresh = element("button", "Recheck reports");
+  refresh.type = "button";
+  tools.append(label, refresh);
+  const wrap = table("Published reports and recorded replays", ["Research ID", "Study", "Report", "Replay status"], []);
+  wrap.tabIndex = 0;
+  wrap.setAttribute("aria-label", "Research evidence coverage");
+  const body = wrap.querySelector("tbody");
+  const empty = element("p", "No experiments in this category.");
+  empty.hidden = true;
+  panel.append(summary, status, tools, wrap, empty,
+    element("p", "Replay match checks report bytes and metadata against a recorded replay. Report only means readable JSON with no replay configured. This check does not run training or verify the current source checkout."));
+  function applyFilter() {
+    for (const row of body.rows) row.hidden = filter.value !== "all" && row.dataset.kind !== filter.value;
+    empty.hidden = !body.rows.length || Boolean(body.querySelector("tr:not([hidden])"));
+  }
+  async function run() {
+    if (refresh.disabled) return;
+    refresh.disabled = filter.disabled = true;
+    body.replaceChildren();
+    empty.hidden = true;
+    let done = 0;
+    status.textContent = "Checking published reports…";
+    const results = await Promise.all(entries.map(async ({id}) => {
+      const result = await checkReport(id);
+      status.textContent = "Checked " + (++done) + " of " + entries.length + " reports…";
+      return result;
+    }));
+    const counts = {match: 0, only: 0, issue: 0};
+    results.forEach(({state, readable, conflicts}, i) => {
+      const {key, id, label} = entries[i];
+      const row = body.insertRow();
+      const kind = state === "Replay match" ? "match" : state === "Report only" ? "only" : "issue";
+      row.dataset.kind = kind;
+      counts[kind]++;
+      const heading = element("th");
+      heading.scope = "row";
+      const jump = link(id, "?study=" + key + "&experiment=" + id);
+      jump.title = label;
+      heading.append(jump);
+      row.append(heading);
+      row.insertCell().textContent = study[key][0];
+      const source = row.insertCell();
+      if (readable) source.append(link("JSON", rawURL(id)));
+      else source.textContent = "—";
+      row.insertCell().textContent = conflicts ? state + " · " + conflicts.join(", ") : state;
+    });
+    status.textContent = results.filter(r => r.readable).length + "/" + entries.length +
+      " readable reports · Replay matches " + counts.match + " · Report only " + counts.only + " · Needs attention " + counts.issue;
+    refresh.disabled = filter.disabled = false;
+    applyFilter();
+  }
+  filter.onchange = applyFilter;
+  refresh.onclick = run;
+  panel.ontoggle = () => { if (panel.open && !body.rows.length) run(); };
+  return panel;
+}
+
 async function showReplay(pane, reportBytes, id, report) {
   const details = element("details");
   const status = element("p", "Checking the published replay record…");
@@ -288,26 +400,17 @@ async function showReplay(pane, reportBytes, id, report) {
   pane.append(details);
   const url = rawURL(id + ".lineage");
   try {
-    const response = await fetch(url);
-    if (!response.ok) throw Error();
-    const record = await response.json();
-    if (record.schema_version !== 1 || record.research_id !== id ||
-        record.evidence_type !== "verified replay of published JSON") throw Error();
-    details.append(link("Open replay record", url));
-    const digest = await reportDigest(reportBytes);
-    if (digest !== record.report_sha256) {
+    const {state, record, digest, hashes, conflicts} = await inspectReplay(id, reportBytes, report);
+    if (record) details.append(link("Open replay record", url));
+    if (state === "Digest mismatch") {
       status.textContent = "The displayed report differs from the recorded replay.";
       return;
     }
-    const conflicts = lineageConflicts(id, report, record);
-    if (conflicts.length) {
+    if (conflicts) {
       status.textContent = "Report bytes match, but replay metadata conflicts with the study: " + conflicts.join(", ");
       return;
     }
-    const sources = id === "uci350-holdout" ? {"src/aegis/holdout.py": record.evaluator_sha256}
-      : record.replay_source_sha256;
-    const hashes = Object.entries(sources || {});
-    if (!hashes.length || !hashes.every(([, hash]) => /^[a-f0-9]{64}$/.test(hash))) throw Error();
+    if (state !== "Replay match") throw Error();
     details.append(fields([
       ["Replay checkout", record.replay_checkout_head],
       ["Report SHA-256", digest],
@@ -659,7 +762,7 @@ async function renderExperiment([id,title,command,render]) {
   const url=rawURL(id);
   try {
     const response=await fetch(url); if(!response.ok) throw Error();
-    const replay = ["sba-calibration-2023", "uci350-holdout", "sba-holdout-2022", "south-german-credit"].includes(id);
+    const replay = replayIds.has(id);
     const reportBytes = replay || id === "sba-challengers" || id === "uci350-capacity" ? await response.arrayBuffer() : null;
     const d = reportBytes ? JSON.parse(new TextDecoder().decode(reportBytes)) : await response.json();
     pane.append(...render(d));
@@ -724,7 +827,7 @@ if (key === null) {
     card.append(experiments);
     grid.append(card);
   }
-  intro.append(grid);
+  intro.append(grid, evidenceCoverage());
   const items = Array.from(grid.querySelectorAll("li"));
   function filterExperiments() {
     const query = search.value.trim().toLowerCase();

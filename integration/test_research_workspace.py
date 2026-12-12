@@ -190,6 +190,43 @@ def test_methodology_overview_and_drilldown(page):
         expect(grid).to_be_visible()
 
 
+def test_registry_coverage_and_filter(page):
+    page.goto(page.url + "/benchmarks")
+    panel = page.locator("#evidence-coverage")
+    panel.locator("summary").click()
+    expect(panel.get_by_role("status")).to_contain_text(
+        "11/11 readable reports · Replay matches 4 · Report only 7 · Needs attention 0"
+    )
+    for kind, count in (("only", 7), ("issue", 0), ("all", 11), ("match", 4)):
+        panel.locator("select").select_option(kind)
+        expect(panel.locator("tbody tr:visible")).to_have_count(count)
+    for width in (1440, 1280, 1024, 768, 390):
+        page.set_viewport_size({"width": width, "height": 930})
+        assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+    panel.get_by_role("link", name="uci350-holdout", exact=True).click()
+    expect(page.locator("#uci350-holdout")).to_be_visible()
+
+
+def test_registry_coverage_recheck(page):
+    record = json.loads(Path("reports/sba-holdout-2022.lineage.json").read_bytes())
+    record["feature_contract"].reverse()
+    stale = json.loads(Path("reports/uci350-holdout.lineage.json").read_bytes())
+    stale["report_sha256"] = "0" * 64
+    page.route("**/reports/uci350-holdout.lineage", lambda route: route.fulfill(json=stale))
+    page.route("**/reports/sba-holdout-2022.lineage", lambda route: route.fulfill(json=record))
+    page.route("**/reports/south-german-credit.lineage", lambda route: route.fulfill(status=503))
+    page.route("**/reports/sba-calibration-2023", lambda route: route.fulfill(status=503))
+    page.goto(page.url + "/benchmarks")
+    panel = page.locator("#evidence-coverage")
+    panel.locator("summary").click()
+    expect(panel.get_by_role("status")).to_contain_text("Needs attention 4")
+    for message in ("Metadata conflict · feature order", "Digest mismatch", "Record unavailable", "Report unavailable"):
+        expect(panel).to_contain_text(message)
+    page.unroute_all()
+    panel.get_by_role("button", name="Recheck reports").click()
+    expect(panel.get_by_role("status")).to_contain_text("Needs attention 0")
+
+
 def test_registry_experiment_links(page):
     page.goto(page.url + "/benchmarks")
     card = page.locator(".methodology-grid article").filter(has_text="SBA 7(a)")

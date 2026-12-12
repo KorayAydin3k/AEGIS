@@ -159,3 +159,25 @@
   #content .layout > .panel { padding: 1rem 1.15rem; }
 }
 .psi-panel > small { display: block; color: var(--muted); margin-top: .6rem; }
+
+#evidence-coverage { margin-top: 1rem; padding-top: .8rem; border-top: 1px solid var(--line); }
+#evidence-coverage summary { cursor: pointer; color: var(--gold); font-weight: 600; }
+#evidence-coverage > div:first-of-type { display: flex; align-items: center; flex-wrap: wrap; gap: .8rem; margin-block: .8rem; }
+#evidence-coverage button { background: var(--raised); border: 1px solid var(--line); color: var(--ink);
+  font: inherit; border-radius: 4px; padding: .5rem .8rem; cursor: pointer; }
+#evidence-coverage :disabled { opacity: .65; cursor: wait; }
+#evidence-coverage :is(td,th) { text-align: left; white-space: nowrap; }
+#evidence-coverage tbody th { font: .82rem ui-monospace, monospace; }
+#evidence-coverage tr:hover { background: var(--raised); }
+#evidence-coverage [data-kind="match"] td:last-child { color: var(--cyan); }
+#evidence-coverage [data-kind="issue"] td:last-child { color: var(--gold); }
+#evidence-coverage p:last-child { font-size: .84rem; color: var(--muted); }
+#evidence-coverage p { margin-top: .65rem; }
+@media (max-width: 830px) {
+  #evidence-coverage thead { position: absolute; clip-path: inset(100%); width: 1px; overflow: hidden; }
+  #evidence-coverage tbody tr:not([hidden]) { display: grid; grid-template-columns: minmax(0,1fr) auto;
+    padding: .6rem 0; border-bottom: 1px solid var(--line); }
+  #evidence-coverage tbody :is(th,td) { border: 0; white-space: normal; overflow-wrap: anywhere; padding: .18rem; }
+  #evidence-coverage tbody td:nth-child(2) { grid-area: 2 / 1 / 3 / 3; color: var(--muted); font-size: .8rem; }
+  #evidence-coverage tbody td:last-child { grid-column: 1 / -1; }
+}
