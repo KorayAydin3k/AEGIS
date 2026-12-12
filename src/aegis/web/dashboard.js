@@ -11,6 +11,7 @@ let evidence,
   activeAccounts = [],
   imported = null,
   importedName = "",
+  importRevision = 0,
   revision = 0,
   explanationRevision = 0;
 
@@ -345,7 +346,7 @@ async function downloadReport() {
   }
 }
 
-async function refresh() {
+async function refresh(prepared = null) {
   const request = ++revision,
     selected = el("portfolio").value;
   ++explanationRevision;
@@ -358,7 +359,7 @@ async function refresh() {
     const summary =
       selected === "held"
         ? evidence.historical_portfolio
-        : await api("portfolio/summary", { accounts });
+        : prepared ?? await api("portfolio/summary", { accounts });
     if (request !== revision) return;
     activeAccounts = selected === "held" ? [] : accounts;
     showPortfolio(summary);
@@ -383,31 +384,35 @@ async function refresh() {
   }
 }
 el("downloadReport")?.addEventListener("click", downloadReport);
-el("portfolio").addEventListener("change", refresh);
+el("portfolio").addEventListener("change", () => {
+  ++importRevision;
+  refresh();
+});
 el("accountIndex").addEventListener("input", showAccount);
 el("file").addEventListener("change", async (event) => {
   const file = event.target.files[0];
   if (!file) return;
+  event.target.value = "";
+  const current = ++importRevision;
+  notice("");
   try {
     const parsed = JSON.parse(await file.text());
-    if (
-      !Array.isArray(parsed.accounts) ||
-      !parsed.accounts.length ||
-      parsed.accounts.length > 6000
-    )
-      throw new Error(
-        "Use a JSON object with an accounts array containing 1 to 6,000 accounts.",
-      );
+    if (current !== importRevision) return;
+    if (!Array.isArray(parsed?.accounts) || !parsed.accounts.length || parsed.accounts.length > 6000)
+      throw new Error("Use a JSON object with an accounts array containing 1 to 6,000 accounts.");
+    // Commit a new selection only after the API has accepted the entire portfolio.
+    const summary = await api("portfolio/summary", { accounts: parsed.accounts });
+    if (current !== importRevision) return;
     imported = parsed.accounts;
     importedName = file.name;
     if (!el("portfolio").querySelector('[value="imported"]'))
       el("portfolio").add(new Option("Imported accounts", "imported"));
     el("portfolio").value = "imported";
-    await refresh();
+    await refresh(summary);
   } catch (e) {
-    notice("Import failed. " + e.message);
-  } finally {
-    event.target.value = "";
+    if (current !== importRevision) return;
+    const reason = e instanceof SyntaxError ? "Check the JSON syntax." : e.message;
+    notice("Import failed. " + reason);
   }
 });
 (async function init() {
