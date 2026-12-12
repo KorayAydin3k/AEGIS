@@ -52,10 +52,14 @@ def checked_rows(path: Path, as_of: date):
 
 
 def audit(path: Path, as_of: date) -> dict:
+    return summarize_timing(checked_rows(path, as_of), as_of)
+
+
+def summarize_timing(rows, as_of: date) -> dict:
     months = {}
     account_keys = set()
     repeated = set()
-    for (key, _), (month, finalized) in checked_rows(path, as_of):
+    for (key, _), (month, finalized) in rows:
         if key in account_keys:
             repeated.add(key)
         account_keys.add(key)

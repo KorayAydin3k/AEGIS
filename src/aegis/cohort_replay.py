@@ -11,7 +11,7 @@ from pydantic import BaseModel, ConfigDict, Field, ValidationError
 
 from .api import Account, MODEL_ID, load_serving_model
 from .outcomes import FinalOutcome, SavedPrediction, reconcile
-from .temporal_intake import checked_rows, parse_day
+from .temporal_intake import checked_rows, parse_day, summarize_timing
 
 
 BATCH_SIZE = 1024
@@ -25,10 +25,13 @@ class Observation(BaseModel):
     event: Annotated[int, Field(ge=0, le=1)] | None
 
 
-def replay(metadata: Path, observations: Path, as_of: date, source: str) -> dict:
+def replay(metadata: Path, observations: Path, as_of: date, source: str, *,
+           synthetic: bool = False) -> dict:
     if as_of.day != monthrange(as_of.year, as_of.month)[1] or not source.strip():
         raise ValueError("Supply a month-end cutoff and a source description")
     unmatched = dict(checked_rows(metadata, as_of))
+    timing_summary = summarize_timing(unmatched.items(), as_of)
+    timing_summary["sample"] = "synthetic" if synthetic else "unverified"
     inputs, scores, months, labels = [], [], [], []
     model = None
 
@@ -65,6 +68,7 @@ def replay(metadata: Path, observations: Path, as_of: date, source: str) -> dict
                    for i, (month, score) in enumerate(zip(months, scores, strict=True)))
     report = reconcile(predictions, labels, as_of.isoformat()[:7], model.threshold)
     report["source"] = source
+    report["timing_audit"] = timing_summary
     return report
 
 
@@ -74,8 +78,10 @@ if __name__ == "__main__":
     parser.add_argument("observations", type=Path)
     parser.add_argument("--as-of", required=True, type=parse_day)
     parser.add_argument("--source", required=True)
+    parser.add_argument("--synthetic", action="store_true", help="Mark a demonstration cohort explicitly")
     args = parser.parse_args()
     try:
-        print(json.dumps(replay(args.metadata, args.observations, args.as_of, args.source), indent=2, allow_nan=False))
+        result = replay(args.metadata, args.observations, args.as_of, args.source, synthetic=args.synthetic)
+        print(json.dumps(result, indent=2, allow_nan=False))
     except (OSError, ValueError) as error:
         parser.exit(1, f"Cohort replay failed: {error}\n")
