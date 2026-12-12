@@ -120,3 +120,19 @@
 .methodology-grid li :is(small, code) { display: block; margin-top: .15rem; }
 .methodology-grid li code { font-size: .77rem; color: var(--gold); }
 .methodology-grid li + li { border-top: 1px solid var(--line); }
+
+#review-economics { border-block: 1px solid var(--line); padding-block: 1rem; }
+#review-economics summary { color: var(--gold); }
+#review-economics form { display: flex; flex-wrap: wrap; gap: .8rem; align-items: end; }
+#review-economics label { display: grid; gap: .4rem; font-size: .86rem; flex: 1 1 14rem; min-width: 0; }
+#review-economics input, #review-economics button {
+  padding: .7rem; border-radius: 4px; border: 1px solid var(--line);
+  font: inherit; background: var(--canvas); color: var(--ink); min-width: 0;
+}
+#review-economics button { cursor: pointer; background: var(--gold); color: #101a28; font-weight: 650; }
+#review-economics :focus-visible { outline: 2px solid var(--cyan); outline-offset: 2px; }
+#review-economics td { white-space: nowrap; }
+#review-economics caption { color: var(--cyan); }
+#review-economics .table-wrap + .table-wrap { margin-top: .8rem; }
+#review-economics p { margin: .65rem 0; line-height: 1.5; }
+#review-economics form { margin-block: 1rem; }

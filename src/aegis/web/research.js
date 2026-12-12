@@ -372,6 +372,90 @@ function captureIntervals(rows) {
   return figure;
 }
 
+function reviewEconomics(digest) {
+  const panel = element("details");
+  panel.id = "review-economics";
+  const form = element("form");
+  const output = element("div");
+  const status = element("p");
+  status.setAttribute("role", "status");
+  const money = new Intl.NumberFormat("en-US", {style: "currency", currency: "USD"});
+  const usd = cents => money.format(cents / 100);
+  function amount(title) {
+    const label = element("label", title);
+    const input = element("input");
+    input.type = "text";
+    input.inputMode = "decimal";
+    input.placeholder = "0.00";
+    input.required = true;
+    input.maxLength = 12;
+    label.append(input);
+    form.append(label);
+    return input;
+  }
+  const cost = amount("Review cost per loan (USD)");
+  const benefit = amount("Assumed benefit per captured case (USD)");
+  const button = element("button", "Compare budgets");
+  button.type = "submit";
+  form.append(button);
+  const cents = input => {
+    const value = input.value.trim();
+    if (!/^\d+(?:\.\d{1,2})?$/.test(value)) return null;
+    const [whole, fraction = ""] = value.split(".");
+    const result = Number(whole) * 100 + Number(fraction.padEnd(2, "0"));
+    return result <= 1e10 ? result : null;
+  };
+  let revision = 0;
+  function clear() {
+    revision++;
+    output.replaceChildren();
+    status.textContent = "";
+  }
+  form.addEventListener("input", clear);
+  form.addEventListener("submit", async event => {
+    event.preventDefault();
+    clear();
+    const current = revision;
+    const payload = {capacity_sha256: digest, cost_cents: cents(cost), benefit_cents: cents(benefit)};
+    if (payload.cost_cents === null || payload.benefit_cents === null) {
+      status.textContent = "Use amounts from $0 to $100,000,000 with up to two decimal places.";
+      return;
+    }
+    status.textContent = "Checking capacity evidence…";
+    try {
+      const response = await fetch("/api/v1/scenarios/sba-2022-review", {
+        method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify(payload)
+      });
+      if (!response.ok) throw Error();
+      const result = await response.json();
+      if (revision !== current) return;
+      if (result.capacity_sha256 !== digest) throw Error();
+      const grid = table("Hypothetical annual net value · USD",
+        ["Budget", "Reviews", "Review spend", "Logistic net", "Boosting net", "Boosting − logistic"],
+        result.rows.map(r => [r.budget + "%", fmt(r.reviews), usd(r.cost_cents), usd(r.logistic.net_cents),
+          usd(r.boosting.net_cents), usd(r.gap_cents)]));
+      const steps = table("Change in net value from expanding each queue · USD",
+        ["Budget change", "Logistic regression", "Histogram boosting"],
+        result.rows.map((r, i, rows) => [(rows[i - 1]?.budget ?? 0) + " → " + r.budget + "%",
+          usd(r.logistic.increment_cents), usd(r.boosting.increment_cents)]));
+      for (const wrap of [grid, steps]) {
+        wrap.tabIndex = 0;
+        wrap.setAttribute("role", "region");
+        wrap.setAttribute("aria-label", wrap.querySelector("caption").textContent);
+      }
+      output.append(grid, steps);
+      status.textContent = "Scenario calculated against a $0 no-review baseline. Negative values indicate a shortfall.";
+    } catch {
+      if (revision === current) status.textContent = "Could not verify the scenario against this report. Refresh and retry.";
+    }
+  });
+  panel.append(element("summary", "Review economics · SBA 2022"),
+    element("p", "Net value = captured cases × assumed average benefit − reviews × unit cost. Include the chance of successful intervention in your benefit assumption."),
+    element("p", "Both models use the same assumptions. Historical charge-offs do not establish preventable losses or realized savings. Fixed costs are excluded."),
+    form, status, output);
+  return panel;
+}
+
 async function showCapacity(pane, reportBytes) {
   const detail = element("details");
   const status = element("p", "Loading annual review budgets…");
@@ -381,7 +465,8 @@ async function showCapacity(pane, reportBytes) {
   try {
     const response = await fetch(url);
     if (!response.ok) throw Error();
-    const data = await response.json();
+    const capacityBytes = await response.arrayBuffer();
+    const data = JSON.parse(new TextDecoder().decode(capacityBytes));
     const digest = await reportDigest(reportBytes);
     if (digest !== data.parent_report_sha256) throw Error();
     detail.append(table("Recorded charge-offs in each annual queue",
@@ -391,6 +476,7 @@ async function showCapacity(pane, reportBytes) {
         r.paired_95_interval?.map(v => new Intl.NumberFormat("en-US", {signDisplay:"exceptZero", maximumFractionDigits:3}).format(v)).join(" to ") ?? "Unavailable"])),
       captureIntervals(data.capacities),
       marginalCapture(data.capacities),
+      reviewEconomics(await reportDigest(capacityBytes)),
       element("p", "Each band uses the additional loans in each model’s own ranked queue. Reviews per case equals additional reviews divided by charge-offs captured in that band."),
       link("Open capacity study report", url), element("p", "Reproduce with python benchmarks/sba_capacity_2022.py"));
     status.textContent = data.scope;
