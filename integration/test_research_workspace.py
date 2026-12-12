@@ -262,6 +262,40 @@ def test_validation_rejects_wrong_calibration_split(page):
     expect(page.locator("#capacityBudget")).to_be_enabled()
 
 
+def test_audit_measure_intervals(page):
+    page.goto(page.url + "/governance")
+    data = json.loads(Path("reports/uci350-demographics.json").read_bytes())
+    for dimension, groups in data["groups"].items():
+        page.select_option("#dimension", dimension)
+        for key in ("selection", "share_of_queue", "false_positive", "false_negative"):
+            page.select_option("#audit-measure", key)
+            lines = page.locator(".audit-line")
+            expect(lines).to_have_count(len(groups))
+            for i, group in enumerate(groups.values()):
+                metric = group[key]
+                cells = page.locator("#audit-rows tr").nth(i).locator("td")
+                expect(cells.first).to_have_text(f"{metric['count']} / {metric['denominator']}")
+                track = lines.nth(i).locator(".audit-track")
+                point = track.locator("span").evaluate("el => parseFloat(el.style.left)")
+                assert abs(point - 100 * metric["rate"]) < 0.001
+                low, high = metric["wilson_95"]
+                width = track.locator("i").evaluate("el => parseFloat(el.style.width)")
+                assert abs(width - 100 * (high - low)) < 0.001
+
+
+def test_undefined_audit_rate_has_no_marker(page):
+    data = json.loads(Path("reports/uci350-demographics.json").read_bytes())
+    data["groups"]["recorded_sex"]["female"]["false_negative"] = {
+        "count": 0, "denominator": 0, "rate": None, "wilson_95": None,
+    }
+    page.route("**/governance/demographics", lambda route: route.fulfill(json=data))
+    page.goto(page.url + "/governance")
+    expect(page.locator("#audit-data")).to_be_visible()
+    page.select_option("#audit-measure", "false_negative")
+    expect(page.locator(".audit-line").first).to_contain_text("Undefined")
+    expect(page.locator(".audit-track").first.locator("*")).to_have_count(0)
+
+
 def test_sba_interval_chart(page):
     page.goto(page.url + "/benchmarks?study=sba")
     page.get_by_text("Annual review capacity sensitivity", exact=True).click()

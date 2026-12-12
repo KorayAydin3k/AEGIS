@@ -41,11 +41,25 @@
     <section class="panel"><h2>Demographic review audit</h2>
       <p id="audit-status" role="status">Loading validation cohort…</p>
       <div id="audit-data" hidden>
-        <label>Group by <select id="dimension"></select></label>
-        <div class="scroll"><table><caption>Selection for review · marginal 95% Wilson intervals</caption>
-          <thead><tr><th scope="col">Group</th><th scope="col">Flagged / accounts</th><th scope="col">Selection rate</th><th scope="col">95% interval</th></tr></thead>
+        <div class="audit-controls">
+          <label>Group by <select id="dimension"></select></label>
+          <label>Measure <select id="audit-measure">
+            <option value="selection">Selection rate</option>
+            <option value="share_of_queue">Queue share</option>
+            <option value="false_positive">False positive rate</option>
+            <option value="false_negative">False negative rate</option>
+          </select></label>
+        </div>
+        <p id="audit-definition" aria-live="polite"></p>
+        <figure class="audit-figure">
+          <figcaption>Group rates and marginal 95% Wilson intervals</figcaption>
+          <div id="audit-plot" aria-hidden="true"></div>
+        </figure>
+        <div class="scroll"><table aria-label="Demographic audit estimates">
+          <thead><tr><th scope="col">Group</th><th scope="col" id="audit-count"></th><th scope="col" id="audit-rate"></th><th scope="col">95% interval</th></tr></thead>
           <tbody id="audit-rows"></tbody></table></div>
-        <p>Each dimension partitions the same validation cohort. Rates describe the frozen review policy.</p>
+        <p>Each dimension partitions the same validation cohort. Intervals are unadjusted for multiple comparisons. Small denominators can produce wide intervals.</p>
+        <a href="/api/v1/governance/demographics">Demographic audit (JSON)</a>
       </div>
     </section>
   </main><footer>AEGIS · Model governance</footer>
