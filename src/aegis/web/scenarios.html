@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Expected loss · AEGIS</title>
+  <link rel="stylesheet" href="/dashboard/assets/dashboard.css">
+  <link rel="stylesheet" href="/dashboard/assets/overview.css">
+  <link rel="stylesheet" href="/dashboard/assets/scenarios.css">
+  <script defer src="/dashboard/assets/scenarios.js"></script>
+</head>
+<body>
+    <a class="skip" href="#workspace">Skip to content</a>
+  <header><div class="mast"><a class="brand" href="/dashboard"><img src="/dashboard/shield.png" alt="">AEGIS</a>
+    <span class="descriptor">Credit Risk Research &amp; Model Governance</span><a class="docs" href="/docs">API documentation ↗</a></div></header>
+  <script type="module" src="/dashboard/assets/workspace.js"></script>
+    <nav class="rail" aria-label="Research workspace">
+      <a href="/dashboard/benchmarks">Benchmark Explorer</a>
+    <a href="/dashboard">Overview</a>
+    <a href="/dashboard#risk-bands">Portfolio analytics</a>
+    <a href="/dashboard#model-evidence">Model evidence</a>
+    <a href="/dashboard/validation?theme=2">Model validation</a>
+    <a href="/dashboard#monthly-outcomes">Monthly outcomes</a>
+    <a href="/dashboard/taiwan-cards">Taiwan card market</a>
+    <a href="/dashboard/governance">Governance</a>
+    <a href="/dashboard/scenarios" aria-current="page">Expected loss</a>
+  </nav>
+  <main id="workspace" tabindex="-1">
+    <div class="heading">
+      <div><h1>Expected loss scenarios</h1><p>One month · TWD · Undiscounted research estimates</p></div>
+      <label>Analysis <select id="mode">
+        <option value="base">Base case</option>
+        <option value="compare">Base vs stress</option>
+      </select></label>
+    </div>
+    <section class="panel">
+      <h2>Scenario assumptions</h2>
+      <p>Enter probability of default (PD) and loss given default (LGD) as fractions from 0 to 1. Enter exposure at default (EAD) in TWD. Each account contributes PD × LGD × EAD.</p>
+      <p>Supply your own event definition and assumption source. The Taiwan card model's payment event has no confirmed 90-day delinquency rule.</p>
+      <p id="pair-note" hidden>Use distinct scenario IDs and match the date, default event and account IDs. The comparison assigns no probability to either case.</p>
+      <div id="editors"></div>
+      <button id="evaluate" type="button">Calculate expected loss</button>
+      <p role="status" id="message"></p>
+    </section>
+    <section class="panel" id="results" hidden>
+      <h2>Conditional expected loss</h2>
+      <p id="context"></p>
+      <div id="totals"></div>
+      <div id="sources"></div>
+      <div class="scroll" tabindex="0" aria-label="Account results">
+        <table><caption>Account contributions · TWD</caption><thead></thead><tbody></tbody></table>
+      </div>
+    </section>
+  </main>
+  <footer>AEGIS · Scenario analysis</footer>
+</body></html>

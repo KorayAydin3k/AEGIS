@@ -435,7 +435,7 @@ def test_shared_workspace_navigation(page):
     rail = page.locator("nav.rail")
     for path in ("", "/benchmarks", "/validation", "/governance", "/taiwan-cards"):
         page.goto(root + path)
-        expect(rail.locator(".workspace-menu a")).to_have_count(9)
+        expect(rail.locator(".workspace-menu a")).to_have_count(10)
         expect(rail.locator("[aria-current]")).to_have_count(1)
         page.keyboard.press("Tab")
         expect(page.get_by_text("Skip to content")).to_be_focused()
@@ -539,3 +539,35 @@ def test_market_leader_drilldown(page):
     expect(page.locator("#history-table")).to_be_visible()
     page.select_option("#order", "institution")
     expect(page.locator("#leaders")).to_be_hidden()
+
+
+def test_loss_workspace_and_matched_stress(page):
+    page.get_by_role("link", name="Expected loss", exact=True).click()
+    page.get_by_role("button", name="Load example for Base").click()
+    page.locator("#evaluate").click()
+    expect(page.locator("#totals b")).to_have_text("2,700.00")
+    page.select_option("#mode", "compare")
+    expect(page.locator("#results")).to_be_hidden()
+    stress = json.loads(Path("examples/loss-stress.json").read_bytes())
+    stress["accounts"].reverse()
+    page.locator("#stress-json").fill(json.dumps(stress))
+    page.locator("#evaluate").click()
+    expect(page.locator("#totals b")).to_have_text(["2,700.00", "5,160.00", "2,460.00"])
+    expect(page.locator("#results tbody td:last-child")).to_have_text(["500.00", "1,960.00"])
+    stress["default_event"] = "Different event"
+    page.locator("#stress-json").fill(json.dumps(stress))
+    expect(page.locator("#results")).to_be_hidden()
+    page.locator("#evaluate").click()
+    expect(page.locator("#message")).to_contain_text("default_event")
+    expect(page.locator("#results")).to_be_hidden()
+
+
+def test_loss_workspace_import_and_precision(page):
+    page.goto(page.url + "/scenarios")
+    page.get_by_label("Import Base JSON").set_input_files(Path("examples/loss-scenario.json"))
+    page.locator("#evaluate").click()
+    expect(page.locator("#totals b")).to_have_text("2,700.00")
+    page.locator("#base-json").fill("{")
+    page.locator("#evaluate").click()
+    expect(page.locator("#message")).to_contain_text("Check the scenario JSON")
+    expect(page.locator("#results")).to_be_hidden()

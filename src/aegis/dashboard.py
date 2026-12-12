@@ -228,3 +228,8 @@ def institution_history(kind: str, institution: str) -> dict:
     except (ValueError, OSError, EOFError, csv.Error) as error:
         raise HTTPException(503, "Market snapshot unavailable") from error
     return {"observations": data["history"], "csv_sha256": data["csv_sha256"]}
+
+
+@router.get("/dashboard/scenarios", include_in_schema=False)
+def scenario_view() -> FileResponse:
+    return FileResponse(WEB / "scenarios.html", headers={"Cache-Control": "no-cache"})

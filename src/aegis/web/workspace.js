@@ -4,6 +4,7 @@ const groups = [
   ["Research", ["Overview", "Benchmark Explorer", "SBA 2022"]],
   ["Taiwan model", ["Portfolio analytics", "Model evidence", "Model validation"]],
   ["Oversight", ["Monthly outcomes", "Governance"]],
+  ["Scenario analysis", ["Expected loss"]],
   ["Market intelligence", ["Taiwan card market"]]
 ];
 const links = new Map(Array.from(rail.querySelectorAll("a"), a => [a.textContent.trim(), a]));
@@ -12,6 +13,12 @@ if (!links.has("SBA 2022")) {
   shortcut.href = "/dashboard#sba-2022";
   shortcut.textContent = "SBA 2022";
   links.set(shortcut.textContent, shortcut);
+}
+if (!links.has("Expected loss")) {
+  const scenario = document.createElement("a");
+  scenario.href = "/dashboard/scenarios";
+  scenario.textContent = "Expected loss";
+  links.set(scenario.textContent, scenario);
 }
 const menu = document.createElement("div");
 menu.className = "workspace-menu";

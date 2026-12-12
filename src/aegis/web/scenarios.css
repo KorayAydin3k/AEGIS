@@ -1,0 +1,30 @@
+#workspace > .heading { margin-bottom: 1.3rem; }
+#workspace p, #workspace th { overflow-wrap: anywhere; }
+#editors, #totals { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0,1fr); gap: 1rem; margin: 1.2rem 0; }
+.editor-tools { display: flex; flex-wrap: wrap; align-items: center; gap: .55rem; }
+.editor-tools label:first-child { margin-right: auto; font-weight: 600; }
+textarea {
+  display: block; width: 100%; resize: vertical; min-height: 12rem; margin-top: .7rem;
+  padding: .85rem; font: .82rem/1.55 monospace; border-radius: 4px;
+  background: var(--canvas); border: 1px solid var(--line); color: var(--ink);
+}
+button, .editor-tools .upload {
+  cursor: pointer; background: var(--raised); border: 1px solid var(--line);
+  border-radius: 4px; color: var(--ink); padding: .55rem .8rem; font: 600 .82rem system-ui;
+}
+button:hover, .editor-tools .upload:hover { border-color: var(--cyan); }
+#evaluate { background: var(--gold); color: var(--canvas); }
+#evaluate:disabled { opacity: .65; }
+#message { color: var(--gold); }
+#totals > div { border-top: 2px solid var(--cyan); padding-top: .6rem; }
+#totals > div:last-child { border-color: var(--gold); }
+#totals b { display: block; font-size: 1.55rem; overflow-wrap: anywhere; }
+#sources p, #totals small { color: var(--muted); font-size: .85rem; }
+#results table { width: 100%; }
+#results caption { text-align: left; margin: 1rem 0 .5rem; }
+#results th, #results td { padding: .65rem; text-align: right; white-space: nowrap; }
+#results th:first-child { text-align: left; }
+#results .scroll { max-height: 28rem; }
+@media (max-width: 950px) {
+  #editors, #totals { grid-auto-flow: row; }
+}
