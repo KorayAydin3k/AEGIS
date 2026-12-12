@@ -29,11 +29,56 @@ function segment(label, s) {
   byId("segments").append(section);
   row("segmentRows", [label, count(s.accounts), count(s.flagged), percent(s.mean_prediction), percent(s.observed_rate)]);
 }
+async function loadCalibration(study) {
+  const status = byId("calibrationStatus");
+  const select = byId("calibrationModel");
+  try {
+    const response = await fetch("/api/v1/research/reports/uci350-comparison");
+    if (!response.ok) throw Error();
+    const report = await response.json();
+    if (!study.manifest_sha256 || report.manifest_sha256 !== study.manifest_sha256 ||
+        report.validation_customers !== study.customers ||
+        report.training_customers !== study.training_customers) throw Error();
+    for (const key of ["xgboost", "logistic"]) {
+      const bins = report.metrics[key].bands;
+      if (bins.length !== 10 || bins.reduce((sum, b) => sum + b.customers, 0) !== study.customers) throw Error();
+    }
+    function render() {
+      const model = report.metrics[select.value];
+      status.textContent = count(study.customers) + " accounts · expected calibration error " +
+        percent(model.ece_10_fixed_bins) + " · 10 fixed probability bins";
+      const body = byId("calibrationRows");
+      body.replaceChildren();
+      for (const bin of model.bands) {
+        const label = Math.round(bin.lower * 100) + "–" + Math.round(bin.upper * 100) + "%";
+        const values = bin.customers ? [bin.mean_prediction, bin.observed_fraction] : [null, null];
+        row("calibrationRows", [label, count(bin.customers), count(bin.events), "", ...values.map(percent)]);
+        const tracks = element("div", undefined, "calibration-bars");
+        tracks.setAttribute("aria-hidden", "true");
+        for (const value of values) {
+          const bar = element("i");
+          if (value == null) bar.hidden = true;
+          else bar.style.width = percent(value);
+          tracks.append(bar);
+        }
+        body.lastElementChild.cells[3].append(tracks);
+      }
+    }
+    render();
+    select.addEventListener("change", render);
+    select.disabled = false;
+    byId("calibrationBody").hidden = false;
+  } catch {
+    status.textContent = "Matching validation calibration report unavailable.";
+  }
+}
+
 async function loadStudy() {
   try {
     const response = await fetch("/api/v1/dashboard/validation");
     if (!response.ok) throw new Error("Validation evidence unavailable");
     const study = await response.json();
+    loadCalibration(study);
     byId("scope").textContent = study.outcome_month + " · " + count(study.customers) +
       " validation accounts · " + count(study.training_customers) + " training accounts";
     byId("rule").textContent = "Share of recorded defaults captured at the frozen " +

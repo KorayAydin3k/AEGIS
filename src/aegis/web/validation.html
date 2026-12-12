@@ -54,6 +54,27 @@
         <p id="captureDifference" class="study-foot"></p>
         <p class="study-foot">Capture gives proportional credit to accounts tied at the last review slot. The benchmark assigns the same score to each account with the same repayment code.</p>
       </section>
+      <section class="panel" id="calibrationPanel">
+        <div class="heading small">
+          <h2>Probability calibration · development validation</h2>
+          <label>Model <select id="calibrationModel" disabled>
+            <option value="xgboost">XGBoost</option>
+            <option value="logistic">Logistic regression</option>
+          </select></label>
+        </div>
+        <p id="calibrationStatus" role="status">Loading calibration evidence…</p>
+        <div id="calibrationBody" hidden>
+          <p>Each row groups accounts by predicted probability. Rates in small groups can vary widely.</p>
+          <div class="scroll">
+            <table aria-label="Validation calibration by probability bin">
+              <thead><tr><th>Probability</th><th>Accounts</th><th>Defaults</th>
+                <th>0–100% scale</th><th>Mean prediction</th><th>Observed</th></tr></thead>
+              <tbody id="calibrationRows"></tbody>
+            </table>
+          </div>
+          <a href="/api/v1/research/reports/uci350-comparison">Model comparison report (JSON)</a>
+        </div>
+      </section>
       <details class="panel"><summary>Population and methods</summary>
         <p>Both models use September-close inputs for existing Taiwanese card accounts. The target is the recorded October 2005 payment default. The benchmark estimates an event rate per September code on training accounts, with one prior observation at the overall training rate. Unseen codes receive the training rate.</p>
         <p>Segment capture uses the frozen XGBoost threshold, including ties. Intervals beside segment rates are 95% Wilson intervals conditional on the observed event counts. The two groups were explored after model selection. Codes below 2 include undocumented values.</p>

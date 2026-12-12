@@ -119,6 +119,21 @@ footer, th, .kpi small, .kpi span { color: var(--muted); }
   #reasons li { grid-template-columns: 6.4rem 1fr 3.8rem; gap: .3rem; font-size: .72rem; padding-inline: 0; }
 }
 
+#calibrationBody p { margin: .25rem 0 .85rem; color: var(--muted); }
+#calibrationPanel table { width: 100%; }
+#calibrationPanel :is(td, th) { text-align: right; padding: .5rem; white-space: nowrap; }
+#calibrationPanel th:first-child { text-align: left; }
+#calibrationPanel :is(td, th):nth-child(4) { width: 40%; min-width: 10rem; text-align: left; }
+#calibrationPanel :is(td, th):nth-child(5) { color: var(--cyan); }
+#calibrationPanel :is(td, th):nth-child(6) { color: var(--gold); }
+.calibration-bars {
+  display: grid; gap: 3px;
+  background: repeating-linear-gradient(to right, var(--line) 0 1px, transparent 1px 25%);
+  border-right: 1px solid var(--line);
+}
+.calibration-bars i { height: 6px; background: var(--cyan); }
+.calibration-bars i:last-child { background: var(--gold); }
+
 /* Shared workspace */
 :root {
   --canvas: #0a111d;

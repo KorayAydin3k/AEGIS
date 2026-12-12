@@ -236,6 +236,32 @@ def test_account_waterfall_uses_api_contributions(page):
     expect(chart).to_be_hidden()
 
 
+def test_validation_calibration_bins(page):
+    page.goto(page.url + "/validation")
+    report = json.loads(Path("reports/uci350-comparison.json").read_bytes())
+    for key in ("xgboost", "logistic"):
+        page.select_option("#calibrationModel", key)
+        metrics = report["metrics"][key]
+        expect(page.locator("#calibrationStatus")).to_contain_text(f"{metrics['ece_10_fixed_bins']:.2%}")
+        rows = page.locator("#calibrationRows tr")
+        expect(rows).to_have_count(10)
+        for i, band in enumerate(metrics["bands"]):
+            expect(rows.nth(i).locator("td")).to_have_text([
+                f"{band['customers']:,}", f"{band['events']:,}", "",
+                f"{band['mean_prediction']:.2%}", f"{band['observed_fraction']:.2%}",
+            ])
+
+
+def test_validation_rejects_wrong_calibration_split(page):
+    report = json.loads(Path("reports/uci350-comparison.json").read_bytes())
+    report["manifest_sha256"] = "0" * 64
+    page.route("**/reports/uci350-comparison", lambda route: route.fulfill(json=report))
+    page.goto(page.url + "/validation")
+    expect(page.locator("#calibrationStatus")).to_contain_text("unavailable")
+    expect(page.locator("#calibrationBody")).to_be_hidden()
+    expect(page.locator("#capacityBudget")).to_be_enabled()
+
+
 def test_sba_interval_chart(page):
     page.goto(page.url + "/benchmarks?study=sba")
     page.get_by_text("Annual review capacity sensitivity", exact=True).click()
