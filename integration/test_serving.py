@@ -20,6 +20,18 @@ def client():
         yield connection
 
 
+def test_published_evidence_catalog(client):
+    from aegis.dashboard import PUBLISHED_EVIDENCE
+
+    for study in sorted(PUBLISHED_EVIDENCE):
+        response = client.get(f"/api/v1/research/reports/{study}")
+        assert response.status_code == 200, study
+        assert response.headers["content-type"].startswith("application/json"), study
+        assert response.content == Path(f"reports/{study}.json").read_bytes(), study
+        assert isinstance(response.json(), dict), study
+    assert client.get("/api/v1/research/reports/unknown-study").status_code == 404
+
+
 def test_prediction_and_explanation_match_offline_scores(client):
     split = json.loads(Path("reports/uci350-split.json").read_text())
     pipeline, _ = load_selected_raw(split)
