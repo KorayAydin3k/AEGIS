@@ -12,9 +12,38 @@ const rate = value => Number.isFinite(value) && value >= 0 && value <= 1;
 const integer = new Intl.NumberFormat("en-US");
 const percent = value => (100 * value).toFixed(2) + "%";
 
+const ordinal = value => Number(value.slice(0, 4)) * 12 + Number(value.slice(5));
+
+function timingRows(data) {
+  const audit = data.timing_audit;
+  if (audit === undefined) return [];
+  const cohorts = data.cohorts;
+  const months = audit?.outcome_months;
+  const unique = audit?.unique_accounts;
+  const repeated = audit?.accounts_in_multiple_score_months;
+  const total = cohorts.reduce((sum, c) => sum + c.predictions, 0);
+  const dates = cohorts.map(c => ordinal(c.score_month)).sort((a, b) => a - b);
+  if (!months || !["synthetic", "unverified"].includes(audit.sample) ||
+      !count(unique) || !count(repeated) || repeated > unique ||
+      total < unique + repeated || total > unique + repeated * (cohorts.length - 1) ||
+      !Number.isSafeInteger(total) || Object.keys(months).length !== cohorts.length ||
+      audit.as_of !== new Date(Date.UTC(Number(data.closed_through.slice(0, 4)),
+        Number(data.closed_through.slice(5)), 0)).toISOString().slice(0, 10) ||
+      !cohorts.every(c => c.outcome_month > "2005-10" && c.predictions <= unique &&
+        months[c.outcome_month]?.accounts === c.predictions &&
+        months[c.outcome_month].final_labels === c.matched_final_outcomes))
+    throw new Error("Inconsistent timing audit");
+  const complete = cohorts.filter(c => c.status === "complete").length;
+  return [
+    ["Distinct accounts", integer.format(unique)],
+    ["Accounts in multiple months", integer.format(repeated)],
+    ["Complete cohorts", complete + " / " + cohorts.length],
+    ["Missing score months within range", integer.format(dates.at(-1) - dates[0] + 1 - dates.length)],
+  ];
+}
+
 function isNextMonth(score, outcome) {
   if (!month(score) || !month(outcome)) return false;
-  const ordinal = value => Number(value.slice(0, 4)) * 12 + Number(value.slice(5));
   return ordinal(outcome) === ordinal(score) + 1;
 }
 
@@ -109,6 +138,12 @@ fileInput.addEventListener("change", async () => {
         !data.cohorts.every(c => validCohort(c, data.closed_through)) ||
         new Set(data.cohorts.map(c => c.score_month)).size !== data.cohorts.length)
       throw new Error("Invalid report");
+    const timing = timingRows(data);
+    rows("monthly-timing", timing);
+    byId("monthly-audit").hidden = !timing.length;
+    byId("monthly-origin").textContent = data.timing_audit?.sample === "synthetic"
+      ? "Synthetic demonstration. These results cannot establish later-period performance."
+      : "Unverified source. Confirm field definitions, posting times and label equivalence before interpreting performance.";
     report = data;
     selector.replaceChildren(...report.cohorts.map(c => new Option(c.score_month + " · " + states[c.status], c.score_month)));
     render();

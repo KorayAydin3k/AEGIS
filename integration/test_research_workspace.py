@@ -640,3 +640,34 @@ def test_stale_temporal_sensitivity(page):
     expect(panel).to_contain_text("results withheld")
     expect(panel.locator("table")).to_have_count(0)
     expect(page.locator("#sba-challengers table").first).to_be_visible()
+
+
+def test_monthly_timing_evidence(page):
+    from datetime import date
+    from aegis.cohort_replay import replay
+
+    folder = Path("examples/synthetic-cohort")
+    report = replay(folder / "metadata.csv", folder / "accounts.jsonl", date(2025, 1, 31),
+                    "Example", synthetic=True)
+
+    def upload():
+        page.set_input_files("#monthly-file", {"name": "timing.json", "mimeType": "application/json",
+                                              "buffer": json.dumps(report).encode()})
+
+    upload()
+    expect(page.locator("#monthly-origin")).to_contain_text("Synthetic demonstration")
+    expect(page.locator("#monthly-timing")).to_contain_text("1 / 1")
+    for width in (1440, 1280, 1024, 768, 390):
+        page.set_viewport_size({"width": width, "height": 950})
+        assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+    report["timing_audit"]["sample"] = "unverified"
+    upload()
+    expect(page.locator("#monthly-origin")).to_contain_text("Unverified source")
+    report["timing_audit"]["outcome_months"]["2025-01"]["final_labels"] = 0
+    upload()
+    expect(page.locator("#monthly-status")).to_contain_text("Could not read")
+    expect(page.locator("#monthly-result")).to_be_hidden()
+    del report["timing_audit"]
+    upload()
+    expect(page.locator("#monthly-result")).to_be_visible()
+    expect(page.locator("#monthly-audit")).to_be_hidden()
