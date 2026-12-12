@@ -9,6 +9,7 @@ from fastapi.responses import FileResponse
 from pydantic import BaseModel, ConfigDict, ValidationError
 
 from .loss_scenario import Scenario, calculate, compare
+from .review_cost import ReviewCost, evaluate_queues
 
 router = APIRouter(prefix="/api/v1/scenarios")
 
@@ -50,3 +51,12 @@ def evaluate(payload: ScenarioRequest) -> dict:
         return compare(base, stress)
     except ValueError as error:
         raise HTTPException(422, str(error)) from error
+
+
+@router.post("/sba-2022-review")
+def sba_review(payload: ReviewCost) -> dict:
+    """Compare hypothetical benefits against review costs at fixed annual budgets."""
+    try:
+        return evaluate_queues(payload)
+    except (OSError, ValueError, KeyError, TypeError, AttributeError) as error:
+        raise HTTPException(503, "Matching SBA capacity evidence unavailable. Refresh and retry.") from error
