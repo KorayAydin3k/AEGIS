@@ -236,6 +236,37 @@ def test_account_waterfall_uses_api_contributions(page):
     expect(chart).to_be_hidden()
 
 
+def test_feature_inspector_follows_api_and_account(page):
+    with page.expect_response("**/api/v1/risk/explain") as response:
+        page.select_option("#portfolio", "example")
+    data = response.value.json()
+    inputs = response.value.request.post_data_json
+    controls = page.locator("#reasons button")
+    detail = page.locator("#featureDetail")
+    expect(controls).to_have_count(len(data["contributions"]))
+    expect(controls.first).to_have_attribute("aria-pressed", "true")
+    controls.first.press("ArrowDown")
+    expect(controls.nth(1)).to_be_focused()
+    expect(controls.nth(1)).to_have_attribute("aria-pressed", "true")
+    running = data["base_log_odds"]
+    for i, term in enumerate(data["contributions"]):
+        controls.nth(i).click()
+        end = running + term["log_odds"]
+        expect(detail).to_contain_text(f"{running:.6f} → {end:.6f}")
+        expect(detail).to_contain_text(term["feature"])
+        running = end
+    page.get_by_role("button", name="Inspect PAY_0 · September repayment status").click()
+    expect(detail).to_contain_text(f"Status code {inputs['PAY_0']}")
+    page.locator("#accountIndex").fill("2")
+    expect(detail).to_contain_text("Account 2")
+    expect(controls.first).to_have_attribute("aria-pressed", "true")
+    for width in (1440, 1280, 1024, 768, 390):
+        page.set_viewport_size({"width": width, "height": 900})
+        assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+    page.locator("#accountIndex").fill("3")
+    expect(detail).to_be_empty()
+
+
 def test_validation_calibration_bins(page):
     page.goto(page.url + "/validation")
     report = json.loads(Path("reports/uci350-comparison.json").read_bytes())

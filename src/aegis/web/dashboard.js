@@ -242,7 +242,35 @@ function showEvidence(data) {
     ]),
   );
 }
-function showWaterfall(result) {
+function featureName(key) {
+  if (key === "LIMIT_BAL") return "Credit limit";
+  const months = ["September", "August", "July", "June", "May", "April"];
+  const match = /^(PAY_|BILL_AMT|PAY_AMT)([0-6])$/.exec(key);
+  if (!match) return key;
+  const kind = {PAY_: "repayment status", BILL_AMT: "statement", PAY_AMT: "payment"};
+  return months[(Number(match[2]) || 1) - 1] + " " + kind[match[1]];
+}
+
+function inspectStep(step, account, rank, count) {
+  const {label, value, start, end} = step;
+  const raw = account[label];
+  const input = raw == null ? "Unavailable" : /^PAY_\d$/.test(label)
+    ? "Status code " + raw : integer(raw) + " TWD";
+  const signed = (value > 0 ? "+" : "") + value.toFixed(6);
+  const detail = el("featureDetail");
+  detail.replaceChildren(
+    node("small", (el("portfolio").value === "example" ? "Synthetic" : "Imported") +
+      " · Account " + el("accountIndex").value + " · Field " + rank + " of " + count),
+    node("strong", featureName(label)),
+    node("span", label + " · " + input),
+    node("b", signed + " log-odds", value < 0 ? "decrease" : value > 0 ? "increase" : ""),
+    node("small", "Running log-odds in chart order"),
+    node("span", start.toFixed(6) + " → " + end.toFixed(6)),
+    node("p", "The running total depends on display order. Only the final score uses all inputs.")
+  );
+}
+
+function showWaterfall(result, account) {
   // The API supplies the grouped, ranked TreeSHAP values. Accumulate only for plotting.
   let running = result.base_log_odds;
   const steps = result.contributions.map(({feature, log_odds}) => {
@@ -260,6 +288,7 @@ function showWaterfall(result) {
     {label: "Final", start: 0, end: result.model_log_odds, value: result.model_log_odds, total: true},
   ];
   const list = el("reasons");
+  const controls = [];
   list.style.setProperty("--zero", position(0));
   for (const {label, start, end, value, total} of rows) {
     const row = node("li", undefined, total ? "total" : value < 0 ? "decrease" : "increase");
@@ -270,9 +299,36 @@ function showWaterfall(result) {
     bar.style.width = 100 * Math.abs(end - start) / range + "%";
     track.append(bar);
     row.title = label + " · " + start.toFixed(4) + " → " + end.toFixed(4) + " log-odds";
-    row.append(node("span", label), track, node("b", (value > 0 ? "+" : "") + value.toFixed(4)));
+    const name = node("span", label);
+    if (!total) {
+      const index = controls.length;
+      const control = node("button");
+      control.type = "button";
+      control.setAttribute("aria-label", "Inspect " + label + " · " + featureName(label));
+      control.setAttribute("aria-controls", "featureDetail");
+      control.setAttribute("aria-pressed", "false");
+      control.onclick = () => {
+        for (const button of controls) {
+          button.setAttribute("aria-pressed", String(button === control));
+          button.tabIndex = button === control ? 0 : -1;
+        }
+        inspectStep(steps[index], account, index + 1, steps.length);
+      };
+      control.onkeydown = event => {
+        const target = {ArrowDown: index + 1, ArrowUp: index - 1, Home: 0, End: controls.length - 1}[event.key];
+        if (!Number.isInteger(target)) return;
+        event.preventDefault();
+        const next = controls[Math.min(controls.length - 1, Math.max(0, target))];
+        next.focus();
+        next.click();
+      };
+      controls.push(control);
+      name.append(control);
+    }
+    row.append(name, track, node("b", (value > 0 ? "+" : "") + value.toFixed(4)));
     list.append(row);
   }
+  controls[0]?.click();
   el("reconstructed").textContent = "Reconstructed one-month risk · " + pct(1 / (1 + Math.exp(-running)));
   el("waterfall").hidden = false;
 }
@@ -288,6 +344,7 @@ async function showAccount() {
   el("marginSummary").textContent = "";
   el("waterfall").hidden = true;
   el("reasons").replaceChildren();
+  el("featureDetail").replaceChildren();
   if (!Number.isInteger(index) || !activeAccounts[index]) {
     el("localScore").textContent = "Select an account in this portfolio.";
     return;
@@ -307,7 +364,7 @@ async function showAccount() {
       result.model_id + " · Frozen threshold " + pct(result.review_threshold) +
       " · Base log-odds " + result.base_log_odds.toFixed(4) +
       " · Final log-odds " + result.model_log_odds.toFixed(4);
-    showWaterfall(result);
+    showWaterfall(result, activeAccounts[index]);
   } catch (e) {
     if (request === explanationRevision)
       el("localScore").textContent = e.message;

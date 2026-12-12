@@ -146,7 +146,11 @@
           <figure id="waterfall" hidden>
             <figcaption>Signed feature contributions · log-odds</figcaption>
             <p>Positive values increase predicted risk. Negative values decrease it. Contributions do not establish causality.</p>
-            <ol id="reasons"></ol>
+            <p>Select a field or use ↑ and ↓ to inspect its input and contribution.</p>
+            <div class="attribution">
+              <ol id="reasons"></ol>
+              <div id="featureDetail" role="status" aria-atomic="true"></div>
+            </div>
             <p id="reconstructed"></p>
           </figure>
           <button type="button" id="downloadReport" disabled>Download account report</button>
