@@ -99,3 +99,14 @@
   .domains strong { font-size: .9rem; }
   .kpi { padding: .7rem; }
 }
+
+.monitor-link { display: inline-block; margin-top: .9rem; color: var(--cyan); font-size: .86rem; }
+#uci350-monitoring label { display: flex; align-items: center; flex-wrap: wrap; gap: .65rem; margin: 1rem 0; }
+#uci350-monitoring select { max-width: 100%; }
+.psi-panel table { white-space: nowrap; }
+.psi-panel :is(th,td):nth-child(4) { color: var(--cyan); }
+.psi-panel :is(th,td):nth-child(5) { color: var(--gold); }
+.psi-panel td:last-child { width: 32%; min-width: 12rem; }
+.psi-bars { display: grid; gap: 3px; background: var(--raised); }
+.psi-bars i { height: 6px; background: var(--cyan); }
+.psi-bars i:last-child { background: var(--gold); }

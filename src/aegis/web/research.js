@@ -62,6 +62,57 @@ function comparison(d, direction) {
   return [scores, table("Paired differences · " + direction,
     ["Validation measure", "Difference", "Lower 95% bound", "Upper 95% bound"], rows)];
 }
+function monitoringPanel(report) {
+  const label = element("label", "Distribution ");
+  const select = element("select");
+  select.add(new Option("Model score", "score"));
+  for (const [key, feature] of Object.entries(report.features)) {
+    select.add(new Option(key + " · PSI " + fmt(feature.psi, 5), key));
+  }
+  label.append(select);
+  const content = element("div");
+  content.className = "psi-panel";
+  const number = value => value.toLocaleString("en-US", {maximumSignificantDigits: 6});
+  function draw() {
+    const score = select.value === "score";
+    const series = score ? report.score : report.features[select.value];
+    const edges = series.cutoffs;
+    const rows = series.reference_counts.map((ref, i) => {
+      const current = series.current_counts[i];
+      const interval = !edges.length ? "All values" : i === 0 ? "< " + number(edges[0])
+        : i === edges.length ? "≥ " + number(edges[i - 1])
+        : "[" + number(edges[i - 1]) + ", " + number(edges[i]) + ")";
+      return [interval, fmt(ref), fmt(current), pct(ref / report.reference_customers),
+        pct(current / report.current_customers), ""];
+    });
+    const grid = table("Validation and test distributions · raw counts and shares",
+      ["Range", "Validation", "Test", "Validation %", "Test %", "Share · 0–100%"], rows);
+    grid.querySelectorAll("tbody tr").forEach((row, i) => {
+      const bars = element("div");
+      bars.className = "psi-bars";
+      bars.setAttribute("aria-hidden", "true");
+      for (const fraction of [series.reference_counts[i] / report.reference_customers,
+                              series.current_counts[i] / report.current_customers]) {
+        const bar = element("i");
+        bar.style.width = 100 * fraction + "%";
+        bars.append(bar);
+      }
+      row.lastElementChild.append(bars);
+    });
+    const summary = element("p", "Population stability index (PSI) · " + fmt(series.psi, 6) +
+      (score ? "" : " · Test values outside validation range · " + fmt(series.current_outside_reference_range)));
+    summary.setAttribute("role", "status");
+    content.replaceChildren(summary, grid);
+  }
+  select.addEventListener("change", draw);
+  draw();
+  return [fields([["Reference", report.reference], ["Comparison", report.comparison],
+    ["Flagged · validation / test", fmt(report.reference_reviewed) + " / " + fmt(report.current_reviewed)]]),
+    element("p", "Both partitions share the October 2005 outcome month. PSI measures distribution differences within that cohort. Temporal drift remains untested."),
+    label, content, element("p", "PSI uses a pseudocount of " + fmt(report.pseudocount_per_bin, 1) +
+      " per bin. Ranges include the lower bound and exclude the upper bound. Displayed cutoffs are rounded.")];
+}
+
 const registry = {
   taiwan: [
     ["uci350-holdout","Frozen test · raw XGBoost","make holdout", d => [
@@ -85,7 +136,7 @@ const registry = {
     ["uci350-catboost-study","CatBoost challenger","python -m aegis.catboost_study",d=>comparison(d, "CatBoost minus XGBoost")],
     ["uci350-forest-study","Random forest challenger","python -m aegis.forest_study",d=>comparison(d, "Random forest minus XGBoost")],
     ["uci350-capacity","Review capacity sensitivity","make capacity",d=>[table("Validation queues",["Capacity","Slots","XGBoost capture","Status-only capture"],d.scenarios.map(x=>[x.capacity_percent+"%",fmt(x.slots),pct(x.xgboost.event_capture),pct(x.status_only.event_capture)]))]],
-    ["uci350-monitoring","Batch distribution monitoring","make monitor",d=>[fields([["Reference",d.reference],["Comparison",d.comparison],["Score PSI",fmt(d.score.psi,5)]]),element("p","Both partitions share an outcome month. PSI measures their distribution difference.")]]
+    ["uci350-monitoring","Batch distribution monitoring","make monitor",monitoringPanel]
   ],
   sba: [
     ["sba7a-36m","Origination fields · 2017–2018","python benchmarks/aegis_sba_batch.py",d=>[

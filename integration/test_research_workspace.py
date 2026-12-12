@@ -452,3 +452,18 @@ def test_audit_survives_unavailable_model_card(page):
     expect(page.locator("#card-status")).to_contain_text("unavailable")
     expect(page.locator("#card-section")).to_be_disabled()
     expect(page.locator("#audit-data")).to_be_visible()
+
+
+def test_monitoring_distributions(page):
+    page.get_by_role("link", name="Inspect score and input distributions").click()
+    report = json.loads(Path("reports/uci350-monitoring.json").read_bytes())
+    panel = page.locator("#uci350-monitoring")
+    select = panel.get_by_role("combobox", name="Distribution")
+    expect(select.locator("option")).to_have_count(len(report["features"]) + 1)
+    for key in ("score", "PAY_0", "LIMIT_BAL"):
+        select.select_option(key)
+        series = report["score"] if key == "score" else report["features"][key]
+        expect(panel.locator(".psi-panel p")).to_contain_text(f"{series['psi']:.6f}")
+        for i, field in enumerate(("reference_counts", "current_counts"), 2):
+            expect(panel.locator(f"tbody td:nth-child({i})")).to_have_text(
+                [f"{n:,}" for n in series[field]])
