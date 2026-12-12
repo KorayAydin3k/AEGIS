@@ -47,10 +47,23 @@ function rows(id, entries) {
   }));
 }
 
+const states = {
+  complete: "Complete",
+  awaiting_horizon: "Awaiting month close",
+  incomplete: "Incomplete matching",
+};
+
 function render() {
   const c = report.cohorts[selector.selectedIndex];
   byId("monthly-scope").textContent = [report.model_id, "Closed through " + report.closed_through,
     report.source].filter(Boolean).join(" · ");
+  const state = byId("monthly-state");
+  state.textContent = states[c.status];
+  state.dataset.state = c.status;
+  const progress = byId("monthly-progress");
+  progress.max = c.predictions;
+  progress.value = c.matched_final_outcomes;
+  byId("monthly-percent").textContent = percent(progress.value / progress.max);
   rows("monthly-coverage", [
     ["Outcome month", c.outcome_month],
     ["Final outcomes matched", integer.format(c.matched_final_outcomes) + " / " + integer.format(c.predictions)],
@@ -64,7 +77,15 @@ function render() {
   byId("monthly-note").textContent = notes[c.status];
   const metric = n => n === null ? "Unavailable · single outcome class" : n.toFixed(4);
   const m = c.metrics;
+  const review = [];
+  if (m && count(m.reviewed) && count(m.captured) && m.reviewed <= c.predictions &&
+      m.captured <= Math.min(m.reviewed, m.events) && m.events - m.captured <= c.predictions - m.reviewed) {
+    review.push(["Reviewed at " + percent(report.threshold) + " threshold", integer.format(m.reviewed)],
+      ["Events captured / total", integer.format(m.captured) + " / " + integer.format(m.events)],
+      ["Event capture", m.events ? percent(m.captured / m.events) : "Undefined · no events"]);
+  }
   rows("monthly-metrics", m ? [
+    ...review,
     ["Mean predicted risk", percent(m.mean_prediction)], ["Observed event rate", percent(m.observed_fraction)],
     ["ROC-AUC", metric(m.roc_auc)], ["Average precision", metric(m.average_precision)],
     ["Brier score", metric(m.brier_score)], ["Log loss", metric(m.log_loss)],
@@ -89,7 +110,7 @@ fileInput.addEventListener("change", async () => {
         new Set(data.cohorts.map(c => c.score_month)).size !== data.cohorts.length)
       throw new Error("Invalid report");
     report = data;
-    selector.replaceChildren(...report.cohorts.map(c => new Option(c.score_month, c.score_month)));
+    selector.replaceChildren(...report.cohorts.map(c => new Option(c.score_month + " · " + states[c.status], c.score_month)));
     render();
     result.hidden = false;
     status.textContent = file.name;

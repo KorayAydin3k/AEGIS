@@ -296,6 +296,30 @@ def test_undefined_audit_rate_has_no_marker(page):
     expect(page.locator(".audit-track").first.locator("*")).to_have_count(0)
 
 
+def test_monthly_outcome_status_switch(page):
+    data = json.loads(Path("reports/uci350-outcomes.json").read_bytes())
+    data["source"] = "Mixed status test fixture"
+    data["cohorts"].extend([
+        dict(score_month="2005-08", outcome_month="2005-09", predictions=4,
+             matched_final_outcomes=3, status="incomplete", metrics=None),
+        dict(score_month="2005-10", outcome_month="2005-11", predictions=2,
+             matched_final_outcomes=0, status="awaiting_horizon", metrics=None),
+    ])
+    page.set_input_files("#monthly-file", {"name": "cohorts.json", "mimeType": "application/json",
+                                           "buffer": json.dumps(data).encode()})
+    metrics = page.locator("#monthly-metrics")
+    expect(metrics).to_contain_text("414 / 1,327")
+    for month, label, coverage in [("2005-08", "Incomplete matching", "75.00%"),
+                                   ("2005-10", "Awaiting month close", "0.00%")]:
+        page.select_option("#monthly-month", month)
+        expect(page.locator("#monthly-state")).to_have_text(label)
+        expect(page.locator("#monthly-percent")).to_have_text(coverage)
+        expect(metrics).to_be_empty()
+    page.select_option("#monthly-month", "2005-09")
+    expect(page.locator("#monthly-state")).to_have_text("Complete")
+    expect(metrics).to_contain_text("31.20%")
+
+
 def test_sba_interval_chart(page):
     page.goto(page.url + "/benchmarks?study=sba")
     page.get_by_text("Annual review capacity sensitivity", exact=True).click()

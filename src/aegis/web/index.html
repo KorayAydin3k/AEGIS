@@ -225,8 +225,14 @@
         </div>
         <p id="monthly-status" role="status">No report selected.</p>
         <div id="monthly-result" hidden>
-          <label>Score month<select id="monthly-month"></select></label>
+          <div class="heading small">
+            <label>Score month <select id="monthly-month"></select></label>
+            <strong id="monthly-state"></strong>
+          </div>
           <p id="monthly-scope"></p>
+          <label class="match-label">Final outcome coverage <span id="monthly-percent"></span>
+            <progress id="monthly-progress"></progress>
+          </label>
           <dl id="monthly-coverage"></dl>
           <p id="monthly-note"></p>
           <dl id="monthly-metrics"></dl>
