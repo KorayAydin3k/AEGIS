@@ -113,6 +113,19 @@ function monitoringPanel(report) {
       " per bin. Ranges include the lower bound and exclude the upper bound. Displayed cutoffs are rounded.")];
 }
 
+const stages = {
+  "uci350-holdout": "Locked customer test",
+  "uci350-comparison": "Development validation",
+  "uci350-catboost-study": "Development validation",
+  "uci350-forest-study": "Development validation",
+  "uci350-capacity": "Development validation",
+  "uci350-monitoring": "Within-cohort distribution comparison",
+  "sba7a-36m": "Year-separated evaluation",
+  "sba-challengers": "Exploratory year-separated evaluation",
+  "sba-holdout-2022": "Separately selected cohort",
+  "sba-calibration-2023": "Later-cohort calibration check",
+  "south-german-credit": "Stratified cross-validation"
+};
 const registry = {
   taiwan: [
     ["uci350-holdout","Frozen test · raw XGBoost","make holdout", d => [
@@ -398,7 +411,9 @@ async function renderExperiment([id,title,command,render]) {
     const detail=element("details");
     detail.append(element("summary","Research evidence and reproduction"),fields([
       ["Research ID",id],["Source SHA-256",d.source_archive_sha256 || d.sha256 || d.source_hashes?.join(" / ") || "See dataset audit"],
-      ["Evaluation", title],
+      ["Evaluation", title], ["Evaluation design", stages[id]],
+      ["Population", study[key][2]], ["Target and horizon", study[key][3]],
+      ["Study scope", study[key][4]],
       ["Dataset", study[key][1]],
       ...evaluationFields(id, d),
       ["Feature contract", (d.feature_order || d.inputs || (key==="sba" && id!=="sba7a-36m" ? ["log_approval","sector","ProcessingMethod","ProjectState"] : (Array.isArray(d.features) ? d.features : Object.keys(d.features || {}))) || []).join(", ") || "See linked source report and generator"],
@@ -416,7 +431,19 @@ const key=new URLSearchParams(location.search).get("study");
 if (key === null) {
   document.querySelector(".study-switch a").setAttribute("aria-current", "page");
   const intro = document.querySelector("#study-intro");
-  intro.append(element("h2", "Study methodology"));
+  intro.append(element("h2", "Research Evidence Registry"));
+  const controls = element("div");
+  controls.className = "registry-search";
+  const search = element("input");
+  search.type = "search";
+  search.id = "experiment-search";
+  search.placeholder = "Search by ID, dataset, target or method";
+  const label = element("label", "Find experiments");
+  label.htmlFor = search.id;
+  const matches = element("span");
+  matches.setAttribute("role", "status");
+  controls.append(label, search, matches);
+  intro.append(controls);
   const grid = element("div");
   grid.className = "methodology-grid";
   for (const [id, [title, source, population, target, design, url]] of Object.entries(study)) {
@@ -428,9 +455,12 @@ if (key === null) {
     const experiments = element("details");
     experiments.append(element("summary", "Browse experiments"));
     const list = element("ul");
-    for (const [experiment, label] of registry[id]) {
+    for (const [experiment, label, command] of registry[id]) {
       const item = element("li");
       item.append(link(label, "?study=" + id + "&experiment=" + experiment));
+      item.append(element("small", stages[experiment]), element("code", experiment));
+      item.dataset.search = [experiment, label, command, stages[experiment], title, source, population,
+        target, design].join(" ").toLowerCase();
       list.append(item);
     }
     experiments.append(list);
@@ -438,6 +468,23 @@ if (key === null) {
     grid.append(card);
   }
   intro.append(grid);
+  const items = Array.from(grid.querySelectorAll("li"));
+  function filterExperiments() {
+    const query = search.value.trim().toLowerCase();
+    const terms = query.split(/\s+/);
+    let visible = 0;
+    for (const item of items) {
+      item.hidden = !terms.every(term => item.dataset.search.includes(term));
+      if (!item.hidden) visible++;
+    }
+    for (const card of grid.children) {
+      card.hidden = !card.querySelector("li:not([hidden])");
+      card.querySelector("details").open = Boolean(query);
+    }
+    matches.textContent = visible ? visible + " of " + items.length + " experiments" : "No matches. Try a different search.";
+  }
+  search.addEventListener("input", filterExperiments);
+  filterExperiments();
   const market = element("aside");
   market.append(element("h2", "Market intelligence"),
     element("p", "Monthly institution disclosures on card circulation, active cards and revolving balances."),

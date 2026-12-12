@@ -571,3 +571,20 @@ def test_loss_workspace_import_and_precision(page):
     page.locator("#evaluate").click()
     expect(page.locator("#message")).to_contain_text("Check the scenario JSON")
     expect(page.locator("#results")).to_be_hidden()
+
+
+def test_registry_search_by_id_and_method(page):
+    page.goto(page.url + "/benchmarks")
+    search = page.get_by_label("Find experiments")
+    entries = page.locator(".methodology-grid li:visible")
+    search.fill("Taiwan development validation")
+    expect(entries).to_have_count(4)
+    search.fill("unknown-report")
+    expect(page.locator(".registry-search")).to_contain_text("No matches")
+    search.fill("SBA-holdout-2022")
+    expect(entries).to_have_count(1)
+    entries.get_by_role("link").click()
+    panel = page.locator("#sba-holdout-2022")
+    panel.get_by_text("Research evidence and reproduction").click()
+    expect(panel).to_contain_text("Separately selected cohort")
+    expect(panel).to_contain_text("36 months")

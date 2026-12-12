@@ -110,3 +110,13 @@
 .psi-bars { display: grid; gap: 3px; background: var(--raised); }
 .psi-bars i { height: 6px; background: var(--cyan); }
 .psi-bars i:last-child { background: var(--gold); }
+
+.registry-search { display: flex; gap: .75rem; align-items: center; flex-wrap: wrap; margin-block: 1rem; }
+.registry-search input {
+  width: min(100%, 26rem); padding: .6rem .75rem; font: inherit; font-size: .86rem;
+  border: 1px solid var(--line); background: var(--canvas); color: var(--ink); border-radius: 4px;
+}
+.registry-search span, .methodology-grid li small { color: var(--muted); font-size: .82rem; }
+.methodology-grid li :is(small, code) { display: block; margin-top: .15rem; }
+.methodology-grid li code { font-size: .77rem; color: var(--gold); }
+.methodology-grid li + li { border-top: 1px solid var(--line); }
