@@ -202,6 +202,7 @@ def benchmark_explorer() -> FileResponse:
 
 
 PUBLISHED_EVIDENCE = frozenset({
+    "sba-temporal-sensitivity",
     "sba-capacity-2022", "sba-snapshot-revisions", "sba-snapshot-queues",
     "sba-calibration-2023.lineage", "sba-holdout-2022.lineage", "south-german-credit.lineage", "uci350-holdout.lineage",
     "uci350-holdout", "uci350-monitoring", "uci350-audit", "uci350-capacity",

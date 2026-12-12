@@ -1,0 +1,72 @@
+{
+  "research_id": "sba-temporal-sensitivity",
+  "parent": "reports/sba-challengers.json",
+  "parent_sha256": "ecb2c75c6045debd1c8f2a799cd95186921d9c08a79872bdaa851b1da8a56cc8",
+  "source_sha256": "39aa32b71fb5dbb4bfb178c9b3d597c92bb6903622027c2f8360d13e57d0abb2",
+  "design": "Omit one evaluation window at a time. Retain the original 10% queues and fitted models.",
+  "limitation": "Exploratory analysis of retrospective counts. Term availability at origination is unverified.",
+  "periods": [
+    {
+      "start": "2017-01-01",
+      "stop_exclusive": "2018-01-01",
+      "events": 1157,
+      "reviewed": 5838,
+      "logistic": 331,
+      "logistic_without_term": 236,
+      "logistic_term_gain": 95,
+      "hist_boost": 997,
+      "hist_boost_without_term": 243,
+      "hist_boost_term_gain": 754,
+      "gap": 7
+    },
+    {
+      "start": "2018-01-01",
+      "stop_exclusive": "2019-01-01",
+      "events": 932,
+      "reviewed": 5352,
+      "logistic": 248,
+      "logistic_without_term": 215,
+      "logistic_term_gain": 33,
+      "hist_boost": 656,
+      "hist_boost_without_term": 223,
+      "hist_boost_term_gain": 433,
+      "gap": 8
+    },
+    {
+      "start": "2019-01-01",
+      "stop_exclusive": "2019-10-01",
+      "events": 614,
+      "reviewed": 3501,
+      "logistic": 144,
+      "logistic_without_term": 136,
+      "logistic_term_gain": 8,
+      "hist_boost": 398,
+      "hist_boost_without_term": 153,
+      "hist_boost_term_gain": 245,
+      "gap": 17
+    }
+  ],
+  "omissions": [
+    {
+      "omitted": "2017-01-01",
+      "events": 1546,
+      "reviewed": 8853,
+      "gap": 25,
+      "capture_gap_pp": 1.6170763260025873
+    },
+    {
+      "omitted": "2018-01-01",
+      "events": 1771,
+      "reviewed": 9339,
+      "gap": 24,
+      "capture_gap_pp": 1.355166572557877
+    },
+    {
+      "omitted": "2019-01-01",
+      "events": 2089,
+      "reviewed": 11190,
+      "gap": 15,
+      "capture_gap_pp": 0.7180469123982767
+    }
+  ]
+}
