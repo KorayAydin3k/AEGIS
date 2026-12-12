@@ -207,3 +207,29 @@ def test_governance_serves_published_evidence(client, endpoint, source, media_ty
 def test_missing_governance_evidence_returns_503(client, monkeypatch, tmp_path, endpoint):
     monkeypatch.chdir(tmp_path)
     assert client.get(f"/api/v1/governance/{endpoint}").status_code == 503
+
+
+def test_dashboard_scenarios_match_cli(client):
+    from aegis.loss_scenario import calculate, compare, read_scenario
+
+    base = Path("examples/loss-scenario.json")
+    stress = Path("examples/loss-stress.json")
+    endpoint = "/api/v1/scenarios/evaluate"
+    payload = {"base_json": client.get("/api/v1/scenarios/examples/base").text}
+    assert client.post(endpoint, json=payload).json() == calculate(read_scenario(base))
+    payload["stress_json"] = client.get("/api/v1/scenarios/examples/stress").text
+    result = client.post(endpoint, json=payload)
+    assert result.json() == compare(read_scenario(base), read_scenario(stress))
+    changed = json.loads(payload["stress_json"])
+    changed["default_event"] = "Different definition"
+    payload["stress_json"] = json.dumps(changed)
+    assert client.post(endpoint, json=payload).status_code == 422
+
+
+def test_dashboard_scenario_decimal_and_invalid_inputs(client):
+    endpoint = "/api/v1/scenarios/evaluate"
+    raw = Path("examples/loss-scenario.json").read_text()
+    precise = raw.replace('"100000.00"', '9999999999999999.99')
+    assert client.post(endpoint, json={"base_json": precise}).json()["accounts"][0]["ead"] == "9999999999999999.99"
+    for invalid in ("{", raw.replace('"0.02"', '"1.2"'), raw.replace('"TWD"', '"USD"')):
+        assert client.post(endpoint, json={"base_json": invalid}).status_code == 422

@@ -12,11 +12,13 @@ from fastapi.responses import FileResponse, RedirectResponse
 from pydantic import BaseModel
 
 from .portfolio import RiskBand
+from .scenario_api import router as scenario_router
 from .taiwan_cards import SNAPSHOT, UnknownMonth, report_with_months
 
 
 WEB = Path(__file__).with_name("web")
 router = APIRouter()
+router.include_router(scenario_router)
 
 
 @router.get("/", include_in_schema=False)
