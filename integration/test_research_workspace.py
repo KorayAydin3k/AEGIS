@@ -352,6 +352,34 @@ def test_market_history_snapshot_mismatch(page):
     expect(page.locator("#history-table")).to_be_hidden()
 
 
+def test_registry_detects_metadata_conflict_with_unchanged_bytes(page):
+    record = json.loads(Path("reports/sba-holdout-2022.lineage.json").read_bytes())
+    record["dataset_sha256_in_generator_order"].reverse()
+    record["feature_contract"].reverse()
+    page.route("**/reports/sba-holdout-2022.lineage", lambda route: route.fulfill(json=record))
+    page.goto(page.url + "/benchmarks?study=sba&experiment=sba-holdout-2022")
+    panel = page.locator("#sba-holdout-2022")
+    panel.get_by_text("Replay verification", exact=True).click()
+    expect(panel.get_by_role("status")).to_contain_text("feature order, source order")
+    expect(panel.get_by_role("link", name="Open source report")).to_be_visible()
+    expect(panel.locator(".annual-result dd").last).to_have_text("+27")
+
+
+def test_registry_source_fingerprints(page):
+    root = page.url
+    for study, experiment in [("taiwan", "uci350-holdout"), ("sba", "sba-holdout-2022"),
+                              ("sba", "sba-calibration-2023"), ("german", "south-german-credit")]:
+        page.goto(root + f"/benchmarks?study={study}&experiment={experiment}")
+        record = json.loads(Path(f"reports/{experiment}.lineage.json").read_bytes())
+        panel = page.locator("#" + experiment)
+        panel.get_by_text("Replay verification", exact=True).click()
+        expect(panel.get_by_role("status")).to_contain_text("matches the recorded replay")
+        sources = record.get("replay_source_sha256") or {"src/aegis/holdout.py": record["evaluator_sha256"]}
+        for path, digest in sources.items():
+            expect(panel).to_contain_text(path)
+            expect(panel).to_contain_text(digest)
+
+
 def test_sba_interval_chart(page):
     page.goto(page.url + "/benchmarks?study=sba")
     page.get_by_text("Annual review capacity sensitivity", exact=True).click()

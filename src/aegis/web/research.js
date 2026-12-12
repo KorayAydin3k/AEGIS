@@ -220,7 +220,31 @@ async function reportDigest(reportBytes) {
   return Array.from(bytes, byte => byte.toString(16).padStart(2, "0")).join("");
 }
 
-async function showReplay(pane, reportBytes, id) {
+function featureContract(id, report) {
+  if (id.startsWith("sba-")) return ["log_approval", "sector", "ProcessingMethod", "ProjectState"];
+  return report.feature_order || report.inputs ||
+    (Array.isArray(report.features) ? report.features : Object.keys(report.features || {}));
+}
+
+function lineageConflicts(id, report, record) {
+  const checks = [
+    ["report path", record.report_path, "reports/" + id + ".json"],
+    ["feature order", record.feature_contract, featureContract(id, report)]
+  ];
+  if (id === "uci350-holdout") {
+    for (const field of ["source_archive_sha256", "manifest_sha256", "booster_sha256", "policy_sha256"]) {
+      checks.push([field, record[field], report[field]]);
+    }
+  } else if (id.startsWith("sba-")) {
+    checks.push(["source order", record.dataset_sha256_in_generator_order, report.source_hashes]);
+  } else {
+    checks.push(["dataset", record.dataset_sha256, report.sha256]);
+  }
+  return checks.filter(([, actual, expected]) => expected == null ||
+    JSON.stringify(actual) !== JSON.stringify(expected)).map(([name]) => name);
+}
+
+async function showReplay(pane, reportBytes, id, report) {
   const details = element("details");
   const status = element("p", "Checking the published replay record…");
   status.setAttribute("role", "status");
@@ -239,12 +263,23 @@ async function showReplay(pane, reportBytes, id) {
       status.textContent = "The displayed report differs from the recorded replay.";
       return;
     }
+    const conflicts = lineageConflicts(id, report, record);
+    if (conflicts.length) {
+      status.textContent = "Report bytes match, but replay metadata conflicts with the study: " + conflicts.join(", ");
+      return;
+    }
+    const sources = id === "uci350-holdout" ? {"src/aegis/holdout.py": record.evaluator_sha256}
+      : record.replay_source_sha256;
+    const hashes = Object.entries(sources || {});
+    if (!hashes.length || !hashes.every(([, hash]) => /^[a-f0-9]{64}$/.test(hash))) throw Error();
     details.append(fields([
       ["Replay checkout", record.replay_checkout_head],
       ["Report SHA-256", digest],
       ...Object.entries(record.runtime),
-      ["Reproduce", record.reproduction_command]
-    ]));
+      ["Reproduce", record.reproduction_command],
+      ["Limitation", record.limitation]
+    ]), element("h4", "Recorded source files · SHA-256"),
+    fields(hashes), element("p", "Source fingerprints describe the recorded checkout. The browser checks the report and its metadata. It does not run the training code."));
     status.textContent = "The displayed report matches the recorded replay.";
   } catch {
     status.textContent = "Replay verification unavailable.";
@@ -416,14 +451,14 @@ async function renderExperiment([id,title,command,render]) {
       ["Study scope", study[key][4]],
       ["Dataset", study[key][1]],
       ...evaluationFields(id, d),
-      ["Feature contract", (d.feature_order || d.inputs || (key==="sba" && id!=="sba7a-36m" ? ["log_approval","sector","ProcessingMethod","ProjectState"] : (Array.isArray(d.features) ? d.features : Object.keys(d.features || {}))) || []).join(", ") || "See linked source report and generator"],
+      ["Feature contract", featureContract(id, d).join(", ") || "See linked source report and generator"],
       ...Object.entries({ "Model configuration": d.chosen_parameters || d.parameters, "Split manifest SHA-256": d.manifest_sha256, "Booster SHA-256": d.booster_sha256, "Policy SHA-256": d.policy_sha256 }).filter(([,v])=>v!=null).map(([k,v])=>[k,typeof v==="string"?v:JSON.stringify(v)]),
       ["Report path","reports/"+id+".json"]
     ]),element("code",command));
     pane.append(detail);
     if (id !== "sba-holdout-2022") pane.append(link("Open source report", url));
     status.remove();
-    if (replay) showReplay(pane, reportBytes, id);
+    if (replay) showReplay(pane, reportBytes, id, d);
     if (id === "sba-holdout-2022") showCapacity(pane, reportBytes);
   } catch {status.textContent="Report unavailable. Refresh to retry."; }
 }
