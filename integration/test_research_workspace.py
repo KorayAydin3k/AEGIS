@@ -578,6 +578,7 @@ def test_loss_workspace_and_matched_stress(page):
     expect(page.locator("#results")).to_be_hidden()
     stress = json.loads(Path("examples/loss-stress.json").read_bytes())
     stress["accounts"].reverse()
+    page.locator("#editors summary").last.click()
     page.locator("#stress-json").fill(json.dumps(stress))
     page.locator("#evaluate").click()
     expect(page.locator("#totals b")).to_have_text(["2,700.00", "5,160.00", "2,460.00"])
@@ -595,6 +596,7 @@ def test_loss_workspace_import_and_precision(page):
     page.get_by_label("Import Base JSON").set_input_files(Path("examples/loss-scenario.json"))
     page.locator("#evaluate").click()
     expect(page.locator("#totals b")).to_have_text("2,700.00")
+    page.locator("#editors summary").first.click()
     page.locator("#base-json").fill("{")
     page.locator("#evaluate").click()
     expect(page.locator("#message")).to_contain_text("Check the scenario JSON")
@@ -773,3 +775,38 @@ def test_distribution_change_and_original_shares(page):
     expect(page.locator(".psi-change")).to_have_count(0)
     page.select_option("#psi-mode", "gap")
     expect(page.locator(".psi-change b")).to_have_count(10)
+
+
+def test_scenario_form_and_copy(page):
+    page.goto(page.url + "/scenarios")
+    page.get_by_role("button", name="Load example for Base").click()
+    expect(page.get_by_label("Base PD row 1")).to_have_value("0.02")
+    page.get_by_label("Add account to Base").click()
+    page.get_by_label("Remove Base row 3").click()
+    page.select_option("#mode", "compare")
+    page.locator("#copy-base").click()
+    expect(page.locator("#copy-base")).to_be_hidden()
+    page.get_by_label("Stress Scenario ID").fill("stress-1")
+    page.get_by_label("Stress Assumption source").fill("Synthetic sensitivity test")
+    page.get_by_label("Stress PD row 1").fill("0.03")
+    page.locator("#evaluate").click()
+    expect(page.locator("#totals b")).to_have_text(["2,700.00", "3,050.00", "350.00"])
+    page.get_by_label("Stress PD row 1").fill("1.01")
+    expect(page.locator("#results")).to_be_hidden()
+    page.locator("#evaluate").click()
+    expect(page.locator("#message")).to_contain_text("accounts.0.pd")
+    for width in (1440, 1280, 1024, 768, 390):
+        page.set_viewport_size({"width": width, "height": 900})
+        assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+
+
+def test_scenario_numeric_import_preserves_decimal_text(page):
+    page.goto(page.url + "/scenarios")
+    raw = Path("examples/loss-scenario.json").read_text().replace('"100000.00"', '9007199254740991.99')
+    page.get_by_label("Import Base JSON").set_input_files(
+        {"name": "exact.json", "mimeType": "application/json", "buffer": raw.encode()}
+    )
+    expect(page.locator("#base-json")).to_have_value(raw)
+    expect(page.locator(".loss-fields").first).to_be_hidden()
+    page.locator("#evaluate").click()
+    expect(page.locator("#totals small")).to_contain_text("9,007,199,254,790,991.99")
