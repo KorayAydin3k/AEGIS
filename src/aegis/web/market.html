@@ -38,12 +38,11 @@
           <option value="institution">Institution name</option>
         </select>
       </label>
-      <div class="scroll" tabindex="0" aria-label="Institution data">
-        <table><caption id="caption"></caption>
-          <thead><tr><th scope="col">Institution</th><th scope="col">Cards in circulation</th><th scope="col">Active cards</th><th scope="col">Revolving balance<br><small>TWD million</small></th></tr></thead>
-          <tbody id="institutions"></tbody>
-        </table>
-      </div>
+      <section id="leaders" aria-labelledby="leaders-title" hidden>
+        <h2 id="leaders-title"></h2>
+        <p>Highest reported values among accepted institutions. Select a row to inspect its history.</p>
+        <div id="leader-rows"></div>
+      </section>
       <details id="history"><summary>Institution history</summary>
         <label>Institution <select id="history-name"></select></label>
         <p id="history-status" role="status"></p>
@@ -52,6 +51,12 @@
           <thead><tr><th scope="col">Month</th><th scope="col">Cards in circulation</th><th scope="col">Active cards</th><th scope="col">Revolving balance (TWD million)</th></tr></thead>
           <tbody></tbody></table></div>
       </details>
+      <div class="scroll" tabindex="0" aria-label="Institution data">
+        <table><caption id="caption"></caption>
+          <thead><tr><th scope="col">Institution</th><th scope="col">Cards in circulation</th><th scope="col">Active cards</th><th scope="col">Revolving balance<br><small>TWD million</small></th></tr></thead>
+          <tbody id="institutions"></tbody>
+        </table>
+      </div>
       <details><summary>Source and coverage</summary>
         <p id="quality"></p><p>Source file SHA-256 <code id="fingerprint"></code></p>
         <a href="https://data.gov.tw/dataset/45209">Banking Bureau · dataset 45209</a>

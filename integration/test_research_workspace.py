@@ -491,3 +491,19 @@ def test_monitoring_distributions(page):
         for i, field in enumerate(("reference_counts", "current_counts"), 2):
             expect(panel.locator(f"tbody td:nth-child({i})")).to_have_text(
                 [f"{n:,}" for n in series[field]])
+
+
+def test_market_leader_drilldown(page):
+    page.goto(page.url + "/taiwan-cards")
+    leaders = page.locator("#leader-rows button")
+    expect(leaders).to_have_count(5)
+    for field, column in [("revolving_balance", 4), ("active_cards", 3), ("cards_in_circulation", 2)]:
+        page.select_option("#order", field)
+        values = page.locator(f"#institutions td:nth-child({column})").all_text_contents()
+        expect(leaders.locator("b")).to_have_text(values[:5])
+    name = leaders.nth(1).locator("span[lang]").inner_text()
+    leaders.nth(1).click()
+    expect(page.locator("#history-name option:checked")).to_have_text(name)
+    expect(page.locator("#history-table")).to_be_visible()
+    page.select_option("#order", "institution")
+    expect(page.locator("#leaders")).to_be_hidden()

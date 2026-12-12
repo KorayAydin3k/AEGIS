@@ -10,10 +10,44 @@ let request;
 let records = [];
 const order = document.querySelector("#order");
 
+function showLeaders(sorted, key) {
+  const panel = document.querySelector("#leaders");
+  panel.hidden = !sorted.length || key === "institution";
+  if (panel.hidden) return;
+  const label = key === "revolving_balance" ? "Revolving balance · TWD million" :
+    key === "active_cards" ? "Active cards" : "Cards in circulation";
+  document.querySelector("#leaders-title").textContent = label + " · " + monthLabel(month.value);
+  const maximum = sorted[0][key];
+  const buttons = sorted.slice(0, 5).map(item => {
+    const button = document.createElement("button");
+    button.type = "button";
+    const name = document.createElement("span");
+    name.lang = "zh-Hant";
+    name.textContent = item.institution;
+    const track = document.createElement("span");
+    const bar = document.createElement("i");
+    bar.style.width = (maximum ? 100 * item[key] / maximum : 0) + "%";
+    track.append(bar);
+    const value = document.createElement("b");
+    value.textContent = numbers.format(item[key]);
+    button.append(name, track, value);
+    button.addEventListener("click", () => {
+      historyName.selectedIndex = records.indexOf(item);
+      if (historyPanel.open) loadHistory();
+      else historyPanel.open = true;
+      historyName.focus({preventScroll: true});
+      historyPanel.scrollIntoView({block: "start"});
+    });
+    return button;
+  });
+  document.querySelector("#leader-rows").replaceChildren(...buttons);
+}
+
 function renderRows() {
   const key = order.value;
   const sorted = [...records].sort((a, b) =>
     (key === "institution" ? 0 : b[key] - a[key]) || a.institution.localeCompare(b.institution, "zh-Hant"));
+  showLeaders(sorted, key);
   document.querySelector("#institutions").replaceChildren(...sorted.map(institutionRow));
 }
 
