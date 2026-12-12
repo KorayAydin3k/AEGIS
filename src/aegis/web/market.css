@@ -1,3 +1,12 @@
+#trend { margin: 1rem 0; padding: 1rem; background: var(--canvas); border: 1px solid var(--line); }
+#trend figcaption, #trend-dates { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: .6rem; }
+#trend label { min-width: 0; }
+#trend-value { color: var(--gold); font-weight: 600; font-size: .9rem; }
+#trend-chart { display: block; width: 100%; height: 14rem; margin-top: 1rem; cursor: crosshair; }
+#trend-month { width: 100%; margin: 0; accent-color: var(--gold); cursor: pointer; }
+#trend-dates, #history-status { color: var(--muted); font-size: .82rem; }
+#history-status { margin-top: .65rem; }
+
 #observations caption { text-align: left; font-size: 1.2rem; font-weight: 650; padding-bottom: 1rem; }
 #observations table { min-width: 36rem; font-variant-numeric: tabular-nums; }
 #observations tbody th { text-align: left; color: var(--ink); font-weight: 500; }

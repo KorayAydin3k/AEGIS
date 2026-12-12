@@ -115,10 +115,92 @@ const historyTable = document.querySelector("#history-table");
 const historyStatus = document.querySelector("#history-status");
 let historyRequest;
 
+const trend = document.querySelector("#trend");
+const canvas = document.querySelector("#trend-chart");
+const metric = document.querySelector("#trend-key");
+const cursor = document.querySelector("#trend-month");
+let timeline = [];
+
+function showTrend(observations) {
+  const byDate = new Map(observations.map(row => [row.month, row]));
+  const months = Array.from(month.options, option => option.value).reverse();
+  timeline = months.map(date => ({date, row: byDate.get(date)}));
+  cursor.max = months.length - 1;
+  cursor.value = months.indexOf(month.value);
+  const labels = document.querySelector("#trend-dates");
+  labels.replaceChildren(...[months[0], months.at(-1)].map(date => {
+    const label = document.createElement("span");
+    label.textContent = date;
+    return label;
+  }));
+  trend.hidden = false;
+  drawTrend();
+}
+
+function drawTrend() {
+  if (trend.hidden || !canvas.clientWidth) return;
+  const key = metric.value;
+  const selected = timeline[cursor.valueAsNumber];
+  const unit = key === "revolving_balance" ? " TWD million" : " cards";
+  const readout = selected.row ? numbers.format(selected.row[key]) + unit : "No accepted observation";
+  cursor.setAttribute("aria-valuetext", monthLabel(selected.date) + " · " + readout);
+  document.querySelector("#trend-value").textContent = cursor.getAttribute("aria-valuetext");
+  const width = canvas.clientWidth, height = canvas.clientHeight;
+  const ratio = window.devicePixelRatio || 1;
+  canvas.width = Math.round(width * ratio);
+  canvas.height = Math.round(height * ratio);
+  const ctx = canvas.getContext("2d");
+  ctx.scale(ratio, ratio);
+  const styles = getComputedStyle(canvas);
+  const color = name => styles.getPropertyValue("--" + name).trim();
+  const maximum = Math.max(1, ...timeline.map(item => item.row?.[key] ?? 0));
+  const x = index => 8 + index * (width - 16) / Math.max(1, timeline.length - 1);
+  const y = value => 22 + (1 - value / maximum) * (height - 36);
+  ctx.font = "12px system-ui";
+  ctx.fillStyle = color("muted");
+  for (const level of [0, Math.round(maximum / 2), maximum]) {
+    ctx.fillText(numbers.format(level), 8, y(level) - 5);
+    ctx.strokeStyle = color("line");
+    ctx.beginPath();
+    ctx.moveTo(8, y(level));
+    ctx.lineTo(width - 8, y(level));
+    ctx.stroke();
+  }
+  ctx.lineWidth = 2;
+  ctx.strokeStyle = color("cyan");
+  ctx.fillStyle = color("cyan");
+  ctx.beginPath();
+  timeline.forEach(({row}, i) => {
+    if (!row) return;
+    const top = y(row[key]);
+    if (timeline[i - 1]?.row) ctx.lineTo(x(i), top);
+    else ctx.moveTo(x(i), top);
+    ctx.fillRect(x(i) - 1.5, top - 1.5, 3, 3);
+  });
+  ctx.stroke();
+  const pos = x(cursor.valueAsNumber);
+  ctx.fillStyle = color("gold");
+  ctx.fillRect(pos, 10, 1, height - 18);
+  if (selected.row) {
+    ctx.beginPath();
+    ctx.arc(pos, y(selected.row[key]), 4, 0, 2 * Math.PI);
+    ctx.fill();
+  }
+}
+
+metric.addEventListener("change", drawTrend);
+cursor.addEventListener("input", drawTrend);
+canvas.addEventListener("click", event => {
+  cursor.value = Math.round((event.offsetX - 8) / (canvas.clientWidth - 16) * Number(cursor.max));
+  drawTrend();
+});
+new ResizeObserver(drawTrend).observe(canvas);
+
 async function loadHistory() {
   historyRequest?.abort();
   const current = new AbortController();
   historyRequest = current;
+  trend.hidden = true;
   historyTable.hidden = true;
   const institution = records[historyName.selectedIndex];
   if (!institution) {
@@ -130,8 +212,12 @@ async function loadHistory() {
     const query = new URLSearchParams({kind: institution.institution_type, institution: institution.institution});
     const response = await fetch("/api/v1/market/taiwan-cards/history?" + query, {signal: current.signal});
     if (!response.ok) throw Error();
-    const {observations} = await response.json();
+    const {observations, csv_sha256} = await response.json();
     if (current.signal.aborted) return;
+    if (!csv_sha256 || csv_sha256 !== document.querySelector("#fingerprint").textContent) {
+      historyStatus.textContent = "History withheld because the source snapshot differs. Reload the page.";
+      return;
+    }
     historyTable.tBodies[0].replaceChildren(...observations.slice().reverse().map(item => {
       const row = document.createElement("tr");
       const date = document.createElement("th");
@@ -143,7 +229,8 @@ async function loadHistory() {
       }
       return row;
     }));
-    historyStatus.textContent = observations.length + " accepted months in the full snapshot. Months without accepted observations are omitted.";
+    historyStatus.textContent = observations.length + " accepted months in the full snapshot. Gaps indicate missing observations. The table lists accepted months only.";
+    if (observations.length) showTrend(observations);
     historyTable.hidden = !observations.length;
   } catch {
     if (!current.signal.aborted) historyStatus.textContent = "History unavailable. Reopen this section to retry.";

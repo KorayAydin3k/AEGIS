@@ -320,6 +320,38 @@ def test_monthly_outcome_status_switch(page):
     expect(metrics).to_contain_text("31.20%")
 
 
+def test_market_history_missing_month_and_units(page):
+    page.goto(page.url + "/taiwan-cards")
+    expect(page.locator("#observations")).to_be_visible()
+    digest = page.locator("#fingerprint").text_content()
+    data = {"csv_sha256": digest, "observations": [
+        dict(month=date, revolving_balance=123, active_cards=456, cards_in_circulation=789)
+        for date in ("2026-07", "2026-09")
+    ]}
+    page.route("**/taiwan-cards/history?*", lambda route: route.fulfill(json=data))
+    page.locator("#history summary").click()
+    output = page.locator("#trend-value")
+    expect(output).to_contain_text("123 TWD million")
+    page.locator("#trend-month").press("ArrowLeft")
+    expect(output).to_have_text("August 2026 · No accepted observation")
+    page.locator("#trend-month").press("ArrowLeft")
+    page.select_option("#trend-key", "active_cards")
+    expect(output).to_have_text("July 2026 · 456 cards")
+    page.select_option("#trend-key", "cards_in_circulation")
+    expect(output).to_have_text("July 2026 · 789 cards")
+    expect(page.locator("#history-table tbody tr")).to_have_count(2)
+
+
+def test_market_history_snapshot_mismatch(page):
+    page.route("**/taiwan-cards/history?*", lambda route: route.fulfill(
+        json={"csv_sha256": "0" * 64, "observations": []}))
+    page.goto(page.url + "/taiwan-cards")
+    page.locator("#history summary").click()
+    expect(page.locator("#history-status")).to_contain_text("History withheld")
+    expect(page.locator("#trend")).to_be_hidden()
+    expect(page.locator("#history-table")).to_be_hidden()
+
+
 def test_sba_interval_chart(page):
     page.goto(page.url + "/benchmarks?study=sba")
     page.get_by_text("Annual review capacity sensitivity", exact=True).click()
