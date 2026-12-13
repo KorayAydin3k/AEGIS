@@ -818,6 +818,97 @@ async function renderExperiment([id,title,command,render]) {
     if (id === "sba-holdout-2022") showCapacity(pane, reportBytes);
   } catch {status.textContent="Report unavailable. Refresh to retry."; }
 }
+function autoMonotone() {
+  const panel = element("article");
+  panel.id = "auto-monotone";
+  const fold = element("details"), status = element("p", "Loading challenger results…");
+  status.setAttribute("role", "status");
+  fold.append(element("summary", "Compare three models at 10% review capacity"), status);
+  panel.append(element("h2", "Auto loans · Monotonicity stress test"),
+    element("p", "Exploratory reuse of previously inspected cohorts. The challenger prevents predicted risk from falling as reported days past due rise, holding other inputs fixed."), fold);
+  fold.addEventListener("toggle", async () => {
+    if (!fold.open || fold.dataset.loaded) return;
+    fold.dataset.loaded = "pending";
+    try {
+      const response = await fetch(rawURL(panel.id));
+      if (!response.ok) throw Error();
+      const d = await response.json();
+      const groups = {strict:"Santander · Explicit amounts", sensitivity:"Santander · Include omissions",
+        reference:"Bridgecrest · Training trust, later months"};
+      const names = {logistic:"Logistic", boosting:"Boosting", monotone:"Monotone boosting"};
+      const rows = d.evaluations;
+      const valid = r => Number.isInteger(r.labeled) && r.labeled >= r.events && r.events > 0 &&
+        r.band_events >= 0 && r.band_events <= r.events && Object.keys(names).every(k => {
+          const m = r[k], b = r.band_caught[k];
+          if (m.review_slots !== Math.ceil(r.labeled/10) || !Number.isFinite(m.expected_caught) ||
+              m.expected_caught > Math.min(m.review_slots,r.events) || !Number.isFinite(b) ||
+              b < 0 || b > Math.min(r.band_events,m.expected_caught) ||
+              ![m.mean_prediction,m.log_loss,m.roc_auc].every(Number.isFinite)) return false;
+          if (k === "monotone") return true;
+          const c = r["vs_" + k];
+          return c.interval.length === 2 && c.interval.every(Number.isFinite) && c.interval[0] <= c.interval[1] &&
+            Math.abs(r.monotone.expected_caught - m.expected_caught - c.delta) < .00001;
+        });
+      if (d.research_id !== panel.id || JSON.stringify(d.config.monotonic_cst) !== "[1,0,0]" ||
+          rows.length !== 9 || !rows.every(valid) || !Object.keys(groups).every(g =>
+            ["2026-08","2026-09","2026-10"].every(m => rows.some(r => r.group === g && r.outcome === m)))) throw Error();
+      const sample = element("select"), base = element("select"), view = element("div");
+      for (const [k,v] of Object.entries(groups)) sample.add(new Option(v,k));
+      for (const k of ["boosting","logistic"]) base.add(new Option(names[k], k));
+      const population = element("label", "Evaluation sample "), comparator = element("label", " Compare against ");
+      population.append(sample);
+      comparator.append(base);
+      const signed = x => (x > 0 ? "+" : "") + fmt(x,2);
+      const limit = Math.ceil(Math.max(1,...rows.flatMap(r => [r.vs_logistic,r.vs_boosting]
+        .flatMap(c => [...c.interval,c.delta].map(Math.abs)))));
+      const pos = x => 50 + 50*x/limit;
+      function render() {
+        const subset = rows.filter(r => r.group === sample.value);
+        const gap = r => r["vs_" + base.value];
+        const chart = element("figure");
+        chart.className = "audit-figure";
+        chart.append(element("figcaption", "Expected cases · Monotone boosting minus " + names[base.value] +
+          " · 95% paired intervals · ±" + limit));
+        for (const r of subset) {
+          const {delta,interval:[lo,hi]} = gap(r);
+          const line = element("div"), track = element("div"), bar = element("i"), dot = element("b");
+          line.className = "interval-row";
+          track.className = "interval-track";
+          track.style.setProperty("--zero","50%");
+          bar.style.left = pos(lo) + "%";
+          bar.style.width = (pos(hi)-pos(lo)) + "%";
+          dot.style.left = pos(delta) + "%";
+          track.append(bar,dot);
+          line.append(element("span",r.outcome),track,element("b",signed(delta)));
+          chart.append(line);
+        }
+        const queues = table("Expected cases with fractional allocation at tied scores",
+          ["Month","Slots","Events","Logistic","Boosting","Monotone","Difference","95% interval"],
+          subset.map(r => [r.outcome,fmt(r.monotone.review_slots),fmt(r.events),
+            ...Object.keys(names).map(k => fmt(r[k].expected_caught,2)),signed(gap(r).delta),gap(r).interval.map(signed).join(" to ")]));
+        const metrics = table("Cases captured in the 60–89 day band and whole-sample performance",
+          ["Month","Model","Band cases / events","ROC-AUC","Mean risk","Observed","Log loss"],
+          subset.flatMap(r => Object.entries(names).map(([k,v]) => [r.outcome,v,
+            fmt(r.band_caught[k],2) + " / " + fmt(r.band_events),fmt(r[k].roc_auc,4),
+            pct(r[k].mean_prediction),pct(r.events/r.labeled),fmt(r[k].log_loss,5)])));
+        queues.tabIndex = metrics.tabIndex = 0;
+        view.replaceChildren(chart,queues,metrics);
+      }
+      sample.onchange = base.onchange = render;
+      render();
+      fold.append(population,comparator,view,element("p", "Fit once on " + fmt(d.training.rows) +
+        " Bridgecrest asset-months. " + fmt(d.draws) + " paired resamples per queue. Intervals are marginal. Assets can repeat across months. Omission sensitivity includes only present rows without a positive disclosure for omitted amounts."),
+        link("Open challenger report",rawURL(panel.id)));
+      status.remove();
+      fold.dataset.loaded = "yes";
+    } catch {
+      delete fold.dataset.loaded;
+      status.textContent = "Challenger data unavailable or inconsistent. Close and reopen to retry.";
+    }
+  });
+  return panel;
+}
+
 function autoShift() {
   const panel = element("article");
   panel.id = "auto-shift";
@@ -1122,7 +1213,7 @@ if (key === null) {
   market.append(element("h2", "Market intelligence"),
     element("p", "Monthly institution disclosures on card circulation, active cards and revolving balances."),
     link("Explore Taiwan card market", "/dashboard/taiwan-cards"));
-  intro.after(autoTransfer(true), autoShift(), autoTransfer(), autoPilot(), market);
+  intro.after(autoMonotone(), autoTransfer(true), autoShift(), autoTransfer(), autoPilot(), market);
 } else if (Object.hasOwn(study,key)) {
   const [title,source,population,target,design,url]=study[key];
   document.querySelector(`.study-switch a[href="?study=${key}"]`).setAttribute("aria-current","page");
