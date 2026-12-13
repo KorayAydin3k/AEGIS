@@ -1,0 +1,634 @@
+{
+  "research_id": "auto-transport",
+  "calibration": {
+    "rows": 36942,
+    "events": 709,
+    "assets": 18744,
+    "intercept": -0.8246738038792658,
+    "slope": 0.8247232141907443,
+    "labels_by": "2026-06-30",
+    "training_by": "2026-06-15",
+    "outcomes": [
+      "2026-04",
+      "2026-05"
+    ]
+  },
+  "calibration_sha256": "0c19e75888f2c2e16ee02d4c0f9bd38d038a9972c8d2952a4cf3c094c8aa369d",
+  "pools": {
+    "Santander Drive 2024-1": {
+      "source": "auto-external",
+      "sha256": "075bac98ad794d16316d24d85b03620a4275d341080454192417895af11f9b54",
+      "evaluations": [
+        {
+          "outcome": "2026-08",
+          "scored_after": "2026-07-15",
+          "labels_filed": "2026-09-15",
+          "positive_balance": 26846,
+          "unknown": 1099,
+          "intervening_positive_chargeoffs": 324,
+          "labeled": 25747,
+          "events": 334,
+          "missing_delinquency": 0,
+          "raw": {
+            "review_slots": 2575,
+            "cutoff_ties": 1,
+            "expected_caught": 306.0,
+            "capture": 0.91616766,
+            "roc_auc": 0.95375546,
+            "average_precision": 0.19020741,
+            "mean_prediction": 0.01808572,
+            "log_loss": 0.05304054,
+            "brier": 0.01174282
+          },
+          "adjusted": {
+            "review_slots": 2575,
+            "cutoff_ties": 1,
+            "expected_caught": 306.0,
+            "capture": 0.91616766,
+            "roc_auc": 0.95375546,
+            "average_precision": 0.19020741,
+            "mean_prediction": 0.01537097,
+            "log_loss": 0.05479159,
+            "brier": 0.01203062
+          },
+          "delta": 0.00175105,
+          "interval": [
+            0.00128463,
+            0.00222667
+          ],
+          "queue_verified": true
+        },
+        {
+          "outcome": "2026-09",
+          "scored_after": "2026-08-17",
+          "labels_filed": "2026-10-15",
+          "positive_balance": 25956,
+          "unknown": 1019,
+          "intervening_positive_chargeoffs": 333,
+          "labeled": 24937,
+          "events": 314,
+          "missing_delinquency": 0,
+          "raw": {
+            "review_slots": 2494,
+            "cutoff_ties": 1,
+            "expected_caught": 277.0,
+            "capture": 0.88216561,
+            "roc_auc": 0.93594863,
+            "average_precision": 0.15224563,
+            "mean_prediction": 0.01824387,
+            "log_loss": 0.05337035,
+            "brier": 0.01158018
+          },
+          "adjusted": {
+            "review_slots": 2494,
+            "cutoff_ties": 1,
+            "expected_caught": 277.0,
+            "capture": 0.88216561,
+            "roc_auc": 0.93594863,
+            "average_precision": 0.15224563,
+            "mean_prediction": 0.01547316,
+            "log_loss": 0.05470865,
+            "brier": 0.01178106
+          },
+          "delta": 0.00133831,
+          "interval": [
+            0.00086717,
+            0.00181107
+          ],
+          "queue_verified": true
+        },
+        {
+          "outcome": "2026-10",
+          "scored_after": "2026-09-15",
+          "labels_filed": "2026-11-16",
+          "positive_balance": 25125,
+          "unknown": 1002,
+          "intervening_positive_chargeoffs": 313,
+          "labeled": 24123,
+          "events": 330,
+          "missing_delinquency": 0,
+          "raw": {
+            "review_slots": 2413,
+            "cutoff_ties": 1,
+            "expected_caught": 289.0,
+            "capture": 0.87575758,
+            "roc_auc": 0.92581673,
+            "average_precision": 0.15467338,
+            "mean_prediction": 0.01821372,
+            "log_loss": 0.05691936,
+            "brier": 0.01257599
+          },
+          "adjusted": {
+            "review_slots": 2413,
+            "cutoff_ties": 1,
+            "expected_caught": 289.0,
+            "capture": 0.87575758,
+            "roc_auc": 0.92581673,
+            "average_precision": 0.15467338,
+            "mean_prediction": 0.01546228,
+            "log_loss": 0.05855371,
+            "brier": 0.01280163
+          },
+          "delta": 0.00163435,
+          "interval": [
+            0.00116553,
+            0.00212448
+          ],
+          "queue_verified": true
+        }
+      ]
+    },
+    "Santander Drive 2024-2": {
+      "source": "auto-holdout",
+      "sha256": "0032fcb183ba227cf2c103df548ae496b3beb4b4bfdf96910c836d074f754e2b",
+      "evaluations": [
+        {
+          "outcome": "2026-08",
+          "scored_after": "2026-07-15",
+          "labels_filed": "2026-09-15",
+          "positive_balance": 35560,
+          "unknown": 1283,
+          "intervening_positive_chargeoffs": 393,
+          "labeled": 34277,
+          "events": 440,
+          "missing_delinquency": 0,
+          "raw": {
+            "review_slots": 3428,
+            "cutoff_ties": 1,
+            "expected_caught": 408.0,
+            "capture": 0.92727273,
+            "roc_auc": 0.94189336,
+            "average_precision": 0.18654666,
+            "mean_prediction": 0.0173837,
+            "log_loss": 0.05288122,
+            "brier": 0.01168102
+          },
+          "adjusted": {
+            "review_slots": 3428,
+            "cutoff_ties": 1,
+            "expected_caught": 408.0,
+            "capture": 0.92727273,
+            "roc_auc": 0.94189336,
+            "average_precision": 0.18654666,
+            "mean_prediction": 0.01490124,
+            "log_loss": 0.05466982,
+            "brier": 0.0119514
+          },
+          "delta": 0.00178861,
+          "interval": [
+            0.00141701,
+            0.00220413
+          ],
+          "queue_verified": true
+        },
+        {
+          "outcome": "2026-09",
+          "scored_after": "2026-08-17",
+          "labels_filed": "2026-10-15",
+          "positive_balance": 34507,
+          "unknown": 1369,
+          "intervening_positive_chargeoffs": 438,
+          "labeled": 33138,
+          "events": 387,
+          "missing_delinquency": 0,
+          "raw": {
+            "review_slots": 3314,
+            "cutoff_ties": 1,
+            "expected_caught": 348.0,
+            "capture": 0.89922481,
+            "roc_auc": 0.93506702,
+            "average_precision": 0.16854856,
+            "mean_prediction": 0.01736301,
+            "log_loss": 0.04995517,
+            "brier": 0.01067647
+          },
+          "adjusted": {
+            "review_slots": 3314,
+            "cutoff_ties": 1,
+            "expected_caught": 348.0,
+            "capture": 0.89922481,
+            "roc_auc": 0.93506702,
+            "average_precision": 0.16854856,
+            "mean_prediction": 0.01488536,
+            "log_loss": 0.05129967,
+            "brier": 0.01089893
+          },
+          "delta": 0.00134451,
+          "interval": [
+            0.0009545,
+            0.00171628
+          ],
+          "queue_verified": true
+        },
+        {
+          "outcome": "2026-10",
+          "scored_after": "2026-09-15",
+          "labels_filed": "2026-11-16",
+          "positive_balance": 33411,
+          "unknown": 1180,
+          "intervening_positive_chargeoffs": 387,
+          "labeled": 32231,
+          "events": 431,
+          "missing_delinquency": 0,
+          "raw": {
+            "review_slots": 3224,
+            "cutoff_ties": 1,
+            "expected_caught": 391.0,
+            "capture": 0.90719258,
+            "roc_auc": 0.93445373,
+            "average_precision": 0.17393414,
+            "mean_prediction": 0.01750528,
+            "log_loss": 0.05530507,
+            "brier": 0.01223975
+          },
+          "adjusted": {
+            "review_slots": 3224,
+            "cutoff_ties": 1,
+            "expected_caught": 391.0,
+            "capture": 0.90719258,
+            "roc_auc": 0.93445373,
+            "average_precision": 0.17393414,
+            "mean_prediction": 0.01499732,
+            "log_loss": 0.05708958,
+            "brier": 0.01248742
+          },
+          "delta": 0.0017845,
+          "interval": [
+            0.00137523,
+            0.00224076
+          ],
+          "queue_verified": true
+        }
+      ]
+    },
+    "Bridgecrest 2024-1": {
+      "source": "auto-transfer",
+      "sha256": "9e75abe0f2ac422f8d68e6d053ca5b3b6ef67cb9b1c7342037c7d5e73c2a880c",
+      "evaluations": [
+        {
+          "outcome": "2026-08",
+          "scored_after": "2026-07-15",
+          "labels_filed": "2026-09-15",
+          "labeled": 14092,
+          "events": 315,
+          "unknown": 6,
+          "positive_balance": 14098,
+          "raw": {
+            "review_slots": 1410,
+            "cutoff_ties": 1,
+            "expected_caught": 117.0,
+            "capture": 0.37142857,
+            "roc_auc": 0.81328428,
+            "average_precision": 0.07835277,
+            "mean_prediction": 0.02326134,
+            "log_loss": 0.09483135,
+            "brier": 0.02130044
+          },
+          "adjusted": {
+            "review_slots": 1410,
+            "cutoff_ties": 1,
+            "expected_caught": 117.0,
+            "capture": 0.37142857,
+            "roc_auc": 0.81328428,
+            "average_precision": 0.07835277,
+            "mean_prediction": 0.0185704,
+            "log_loss": 0.09576817,
+            "brier": 0.02129753
+          },
+          "delta": 0.00093682,
+          "interval": [
+            0.00022256,
+            0.00169968
+          ],
+          "queue_verified": true
+        },
+        {
+          "outcome": "2026-09",
+          "scored_after": "2026-08-17",
+          "labels_filed": "2026-10-15",
+          "labeled": 13649,
+          "events": 343,
+          "unknown": 10,
+          "positive_balance": 13659,
+          "raw": {
+            "review_slots": 1365,
+            "cutoff_ties": 1,
+            "expected_caught": 119.0,
+            "capture": 0.34693878,
+            "roc_auc": 0.82815596,
+            "average_precision": 0.08368478,
+            "mean_prediction": 0.02329137,
+            "log_loss": 0.10314046,
+            "brier": 0.02383772
+          },
+          "adjusted": {
+            "review_slots": 1365,
+            "cutoff_ties": 1,
+            "expected_caught": 119.0,
+            "capture": 0.34693878,
+            "roc_auc": 0.82815596,
+            "average_precision": 0.08368478,
+            "mean_prediction": 0.01857186,
+            "log_loss": 0.1048871,
+            "brier": 0.02388925
+          },
+          "delta": 0.00174664,
+          "interval": [
+            0.00092315,
+            0.00250085
+          ],
+          "queue_verified": true
+        },
+        {
+          "outcome": "2026-10",
+          "scored_after": "2026-09-15",
+          "labels_filed": "2026-11-16",
+          "labeled": 13255,
+          "events": 338,
+          "unknown": 2,
+          "positive_balance": 13257,
+          "raw": {
+            "review_slots": 1326,
+            "cutoff_ties": 1,
+            "expected_caught": 95.0,
+            "capture": 0.28106509,
+            "roc_auc": 0.8085234,
+            "average_precision": 0.0784412,
+            "mean_prediction": 0.02409901,
+            "log_loss": 0.10656199,
+            "brier": 0.02435683
+          },
+          "adjusted": {
+            "review_slots": 1326,
+            "cutoff_ties": 1,
+            "expected_caught": 95.0,
+            "capture": 0.28106509,
+            "roc_auc": 0.8085234,
+            "average_precision": 0.0784412,
+            "mean_prediction": 0.01911472,
+            "log_loss": 0.10787123,
+            "brier": 0.02433381
+          },
+          "delta": 0.00130924,
+          "interval": [
+            0.00054126,
+            0.00205379
+          ],
+          "queue_verified": true
+        }
+      ]
+    },
+    "Bridgecrest 2024-3": {
+      "source": "auto-transfer",
+      "sha256": "9e75abe0f2ac422f8d68e6d053ca5b3b6ef67cb9b1c7342037c7d5e73c2a880c",
+      "evaluations": [
+        {
+          "outcome": "2026-08",
+          "scored_after": "2026-07-15",
+          "labels_filed": "2026-09-15",
+          "positive_balance": 20031,
+          "unknown": 14,
+          "intervening_positive_chargeoffs": 439,
+          "labeled": 20017,
+          "events": 466,
+          "missing_delinquency": 70,
+          "raw": {
+            "review_slots": 2002,
+            "cutoff_ties": 1,
+            "expected_caught": 180.0,
+            "capture": 0.38626609,
+            "roc_auc": 0.82445214,
+            "average_precision": 0.08659599,
+            "mean_prediction": 0.02152488,
+            "log_loss": 0.09661647,
+            "brier": 0.02205476
+          },
+          "adjusted": {
+            "review_slots": 2002,
+            "cutoff_ties": 1,
+            "expected_caught": 180.0,
+            "capture": 0.38626609,
+            "roc_auc": 0.82445214,
+            "average_precision": 0.08659599,
+            "mean_prediction": 0.01744253,
+            "log_loss": 0.09834526,
+            "brier": 0.02213524
+          },
+          "delta": 0.00172879,
+          "interval": [
+            0.00111247,
+            0.00234167
+          ],
+          "queue_verified": true
+        },
+        {
+          "outcome": "2026-09",
+          "scored_after": "2026-08-17",
+          "labels_filed": "2026-10-15",
+          "positive_balance": 19446,
+          "unknown": 13,
+          "intervening_positive_chargeoffs": 466,
+          "labeled": 19433,
+          "events": 411,
+          "missing_delinquency": 942,
+          "raw": {
+            "review_slots": 1944,
+            "cutoff_ties": 1,
+            "expected_caught": 148.0,
+            "capture": 0.36009732,
+            "roc_auc": 0.83362414,
+            "average_precision": 0.07116721,
+            "mean_prediction": 0.0214962,
+            "log_loss": 0.09033842,
+            "brier": 0.02027229
+          },
+          "adjusted": {
+            "review_slots": 1944,
+            "cutoff_ties": 1,
+            "expected_caught": 148.0,
+            "capture": 0.36009732,
+            "roc_auc": 0.83362414,
+            "average_precision": 0.07116721,
+            "mean_prediction": 0.01741037,
+            "log_loss": 0.09140997,
+            "brier": 0.02024005
+          },
+          "delta": 0.00107155,
+          "interval": [
+            0.00053374,
+            0.00168271
+          ],
+          "queue_verified": true
+        },
+        {
+          "outcome": "2026-10",
+          "scored_after": "2026-09-15",
+          "labels_filed": "2026-11-16",
+          "positive_balance": 18838,
+          "unknown": 5,
+          "intervening_positive_chargeoffs": 411,
+          "labeled": 18833,
+          "events": 443,
+          "missing_delinquency": 43,
+          "raw": {
+            "review_slots": 1884,
+            "cutoff_ties": 1,
+            "expected_caught": 149.0,
+            "capture": 0.33634312,
+            "roc_auc": 0.83996529,
+            "average_precision": 0.08030394,
+            "mean_prediction": 0.02217936,
+            "log_loss": 0.09784355,
+            "brier": 0.02242498
+          },
+          "adjusted": {
+            "review_slots": 1884,
+            "cutoff_ties": 1,
+            "expected_caught": 149.0,
+            "capture": 0.33634312,
+            "roc_auc": 0.83996529,
+            "average_precision": 0.08030394,
+            "mean_prediction": 0.01787847,
+            "log_loss": 0.09944669,
+            "brier": 0.02243855
+          },
+          "delta": 0.00160314,
+          "interval": [
+            0.001001,
+            0.00226067
+          ],
+          "queue_verified": true
+        }
+      ]
+    },
+    "Bridgecrest 2025-1": {
+      "source": "auto-transfer",
+      "sha256": "9e75abe0f2ac422f8d68e6d053ca5b3b6ef67cb9b1c7342037c7d5e73c2a880c",
+      "evaluations": [
+        {
+          "outcome": "2026-08",
+          "scored_after": "2026-07-15",
+          "labels_filed": "2026-09-15",
+          "positive_balance": 22011,
+          "unknown": 8,
+          "intervening_positive_chargeoffs": 476,
+          "labeled": 22003,
+          "events": 449,
+          "missing_delinquency": 76,
+          "raw": {
+            "review_slots": 2201,
+            "cutoff_ties": 1,
+            "expected_caught": 197.0,
+            "capture": 0.43875278,
+            "roc_auc": 0.84825609,
+            "average_precision": 0.08739358,
+            "mean_prediction": 0.0207141,
+            "log_loss": 0.08541886,
+            "brier": 0.01930643
+          },
+          "adjusted": {
+            "review_slots": 2201,
+            "cutoff_ties": 1,
+            "expected_caught": 197.0,
+            "capture": 0.43875278,
+            "roc_auc": 0.84825609,
+            "average_precision": 0.08739358,
+            "mean_prediction": 0.01688697,
+            "log_loss": 0.08685871,
+            "brier": 0.01937485
+          },
+          "delta": 0.00143985,
+          "interval": [
+            0.0008738,
+            0.00202512
+          ],
+          "queue_verified": true
+        },
+        {
+          "outcome": "2026-09",
+          "scored_after": "2026-08-17",
+          "labels_filed": "2026-10-15",
+          "positive_balance": 21370,
+          "unknown": 10,
+          "intervening_positive_chargeoffs": 449,
+          "labeled": 21360,
+          "events": 454,
+          "missing_delinquency": 1120,
+          "raw": {
+            "review_slots": 2136,
+            "cutoff_ties": 1,
+            "expected_caught": 184.0,
+            "capture": 0.40528634,
+            "roc_auc": 0.84548447,
+            "average_precision": 0.08512705,
+            "mean_prediction": 0.0206652,
+            "log_loss": 0.08864587,
+            "brier": 0.0201878
+          },
+          "adjusted": {
+            "review_slots": 2136,
+            "cutoff_ties": 1,
+            "expected_caught": 184.0,
+            "capture": 0.40528634,
+            "roc_auc": 0.84548447,
+            "average_precision": 0.08512705,
+            "mean_prediction": 0.01682362,
+            "log_loss": 0.09019442,
+            "brier": 0.02022731
+          },
+          "delta": 0.00154855,
+          "interval": [
+            0.00098502,
+            0.00211326
+          ],
+          "queue_verified": true
+        },
+        {
+          "outcome": "2026-10",
+          "scored_after": "2026-09-15",
+          "labels_filed": "2026-11-16",
+          "positive_balance": 20770,
+          "unknown": 2,
+          "intervening_positive_chargeoffs": 454,
+          "labeled": 20768,
+          "events": 505,
+          "missing_delinquency": 50,
+          "raw": {
+            "review_slots": 2077,
+            "cutoff_ties": 1,
+            "expected_caught": 211.0,
+            "capture": 0.41782178,
+            "roc_auc": 0.85010469,
+            "average_precision": 0.0969395,
+            "mean_prediction": 0.0213475,
+            "log_loss": 0.0981753,
+            "brier": 0.02287642
+          },
+          "adjusted": {
+            "review_slots": 2077,
+            "cutoff_ties": 1,
+            "expected_caught": 211.0,
+            "capture": 0.41782178,
+            "roc_auc": 0.85010469,
+            "average_precision": 0.0969395,
+            "mean_prediction": 0.01729315,
+            "log_loss": 0.10047505,
+            "brier": 0.02301989
+          },
+          "delta": 0.00229975,
+          "interval": [
+            0.00166774,
+            0.00296923
+          ],
+          "queue_verified": true
+        }
+      ]
+    }
+  },
+  "draws": 1000,
+  "runtime": {
+    "python": "3.12.16",
+    "numpy": "2.3.5",
+    "sklearn": "1.8.0"
+  }
+}

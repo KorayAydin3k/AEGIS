@@ -818,14 +818,17 @@ async function renderExperiment([id,title,command,render]) {
     if (id === "sba-holdout-2022") showCapacity(pane, reportBytes);
   } catch {status.textContent="Report unavailable. Refresh to retry."; }
 }
-function autoRecalibration(frozen = false) {
+function autoRecalibration(id = "auto-recalibration") {
+  const transport = id === "auto-transport";
+  const frozen = id !== "auto-recalibration";
   const panel = element("article"), fold = element("details");
-  panel.id = frozen ? "auto-frozen" : "auto-recalibration";
+  panel.id = id;
   const status = element("p", "Checking calibration evidence…");
   status.setAttribute("role", "status");
   fold.append(element("summary", "Inspect probabilities and verify the review queues"), status);
-  panel.append(element("h2", frozen ? "Exeter 2024-2 · Frozen calibration" : "Exeter 2024-1 · Logistic recalibration"),
-    element("p", frozen ?
+  panel.append(element("h2", transport ? "Exeter calibration · Transfer across sponsors" : frozen ? "Exeter 2024-2 · Frozen calibration" : "Exeter 2024-1 · Logistic recalibration"),
+    element("p", transport ?
+      "The Exeter 2024-1 adjustment is fixed. Compare raw and adjusted forecasts within each previously inspected trust. Reporting conventions and populations differ." : frozen ?
       "The Exeter 2024-1 adjustment is applied unchanged to another trust from the same sponsor. The evaluation months are unchanged. Borrower overlap is unknown." :
       "Can earlier Exeter outcomes improve probability estimates while preserving the Bridgecrest model’s ranking? Exploratory analysis of previously inspected months."), fold);
   fold.addEventListener("toggle", async () => {
@@ -837,7 +840,12 @@ function autoRecalibration(frozen = false) {
         if (!response.ok) throw Error();
         return response.json();
       }));
-      const c = d.calibration, rows = d.evaluations;
+      const c = d.calibration;
+      const pools = transport ? Object.keys(d.pools) : [d.pool];
+      const getRows = pool => transport ? d.pools[pool].evaluations : d.evaluations;
+      const trust = element("select"), selector = element("label", "Evaluation trust ");
+      for (const name of pools) trust.add(new Option(name, name));
+      selector.append(trust);
       const valid = r => {
         if (frozen) {
           if (!(r.labels_filed > r.outcome + "-31" && r.scored_after < r.outcome + "-01" &&
@@ -857,20 +865,24 @@ function autoRecalibration(frozen = false) {
             r.raw[k] === r.adjusted[k]) && [r.raw,r.adjusted].every(m =>
             [m.log_loss,m.brier,m.mean_prediction].every(v => Number.isFinite(v) && v >= 0) && m.mean_prediction <= 1);
       };
-      const matches = frozen ? d.pool === "Exeter Automobile Receivables Trust 2024-2" &&
+      const scope = transport ? pools.length === 5 &&
+        ["Santander Drive 2024-1","Santander Drive 2024-2","Bridgecrest 2024-1","Bridgecrest 2024-3","Bridgecrest 2025-1"]
+          .every(name => pools.includes(name)) : d.pool === "Exeter Automobile Receivables Trust 2024-2";
+      const matches = frozen ? scope &&
         source.research_id === "auto-recalibration" && source.pool === "Exeter Automobile Receivables Trust 2024-1" &&
         ["intercept","slope","training_by","labels_by","rows","assets"].every(k => c[k] === source.calibration[k]) :
         d.pool === source.pool && c.training_by === source.training.labels_filed_by;
       if (d.research_id !== panel.id || !matches || !Number.isFinite(c.intercept) ||
           !Number.isFinite(c.slope) || c.slope <= 0 ||
-          c.labels_by !== "2026-06-30" || rows.map(r => r.outcome).join() !== "2026-08,2026-09,2026-10" ||
-          !rows.every(valid)) throw Error();
+          c.labels_by !== "2026-06-30" || !pools.every(pool =>
+            getRows(pool).map(r => r.outcome).join() === "2026-08,2026-09,2026-10" && getRows(pool).every(valid))) throw Error();
       const choice = element("select"), label = element("label", "Measure "), view = element("div");
       choice.add(new Option("Log loss", "log_loss"));
       choice.add(new Option("Brier score", "brier"));
       label.append(choice);
       const signed = x => (x > 0 ? "+" : "") + fmt(x,6);
       function render() {
+        const rows = getRows(trust.value);
         const key = choice.value, loss = key === "log_loss";
         const wins = rows.filter(r => r.adjusted[key] < r.raw[key]).length;
         const scores = table("Adjusted minus raw · Lower is better",
@@ -881,22 +893,35 @@ function autoRecalibration(frozen = false) {
         view.replaceChildren(element("h3", choice.selectedOptions[0].text + " improved in " + wins + " of 3 months"),
           scores, element("p", loss ? fmt(d.draws) + " paired asset resamples per month with fixed predictions. Intervals are marginal." :
             "Mean squared probability error across labeled loans. No Brier intervals were estimated."));
+        if (transport) {
+          const matrix = table(choice.selectedOptions[0].text + " change by trust · Negative values favor calibration",
+            ["Trust","August","September","October"], pools.map(pool => [pool,
+              ...getRows(pool).map(r => signed(loss ? r.delta : r.adjusted.brier - r.raw.brier))]));
+          matrix.tabIndex = 0;
+          const samples = pools.flatMap(getRows);
+          const worse = samples.filter(r => r.adjusted[key] > r.raw[key]).length;
+          const summary = choice.selectedOptions[0].text + " increased in " + worse + " of " + samples.length + " trust-months";
+          view.prepend(element("h3", summary), matrix,element("p",trust.value === "Bridgecrest 2024-1" ?
+            "Bridgecrest 2024-1 supplied training data. These later observations may repeat training loans." :
+            trust.value + " was excluded from model fitting and calibration. Borrower overlap is unknown."));
+        }
+        const queues = table("Verified ranking and 10% queues · Both models selected the same loans with identical tie weights",
+          ["Month","Labeled",frozen ? "Unknown" : "Seen in calibration","Slots","Cases","ROC-AUC","Raw risk","Adjusted risk","Observed"],
+          rows.map(r => [r.outcome,fmt(r.labeled),fmt(frozen ? r.unknown : r.shared_assets),fmt(r.raw.review_slots),fmt(r.raw.expected_caught,2),
+            fmt(r.raw.roc_auc,4),pct(r.raw.mean_prediction),pct(r.adjusted.mean_prediction),pct(r.events/r.labeled)]));
+        queues.tabIndex = 0;
+        view.append(queues, element("p", "First evaluation filing · " + rows[0].scored_after));
       }
-      const queues = table("Verified ranking and 10% queues · Both models selected the same loans with identical tie weights",
-        ["Month","Labeled",frozen ? "Unknown" : "Seen in calibration","Slots","Cases","ROC-AUC","Raw risk","Adjusted risk","Observed"],
-        rows.map(r => [r.outcome,fmt(r.labeled),fmt(frozen ? r.unknown : r.shared_assets),fmt(r.raw.review_slots),fmt(r.raw.expected_caught,2),
-          fmt(r.raw.roc_auc,4),pct(r.raw.mean_prediction),pct(r.adjusted.mean_prediction),pct(r.events/r.labeled)]));
-      queues.tabIndex = 0;
+      trust.onchange = render;
       choice.onchange = render;
       render();
-      fold.append(label,view,queues,element("p", "Fit once on April–May 2026 outcomes · " + fmt(c.rows) +
-        " labeled asset-months · " + fmt(c.assets) + " distinct loans · Labels filed by " + c.labels_by +
-        " · First evaluation filing " + rows[0].scored_after + "."),
+      fold.append(...(transport ? [selector] : []),label,view,element("p", "Fit once on April–May 2026 outcomes · " + fmt(c.rows) +
+        " labeled asset-months · " + fmt(c.assets) + " distinct loans · Labels filed by " + c.labels_by + "."),
         element("p", "Adjusted log odds = " + fmt(c.intercept,5) + " + " + fmt(c.slope,5) +
           " × original log odds. The target is a positive reported principal charge. " +
-          (frozen ? "Unknown outcomes are excluded. No Exeter 2024-2 outcomes were used for fitting." :
+          (transport ? "Unknown outcomes are excluded. No transfer cohort was used to adjust the coefficients." : frozen ? "Unknown outcomes are excluded. No Exeter 2024-2 outcomes were used for fitting." :
             "Nearly all evaluated loans appeared in calibration. Performance on new borrowers remains untested.")),
-        link(frozen ? "Open frozen calibration report" : "Open recalibration report", rawURL(panel.id)));
+        link(transport ? "Open transfer evidence" : frozen ? "Open frozen calibration report" : "Open recalibration report", rawURL(panel.id)));
       status.remove();
       fold.dataset.loaded = "yes";
     } catch {
@@ -1335,7 +1360,7 @@ if (key === null) {
   market.append(element("h2", "Market intelligence"),
     element("p", "Monthly institution disclosures on card circulation, active cards and revolving balances."),
     link("Explore Taiwan card market", "/dashboard/taiwan-cards"));
-  intro.after(autoRecalibration(true), autoRecalibration(), autoMonotone("auto-exeter"), autoMonotone("auto-holdout"), autoMonotone(), autoTransfer(true), autoShift(), autoTransfer(), autoPilot(), market);
+  intro.after(autoRecalibration("auto-transport"), autoRecalibration("auto-frozen"), autoRecalibration(), autoMonotone("auto-exeter"), autoMonotone("auto-holdout"), autoMonotone(), autoTransfer(true), autoShift(), autoTransfer(), autoPilot(), market);
 } else if (Object.hasOwn(study,key)) {
   const [title,source,population,target,design,url]=study[key];
   document.querySelector(`.study-switch a[href="?study=${key}"]`).setAttribute("aria-current","page");
