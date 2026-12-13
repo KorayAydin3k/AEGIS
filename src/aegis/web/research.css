@@ -54,7 +54,23 @@
 .domains strong { letter-spacing: -.015em; }
 .domains small { padding-right: 1rem; }
 .domains small { color: var(--cyan); font-weight: 600; font-size: .74rem; }
-.domains a:last-child small { color: var(--gold); }
+.command .market-brief {
+  display:grid; grid-template-columns:auto auto 1fr auto; align-items:center;
+  gap:.85rem; padding:.55rem .85rem; border-bottom:1px solid var(--line);
+  font-size:.8rem; text-decoration:none; color:var(--muted);
+}
+.market-brief strong, .market-brief span:last-child { color:var(--gold); }
+.market-brief span:nth-child(3) { border-left:1px solid var(--line); padding-left:.85rem; }
+.command .market-brief:is(:hover,:focus-visible) { background:var(--raised); }
+.command a:focus-visible { outline:2px solid var(--cyan); outline-offset:-2px; }
+@media(max-width:1150px) {
+  .market-brief span:nth-child(3) { display:none; }
+  .command .market-brief { grid-template-columns:auto 1fr auto; }
+}
+@media(max-width:550px) {
+  .command .market-brief { grid-template-columns:1fr auto; gap:.1rem; padding:.6rem; }
+  .market-brief span:last-child { grid-column:2; grid-row:1/3; }
+}
 .domains strong { font-size: 1rem; }
 .domains span { font-size: .8rem; }
 .kpis { margin-block: .95rem; }
