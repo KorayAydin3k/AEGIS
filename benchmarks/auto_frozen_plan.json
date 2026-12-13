@@ -1,0 +1,44 @@
+{
+  "pool": "Exeter Automobile Receivables Trust 2024-2",
+  "cik": "2013062",
+  "selection": "Next numbered trust of the same sponsor. No borrower independence claim. No refitting of the calibration or tuning.",
+  "anchors": [
+    "2026-06",
+    "2026-07",
+    "2026-08"
+  ],
+  "outcomes": [
+    "2026-08",
+    "2026-09",
+    "2026-10"
+  ],
+  "calibration": {
+    "rows": 36942,
+    "events": 709,
+    "assets": 18744,
+    "intercept": -0.8246738038792658,
+    "slope": 0.8247232141907443,
+    "labels_by": "2026-06-30",
+    "training_by": "2026-06-15",
+    "outcomes": [
+      "2026-04",
+      "2026-05"
+    ]
+  },
+  "primary": "Monthly adjusted minus original logistic log loss. Positive reported principal charge on explicit nonnegative amounts only. No pooling.",
+  "secondary": "Brier score, mean risk and observed event rate. Verify identical ranks, ties and weights at ceiling 10% capacity.",
+  "uncertainty": "1000 paired monthly asset resamples with fixed predictions. Seeds 4300, 4301, 4302. Marginal 95% percentile intervals.",
+  "sha256": {
+    "benchmarks/auto_panel.py": "d47a764ad870e3e066718a2c32597778e73b694974dc3a1804086ecb4dd0eec9",
+    "benchmarks/auto_transfer.py": "deea48fd169a293fa3df23f26e70f44887260b1d53c26dfa3ba29376a039f04c",
+    "benchmarks/auto_external.py": "9d038a2b2fa751abeb955b337a7791f30aa8342059a79de4d5b3d8c85c403596",
+    "benchmarks/auto_shift.py": "cf1f31eebcf7247855976f2040a473dac282242a4f813a59c9c0c5e5d8ed5e26",
+    "benchmarks/auto_monotone.py": "11d4c9293b9a758773e192523681c85e8d8d6d5eb00e27f1e5cb6d8278fb00c6",
+    "benchmarks/auto_holdout.py": "da7e6eb5e93ce32d9f4cb15cfea8f8c94402c35f72d8acd8d042d5fb7f38ffb8",
+    "benchmarks/auto_exeter.py": "9c31bff9fdbb3744068277cddc370c675016d458767ca3f3ce7cb7b93aa0fb66",
+    "benchmarks/auto_recalibration.py": "255cfc8b9d6e31f8db2348140a40b3ae760e83d4d00c565dafbe2a3f6360c58f",
+    "reports/auto-recalibration.json": "0c19e75888f2c2e16ee02d4c0f9bd38d038a9972c8d2952a4cf3c094c8aa369d",
+    "reports/auto-exeter.json": "0261432f05a797f5d44cc91c102f345844cfbf7772294e04f2bf2f86ddc1fe87",
+    "reports/auto-monotone.json": "5ff99d26d71eaa26625daf5b7b35a70abfacd6414dbc9120bb697b6f9adbe971"
+  }
+}

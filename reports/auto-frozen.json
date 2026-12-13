@@ -1,0 +1,148 @@
+{
+  "research_id": "auto-frozen",
+  "pool": "Exeter Automobile Receivables Trust 2024-2",
+  "plan_sha256": "9b4a68c02ea77531b01c72c0d8b2a5be9b36e0b0885cb0539eab62fe475fb4a1",
+  "manifest_sha256": "220c0977216c140f4ee98791cc309a2a49056c1272f1047e24fcab87c62f5aa0",
+  "calibration_sha256": "0c19e75888f2c2e16ee02d4c0f9bd38d038a9972c8d2952a4cf3c094c8aa369d",
+  "calibration": {
+    "rows": 36942,
+    "events": 709,
+    "assets": 18744,
+    "intercept": -0.8246738038792658,
+    "slope": 0.8247232141907443,
+    "labels_by": "2026-06-30",
+    "training_by": "2026-06-15",
+    "outcomes": [
+      "2026-04",
+      "2026-05"
+    ]
+  },
+  "draws": 1000,
+  "evaluations": [
+    {
+      "anchor": "2026-06",
+      "scored_after": "2026-07-30",
+      "outcome": "2026-08",
+      "labels_filed": "2026-09-29",
+      "positive_balance": 21141,
+      "unknown": 3,
+      "intervening_positive_chargeoffs": 428,
+      "labeled": 21138,
+      "events": 404,
+      "missing_delinquency": 0,
+      "raw": {
+        "review_slots": 2114,
+        "cutoff_ties": 1,
+        "expected_caught": 344.0,
+        "capture": 0.85148515,
+        "roc_auc": 0.9339505,
+        "average_precision": 0.16345678,
+        "mean_prediction": 0.02529844,
+        "log_loss": 0.0858943,
+        "brier": 0.01984565
+      },
+      "adjusted": {
+        "review_slots": 2114,
+        "cutoff_ties": 1,
+        "expected_caught": 344.0,
+        "capture": 0.85148515,
+        "roc_auc": 0.9339505,
+        "average_precision": 0.16345678,
+        "mean_prediction": 0.02055723,
+        "log_loss": 0.08361618,
+        "brier": 0.01965008
+      },
+      "delta": -0.00227812,
+      "interval": [
+        -0.00385792,
+        -0.00084984
+      ],
+      "queue_verified": true
+    },
+    {
+      "anchor": "2026-07",
+      "scored_after": "2026-08-31",
+      "outcome": "2026-09",
+      "labels_filed": "2026-10-29",
+      "positive_balance": 20423,
+      "unknown": 5,
+      "intervening_positive_chargeoffs": 404,
+      "labeled": 20418,
+      "events": 335,
+      "missing_delinquency": 0,
+      "raw": {
+        "review_slots": 2042,
+        "cutoff_ties": 1,
+        "expected_caught": 290.0,
+        "capture": 0.86567164,
+        "roc_auc": 0.92520889,
+        "average_precision": 0.14369604,
+        "mean_prediction": 0.02553404,
+        "log_loss": 0.07967543,
+        "brier": 0.01762899
+      },
+      "adjusted": {
+        "review_slots": 2042,
+        "cutoff_ties": 1,
+        "expected_caught": 290.0,
+        "capture": 0.86567164,
+        "roc_auc": 0.92520889,
+        "average_precision": 0.14369604,
+        "mean_prediction": 0.02078963,
+        "log_loss": 0.07601266,
+        "brier": 0.01718029
+      },
+      "delta": -0.00366277,
+      "interval": [
+        -0.00531419,
+        -0.00222303
+      ],
+      "queue_verified": true
+    },
+    {
+      "anchor": "2026-08",
+      "scored_after": "2026-09-29",
+      "outcome": "2026-10",
+      "labels_filed": "2026-12-01",
+      "positive_balance": 19759,
+      "unknown": 2,
+      "intervening_positive_chargeoffs": 335,
+      "labeled": 19757,
+      "events": 413,
+      "missing_delinquency": 0,
+      "raw": {
+        "review_slots": 1976,
+        "cutoff_ties": 1,
+        "expected_caught": 348.0,
+        "capture": 0.84261501,
+        "roc_auc": 0.92949431,
+        "average_precision": 0.18446802,
+        "mean_prediction": 0.02577071,
+        "log_loss": 0.09390766,
+        "brier": 0.02161222
+      },
+      "adjusted": {
+        "review_slots": 1976,
+        "cutoff_ties": 1,
+        "expected_caught": 348.0,
+        "capture": 0.84261501,
+        "roc_auc": 0.92949431,
+        "average_precision": 0.18446802,
+        "mean_prediction": 0.02111795,
+        "log_loss": 0.09123713,
+        "brier": 0.02148691
+      },
+      "delta": -0.00267053,
+      "interval": [
+        -0.0044084,
+        -0.00100007
+      ],
+      "queue_verified": true
+    }
+  ],
+  "runtime": {
+    "python": "3.12.16",
+    "numpy": "2.3.5",
+    "sklearn": "1.8.0"
+  }
+}

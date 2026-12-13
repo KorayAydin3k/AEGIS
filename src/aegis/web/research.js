@@ -818,38 +818,51 @@ async function renderExperiment([id,title,command,render]) {
     if (id === "sba-holdout-2022") showCapacity(pane, reportBytes);
   } catch {status.textContent="Report unavailable. Refresh to retry."; }
 }
-function autoRecalibration() {
+function autoRecalibration(frozen = false) {
   const panel = element("article"), fold = element("details");
-  panel.id = "auto-recalibration";
+  panel.id = frozen ? "auto-frozen" : "auto-recalibration";
   const status = element("p", "Checking calibration evidence…");
   status.setAttribute("role", "status");
   fold.append(element("summary", "Inspect probabilities and verify the review queues"), status);
-  panel.append(element("h2", "Exeter 2024-1 · Logistic recalibration"),
-    element("p", "Can earlier Exeter outcomes improve probability estimates while preserving the Bridgecrest model’s ranking? Exploratory analysis of previously inspected months."), fold);
+  panel.append(element("h2", frozen ? "Exeter 2024-2 · Frozen calibration" : "Exeter 2024-1 · Logistic recalibration"),
+    element("p", frozen ?
+      "The Exeter 2024-1 adjustment is applied unchanged to another trust from the same sponsor. The evaluation months are unchanged. Borrower overlap is unknown." :
+      "Can earlier Exeter outcomes improve probability estimates while preserving the Bridgecrest model’s ranking? Exploratory analysis of previously inspected months."), fold);
   fold.addEventListener("toggle", async () => {
     if (!fold.open || fold.dataset.loaded) return;
     fold.dataset.loaded = "pending";
     try {
-      const [d, source] = await Promise.all([panel.id, "auto-exeter"].map(async id => {
+      const [d, source] = await Promise.all([panel.id, frozen ? "auto-recalibration" : "auto-exeter"].map(async id => {
         const response = await fetch(rawURL(id));
         if (!response.ok) throw Error();
         return response.json();
       }));
       const c = d.calibration, rows = d.evaluations;
       const valid = r => {
-        const prev = source.evaluations.find(a => a.outcome === r.outcome && a.group === "strict");
-        return prev && prev.scored_after === r.scored_after && c.labels_by < r.scored_after &&
-          c.training_by < r.scored_after && r.queue_verified === true && r.labeled === prev.labeled &&
-          r.events === prev.events && Number.isInteger(r.shared_assets) && r.shared_assets >= 0 &&
-          r.shared_assets <= r.labeled && r.interval.length === 2 && r.interval.every(Number.isFinite) &&
+        if (frozen) {
+          if (!(r.labels_filed > r.outcome + "-31" && r.scored_after < r.outcome + "-01" &&
+              r.labeled + r.unknown === r.positive_balance && r.unknown >= 0 && r.events > 0 &&
+              r.events <= r.labeled && r.raw.review_slots === Math.ceil(r.labeled / 10) &&
+              r.raw.expected_caught >= 0 && r.raw.expected_caught <= Math.min(r.raw.review_slots,r.events))) return false;
+        } else {
+          const prev = source.evaluations.find(a => a.outcome === r.outcome && a.group === "strict");
+          if (!prev || prev.scored_after !== r.scored_after || r.labeled !== prev.labeled ||
+              r.events !== prev.events || !Number.isInteger(r.shared_assets) || r.shared_assets < 0 ||
+              r.shared_assets > r.labeled || !Object.keys(prev.logistic).every(k => prev.logistic[k] === r.raw[k])) return false;
+        }
+        return c.labels_by < r.scored_after && c.training_by < r.scored_after && r.queue_verified === true &&
+          r.interval.length === 2 && r.interval.every(Number.isFinite) &&
           r.interval[0] <= r.interval[1] && Math.abs(r.delta - r.adjusted.log_loss + r.raw.log_loss) < 2e-8 &&
-          Object.keys(prev.logistic).every(k => prev.logistic[k] === r.raw[k]) &&
           ["review_slots","expected_caught","roc_auc","average_precision","cutoff_ties"].every(k =>
             r.raw[k] === r.adjusted[k]) && [r.raw,r.adjusted].every(m =>
             [m.log_loss,m.brier,m.mean_prediction].every(v => Number.isFinite(v) && v >= 0) && m.mean_prediction <= 1);
       };
-      if (d.research_id !== panel.id || d.pool !== source.pool || !Number.isFinite(c.intercept) ||
-          !Number.isFinite(c.slope) || c.slope <= 0 || c.training_by !== source.training.labels_filed_by ||
+      const matches = frozen ? d.pool === "Exeter Automobile Receivables Trust 2024-2" &&
+        source.research_id === "auto-recalibration" && source.pool === "Exeter Automobile Receivables Trust 2024-1" &&
+        ["intercept","slope","training_by","labels_by","rows","assets"].every(k => c[k] === source.calibration[k]) :
+        d.pool === source.pool && c.training_by === source.training.labels_filed_by;
+      if (d.research_id !== panel.id || !matches || !Number.isFinite(c.intercept) ||
+          !Number.isFinite(c.slope) || c.slope <= 0 ||
           c.labels_by !== "2026-06-30" || rows.map(r => r.outcome).join() !== "2026-08,2026-09,2026-10" ||
           !rows.every(valid)) throw Error();
       const choice = element("select"), label = element("label", "Measure "), view = element("div");
@@ -870,8 +883,8 @@ function autoRecalibration() {
             "Mean squared probability error across labeled loans. No Brier intervals were estimated."));
       }
       const queues = table("Verified ranking and 10% queues · Both models selected the same loans with identical tie weights",
-        ["Month","Labeled","Seen in calibration","Slots","Cases","ROC-AUC","Raw risk","Adjusted risk","Observed"],
-        rows.map(r => [r.outcome,fmt(r.labeled),fmt(r.shared_assets),fmt(r.raw.review_slots),fmt(r.raw.expected_caught,2),
+        ["Month","Labeled",frozen ? "Unknown" : "Seen in calibration","Slots","Cases","ROC-AUC","Raw risk","Adjusted risk","Observed"],
+        rows.map(r => [r.outcome,fmt(r.labeled),fmt(frozen ? r.unknown : r.shared_assets),fmt(r.raw.review_slots),fmt(r.raw.expected_caught,2),
           fmt(r.raw.roc_auc,4),pct(r.raw.mean_prediction),pct(r.adjusted.mean_prediction),pct(r.events/r.labeled)]));
       queues.tabIndex = 0;
       choice.onchange = render;
@@ -880,8 +893,10 @@ function autoRecalibration() {
         " labeled asset-months · " + fmt(c.assets) + " distinct loans · Labels filed by " + c.labels_by +
         " · First evaluation filing " + rows[0].scored_after + "."),
         element("p", "Adjusted log odds = " + fmt(c.intercept,5) + " + " + fmt(c.slope,5) +
-          " × original log odds. The target is a positive reported principal charge. Nearly all evaluated loans appeared in calibration. Performance on new borrowers remains untested."),
-        link("Open recalibration report", rawURL(panel.id)));
+          " × original log odds. The target is a positive reported principal charge. " +
+          (frozen ? "Unknown outcomes are excluded. No Exeter 2024-2 outcomes were used for fitting." :
+            "Nearly all evaluated loans appeared in calibration. Performance on new borrowers remains untested.")),
+        link(frozen ? "Open frozen calibration report" : "Open recalibration report", rawURL(panel.id)));
       status.remove();
       fold.dataset.loaded = "yes";
     } catch {
@@ -1320,7 +1335,7 @@ if (key === null) {
   market.append(element("h2", "Market intelligence"),
     element("p", "Monthly institution disclosures on card circulation, active cards and revolving balances."),
     link("Explore Taiwan card market", "/dashboard/taiwan-cards"));
-  intro.after(autoRecalibration(), autoMonotone("auto-exeter"), autoMonotone("auto-holdout"), autoMonotone(), autoTransfer(true), autoShift(), autoTransfer(), autoPilot(), market);
+  intro.after(autoRecalibration(true), autoRecalibration(), autoMonotone("auto-exeter"), autoMonotone("auto-holdout"), autoMonotone(), autoTransfer(true), autoShift(), autoTransfer(), autoPilot(), market);
 } else if (Object.hasOwn(study,key)) {
   const [title,source,population,target,design,url]=study[key];
   document.querySelector(`.study-switch a[href="?study=${key}"]`).setAttribute("aria-current","page");
