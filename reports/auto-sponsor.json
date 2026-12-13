@@ -1,0 +1,898 @@
+{
+  "research_id": "auto-sponsor",
+  "baseline_sha256": "fc55a9335e3fe64519885a32d42b67f69c23eb1ef53489656e7e20fa5bea72d0",
+  "manifest_sha256": "a89e2326b82b8f3ebcc3dcad3e9fa9c40b963129253939a9c31645ec3de64a36",
+  "calibration": {
+    "Santander": {
+      "donor": "Santander Drive 2024-1",
+      "rows": 57937,
+      "events": 678,
+      "assets": 29879,
+      "intercept": 2.885354185892704,
+      "slope": 2.0069284688277014,
+      "labels_by": "2026-06-15"
+    },
+    "Bridgecrest": {
+      "donor": "Bridgecrest 2024-3",
+      "rows": 43996,
+      "events": 848,
+      "assets": 22297,
+      "intercept": 0.34656274535279774,
+      "slope": 1.1117925104256965,
+      "labels_by": "2026-06-15"
+    }
+  },
+  "pools": {
+    "Santander Drive 2024-1": {
+      "sponsor": "Santander",
+      "evaluations": [
+        {
+          "outcome": "2026-08",
+          "scored_after": "2026-07-15",
+          "labeled": 25747,
+          "events": 334,
+          "unknown": 1099,
+          "raw": {
+            "review_slots": 2575,
+            "cutoff_ties": 1,
+            "expected_caught": 306.0,
+            "capture": 0.91616766,
+            "roc_auc": 0.95375546,
+            "average_precision": 0.19020741,
+            "mean_prediction": 0.01808572,
+            "log_loss": 0.05304054,
+            "brier": 0.01174282
+          },
+          "exeter": {
+            "review_slots": 2575,
+            "cutoff_ties": 1,
+            "expected_caught": 306.0,
+            "capture": 0.91616766,
+            "roc_auc": 0.95375546,
+            "average_precision": 0.19020741,
+            "mean_prediction": 0.01537097,
+            "log_loss": 0.05479159,
+            "brier": 0.01203062
+          },
+          "local": {
+            "review_slots": 2575,
+            "cutoff_ties": 1,
+            "expected_caught": 306.0,
+            "capture": 0.91616766,
+            "roc_auc": 0.95375546,
+            "average_precision": 0.19020741,
+            "mean_prediction": 0.01182847,
+            "log_loss": 0.04491779,
+            "brier": 0.01156256
+          },
+          "queue_verified": true,
+          "vs_raw": {
+            "delta": -0.00812275,
+            "interval": [
+              -0.00894547,
+              -0.00734694
+            ]
+          },
+          "vs_exeter": {
+            "delta": -0.00987379,
+            "interval": [
+              -0.01097902,
+              -0.00880691
+            ]
+          },
+          "shared_assets": 25737
+        },
+        {
+          "outcome": "2026-09",
+          "scored_after": "2026-08-17",
+          "labeled": 24937,
+          "events": 314,
+          "unknown": 1019,
+          "raw": {
+            "review_slots": 2494,
+            "cutoff_ties": 1,
+            "expected_caught": 277.0,
+            "capture": 0.88216561,
+            "roc_auc": 0.93594863,
+            "average_precision": 0.15224563,
+            "mean_prediction": 0.01824387,
+            "log_loss": 0.05337035,
+            "brier": 0.01158018
+          },
+          "exeter": {
+            "review_slots": 2494,
+            "cutoff_ties": 1,
+            "expected_caught": 277.0,
+            "capture": 0.88216561,
+            "roc_auc": 0.93594863,
+            "average_precision": 0.15224563,
+            "mean_prediction": 0.01547316,
+            "log_loss": 0.05470865,
+            "brier": 0.01178106
+          },
+          "local": {
+            "review_slots": 2494,
+            "cutoff_ties": 1,
+            "expected_caught": 277.0,
+            "capture": 0.88216561,
+            "roc_auc": 0.93594863,
+            "average_precision": 0.15224563,
+            "mean_prediction": 0.01213526,
+            "log_loss": 0.04688324,
+            "brier": 0.01166892
+          },
+          "queue_verified": true,
+          "vs_raw": {
+            "delta": -0.00648711,
+            "interval": [
+              -0.00733636,
+              -0.00550438
+            ]
+          },
+          "vs_exeter": {
+            "delta": -0.00782542,
+            "interval": [
+              -0.0089317,
+              -0.00661162
+            ]
+          },
+          "shared_assets": 24928
+        },
+        {
+          "outcome": "2026-10",
+          "scored_after": "2026-09-15",
+          "labeled": 24123,
+          "events": 330,
+          "unknown": 1002,
+          "raw": {
+            "review_slots": 2413,
+            "cutoff_ties": 1,
+            "expected_caught": 289.0,
+            "capture": 0.87575758,
+            "roc_auc": 0.92581673,
+            "average_precision": 0.15467338,
+            "mean_prediction": 0.01821372,
+            "log_loss": 0.05691936,
+            "brier": 0.01257599
+          },
+          "exeter": {
+            "review_slots": 2413,
+            "cutoff_ties": 1,
+            "expected_caught": 289.0,
+            "capture": 0.87575758,
+            "roc_auc": 0.92581673,
+            "average_precision": 0.15467338,
+            "mean_prediction": 0.01546228,
+            "log_loss": 0.05855371,
+            "brier": 0.01280163
+          },
+          "local": {
+            "review_slots": 2413,
+            "cutoff_ties": 1,
+            "expected_caught": 289.0,
+            "capture": 0.87575758,
+            "roc_auc": 0.92581673,
+            "average_precision": 0.15467338,
+            "mean_prediction": 0.01198032,
+            "log_loss": 0.05071129,
+            "brier": 0.01272785
+          },
+          "queue_verified": true,
+          "vs_raw": {
+            "delta": -0.00620806,
+            "interval": [
+              -0.00719078,
+              -0.00513909
+            ]
+          },
+          "vs_exeter": {
+            "delta": -0.00784242,
+            "interval": [
+              -0.00913114,
+              -0.00656009
+            ]
+          },
+          "shared_assets": 24116
+        }
+      ]
+    },
+    "Santander Drive 2024-2": {
+      "sponsor": "Santander",
+      "evaluations": [
+        {
+          "outcome": "2026-08",
+          "scored_after": "2026-07-15",
+          "labeled": 34277,
+          "events": 440,
+          "unknown": 1283,
+          "raw": {
+            "review_slots": 3428,
+            "cutoff_ties": 1,
+            "expected_caught": 408.0,
+            "capture": 0.92727273,
+            "roc_auc": 0.94189336,
+            "average_precision": 0.18654666,
+            "mean_prediction": 0.0173837,
+            "log_loss": 0.05288122,
+            "brier": 0.01168102
+          },
+          "exeter": {
+            "review_slots": 3428,
+            "cutoff_ties": 1,
+            "expected_caught": 408.0,
+            "capture": 0.92727273,
+            "roc_auc": 0.94189336,
+            "average_precision": 0.18654666,
+            "mean_prediction": 0.01490124,
+            "log_loss": 0.05466982,
+            "brier": 0.0119514
+          },
+          "local": {
+            "review_slots": 3428,
+            "cutoff_ties": 1,
+            "expected_caught": 408.0,
+            "capture": 0.92727273,
+            "roc_auc": 0.94189336,
+            "average_precision": 0.18654666,
+            "mean_prediction": 0.01077511,
+            "log_loss": 0.04527499,
+            "brier": 0.01148896
+          },
+          "queue_verified": true,
+          "vs_raw": {
+            "delta": -0.00760622,
+            "interval": [
+              -0.00834015,
+              -0.00692979
+            ]
+          },
+          "vs_exeter": {
+            "delta": -0.00939483,
+            "interval": [
+              -0.01037669,
+              -0.00845379
+            ]
+          },
+          "shared_assets": null
+        },
+        {
+          "outcome": "2026-09",
+          "scored_after": "2026-08-17",
+          "labeled": 33138,
+          "events": 387,
+          "unknown": 1369,
+          "raw": {
+            "review_slots": 3314,
+            "cutoff_ties": 1,
+            "expected_caught": 348.0,
+            "capture": 0.89922481,
+            "roc_auc": 0.93506702,
+            "average_precision": 0.16854856,
+            "mean_prediction": 0.01736301,
+            "log_loss": 0.04995517,
+            "brier": 0.01067647
+          },
+          "exeter": {
+            "review_slots": 3314,
+            "cutoff_ties": 1,
+            "expected_caught": 348.0,
+            "capture": 0.89922481,
+            "roc_auc": 0.93506702,
+            "average_precision": 0.16854856,
+            "mean_prediction": 0.01488536,
+            "log_loss": 0.05129967,
+            "brier": 0.01089893
+          },
+          "local": {
+            "review_slots": 3314,
+            "cutoff_ties": 1,
+            "expected_caught": 348.0,
+            "capture": 0.89922481,
+            "roc_auc": 0.93506702,
+            "average_precision": 0.16854856,
+            "mean_prediction": 0.01080492,
+            "log_loss": 0.0429189,
+            "brier": 0.01064893
+          },
+          "queue_verified": true,
+          "vs_raw": {
+            "delta": -0.00703626,
+            "interval": [
+              -0.00771592,
+              -0.0062478
+            ]
+          },
+          "vs_exeter": {
+            "delta": -0.00838077,
+            "interval": [
+              -0.00927648,
+              -0.00743032
+            ]
+          },
+          "shared_assets": null
+        },
+        {
+          "outcome": "2026-10",
+          "scored_after": "2026-09-15",
+          "labeled": 32231,
+          "events": 431,
+          "unknown": 1180,
+          "raw": {
+            "review_slots": 3224,
+            "cutoff_ties": 1,
+            "expected_caught": 391.0,
+            "capture": 0.90719258,
+            "roc_auc": 0.93445373,
+            "average_precision": 0.17393414,
+            "mean_prediction": 0.01750528,
+            "log_loss": 0.05530507,
+            "brier": 0.01223975
+          },
+          "exeter": {
+            "review_slots": 3224,
+            "cutoff_ties": 1,
+            "expected_caught": 391.0,
+            "capture": 0.90719258,
+            "roc_auc": 0.93445373,
+            "average_precision": 0.17393414,
+            "mean_prediction": 0.01499732,
+            "log_loss": 0.05708958,
+            "brier": 0.01248742
+          },
+          "local": {
+            "review_slots": 3224,
+            "cutoff_ties": 1,
+            "expected_caught": 391.0,
+            "capture": 0.90719258,
+            "roc_auc": 0.93445373,
+            "average_precision": 0.17393414,
+            "mean_prediction": 0.0107761,
+            "log_loss": 0.04853236,
+            "brier": 0.01214518
+          },
+          "queue_verified": true,
+          "vs_raw": {
+            "delta": -0.00677271,
+            "interval": [
+              -0.00757703,
+              -0.00594785
+            ]
+          },
+          "vs_exeter": {
+            "delta": -0.00855722,
+            "interval": [
+              -0.00958953,
+              -0.00759641
+            ]
+          },
+          "shared_assets": null
+        }
+      ]
+    },
+    "Bridgecrest 2024-1": {
+      "sponsor": "Bridgecrest",
+      "evaluations": [
+        {
+          "outcome": "2026-08",
+          "scored_after": "2026-07-15",
+          "labeled": 14092,
+          "events": 315,
+          "unknown": 6,
+          "raw": {
+            "review_slots": 1410,
+            "cutoff_ties": 1,
+            "expected_caught": 117.0,
+            "capture": 0.37142857,
+            "roc_auc": 0.81328428,
+            "average_precision": 0.07835277,
+            "mean_prediction": 0.02326134,
+            "log_loss": 0.09483135,
+            "brier": 0.02130044
+          },
+          "exeter": {
+            "review_slots": 1410,
+            "cutoff_ties": 1,
+            "expected_caught": 117.0,
+            "capture": 0.37142857,
+            "roc_auc": 0.81328428,
+            "average_precision": 0.07835277,
+            "mean_prediction": 0.0185704,
+            "log_loss": 0.09576817,
+            "brier": 0.02129753
+          },
+          "local": {
+            "review_slots": 1410,
+            "cutoff_ties": 1,
+            "expected_caught": 117.0,
+            "capture": 0.37142857,
+            "roc_auc": 0.81328428,
+            "average_precision": 0.07835277,
+            "mean_prediction": 0.02296593,
+            "log_loss": 0.09484157,
+            "brier": 0.02138814
+          },
+          "queue_verified": true,
+          "vs_raw": {
+            "delta": 1.022e-05,
+            "interval": [
+              -0.00020838,
+              0.00024709
+            ]
+          },
+          "vs_exeter": {
+            "delta": -0.0009266,
+            "interval": [
+              -0.00183288,
+              -4.981e-05
+            ]
+          },
+          "shared_assets": null
+        },
+        {
+          "outcome": "2026-09",
+          "scored_after": "2026-08-17",
+          "labeled": 13649,
+          "events": 343,
+          "unknown": 10,
+          "raw": {
+            "review_slots": 1365,
+            "cutoff_ties": 1,
+            "expected_caught": 119.0,
+            "capture": 0.34693878,
+            "roc_auc": 0.82815596,
+            "average_precision": 0.08368478,
+            "mean_prediction": 0.02329137,
+            "log_loss": 0.10314046,
+            "brier": 0.02383772
+          },
+          "exeter": {
+            "review_slots": 1365,
+            "cutoff_ties": 1,
+            "expected_caught": 119.0,
+            "capture": 0.34693878,
+            "roc_auc": 0.82815596,
+            "average_precision": 0.08368478,
+            "mean_prediction": 0.01857186,
+            "log_loss": 0.1048871,
+            "brier": 0.02388925
+          },
+          "local": {
+            "review_slots": 1365,
+            "cutoff_ties": 1,
+            "expected_caught": 119.0,
+            "capture": 0.34693878,
+            "roc_auc": 0.82815596,
+            "average_precision": 0.08368478,
+            "mean_prediction": 0.023014,
+            "log_loss": 0.1031312,
+            "brier": 0.02392692
+          },
+          "queue_verified": true,
+          "vs_raw": {
+            "delta": -9.26e-06,
+            "interval": [
+              -0.0002419,
+              0.00023301
+            ]
+          },
+          "vs_exeter": {
+            "delta": -0.0017559,
+            "interval": [
+              -0.0027077,
+              -0.00079003
+            ]
+          },
+          "shared_assets": null
+        },
+        {
+          "outcome": "2026-10",
+          "scored_after": "2026-09-15",
+          "labeled": 13255,
+          "events": 338,
+          "unknown": 2,
+          "raw": {
+            "review_slots": 1326,
+            "cutoff_ties": 1,
+            "expected_caught": 95.0,
+            "capture": 0.28106509,
+            "roc_auc": 0.8085234,
+            "average_precision": 0.0784412,
+            "mean_prediction": 0.02409901,
+            "log_loss": 0.10656199,
+            "brier": 0.02435683
+          },
+          "exeter": {
+            "review_slots": 1326,
+            "cutoff_ties": 1,
+            "expected_caught": 95.0,
+            "capture": 0.28106509,
+            "roc_auc": 0.8085234,
+            "average_precision": 0.0784412,
+            "mean_prediction": 0.01911472,
+            "log_loss": 0.10787123,
+            "brier": 0.02433381
+          },
+          "local": {
+            "review_slots": 1326,
+            "cutoff_ties": 1,
+            "expected_caught": 95.0,
+            "capture": 0.28106509,
+            "roc_auc": 0.8085234,
+            "average_precision": 0.0784412,
+            "mean_prediction": 0.02389204,
+            "log_loss": 0.10679432,
+            "brier": 0.02447573
+          },
+          "queue_verified": true,
+          "vs_raw": {
+            "delta": 0.00023233,
+            "interval": [
+              -2.326e-05,
+              0.00049805
+            ]
+          },
+          "vs_exeter": {
+            "delta": -0.00107691,
+            "interval": [
+              -0.00198036,
+              -0.00012757
+            ]
+          },
+          "shared_assets": null
+        }
+      ]
+    },
+    "Bridgecrest 2024-3": {
+      "sponsor": "Bridgecrest",
+      "evaluations": [
+        {
+          "outcome": "2026-08",
+          "scored_after": "2026-07-15",
+          "labeled": 20017,
+          "events": 466,
+          "unknown": 14,
+          "raw": {
+            "review_slots": 2002,
+            "cutoff_ties": 1,
+            "expected_caught": 180.0,
+            "capture": 0.38626609,
+            "roc_auc": 0.82445214,
+            "average_precision": 0.08659599,
+            "mean_prediction": 0.02152488,
+            "log_loss": 0.09661647,
+            "brier": 0.02205476
+          },
+          "exeter": {
+            "review_slots": 2002,
+            "cutoff_ties": 1,
+            "expected_caught": 180.0,
+            "capture": 0.38626609,
+            "roc_auc": 0.82445214,
+            "average_precision": 0.08659599,
+            "mean_prediction": 0.01744253,
+            "log_loss": 0.09834526,
+            "brier": 0.02213524
+          },
+          "local": {
+            "review_slots": 2002,
+            "cutoff_ties": 1,
+            "expected_caught": 180.0,
+            "capture": 0.38626609,
+            "roc_auc": 0.82445214,
+            "average_precision": 0.08659599,
+            "mean_prediction": 0.02104479,
+            "log_loss": 0.09650637,
+            "brier": 0.02212091
+          },
+          "queue_verified": true,
+          "vs_raw": {
+            "delta": -0.0001101,
+            "interval": [
+              -0.00029222,
+              8.828e-05
+            ]
+          },
+          "vs_exeter": {
+            "delta": -0.00183889,
+            "interval": [
+              -0.00254661,
+              -0.00118513
+            ]
+          },
+          "shared_assets": 20016
+        },
+        {
+          "outcome": "2026-09",
+          "scored_after": "2026-08-17",
+          "labeled": 19433,
+          "events": 411,
+          "unknown": 13,
+          "raw": {
+            "review_slots": 1944,
+            "cutoff_ties": 1,
+            "expected_caught": 148.0,
+            "capture": 0.36009732,
+            "roc_auc": 0.83362414,
+            "average_precision": 0.07116721,
+            "mean_prediction": 0.0214962,
+            "log_loss": 0.09033842,
+            "brier": 0.02027229
+          },
+          "exeter": {
+            "review_slots": 1944,
+            "cutoff_ties": 1,
+            "expected_caught": 148.0,
+            "capture": 0.36009732,
+            "roc_auc": 0.83362414,
+            "average_precision": 0.07116721,
+            "mean_prediction": 0.01741037,
+            "log_loss": 0.09140997,
+            "brier": 0.02024005
+          },
+          "local": {
+            "review_slots": 1944,
+            "cutoff_ties": 1,
+            "expected_caught": 148.0,
+            "capture": 0.36009732,
+            "roc_auc": 0.83362414,
+            "average_precision": 0.07116721,
+            "mean_prediction": 0.02102152,
+            "log_loss": 0.09026615,
+            "brier": 0.02036963
+          },
+          "queue_verified": true,
+          "vs_raw": {
+            "delta": -7.226e-05,
+            "interval": [
+              -0.00025365,
+              0.00011128
+            ]
+          },
+          "vs_exeter": {
+            "delta": -0.00114382,
+            "interval": [
+              -0.00182841,
+              -0.00048419
+            ]
+          },
+          "shared_assets": 19432
+        },
+        {
+          "outcome": "2026-10",
+          "scored_after": "2026-09-15",
+          "labeled": 18833,
+          "events": 443,
+          "unknown": 5,
+          "raw": {
+            "review_slots": 1884,
+            "cutoff_ties": 1,
+            "expected_caught": 149.0,
+            "capture": 0.33634312,
+            "roc_auc": 0.83996529,
+            "average_precision": 0.08030394,
+            "mean_prediction": 0.02217936,
+            "log_loss": 0.09784355,
+            "brier": 0.02242498
+          },
+          "exeter": {
+            "review_slots": 1884,
+            "cutoff_ties": 1,
+            "expected_caught": 149.0,
+            "capture": 0.33634312,
+            "roc_auc": 0.83996529,
+            "average_precision": 0.08030394,
+            "mean_prediction": 0.01787847,
+            "log_loss": 0.09944669,
+            "brier": 0.02243855
+          },
+          "local": {
+            "review_slots": 1884,
+            "cutoff_ties": 1,
+            "expected_caught": 149.0,
+            "capture": 0.33634312,
+            "roc_auc": 0.83996529,
+            "average_precision": 0.08030394,
+            "mean_prediction": 0.02175449,
+            "log_loss": 0.09776639,
+            "brier": 0.02252174
+          },
+          "queue_verified": true,
+          "vs_raw": {
+            "delta": -7.716e-05,
+            "interval": [
+              -0.00025379,
+              0.00012403
+            ]
+          },
+          "vs_exeter": {
+            "delta": -0.0016803,
+            "interval": [
+              -0.00238154,
+              -0.00094195
+            ]
+          },
+          "shared_assets": 18832
+        }
+      ]
+    },
+    "Bridgecrest 2025-1": {
+      "sponsor": "Bridgecrest",
+      "evaluations": [
+        {
+          "outcome": "2026-08",
+          "scored_after": "2026-07-15",
+          "labeled": 22003,
+          "events": 449,
+          "unknown": 8,
+          "raw": {
+            "review_slots": 2201,
+            "cutoff_ties": 1,
+            "expected_caught": 197.0,
+            "capture": 0.43875278,
+            "roc_auc": 0.84825609,
+            "average_precision": 0.08739358,
+            "mean_prediction": 0.0207141,
+            "log_loss": 0.08541886,
+            "brier": 0.01930643
+          },
+          "exeter": {
+            "review_slots": 2201,
+            "cutoff_ties": 1,
+            "expected_caught": 197.0,
+            "capture": 0.43875278,
+            "roc_auc": 0.84825609,
+            "average_precision": 0.08739358,
+            "mean_prediction": 0.01688697,
+            "log_loss": 0.08685871,
+            "brier": 0.01937485
+          },
+          "local": {
+            "review_slots": 2201,
+            "cutoff_ties": 1,
+            "expected_caught": 197.0,
+            "capture": 0.43875278,
+            "roc_auc": 0.84825609,
+            "average_precision": 0.08739358,
+            "mean_prediction": 0.02017973,
+            "log_loss": 0.08509403,
+            "brier": 0.01936523
+          },
+          "queue_verified": true,
+          "vs_raw": {
+            "delta": -0.00032483,
+            "interval": [
+              -0.00049528,
+              -0.00014916
+            ]
+          },
+          "vs_exeter": {
+            "delta": -0.00176468,
+            "interval": [
+              -0.00245964,
+              -0.0010657
+            ]
+          },
+          "shared_assets": null
+        },
+        {
+          "outcome": "2026-09",
+          "scored_after": "2026-08-17",
+          "labeled": 21360,
+          "events": 454,
+          "unknown": 10,
+          "raw": {
+            "review_slots": 2136,
+            "cutoff_ties": 1,
+            "expected_caught": 184.0,
+            "capture": 0.40528634,
+            "roc_auc": 0.84548447,
+            "average_precision": 0.08512705,
+            "mean_prediction": 0.0206652,
+            "log_loss": 0.08864587,
+            "brier": 0.0201878
+          },
+          "exeter": {
+            "review_slots": 2136,
+            "cutoff_ties": 1,
+            "expected_caught": 184.0,
+            "capture": 0.40528634,
+            "roc_auc": 0.84548447,
+            "average_precision": 0.08512705,
+            "mean_prediction": 0.01682362,
+            "log_loss": 0.09019442,
+            "brier": 0.02022731
+          },
+          "local": {
+            "review_slots": 2136,
+            "cutoff_ties": 1,
+            "expected_caught": 184.0,
+            "capture": 0.40528634,
+            "roc_auc": 0.84548447,
+            "average_precision": 0.08512705,
+            "mean_prediction": 0.02015684,
+            "log_loss": 0.08841992,
+            "brier": 0.02026678
+          },
+          "queue_verified": true,
+          "vs_raw": {
+            "delta": -0.00022595,
+            "interval": [
+              -0.00040098,
+              -4.774e-05
+            ]
+          },
+          "vs_exeter": {
+            "delta": -0.0017745,
+            "interval": [
+              -0.00243016,
+              -0.00118907
+            ]
+          },
+          "shared_assets": null
+        },
+        {
+          "outcome": "2026-10",
+          "scored_after": "2026-09-15",
+          "labeled": 20768,
+          "events": 505,
+          "unknown": 2,
+          "raw": {
+            "review_slots": 2077,
+            "cutoff_ties": 1,
+            "expected_caught": 211.0,
+            "capture": 0.41782178,
+            "roc_auc": 0.85010469,
+            "average_precision": 0.0969395,
+            "mean_prediction": 0.0213475,
+            "log_loss": 0.0981753,
+            "brier": 0.02287642
+          },
+          "exeter": {
+            "review_slots": 2077,
+            "cutoff_ties": 1,
+            "expected_caught": 211.0,
+            "capture": 0.41782178,
+            "roc_auc": 0.85010469,
+            "average_precision": 0.0969395,
+            "mean_prediction": 0.01729315,
+            "log_loss": 0.10047505,
+            "brier": 0.02301989
+          },
+          "local": {
+            "review_slots": 2077,
+            "cutoff_ties": 1,
+            "expected_caught": 211.0,
+            "capture": 0.41782178,
+            "roc_auc": 0.85010469,
+            "average_precision": 0.0969395,
+            "mean_prediction": 0.02088715,
+            "log_loss": 0.09792643,
+            "brier": 0.02293176
+          },
+          "queue_verified": true,
+          "vs_raw": {
+            "delta": -0.00024887,
+            "interval": [
+              -0.00043675,
+              -5.003e-05
+            ]
+          },
+          "vs_exeter": {
+            "delta": -0.00254862,
+            "interval": [
+              -0.00329326,
+              -0.00183565
+            ]
+          },
+          "shared_assets": null
+        }
+      ]
+    }
+  },
+  "draws": 1000,
+  "runtime": {
+    "python": "3.12.16",
+    "numpy": "2.3.5",
+    "sklearn": "1.8.0"
+  }
+}

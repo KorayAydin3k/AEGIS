@@ -216,7 +216,7 @@ PUBLISHED_EVIDENCE = frozenset({
     "sba-calibration-2023.lineage", "sba-holdout-2022.lineage", "south-german-credit.lineage", "uci350-holdout.lineage",
     "uci350-holdout", "uci350-monitoring", "uci350-audit", "uci350-capacity",
     "uci350-comparison", "uci350-catboost-study", "uci350-forest-study",
-    "bridgecrest-2024-1-pilot", "auto-transfer", "auto-external", "auto-shift", "auto-monotone", "auto-holdout", "auto-exeter", "auto-recalibration", "auto-frozen", "auto-transport",
+    "bridgecrest-2024-1-pilot", "auto-transfer", "auto-external", "auto-shift", "auto-monotone", "auto-holdout", "auto-exeter", "auto-recalibration", "auto-frozen", "auto-transport", "auto-sponsor",
     "sba7a-36m", "sba-challengers", "sba-calibration-2023", "south-german-credit",
 })
 

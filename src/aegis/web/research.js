@@ -818,6 +818,107 @@ async function renderExperiment([id,title,command,render]) {
     if (id === "sba-holdout-2022") showCapacity(pane, reportBytes);
   } catch {status.textContent="Report unavailable. Refresh to retry."; }
 }
+function sponsorCalibration() {
+  const panel = element("article"), fold = element("details");
+  panel.id = "auto-sponsor";
+  const status = element("p", "Checking calibration and queue evidence…");
+  status.setAttribute("role", "status");
+  fold.append(element("summary", "Compare raw, Exeter and sponsor-specific probabilities"), status);
+  panel.append(element("h2", "Auto loans · Sponsor-specific calibration"),
+    element("p", "One adjustment per sponsor, fitted on April–May 2026 outcomes. Each comparison uses the same loans and 10% queue. These months were previously inspected."), fold);
+  fold.addEventListener("toggle", async () => {
+    if (!fold.open || fold.dataset.loaded) return;
+    fold.dataset.loaded = "pending";
+    try {
+      const [d, published] = await Promise.all([panel.id, "auto-transport"].map(async id => {
+        const response = await fetch(rawURL(id));
+        if (!response.ok) throw Error();
+        return response.json();
+      }));
+      const names = Object.keys(d.pools);
+      if (d.research_id !== panel.id || names.length !== 5 || published.research_id !== "auto-transport") throw Error();
+      const trust = element("select"), measure = element("select"), view = element("div");
+      for (const name of names) {
+        const pool = d.pools[name], c = d.calibration[pool.sponsor];
+        const refs = published.pools[name].evaluations;
+        if (name.split(" ")[0] !== pool.sponsor || c.donor !==
+            (pool.sponsor === "Bridgecrest" ? "Bridgecrest 2024-3" : "Santander Drive 2024-1") ||
+            !Number.isFinite(c.intercept) || !Number.isFinite(c.slope) || c.slope <= 0 ||
+            pool.evaluations.length !== 3 || !pool.evaluations.every((r,i) => {
+              const ref = refs[i];
+              return r.outcome === ref.outcome && r.scored_after === ref.scored_after &&
+                c.labels_by < r.scored_after && r.labeled === ref.labeled && r.events === ref.events &&
+                r.queue_verified === true && (name === c.donor ?
+                  Number.isInteger(r.shared_assets) && r.shared_assets >= 0 && r.shared_assets <= r.labeled :
+                  r.shared_assets === null) &&
+                [r.local.mean_prediction,r.local.log_loss,r.local.brier].every(v => Number.isFinite(v) && v >= 0) &&
+                ["review_slots","expected_caught","roc_auc","average_precision","cutoff_ties"].every(k =>
+                  r.local[k] === ref.raw[k]) && ["raw","exeter"].every(k => {
+                    const orig = k === "raw" ? ref.raw : ref.adjusted;
+                    const comparison = r["vs_" + k];
+                    return Object.keys(orig).every(key => orig[key] === r[k][key]) &&
+                      Math.abs(comparison.delta - r.local.log_loss + orig.log_loss) < 2e-8 &&
+                      comparison.interval.length === 2 && comparison.interval.every(Number.isFinite) &&
+                      comparison.interval[0] <= comparison.interval[1];
+                  });
+            })) throw Error();
+        trust.add(new Option(name,name));
+      }
+      trust.value = "Santander Drive 2024-2";
+      measure.add(new Option("Log loss","log_loss"));
+      measure.add(new Option("Brier score","brier"));
+      const selection = element("label","Evaluation trust "), metric = element("label","Measure ");
+      selection.append(trust);
+      metric.append(measure);
+      const signed = x => (x > 0 ? "+" : "") + fmt(x,6);
+      function render() {
+        const name = trust.value, pool = d.pools[name], rows = pool.evaluations;
+        const c = d.calibration[pool.sponsor], key = measure.value, loss = key === "log_loss";
+        const role = n => n === "Bridgecrest 2024-1" ? "Base model fit" :
+          n === d.calibration[d.pools[n].sponsor].donor ? "Calibration fit" : "Separate trust";
+        const difference = (r,k) => signed(loss ? r["vs_"+k].delta : r.local[key]-r[k][key]);
+        const matrix = table("Sponsor minus raw · Negative values favor sponsor calibration",
+          ["Trust","Earlier use","August","September","October"],names.map(n =>
+            [n,role(n),...d.pools[n].evaluations.map(r => difference(r,"raw"))]));
+        const scores = table(measure.selectedOptions[0].text + " · Lower is better",
+          ["Month","Raw","Exeter","Sponsor","Change vs raw","Change vs Exeter"],
+          rows.map(r => [r.outcome,fmt(r.raw[key],6),fmt(r.exeter[key],6),fmt(r.local[key],6),
+            difference(r,"raw"),difference(r,"exeter")]));
+        const review = table("Mean risk and unchanged review queues",
+          ["Month","Labeled","Events","Raw","Exeter","Sponsor","Observed","Slots","Caught"],
+          rows.map(r => [r.outcome,fmt(r.labeled),fmt(r.events),pct(r.raw.mean_prediction),pct(r.exeter.mean_prediction),
+            pct(r.local.mean_prediction),pct(r.events/r.labeled),fmt(r.local.review_slots),fmt(r.local.expected_caught,2)]));
+        const details = element("details");
+        details.append(element("summary","Fit and uncertainty"),
+          element("p", c.donor + " · " + fmt(c.rows) + " asset-months · " + fmt(c.assets) +
+            " loans · " + fmt(c.events) + " events · Labels filed by " + c.labels_by +
+            " · Intercept " + fmt(c.intercept,5) + " · Slope " + fmt(c.slope,5)));
+        if (name === c.donor) details.append(element("p","Loans also used for calibration by month · " +
+          rows.map(r => r.outcome + " (" + fmt(r.shared_assets) + ")").join(", ")));
+        if (loss) {
+          const ci = table("Marginal 95% intervals · " + fmt(d.draws) + " paired asset resamples per month",
+            ["Month","Sponsor minus raw","Sponsor minus Exeter"],rows.map(r =>
+              [r.outcome,...[r.vs_raw,r.vs_exeter].map(v => v.interval.map(signed).join(" to "))]));
+          ci.tabIndex = 0;
+          details.append(ci);
+        } else details.append(element("p","No Brier intervals were estimated."));
+        for (const grid of [matrix,scores,review]) grid.tabIndex = 0;
+        view.replaceChildren(matrix,element("h3",name + " · " + role(name)),scores,review,details);
+      }
+      trust.onchange = measure.onchange = render;
+      render();
+      fold.append(selection,metric,view,element("p","Loans may repeat across months. Borrower overlap across trusts is unknown. Interpret results within each trust."),
+        link("Open sponsor report",rawURL(panel.id)));
+      status.remove();
+      fold.dataset.loaded = "yes";
+    } catch {
+      delete fold.dataset.loaded;
+      status.textContent = "Sponsor evidence unavailable or inconsistent. Close and reopen to retry.";
+    }
+  });
+  return panel;
+}
+
 function autoRecalibration(id = "auto-recalibration") {
   const transport = id === "auto-transport";
   const frozen = id !== "auto-recalibration";
@@ -1360,7 +1461,7 @@ if (key === null) {
   market.append(element("h2", "Market intelligence"),
     element("p", "Monthly institution disclosures on card circulation, active cards and revolving balances."),
     link("Explore Taiwan card market", "/dashboard/taiwan-cards"));
-  intro.after(autoRecalibration("auto-transport"), autoRecalibration("auto-frozen"), autoRecalibration(), autoMonotone("auto-exeter"), autoMonotone("auto-holdout"), autoMonotone(), autoTransfer(true), autoShift(), autoTransfer(), autoPilot(), market);
+  intro.after(sponsorCalibration(), autoRecalibration("auto-transport"), autoRecalibration("auto-frozen"), autoRecalibration(), autoMonotone("auto-exeter"), autoMonotone("auto-holdout"), autoMonotone(), autoTransfer(true), autoShift(), autoTransfer(), autoPilot(), market);
 } else if (Object.hasOwn(study,key)) {
   const [title,source,population,target,design,url]=study[key];
   document.querySelector(`.study-switch a[href="?study=${key}"]`).setAttribute("aria-current","page");
