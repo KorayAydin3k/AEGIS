@@ -40,7 +40,7 @@ def sample(months, i, include_omitted=False):
     return cohort(months[i], months[i+1], target)
 
 
-def fit_reference(folder, download):
+def fit_reference(folder, download, observe=None):
     prior = json.loads(base.REPORT.read_bytes())
     files = json.loads(base.MANIFEST.read_bytes())["2024-1"]
     base.validate_calendar("2024-1", files)
@@ -56,12 +56,16 @@ def fit_reference(folder, download):
     y = np.concatenate([r[1] for r in training])
     models = (base.make_pipeline(base.StandardScaler(), base.LogisticRegression(C=1.0, max_iter=1000)).fit(x, y),
               base.HistGradientBoostingClassifier(**base.TREE).fit(x, y))
+    if observe:
+        observe("training", None, x, y, models)
     for i in (6, 7, 8):
         x, y, _, audit = sample(months, i)
         ref = next(r for r in prior["evaluations"] if r["pool"] == "2024-1" and r["anchor"] == files[i-1]["month"])
         for name, model in zip(("logistic", "boosting"), models):
             if evaluate(y, model.predict_proba(x)[:, 1]) != ref[name] or any(ref[k] != v for k, v in audit.items()):
                 raise ValueError("Reference evaluation changed")
+        if observe:
+            observe("reference", ref["outcome"], x, y, models)
     return prior, models
 
 
@@ -75,8 +79,8 @@ def compare(data, models, seed):
 
 
 @threadpool_limits.wrap(limits=1)
-def run(training, data, download):
-    prior, models = fit_reference(training, download)
+def run(training, data, download, observe=None):
+    prior, models = fit_reference(training, download, observe)
     files = json.loads(MANIFEST.read_bytes())
     validate(files, prior["training"]["labels_filed_by"])
     months = {}
@@ -89,8 +93,13 @@ def run(training, data, download):
     rows = []
     for i in (6, 7, 8):
         anchor, _, outcome = files[i-6:i-3]
-        strict = compare(sample(months, i), models, 3700+i)
-        sensitivity = compare(sample(months, i, True), models, 3800+i)
+        primary = sample(months, i)
+        expanded = sample(months, i, True)
+        strict = compare(primary, models, 3700+i)
+        sensitivity = compare(expanded, models, 3800+i)
+        if observe:
+            observe("strict", outcome["month"], *primary[:2], models)
+            observe("sensitivity", outcome["month"], *expanded[:2], models)
         rows.append(dict(pool=POOL, anchor=anchor["month"], scored_after=anchor["filed"],
                          outcome=outcome["month"], labels_filed=outcome["filed"], **strict,
                          omitted=sensitivity["labeled"] - strict["labeled"], sensitivity=sensitivity))

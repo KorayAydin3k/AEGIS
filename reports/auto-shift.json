@@ -1,0 +1,927 @@
+{
+  "research_id": "auto-shift",
+  "external_sha256": "075bac98ad794d16316d24d85b03620a4275d341080454192417895af11f9b54",
+  "reference_sha256": "9e75abe0f2ac422f8d68e6d053ca5b3b6ef67cb9b1c7342037c7d5e73c2a880c",
+  "months": {
+    "2026-08": {
+      "reference": {
+        "n": 14092,
+        "median_balance": 18511.53,
+        "bands": [
+          {
+            "band": "0",
+            "n": 6828,
+            "events": 27,
+            "logistic": {
+              "slots": 5.0,
+              "caught": 0.0
+            },
+            "boosting": {
+              "slots": 0.0,
+              "caught": 0.0
+            }
+          },
+          {
+            "band": "1\u201329",
+            "n": 3836,
+            "events": 30,
+            "logistic": {
+              "slots": 0.0,
+              "caught": 0.0
+            },
+            "boosting": {
+              "slots": 0.0,
+              "caught": 0.0
+            }
+          },
+          {
+            "band": "30\u201359",
+            "n": 1496,
+            "events": 120,
+            "logistic": {
+              "slots": 5.0,
+              "caught": 2.0
+            },
+            "boosting": {
+              "slots": 809.0,
+              "caught": 95.0
+            }
+          },
+          {
+            "band": "60\u201389",
+            "n": 1002,
+            "events": 64,
+            "logistic": {
+              "slots": 513.0,
+              "caught": 41.0
+            },
+            "boosting": {
+              "slots": 272.0,
+              "caught": 22.0
+            }
+          },
+          {
+            "band": "90\u2013119",
+            "n": 885,
+            "events": 73,
+            "logistic": {
+              "slots": 885.0,
+              "caught": 73.0
+            },
+            "boosting": {
+              "slots": 328.0,
+              "caught": 38.0
+            }
+          },
+          {
+            "band": "120+",
+            "n": 2,
+            "events": 1,
+            "logistic": {
+              "slots": 2.0,
+              "caught": 1.0
+            },
+            "boosting": {
+              "slots": 1.0,
+              "caught": 0.0
+            }
+          },
+          {
+            "band": "Missing",
+            "n": 43,
+            "events": 0,
+            "logistic": {
+              "slots": 0.0,
+              "caught": 0.0
+            },
+            "boosting": {
+              "slots": 0.0,
+              "caught": 0.0
+            }
+          }
+        ]
+      },
+      "strict": {
+        "n": 25747,
+        "median_balance": 17844.4,
+        "bands": [
+          {
+            "band": "0",
+            "n": 14893,
+            "events": 2,
+            "logistic": {
+              "slots": 13.0,
+              "caught": 0.0
+            },
+            "boosting": {
+              "slots": 0.0,
+              "caught": 0.0
+            }
+          },
+          {
+            "band": "1\u201329",
+            "n": 5538,
+            "events": 11,
+            "logistic": {
+              "slots": 46.0,
+              "caught": 0.0
+            },
+            "boosting": {
+              "slots": 0.0,
+              "caught": 0.0
+            }
+          },
+          {
+            "band": "30\u201359",
+            "n": 3230,
+            "events": 11,
+            "logistic": {
+              "slots": 497.0,
+              "caught": 1.0
+            },
+            "boosting": {
+              "slots": 1676.0,
+              "caught": 6.0
+            }
+          },
+          {
+            "band": "60\u201389",
+            "n": 1672,
+            "events": 254,
+            "logistic": {
+              "slots": 1605.0,
+              "caught": 249.0
+            },
+            "boosting": {
+              "slots": 660.0,
+              "caught": 133.0
+            }
+          },
+          {
+            "band": "90\u2013119",
+            "n": 414,
+            "events": 56,
+            "logistic": {
+              "slots": 414.0,
+              "caught": 56.0
+            },
+            "boosting": {
+              "slots": 239.0,
+              "caught": 37.0
+            }
+          },
+          {
+            "band": "120+",
+            "n": 0,
+            "events": 0,
+            "logistic": {
+              "slots": 0.0,
+              "caught": 0.0
+            },
+            "boosting": {
+              "slots": 0.0,
+              "caught": 0.0
+            }
+          },
+          {
+            "band": "Missing",
+            "n": 0,
+            "events": 0,
+            "logistic": {
+              "slots": 0.0,
+              "caught": 0.0
+            },
+            "boosting": {
+              "slots": 0.0,
+              "caught": 0.0
+            }
+          }
+        ]
+      },
+      "sensitivity": {
+        "n": 26283,
+        "median_balance": 17825.22,
+        "bands": [
+          {
+            "band": "0",
+            "n": 14929,
+            "events": 2,
+            "logistic": {
+              "slots": 9.0,
+              "caught": 0.0
+            },
+            "boosting": {
+              "slots": 0.0,
+              "caught": 0.0
+            }
+          },
+          {
+            "band": "1\u201329",
+            "n": 5556,
+            "events": 11,
+            "logistic": {
+              "slots": 34.0,
+              "caught": 0.0
+            },
+            "boosting": {
+              "slots": 0.0,
+              "caught": 0.0
+            }
+          },
+          {
+            "band": "30\u201359",
+            "n": 3431,
+            "events": 11,
+            "logistic": {
+              "slots": 377.0,
+              "caught": 0.0
+            },
+            "boosting": {
+              "slots": 1699.0,
+              "caught": 6.0
+            }
+          },
+          {
+            "band": "60\u201389",
+            "n": 1778,
+            "events": 254,
+            "logistic": {
+              "slots": 1620.0,
+              "caught": 243.0
+            },
+            "boosting": {
+              "slots": 600.0,
+              "caught": 109.0
+            }
+          },
+          {
+            "band": "90\u2013119",
+            "n": 589,
+            "events": 56,
+            "logistic": {
+              "slots": 589.0,
+              "caught": 56.0
+            },
+            "boosting": {
+              "slots": 330.0,
+              "caught": 34.833333
+            }
+          },
+          {
+            "band": "120+",
+            "n": 0,
+            "events": 0,
+            "logistic": {
+              "slots": 0.0,
+              "caught": 0.0
+            },
+            "boosting": {
+              "slots": 0.0,
+              "caught": 0.0
+            }
+          },
+          {
+            "band": "Missing",
+            "n": 0,
+            "events": 0,
+            "logistic": {
+              "slots": 0.0,
+              "caught": 0.0
+            },
+            "boosting": {
+              "slots": 0.0,
+              "caught": 0.0
+            }
+          }
+        ]
+      }
+    },
+    "2026-09": {
+      "reference": {
+        "n": 13649,
+        "median_balance": 18242.18,
+        "bands": [
+          {
+            "band": "0",
+            "n": 6449,
+            "events": 22,
+            "logistic": {
+              "slots": 9.0,
+              "caught": 0.0
+            },
+            "boosting": {
+              "slots": 0.0,
+              "caught": 0.0
+            }
+          },
+          {
+            "band": "1\u201329",
+            "n": 3259,
+            "events": 31,
+            "logistic": {
+              "slots": 0.0,
+              "caught": 0.0
+            },
+            "boosting": {
+              "slots": 0.0,
+              "caught": 0.0
+            }
+          },
+          {
+            "band": "30\u201359",
+            "n": 1509,
+            "events": 127,
+            "logistic": {
+              "slots": 2.0,
+              "caught": 1.0
+            },
+            "boosting": {
+              "slots": 799.0,
+              "caught": 91.0
+            }
+          },
+          {
+            "band": "60\u201389",
+            "n": 839,
+            "events": 88,
+            "logistic": {
+              "slots": 412.0,
+              "caught": 44.0
+            },
+            "boosting": {
+              "slots": 177.0,
+              "caught": 19.0
+            }
+          },
+          {
+            "band": "90\u2013119",
+            "n": 915,
+            "events": 72,
+            "logistic": {
+              "slots": 915.0,
+              "caught": 72.0
+            },
+            "boosting": {
+              "slots": 376.0,
+              "caught": 32.0
+            }
+          },
+          {
+            "band": "120+",
+            "n": 27,
+            "events": 2,
+            "logistic": {
+              "slots": 27.0,
+              "caught": 2.0
+            },
+            "boosting": {
+              "slots": 13.0,
+              "caught": 1.0
+            }
+          },
+          {
+            "band": "Missing",
+            "n": 651,
+            "events": 1,
+            "logistic": {
+              "slots": 0.0,
+              "caught": 0.0
+            },
+            "boosting": {
+              "slots": 0.0,
+              "caught": 0.0
+            }
+          }
+        ]
+      },
+      "strict": {
+        "n": 24937,
+        "median_balance": 17570.51,
+        "bands": [
+          {
+            "band": "0",
+            "n": 14539,
+            "events": 6,
+            "logistic": {
+              "slots": 20.0,
+              "caught": 0.0
+            },
+            "boosting": {
+              "slots": 0.0,
+              "caught": 0.0
+            }
+          },
+          {
+            "band": "1\u201329",
+            "n": 5218,
+            "events": 10,
+            "logistic": {
+              "slots": 45.0,
+              "caught": 0.0
+            },
+            "boosting": {
+              "slots": 0.0,
+              "caught": 0.0
+            }
+          },
+          {
+            "band": "30\u201359",
+            "n": 3178,
+            "events": 19,
+            "logistic": {
+              "slots": 484.0,
+              "caught": 2.0
+            },
+            "boosting": {
+              "slots": 1631.0,
+              "caught": 8.0
+            }
+          },
+          {
+            "band": "60\u201389",
+            "n": 1602,
+            "events": 245,
+            "logistic": {
+              "slots": 1545.0,
+              "caught": 241.0
+            },
+            "boosting": {
+              "slots": 618.0,
+              "caught": 120.0
+            }
+          },
+          {
+            "band": "90\u2013119",
+            "n": 400,
+            "events": 34,
+            "logistic": {
+              "slots": 400.0,
+              "caught": 34.0
+            },
+            "boosting": {
+              "slots": 245.0,
+              "caught": 24.0
+            }
+          },
+          {
+            "band": "120+",
+            "n": 0,
+            "events": 0,
+            "logistic": {
+              "slots": 0.0,
+              "caught": 0.0
+            },
+            "boosting": {
+              "slots": 0.0,
+              "caught": 0.0
+            }
+          },
+          {
+            "band": "Missing",
+            "n": 0,
+            "events": 0,
+            "logistic": {
+              "slots": 0.0,
+              "caught": 0.0
+            },
+            "boosting": {
+              "slots": 0.0,
+              "caught": 0.0
+            }
+          }
+        ]
+      },
+      "sensitivity": {
+        "n": 25464,
+        "median_balance": 17567.66,
+        "bands": [
+          {
+            "band": "0",
+            "n": 14583,
+            "events": 6,
+            "logistic": {
+              "slots": 18.0,
+              "caught": 0.0
+            },
+            "boosting": {
+              "slots": 0.0,
+              "caught": 0.0
+            }
+          },
+          {
+            "band": "1\u201329",
+            "n": 5241,
+            "events": 10,
+            "logistic": {
+              "slots": 36.0,
+              "caught": 0.0
+            },
+            "boosting": {
+              "slots": 0.0,
+              "caught": 0.0
+            }
+          },
+          {
+            "band": "30\u201359",
+            "n": 3384,
+            "events": 19,
+            "logistic": {
+              "slots": 379.0,
+              "caught": 1.0
+            },
+            "boosting": {
+              "slots": 1675.0,
+              "caught": 8.0
+            }
+          },
+          {
+            "band": "60\u201389",
+            "n": 1698,
+            "events": 245,
+            "logistic": {
+              "slots": 1556.0,
+              "caught": 233.0
+            },
+            "boosting": {
+              "slots": 549.0,
+              "caught": 109.0
+            }
+          },
+          {
+            "band": "90\u2013119",
+            "n": 558,
+            "events": 34,
+            "logistic": {
+              "slots": 558.0,
+              "caught": 34.0
+            },
+            "boosting": {
+              "slots": 323.0,
+              "caught": 23.0
+            }
+          },
+          {
+            "band": "120+",
+            "n": 0,
+            "events": 0,
+            "logistic": {
+              "slots": 0.0,
+              "caught": 0.0
+            },
+            "boosting": {
+              "slots": 0.0,
+              "caught": 0.0
+            }
+          },
+          {
+            "band": "Missing",
+            "n": 0,
+            "events": 0,
+            "logistic": {
+              "slots": 0.0,
+              "caught": 0.0
+            },
+            "boosting": {
+              "slots": 0.0,
+              "caught": 0.0
+            }
+          }
+        ]
+      }
+    },
+    "2026-10": {
+      "reference": {
+        "n": 13255,
+        "median_balance": 17984.76,
+        "bands": [
+          {
+            "band": "0",
+            "n": 6375,
+            "events": 26,
+            "logistic": {
+              "slots": 7.0,
+              "caught": 0.0
+            },
+            "boosting": {
+              "slots": 0.0,
+              "caught": 0.0
+            }
+          },
+          {
+            "band": "1\u201329",
+            "n": 3459,
+            "events": 29,
+            "logistic": {
+              "slots": 3.0,
+              "caught": 0.0
+            },
+            "boosting": {
+              "slots": 0.0,
+              "caught": 0.0
+            }
+          },
+          {
+            "band": "30\u201359",
+            "n": 1522,
+            "events": 135,
+            "logistic": {
+              "slots": 2.0,
+              "caught": 1.0
+            },
+            "boosting": {
+              "slots": 800.0,
+              "caught": 92.0
+            }
+          },
+          {
+            "band": "60\u201389",
+            "n": 932,
+            "events": 83,
+            "logistic": {
+              "slots": 384.0,
+              "caught": 29.0
+            },
+            "boosting": {
+              "slots": 274.0,
+              "caught": 39.0
+            }
+          },
+          {
+            "band": "90\u2013119",
+            "n": 928,
+            "events": 65,
+            "logistic": {
+              "slots": 928.0,
+              "caught": 65.0
+            },
+            "boosting": {
+              "slots": 251.0,
+              "caught": 21.0
+            }
+          },
+          {
+            "band": "120+",
+            "n": 2,
+            "events": 0,
+            "logistic": {
+              "slots": 2.0,
+              "caught": 0.0
+            },
+            "boosting": {
+              "slots": 1.0,
+              "caught": 0.0
+            }
+          },
+          {
+            "band": "Missing",
+            "n": 37,
+            "events": 0,
+            "logistic": {
+              "slots": 0.0,
+              "caught": 0.0
+            },
+            "boosting": {
+              "slots": 0.0,
+              "caught": 0.0
+            }
+          }
+        ]
+      },
+      "strict": {
+        "n": 24123,
+        "median_balance": 17328.11,
+        "bands": [
+          {
+            "band": "0",
+            "n": 14036,
+            "events": 8,
+            "logistic": {
+              "slots": 11.0,
+              "caught": 0.0
+            },
+            "boosting": {
+              "slots": 0.0,
+              "caught": 0.0
+            }
+          },
+          {
+            "band": "1\u201329",
+            "n": 5086,
+            "events": 15,
+            "logistic": {
+              "slots": 42.0,
+              "caught": 0.0
+            },
+            "boosting": {
+              "slots": 0.0,
+              "caught": 0.0
+            }
+          },
+          {
+            "band": "30\u201359",
+            "n": 3034,
+            "events": 13,
+            "logistic": {
+              "slots": 451.0,
+              "caught": 3.0
+            },
+            "boosting": {
+              "slots": 1589.0,
+              "caught": 6.0
+            }
+          },
+          {
+            "band": "60\u201389",
+            "n": 1614,
+            "events": 258,
+            "logistic": {
+              "slots": 1556.0,
+              "caught": 250.0
+            },
+            "boosting": {
+              "slots": 587.0,
+              "caught": 118.8
+            }
+          },
+          {
+            "band": "90\u2013119",
+            "n": 353,
+            "events": 36,
+            "logistic": {
+              "slots": 353.0,
+              "caught": 36.0
+            },
+            "boosting": {
+              "slots": 237.0,
+              "caught": 23.0
+            }
+          },
+          {
+            "band": "120+",
+            "n": 0,
+            "events": 0,
+            "logistic": {
+              "slots": 0.0,
+              "caught": 0.0
+            },
+            "boosting": {
+              "slots": 0.0,
+              "caught": 0.0
+            }
+          },
+          {
+            "band": "Missing",
+            "n": 0,
+            "events": 0,
+            "logistic": {
+              "slots": 0.0,
+              "caught": 0.0
+            },
+            "boosting": {
+              "slots": 0.0,
+              "caught": 0.0
+            }
+          }
+        ]
+      },
+      "sensitivity": {
+        "n": 24620,
+        "median_balance": 17311.72,
+        "bands": [
+          {
+            "band": "0",
+            "n": 14071,
+            "events": 8,
+            "logistic": {
+              "slots": 8.0,
+              "caught": 0.0
+            },
+            "boosting": {
+              "slots": 0.0,
+              "caught": 0.0
+            }
+          },
+          {
+            "band": "1\u201329",
+            "n": 5102,
+            "events": 15,
+            "logistic": {
+              "slots": 30.0,
+              "caught": 0.0
+            },
+            "boosting": {
+              "slots": 0.0,
+              "caught": 0.0
+            }
+          },
+          {
+            "band": "30\u201359",
+            "n": 3220,
+            "events": 13,
+            "logistic": {
+              "slots": 356.0,
+              "caught": 3.0
+            },
+            "boosting": {
+              "slots": 1638.0,
+              "caught": 6.0
+            }
+          },
+          {
+            "band": "60\u201389",
+            "n": 1706,
+            "events": 258,
+            "logistic": {
+              "slots": 1547.0,
+              "caught": 240.0
+            },
+            "boosting": {
+              "slots": 513.0,
+              "caught": 107.0
+            }
+          },
+          {
+            "band": "90\u2013119",
+            "n": 521,
+            "events": 36,
+            "logistic": {
+              "slots": 521.0,
+              "caught": 36.0
+            },
+            "boosting": {
+              "slots": 311.0,
+              "caught": 18.0
+            }
+          },
+          {
+            "band": "120+",
+            "n": 0,
+            "events": 0,
+            "logistic": {
+              "slots": 0.0,
+              "caught": 0.0
+            },
+            "boosting": {
+              "slots": 0.0,
+              "caught": 0.0
+            }
+          },
+          {
+            "band": "Missing",
+            "n": 0,
+            "events": 0,
+            "logistic": {
+              "slots": 0.0,
+              "caught": 0.0
+            },
+            "boosting": {
+              "slots": 0.0,
+              "caught": 0.0
+            }
+          }
+        ]
+      }
+    }
+  },
+  "training": {
+    "n": 47399,
+    "median_balance": 19470.75,
+    "bands": [
+      {
+        "band": "0",
+        "n": 23644,
+        "events": 119
+      },
+      {
+        "band": "1\u201329",
+        "n": 12236,
+        "events": 98
+      },
+      {
+        "band": "30\u201359",
+        "n": 5108,
+        "events": 421
+      },
+      {
+        "band": "60\u201389",
+        "n": 3064,
+        "events": 216
+      },
+      {
+        "band": "90\u2013119",
+        "n": 2716,
+        "events": 183
+      },
+      {
+        "band": "120+",
+        "n": 18,
+        "events": 0
+      },
+      {
+        "band": "Missing",
+        "n": 613,
+        "events": 4
+      }
+    ]
+  }
+}

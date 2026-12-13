@@ -818,6 +818,88 @@ async function renderExperiment([id,title,command,render]) {
     if (id === "sba-holdout-2022") showCapacity(pane, reportBytes);
   } catch {status.textContent="Report unavailable. Refresh to retry."; }
 }
+function autoShift() {
+  const panel = element("article");
+  panel.id = "auto-shift";
+  const fold = element("details");
+  const status = element("p", "Loading queue diagnostics…");
+  status.setAttribute("role", "status");
+  fold.append(element("summary", "Inspect delinquency bands and review allocation"), status);
+  panel.append(element("h2", "Auto loans · Where the queues diverge"),
+    element("p", "Bridgecrest and Santander Drive 2024-1 · Monthly 10% queues · Exploratory analysis"), fold);
+  fold.addEventListener("toggle", async () => {
+    if (!fold.open || fold.dataset.loaded) return;
+    fold.dataset.loaded = "pending";
+    try {
+      const [d, source] = await Promise.all(["auto-shift", "auto-external"].map(async id => {
+        const response = await fetch(rawURL(id));
+        if (!response.ok) throw Error();
+        return response.json();
+      }));
+      const fit = d.training;
+      const sum = (p, fn) => p.bands.reduce((s, b) => s + fn(b), 0);
+      const models = ["logistic", "boosting"];
+      const valid = p => p.n > 0 && Number.isFinite(p.median_balance) && p.bands.length === 7 &&
+        sum(p, b => b.n) === p.n && p.bands.every((b,i) => b.band === fit.bands[i].band &&
+          Number.isInteger(b.n) && Number.isInteger(b.events) && b.events >= 0 && b.events <= b.n &&
+          (p === fit || models.every(k => b[k].caught >= 0 && b[k].caught <= b.events &&
+            b[k].caught <= b[k].slots && b[k].slots <= b.n))) &&
+        (p === fit || models.every(k => Math.abs(sum(p,b => b[k].slots) - Math.ceil(p.n/10)) < .00001));
+      if (d.research_id !== panel.id || !valid(fit) || source.evaluations.length !== 3) throw Error();
+      const month = element("select"), rule = element("select");
+      for (const r of source.evaluations) {
+        const m = d.months[r.outcome];
+        if (!valid(m.reference)) throw Error();
+        for (const mode of ["strict","sensitivity"]) {
+          const p = m[mode], a = mode === "strict" ? r : r.sensitivity;
+          if (!valid(p) || p.n !== a.labeled || sum(p,b => b.events) !== a.events ||
+              models.some(k => Math.abs(sum(p,b => b[k].caught) - a[k].expected_caught) > .00006)) throw Error();
+        }
+        month.add(new Option(r.outcome, r.outcome));
+      }
+      rule.add(new Option("Explicit amounts only", "strict"));
+      rule.add(new Option("Include omitted amounts", "sensitivity"));
+      const period = element("label", "Outcome month "), mode = element("label", " Santander rule ");
+      period.append(month);
+      mode.append(rule);
+      const view = element("div");
+      const delta = b => b.boosting.caught - b.logistic.caught;
+      const signed = n => (n > 0 ? "+" : "") + fmt(n, 2);
+      function render() {
+        const m = d.months[month.value], p = m[rule.value], ref = m.reference;
+        const driver = p.bands.reduce((a,b) => Math.abs(delta(b)) > Math.abs(delta(a)) ? b : a);
+        const mix = table("Share of labeled observations by reported days past due",
+          ["Days", "Training", "Bridgecrest", "Santander", "Bridgecrest event rate", "Santander event rate"],
+          p.bands.map((b,i) => {
+            const a = ref.bands[i];
+            return [b.band, pct(fit.bands[i].n/fit.n), pct(a.n/ref.n), pct(b.n/p.n),
+              a.n ? pct(a.events/a.n) : "—", b.n ? pct(b.events/b.n) : "—"];
+          }));
+        const allocation = table("Santander · Expected reviews and captured cases · Boosting minus logistic",
+          ["Days","Loans","Events","LR reviews","GB reviews","LR cases","GB cases","Case gap"],
+          p.bands.map(b => [b.band,fmt(b.n),fmt(b.events),fmt(b.logistic.slots,1),fmt(b.boosting.slots,1),
+            fmt(b.logistic.caught,2),fmt(b.boosting.caught,2),signed(delta(b))]));
+        allocation.tabIndex = mix.tabIndex = 0;
+        view.replaceChildren(element("h3", "Case gap " + signed(sum(p,delta)) + " · Largest contribution " +
+          driver.band + " days (" + signed(delta(driver)) + ")"),
+          element("p", "LR = logistic regression · GB = histogram gradient boosting. Tied scores split remaining slots proportionally."),
+          allocation, mix, element("p", "Median balance (USD) · Training " + fmt(fit.median_balance,2) +
+            " · Bridgecrest " + fmt(ref.median_balance,2) + " · Santander " + fmt(p.median_balance,2)));
+      }
+      month.onchange = rule.onchange = render;
+      render();
+      fold.append(period, mode, view, element("p", "Bridgecrest uses explicit amounts throughout. Reporting conventions and pool composition can differ. These contributions describe the gap without identifying its cause."),
+        link("Open diagnostic report", rawURL(panel.id)));
+      status.remove();
+      fold.dataset.loaded = "yes";
+    } catch {
+      delete fold.dataset.loaded;
+      status.textContent = "Queue diagnostics unavailable or inconsistent. Close and reopen to retry.";
+    }
+  });
+  return panel;
+}
+
 function autoTransfer(external = false) {
   const panel = element("article");
   panel.id = external ? "auto-external" : "auto-transfer";
@@ -1040,7 +1122,7 @@ if (key === null) {
   market.append(element("h2", "Market intelligence"),
     element("p", "Monthly institution disclosures on card circulation, active cards and revolving balances."),
     link("Explore Taiwan card market", "/dashboard/taiwan-cards"));
-  intro.after(autoTransfer(true), autoTransfer(), autoPilot(), market);
+  intro.after(autoTransfer(true), autoShift(), autoTransfer(), autoPilot(), market);
 } else if (Object.hasOwn(study,key)) {
   const [title,source,population,target,design,url]=study[key];
   document.querySelector(`.study-switch a[href="?study=${key}"]`).setAttribute("aria-current","page");
