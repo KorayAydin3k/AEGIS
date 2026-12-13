@@ -1,0 +1,42 @@
+[
+  {
+    "month": "2026-02",
+    "end": "2026-02-28",
+    "filed": "2026-03-31",
+    "accession": "0000929638-26-001273",
+    "notes_url": "https://www.sec.gov/Archives/edgar/data/2005087/000092963826001273/eart2024-1_exhibit103.xml",
+    "notes_sha256": "0be23eca65edde409701094e99a8b064e14cf9690da09da887bd6f5813ac9428",
+    "url": "https://www.sec.gov/Archives/edgar/data/2005087/000092963826001273/eart2024-1_exhibit102.xml",
+    "sha256": "5c83b3bd182fe3746acb5e2602c89a098d8911e71b6e7c95bb980f253701bde0"
+  },
+  {
+    "month": "2026-03",
+    "end": "2026-03-31",
+    "filed": "2026-04-28",
+    "accession": "0000929638-26-001618",
+    "notes_url": "https://www.sec.gov/Archives/edgar/data/2005087/000092963826001618/eart2024-1_exhibit103.xml",
+    "notes_sha256": "0be23eca65edde409701094e99a8b064e14cf9690da09da887bd6f5813ac9428",
+    "url": "https://www.sec.gov/Archives/edgar/data/2005087/000092963826001618/eart2024-1_exhibit102.xml",
+    "sha256": "60799bd42bef8ae26b06da259942188b5f2e636b2382fcc898c40a40362af026"
+  },
+  {
+    "month": "2026-04",
+    "end": "2026-04-30",
+    "filed": "2026-05-28",
+    "accession": "0000929638-26-002027",
+    "notes_url": "https://www.sec.gov/Archives/edgar/data/2005087/000092963826002027/eart2024-1_exhibit103.xml",
+    "notes_sha256": "0be23eca65edde409701094e99a8b064e14cf9690da09da887bd6f5813ac9428",
+    "url": "https://www.sec.gov/Archives/edgar/data/2005087/000092963826002027/eart2024-1_exhibit102.xml",
+    "sha256": "be089f6199693245f5cc11e36563e2aa1f412ed5a14e48bbcff4e6bbbcd92216"
+  },
+  {
+    "month": "2026-05",
+    "end": "2026-05-31",
+    "filed": "2026-06-30",
+    "accession": "0000929638-26-002396",
+    "notes_url": "https://www.sec.gov/Archives/edgar/data/2005087/000092963826002396/eart2024-1_exhibit103.xml",
+    "notes_sha256": "0be23eca65edde409701094e99a8b064e14cf9690da09da887bd6f5813ac9428",
+    "url": "https://www.sec.gov/Archives/edgar/data/2005087/000092963826002396/eart2024-1_exhibit102.xml",
+    "sha256": "d8820cfe4731afb27e0535a84b1e42c9831b98f1a70d60bbcd4ec2f2a148c2b1"
+  }
+]

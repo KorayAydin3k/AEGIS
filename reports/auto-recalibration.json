@@ -1,0 +1,144 @@
+{
+  "research_id": "auto-recalibration",
+  "pool": "Exeter Automobile Receivables Trust 2024-1",
+  "baseline_sha256": "0261432f05a797f5d44cc91c102f345844cfbf7772294e04f2bf2f86ddc1fe87",
+  "manifest_sha256": "5e56cee60a20891cc1dbabd5f3430d64a10db8ee596dab67d56721a679e5be8d",
+  "calibration": {
+    "rows": 36942,
+    "events": 709,
+    "assets": 18744,
+    "intercept": -0.8246738038792658,
+    "slope": 0.8247232141907443,
+    "labels_by": "2026-06-30",
+    "training_by": "2026-06-15",
+    "outcomes": [
+      "2026-04",
+      "2026-05"
+    ]
+  },
+  "draws": 1000,
+  "evaluations": [
+    {
+      "outcome": "2026-08",
+      "scored_after": "2026-07-30",
+      "shared_assets": 16655,
+      "positive_balance": 16659,
+      "unknown": 3,
+      "intervening_positive_chargeoffs": 350,
+      "labeled": 16656,
+      "events": 330,
+      "missing_delinquency": 0,
+      "raw": {
+        "review_slots": 1666,
+        "cutoff_ties": 1,
+        "expected_caught": 285.0,
+        "capture": 0.86363636,
+        "roc_auc": 0.93051407,
+        "average_precision": 0.17107348,
+        "mean_prediction": 0.02433645,
+        "log_loss": 0.08727954,
+        "brier": 0.01973952
+      },
+      "adjusted": {
+        "review_slots": 1666,
+        "cutoff_ties": 1,
+        "expected_caught": 285.0,
+        "capture": 0.86363636,
+        "roc_auc": 0.93051407,
+        "average_precision": 0.17107348,
+        "mean_prediction": 0.019946,
+        "log_loss": 0.08563137,
+        "brier": 0.01976126
+      },
+      "delta": -0.00164817,
+      "interval": [
+        -0.00344408,
+        -0.0001451
+      ],
+      "queue_verified": true
+    },
+    {
+      "outcome": "2026-09",
+      "scored_after": "2026-08-31",
+      "shared_assets": 16154,
+      "positive_balance": 16160,
+      "unknown": 5,
+      "intervening_positive_chargeoffs": 330,
+      "labeled": 16155,
+      "events": 319,
+      "missing_delinquency": 0,
+      "raw": {
+        "review_slots": 1616,
+        "cutoff_ties": 1,
+        "expected_caught": 280.0,
+        "capture": 0.87774295,
+        "roc_auc": 0.93360531,
+        "average_precision": 0.17456701,
+        "mean_prediction": 0.02463045,
+        "log_loss": 0.08960914,
+        "brier": 0.02016466
+      },
+      "adjusted": {
+        "review_slots": 1616,
+        "cutoff_ties": 1,
+        "expected_caught": 280.0,
+        "capture": 0.87774295,
+        "roc_auc": 0.93360531,
+        "average_precision": 0.17456701,
+        "mean_prediction": 0.02019119,
+        "log_loss": 0.08729195,
+        "brier": 0.02011151
+      },
+      "delta": -0.00231719,
+      "interval": [
+        -0.00433196,
+        -0.00067102
+      ],
+      "queue_verified": true
+    },
+    {
+      "outcome": "2026-10",
+      "scored_after": "2026-09-29",
+      "shared_assets": 15692,
+      "positive_balance": 15695,
+      "unknown": 2,
+      "intervening_positive_chargeoffs": 319,
+      "labeled": 15693,
+      "events": 332,
+      "missing_delinquency": 0,
+      "raw": {
+        "review_slots": 1570,
+        "cutoff_ties": 1,
+        "expected_caught": 278.0,
+        "capture": 0.8373494,
+        "roc_auc": 0.92117144,
+        "average_precision": 0.18767376,
+        "mean_prediction": 0.02511155,
+        "log_loss": 0.09256708,
+        "brier": 0.02115238
+      },
+      "adjusted": {
+        "review_slots": 1570,
+        "cutoff_ties": 1,
+        "expected_caught": 278.0,
+        "capture": 0.8373494,
+        "roc_auc": 0.92117144,
+        "average_precision": 0.18767376,
+        "mean_prediction": 0.02051115,
+        "log_loss": 0.09076013,
+        "brier": 0.02115735
+      },
+      "delta": -0.00180696,
+      "interval": [
+        -0.0036046,
+        -0.00024284
+      ],
+      "queue_verified": true
+    }
+  ],
+  "runtime": {
+    "python": "3.12.16",
+    "numpy": "2.3.5",
+    "sklearn": "1.8.0"
+  }
+}

@@ -818,6 +818,80 @@ async function renderExperiment([id,title,command,render]) {
     if (id === "sba-holdout-2022") showCapacity(pane, reportBytes);
   } catch {status.textContent="Report unavailable. Refresh to retry."; }
 }
+function autoRecalibration() {
+  const panel = element("article"), fold = element("details");
+  panel.id = "auto-recalibration";
+  const status = element("p", "Checking calibration evidence…");
+  status.setAttribute("role", "status");
+  fold.append(element("summary", "Inspect probabilities and verify the review queues"), status);
+  panel.append(element("h2", "Exeter 2024-1 · Logistic recalibration"),
+    element("p", "Can earlier Exeter outcomes improve probability estimates while preserving the Bridgecrest model’s ranking? Exploratory analysis of previously inspected months."), fold);
+  fold.addEventListener("toggle", async () => {
+    if (!fold.open || fold.dataset.loaded) return;
+    fold.dataset.loaded = "pending";
+    try {
+      const [d, source] = await Promise.all([panel.id, "auto-exeter"].map(async id => {
+        const response = await fetch(rawURL(id));
+        if (!response.ok) throw Error();
+        return response.json();
+      }));
+      const c = d.calibration, rows = d.evaluations;
+      const valid = r => {
+        const prev = source.evaluations.find(a => a.outcome === r.outcome && a.group === "strict");
+        return prev && prev.scored_after === r.scored_after && c.labels_by < r.scored_after &&
+          c.training_by < r.scored_after && r.queue_verified === true && r.labeled === prev.labeled &&
+          r.events === prev.events && Number.isInteger(r.shared_assets) && r.shared_assets >= 0 &&
+          r.shared_assets <= r.labeled && r.interval.length === 2 && r.interval.every(Number.isFinite) &&
+          r.interval[0] <= r.interval[1] && Math.abs(r.delta - r.adjusted.log_loss + r.raw.log_loss) < 2e-8 &&
+          Object.keys(prev.logistic).every(k => prev.logistic[k] === r.raw[k]) &&
+          ["review_slots","expected_caught","roc_auc","average_precision","cutoff_ties"].every(k =>
+            r.raw[k] === r.adjusted[k]) && [r.raw,r.adjusted].every(m =>
+            [m.log_loss,m.brier,m.mean_prediction].every(v => Number.isFinite(v) && v >= 0) && m.mean_prediction <= 1);
+      };
+      if (d.research_id !== panel.id || d.pool !== source.pool || !Number.isFinite(c.intercept) ||
+          !Number.isFinite(c.slope) || c.slope <= 0 || c.training_by !== source.training.labels_filed_by ||
+          c.labels_by !== "2026-06-30" || rows.map(r => r.outcome).join() !== "2026-08,2026-09,2026-10" ||
+          !rows.every(valid)) throw Error();
+      const choice = element("select"), label = element("label", "Measure "), view = element("div");
+      choice.add(new Option("Log loss", "log_loss"));
+      choice.add(new Option("Brier score", "brier"));
+      label.append(choice);
+      const signed = x => (x > 0 ? "+" : "") + fmt(x,6);
+      function render() {
+        const key = choice.value, loss = key === "log_loss";
+        const wins = rows.filter(r => r.adjusted[key] < r.raw[key]).length;
+        const scores = table("Adjusted minus raw · Lower is better",
+          ["Outcome","Raw","Adjusted","Change",...(loss ? ["Paired 95% interval"] : [])],
+          rows.map(r => [r.outcome,fmt(r.raw[key],6),fmt(r.adjusted[key],6),
+            signed(loss ? r.delta : r.adjusted[key]-r.raw[key]),...(loss ? [r.interval.map(signed).join(" to ")] : [])]));
+        scores.tabIndex = 0;
+        view.replaceChildren(element("h3", choice.selectedOptions[0].text + " improved in " + wins + " of 3 months"),
+          scores, element("p", loss ? fmt(d.draws) + " paired asset resamples per month with fixed predictions. Intervals are marginal." :
+            "Mean squared probability error across labeled loans. No Brier intervals were estimated."));
+      }
+      const queues = table("Verified ranking and 10% queues · Both models selected the same loans with identical tie weights",
+        ["Month","Labeled","Seen in calibration","Slots","Cases","ROC-AUC","Raw risk","Adjusted risk","Observed"],
+        rows.map(r => [r.outcome,fmt(r.labeled),fmt(r.shared_assets),fmt(r.raw.review_slots),fmt(r.raw.expected_caught,2),
+          fmt(r.raw.roc_auc,4),pct(r.raw.mean_prediction),pct(r.adjusted.mean_prediction),pct(r.events/r.labeled)]));
+      queues.tabIndex = 0;
+      choice.onchange = render;
+      render();
+      fold.append(label,view,queues,element("p", "Fit once on April–May 2026 outcomes · " + fmt(c.rows) +
+        " labeled asset-months · " + fmt(c.assets) + " distinct loans · Labels filed by " + c.labels_by +
+        " · First evaluation filing " + rows[0].scored_after + "."),
+        element("p", "Adjusted log odds = " + fmt(c.intercept,5) + " + " + fmt(c.slope,5) +
+          " × original log odds. The target is a positive reported principal charge. Nearly all evaluated loans appeared in calibration. Performance on new borrowers remains untested."),
+        link("Open recalibration report", rawURL(panel.id)));
+      status.remove();
+      fold.dataset.loaded = "yes";
+    } catch {
+      delete fold.dataset.loaded;
+      status.textContent = "Calibration evidence unavailable or inconsistent. Close and reopen to retry.";
+    }
+  });
+  return panel;
+}
+
 function autoMonotone(id = "auto-monotone") {
   const exeter = id === "auto-exeter";
   const holdout = id !== "auto-monotone";
@@ -1246,7 +1320,7 @@ if (key === null) {
   market.append(element("h2", "Market intelligence"),
     element("p", "Monthly institution disclosures on card circulation, active cards and revolving balances."),
     link("Explore Taiwan card market", "/dashboard/taiwan-cards"));
-  intro.after(autoMonotone("auto-exeter"), autoMonotone("auto-holdout"), autoMonotone(), autoTransfer(true), autoShift(), autoTransfer(), autoPilot(), market);
+  intro.after(autoRecalibration(), autoMonotone("auto-exeter"), autoMonotone("auto-holdout"), autoMonotone(), autoTransfer(true), autoShift(), autoTransfer(), autoPilot(), market);
 } else if (Object.hasOwn(study,key)) {
   const [title,source,population,target,design,url]=study[key];
   document.querySelector(`.study-switch a[href="?study=${key}"]`).setAttribute("aria-current","page");
