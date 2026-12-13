@@ -351,7 +351,7 @@ function evidenceCoverage() {
   panel.id = "evidence-coverage";
   const entries = Object.entries(registry).flatMap(([key, experiments]) =>
     experiments.map(([id, label]) => ({key, id, label})));
-  const summary = element("summary", "Research evidence coverage · " + entries.length + " experiments");
+  const summary = element("summary", "Recorded replay coverage · " + entries.length + " experiments");
   const status = element("p");
   status.setAttribute("role", "status");
   const tools = element("div");
@@ -1484,6 +1484,98 @@ const autoStudies = [
   ]]
 ];
 
+const autoMethod = {
+  pilot: "Bridgecrest · Later monthly cohort",
+  transfer: "Bridgecrest · Later months and separate trusts",
+  external: "Bridgecrest to Santander · External ranking",
+  shift: "Bridgecrest and Santander · Delinquency bands",
+  monotone: "Bridgecrest and Santander · Constrained boosting",
+  holdout: "Santander Drive · Fixed model comparison",
+  exeter: "Exeter · Alternative charge definitions",
+  recalibration: "Exeter · Logistic intercept and slope",
+  frozen: "Exeter · Fixed adjustment on another trust",
+  transport: "Exeter to Bridgecrest and Santander · Fixed adjustment",
+  sponsor: "Santander and Bridgecrest · Separate logistic adjustments",
+  confirmation: "Santander Drive · Fixed adjustment on another trust"
+};
+const autoParents = {
+  external: {reference_sha256:"transfer"},
+  shift: {external_sha256:"external",reference_sha256:"transfer"},
+  monotone: {external_sha256:"external",reference_sha256:"transfer"},
+  recalibration: {baseline_sha256:"exeter"},
+  frozen: {calibration_sha256:"recalibration"},
+  transport: {calibration_sha256:"recalibration"},
+  sponsor: {baseline_sha256:"transport"}
+};
+
+function autoRecord(slug) {
+  const id = "auto-" + slug;
+  const report = slug === "pilot" ? "bridgecrest-2024-1-pilot" : id;
+  const runner = "benchmarks/auto_" + (slug === "pilot" ? "panel" : slug);
+  const command = ".venv/bin/python " + runner + ".py --download --check";
+  return {id,report,runner,command};
+}
+
+function autoEvidence(slug) {
+  const {report,runner,command} = autoRecord(slug);
+  const evidence = element("details"), status = element("p");
+  evidence.className = "auto-evidence";
+  status.setAttribute("role","status");
+  evidence.append(element("summary","Research evidence and reproduction"),status);
+  evidence.addEventListener("toggle", async () => {
+    if (!evidence.open || evidence.dataset.loaded) return;
+    evidence.dataset.loaded = "pending";
+    status.textContent = "Reading report fingerprints…";
+    async function read(name) {
+      const response = await fetch(rawURL(name), {cache:"no-cache"});
+      if (!response.ok) throw Error();
+      const bytes = await response.arrayBuffer();
+      const data = JSON.parse(new TextDecoder().decode(bytes));
+      if (data.research_id !== name) throw Error();
+      return [data,await reportDigest(bytes)];
+    }
+    try {
+      const [data,hash] = await read(report);
+      const rows = [["Research ID",report],["Method",autoMethod[slug]],
+        ["Report","reports/" + report + ".json"],["Report SHA-256",hash]];
+      const inputs = autoParents[slug] || {};
+      for (const [key,parent] of Object.entries(inputs)) {
+        const name = autoRecord(parent).report;
+        const [,digest] = await read(name);
+        if (data[key] !== digest) throw Error();
+        rows.push(["Parent report",name + " · " + digest]);
+      }
+      const manifest = data.manifest_sha256 ?? data.source_manifest_sha256;
+      if (manifest || !Object.keys(inputs).length) {
+        if (!/^[a-f0-9]{64}$/.test(manifest)) throw Error();
+        rows.push(["Source manifest",runner + "_sources.json"],["Declared SHA-256",manifest]);
+      }
+      if (data.plan_sha256) {
+        if (!/^[a-f0-9]{64}$/.test(data.plan_sha256)) throw Error();
+        rows.push(["Evaluation plan",runner + "_plan.json"],["Declared SHA-256",data.plan_sha256]);
+      }
+      const body = element("div");
+      body.append(fields(rows),link("Open published JSON",rawURL(report)));
+      for (const parent of Object.values(inputs)) {
+        body.append(document.createTextNode(" · "),link("Inspect auto-" + parent,"?study=auto&experiment=auto-" + parent));
+      }
+      if (slug === "confirmation") body.append(document.createTextNode(" · "),
+        link("Inspect the original sponsor fit","?study=auto&experiment=auto-sponsor"));
+      body.append(element("h3","Reproduce from SEC filings"),
+        element("p","Set SEC_USER_AGENT to your organization and contact email. Omit --download with a complete cache. Run from the repository root."),
+        element("code",command),element("p","The browser computes the report digest. Plan and source hashes come from the report. This view does not fetch raw loans or rerun the experiment."));
+      status.textContent = Object.keys(inputs).length ? "Direct parent hashes match · No replay record" :
+        "Published report · No replay record";
+      evidence.append(body);
+      evidence.dataset.loaded = "yes";
+    } catch {
+      delete evidence.dataset.loaded;
+      status.textContent = "Evidence unavailable or inconsistent. Close and reopen to retry.";
+    }
+  });
+  return evidence;
+}
+
 function autoWorkspace(intro, overview) {
   const root = element("section"), menu = element("nav"), view = element("div");
   root.className = overview ? "auto-index" : "auto-workspace";
@@ -1533,6 +1625,7 @@ function autoWorkspace(intro, overview) {
       } else {
         const article = panel === fold ? element("article") : panel;
         if (panel === fold) article.append(element("h2",label),fold);
+        article.append(autoEvidence(slug));
         view.append(article);
         fold.open = true;
       }
@@ -1563,7 +1656,11 @@ if (key === null) {
   intro.append(controls);
   const grid = element("div");
   grid.className = "methodology-grid";
-  for (const [id, [title, source, population, target, design, url]] of Object.entries(study)) {
+  const auto = ["Auto Credit Research","SEC ABS-EE filings","Securitized U.S. auto loans",
+    "Positive principal charge-off in the first full month after filing",
+    "Monthly queues, separate trusts and sponsor transfers. Loans can recur across months.",
+    "https://www.sec.gov/edgar/search/"];
+  for (const [id, [title, source, population, target, design, url]] of Object.entries({...study,auto})) {
     const card = element("article");
     const heading = element("h3");
     heading.append(link(title, "?study=" + id));
@@ -1572,7 +1669,19 @@ if (key === null) {
     const experiments = element("details");
     experiments.append(element("summary", "Browse experiments"));
     const list = element("ul");
-    for (const [experiment, label, command] of registry[id]) {
+    if (id === "auto") {
+      for (const [category, group] of autoStudies) {
+        for (const [slug,label] of group) {
+          const {id:route,report,command} = autoRecord(slug);
+          const item = element("li");
+          item.append(link(label,"?study=auto&experiment=" + route),
+            element("small",category + " · " + autoMethod[slug]),element("code",report));
+          item.dataset.search = [route,report,command,label,category,autoMethod[slug],...auto.slice(0,5)].join(" ").toLowerCase();
+          list.append(item);
+        }
+      }
+    }
+    for (const [experiment, label, command] of registry[id] || []) {
       const item = element("li");
       item.append(link(label, "?study=" + id + "&experiment=" + experiment));
       item.append(element("small", stages[experiment]), element("code", experiment));
@@ -1584,7 +1693,7 @@ if (key === null) {
     card.append(experiments);
     grid.append(card);
   }
-  intro.append(grid, evidenceCoverage());
+  intro.append(grid, element("p","Auto studies include report fingerprints and reproduction commands. Recorded replay coverage below applies to Taiwan, SBA and South German Credit."), evidenceCoverage());
   const items = Array.from(grid.querySelectorAll("li"));
   function filterExperiments() {
     const query = search.value.trim().toLowerCase();

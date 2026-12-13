@@ -236,3 +236,15 @@
     color:inherit; background:var(--surface); border:1px solid var(--line); border-radius:4px; }
   .study-switch a:last-child { grid-column:1/-1; }
 }
+
+.auto-evidence { margin-top:1rem; }
+.auto-evidence dl { grid-template-columns:minmax(8rem,1fr) minmax(0,3fr); }
+.auto-evidence dd, .auto-evidence code, .methodology-grid li code { overflow-wrap:anywhere; white-space:normal; }
+.auto-evidence dd { font: .82rem/1.5 ui-monospace, monospace; }
+.auto-evidence code { display:block; background:var(--canvas); color:var(--cyan); padding:.7rem; user-select:all; }
+.auto-evidence [role=status] { color:var(--gold); margin:.65rem 0; }
+.auto-evidence h3 { margin:1rem 0 .4rem; }
+@media (max-width:1250px) and (min-width:761px) {
+  .methodology-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+}
+@media(max-width:650px) { .auto-evidence dl { grid-template-columns:1fr; } }

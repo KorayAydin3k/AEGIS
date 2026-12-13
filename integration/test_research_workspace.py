@@ -176,7 +176,8 @@ def test_sba_break_even_scenario(page):
 def test_methodology_overview_and_drilldown(page):
     page.goto(page.url + "/benchmarks")
     grid = page.locator(".methodology-grid")
-    expect(grid.get_by_role("article")).to_have_count(3)
+    expect(grid.get_by_role("article")).to_have_count(4)
+    expect(grid.get_by_role("link", name="Auto Credit Research", exact=True)).to_have_count(1)
     expect(grid).to_contain_text("A fixed calendar horizon is unspecified")
     expect(page.get_by_role("complementary")).to_contain_text("Explore Taiwan card market")
     for width in (1440, 1280, 1024, 768, 390):
