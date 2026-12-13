@@ -1,0 +1,52 @@
+[
+  {
+    "month": "2026-06",
+    "end": "2026-06-30",
+    "filed": "2026-07-15",
+    "accession": "0001193125-26-303567",
+    "url": "https://www.sec.gov/Archives/edgar/data/2004812/000119312526303567/sdart241ex102.xml",
+    "sha256": "cc78c48a3d0b609a3427984dd7d67774a01d0bf3074d9933c66eecc34fec7b36",
+    "notes_url": "https://www.sec.gov/Archives/edgar/data/2004812/000119312526303567/sdart241ex103.xml",
+    "notes_sha256": "2ef0a83df11bd21f1165935900a1eec360eb4480ec2eb606fd232a78182ee138"
+  },
+  {
+    "month": "2026-07",
+    "end": "2026-07-31",
+    "filed": "2026-08-17",
+    "accession": "0001193125-26-352812",
+    "url": "https://www.sec.gov/Archives/edgar/data/2004812/000119312526352812/sdart241ex102.xml",
+    "sha256": "f71633f72ee680144dac0ed3ebcf6edc6fa12489bb5bb477d62988d6c496ffd1",
+    "notes_url": "https://www.sec.gov/Archives/edgar/data/2004812/000119312526352812/sdart241ex103.xml",
+    "notes_sha256": "2ef0a83df11bd21f1165935900a1eec360eb4480ec2eb606fd232a78182ee138"
+  },
+  {
+    "month": "2026-08",
+    "end": "2026-08-31",
+    "filed": "2026-09-15",
+    "accession": "0001193125-26-390938",
+    "url": "https://www.sec.gov/Archives/edgar/data/2004812/000119312526390938/sdart241ex102.xml",
+    "sha256": "00f4679a54feb43bc31fca89771a78f72a6d3c024c097391ada2513c15417ca5",
+    "notes_url": "https://www.sec.gov/Archives/edgar/data/2004812/000119312526390938/sdart241ex103.xml",
+    "notes_sha256": "2ef0a83df11bd21f1165935900a1eec360eb4480ec2eb606fd232a78182ee138"
+  },
+  {
+    "month": "2026-09",
+    "end": "2026-09-30",
+    "filed": "2026-10-15",
+    "accession": "0001193125-26-421945",
+    "url": "https://www.sec.gov/Archives/edgar/data/2004812/000119312526421945/sdart241ex102.xml",
+    "sha256": "8dc73818bfa9820993d74e05a1565914aad4bfcc35f8b93ff56537489ec21936",
+    "notes_url": "https://www.sec.gov/Archives/edgar/data/2004812/000119312526421945/sdart241ex103.xml",
+    "notes_sha256": "2ef0a83df11bd21f1165935900a1eec360eb4480ec2eb606fd232a78182ee138"
+  },
+  {
+    "month": "2026-10",
+    "end": "2026-10-31",
+    "filed": "2026-11-16",
+    "accession": "0001193125-26-461207",
+    "url": "https://www.sec.gov/Archives/edgar/data/2004812/000119312526461207/sdart241ex102.xml",
+    "sha256": "db8778bf2396d1aa494211058fe684f14c64323f751a693b8b431f6204115a93",
+    "notes_url": "https://www.sec.gov/Archives/edgar/data/2004812/000119312526461207/sdart241ex103.xml",
+    "notes_sha256": "2ef0a83df11bd21f1165935900a1eec360eb4480ec2eb606fd232a78182ee138"
+  }
+]

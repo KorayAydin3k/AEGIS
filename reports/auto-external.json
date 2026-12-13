@@ -1,0 +1,297 @@
+{
+  "research_id": "auto-external",
+  "manifest_sha256": "4057a3a24d9748e0d07623417c29dab34bf441998baab45eb80a6181296c5b26",
+  "reference_sha256": "9e75abe0f2ac422f8d68e6d053ca5b3b6ef67cb9b1c7342037c7d5e73c2a880c",
+  "training": {
+    "pool": "2024-1",
+    "rows": 47399,
+    "events": 1041,
+    "distinct_assets": 16228,
+    "labels_filed_by": "2026-06-15",
+    "cohorts": [
+      {
+        "positive_balance": 16228,
+        "unknown": 5,
+        "intervening_positive_chargeoffs": 347,
+        "labeled": 16223,
+        "events": 331,
+        "missing_delinquency": 231
+      },
+      {
+        "positive_balance": 15810,
+        "unknown": 5,
+        "intervening_positive_chargeoffs": 332,
+        "labeled": 15805,
+        "events": 343,
+        "missing_delinquency": 353
+      },
+      {
+        "positive_balance": 15375,
+        "unknown": 4,
+        "intervening_positive_chargeoffs": 343,
+        "labeled": 15371,
+        "events": 367,
+        "missing_delinquency": 29
+      }
+    ]
+  },
+  "features": [
+    "delinquency_zero_filled",
+    "missing_indicator",
+    "log1p_end_balance"
+  ],
+  "boosting": {
+    "max_iter": 100,
+    "learning_rate": 0.05,
+    "max_leaf_nodes": 7,
+    "min_samples_leaf": 100,
+    "l2_regularization": 2.0,
+    "early_stopping": false,
+    "random_state": 36
+  },
+  "draws": 1000,
+  "rows_by_trust": {
+    "Santander Drive 2024-1": [
+      36793,
+      36156,
+      34814,
+      34257,
+      33672
+    ]
+  },
+  "evaluations": [
+    {
+      "pool": "Santander Drive 2024-1",
+      "anchor": "2026-06",
+      "scored_after": "2026-07-15",
+      "outcome": "2026-08",
+      "labels_filed": "2026-09-15",
+      "positive_balance": 26846,
+      "unknown": 1099,
+      "intervening_positive_chargeoffs": 324,
+      "labeled": 25747,
+      "events": 334,
+      "missing_delinquency": 0,
+      "logistic": {
+        "review_slots": 2575,
+        "cutoff_ties": 1,
+        "expected_caught": 306.0,
+        "capture": 0.91616766,
+        "roc_auc": 0.95375546,
+        "average_precision": 0.19020741,
+        "mean_prediction": 0.01808572,
+        "log_loss": 0.05304054,
+        "brier": 0.01174282
+      },
+      "boosting": {
+        "review_slots": 2575,
+        "cutoff_ties": 1,
+        "expected_caught": 176.0,
+        "capture": 0.52694611,
+        "roc_auc": 0.89724565,
+        "average_precision": 0.060078,
+        "mean_prediction": 0.02384149,
+        "log_loss": 0.05895323,
+        "brier": 0.01365144
+      },
+      "expected_caught_delta": -130.0,
+      "interval": [
+        -152.156,
+        -103.3928
+      ],
+      "omitted": 536,
+      "sensitivity": {
+        "positive_balance": 26846,
+        "unknown": 563,
+        "intervening_positive_chargeoffs": 324,
+        "labeled": 26283,
+        "events": 334,
+        "missing_delinquency": 0,
+        "logistic": {
+          "review_slots": 2629,
+          "cutoff_ties": 1,
+          "expected_caught": 299.0,
+          "capture": 0.89520958,
+          "roc_auc": 0.94594498,
+          "average_precision": 0.13910347,
+          "mean_prediction": 0.01921414,
+          "log_loss": 0.05357039,
+          "brier": 0.01169891
+        },
+        "boosting": {
+          "review_slots": 2629,
+          "cutoff_ties": 18,
+          "expected_caught": 149.8333,
+          "capture": 0.44860279,
+          "roc_auc": 0.8882489,
+          "average_precision": 0.05399638,
+          "mean_prediction": 0.02535948,
+          "log_loss": 0.05994408,
+          "brier": 0.01369181
+        },
+        "expected_caught_delta": -149.1667,
+        "interval": [
+          -176.1458,
+          -122.9929
+        ]
+      }
+    },
+    {
+      "pool": "Santander Drive 2024-1",
+      "anchor": "2026-07",
+      "scored_after": "2026-08-17",
+      "outcome": "2026-09",
+      "labels_filed": "2026-10-15",
+      "positive_balance": 25956,
+      "unknown": 1019,
+      "intervening_positive_chargeoffs": 333,
+      "labeled": 24937,
+      "events": 314,
+      "missing_delinquency": 0,
+      "logistic": {
+        "review_slots": 2494,
+        "cutoff_ties": 1,
+        "expected_caught": 277.0,
+        "capture": 0.88216561,
+        "roc_auc": 0.93594863,
+        "average_precision": 0.15224563,
+        "mean_prediction": 0.01824387,
+        "log_loss": 0.05337035,
+        "brier": 0.01158018
+      },
+      "boosting": {
+        "review_slots": 2494,
+        "cutoff_ties": 20,
+        "expected_caught": 152.0,
+        "capture": 0.48407643,
+        "roc_auc": 0.88456989,
+        "average_precision": 0.05752228,
+        "mean_prediction": 0.02413089,
+        "log_loss": 0.05876664,
+        "brier": 0.01335872
+      },
+      "expected_caught_delta": -125.0,
+      "interval": [
+        -149.0,
+        -103.585
+      ],
+      "omitted": 527,
+      "sensitivity": {
+        "positive_balance": 25956,
+        "unknown": 492,
+        "intervening_positive_chargeoffs": 333,
+        "labeled": 25464,
+        "events": 314,
+        "missing_delinquency": 0,
+        "logistic": {
+          "review_slots": 2547,
+          "cutoff_ties": 1,
+          "expected_caught": 268.0,
+          "capture": 0.85350318,
+          "roc_auc": 0.92867331,
+          "average_precision": 0.11617295,
+          "mean_prediction": 0.0193368,
+          "log_loss": 0.05389086,
+          "brier": 0.01156399
+        },
+        "boosting": {
+          "review_slots": 2547,
+          "cutoff_ties": 6,
+          "expected_caught": 140.0,
+          "capture": 0.44585987,
+          "roc_auc": 0.87603943,
+          "average_precision": 0.05219864,
+          "mean_prediction": 0.02566248,
+          "log_loss": 0.0597872,
+          "brier": 0.0134257
+        },
+        "expected_caught_delta": -128.0,
+        "interval": [
+          -152.0058,
+          -105.0
+        ]
+      }
+    },
+    {
+      "pool": "Santander Drive 2024-1",
+      "anchor": "2026-08",
+      "scored_after": "2026-09-15",
+      "outcome": "2026-10",
+      "labels_filed": "2026-11-16",
+      "positive_balance": 25125,
+      "unknown": 1002,
+      "intervening_positive_chargeoffs": 313,
+      "labeled": 24123,
+      "events": 330,
+      "missing_delinquency": 0,
+      "logistic": {
+        "review_slots": 2413,
+        "cutoff_ties": 1,
+        "expected_caught": 289.0,
+        "capture": 0.87575758,
+        "roc_auc": 0.92581673,
+        "average_precision": 0.15467338,
+        "mean_prediction": 0.01821372,
+        "log_loss": 0.05691936,
+        "brier": 0.01257599
+      },
+      "boosting": {
+        "review_slots": 2413,
+        "cutoff_ties": 5,
+        "expected_caught": 147.8,
+        "capture": 0.44787879,
+        "roc_auc": 0.87528379,
+        "average_precision": 0.05901311,
+        "mean_prediction": 0.02427207,
+        "log_loss": 0.06242902,
+        "brier": 0.01436207
+      },
+      "expected_caught_delta": -141.2,
+      "interval": [
+        -166.0,
+        -118.0
+      ],
+      "omitted": 497,
+      "sensitivity": {
+        "positive_balance": 25125,
+        "unknown": 505,
+        "intervening_positive_chargeoffs": 313,
+        "labeled": 24620,
+        "events": 330,
+        "missing_delinquency": 0,
+        "logistic": {
+          "review_slots": 2462,
+          "cutoff_ties": 1,
+          "expected_caught": 279.0,
+          "capture": 0.84545455,
+          "roc_auc": 0.9179353,
+          "average_precision": 0.11942712,
+          "mean_prediction": 0.01930362,
+          "log_loss": 0.05733267,
+          "brier": 0.01250488
+        },
+        "boosting": {
+          "review_slots": 2462,
+          "cutoff_ties": 2,
+          "expected_caught": 131.0,
+          "capture": 0.3969697,
+          "roc_auc": 0.8662846,
+          "average_precision": 0.05280234,
+          "mean_prediction": 0.02595327,
+          "log_loss": 0.06357869,
+          "brier": 0.01446627
+        },
+        "expected_caught_delta": -148.0,
+        "interval": [
+          -176.423,
+          -126.2089
+        ]
+      }
+    }
+  ],
+  "runtime": {
+    "python": "3.12.16",
+    "numpy": "2.3.5",
+    "sklearn": "1.8.0"
+  }
+}

@@ -818,16 +818,18 @@ async function renderExperiment([id,title,command,render]) {
     if (id === "sba-holdout-2022") showCapacity(pane, reportBytes);
   } catch {status.textContent="Report unavailable. Refresh to retry."; }
 }
-function autoTransfer() {
+function autoTransfer(external = false) {
   const panel = element("article");
-  panel.id = "auto-transfer";
+  panel.id = external ? "auto-external" : "auto-transfer";
   const fold = element("details");
   const status = element("p", "Loading evaluation cohorts…");
   status.setAttribute("role", "status");
   fold.append(element("summary", "Compare logistic regression and histogram gradient boosting"), status);
-  panel.append(element("h2", "Auto loans · Later months and held-out trusts"),
-    element("p", "Bridgecrest · Exploratory extension. Each trust and month has its own 10% review queue."), fold);
-  const id = "auto-transfer";
+  panel.append(element("h2", external ? "Auto loans · External evaluation" : "Auto loans · Later months and held-out trusts"),
+    element("p", external ?
+      "Bridgecrest 2024-1 → Santander Drive 2024-1 · Exploratory test with a separate 10% queue each month." :
+      "Bridgecrest · Exploratory extension. Each trust and month has its own 10% review queue."), fold);
+  const id = panel.id;
   fold.addEventListener("toggle", async () => {
     if (!fold.open) return;
     try {
@@ -837,25 +839,35 @@ function autoTransfer() {
       const training = d.training;
       const pools = Object.keys(d.rows_by_trust);
       const rows = d.evaluations;
-      if (d.research_id !== id || pools.length !== 3 || rows.length !== 9 || !pools.includes(training.pool) ||
+      if (external && (training.pool !== "2024-1" || pools[0] !== "Santander Drive 2024-1" ||
+          !rows.every(r => Number.isInteger(r.omitted) && r.omitted >= 0 && r.omitted <= r.unknown &&
+            r.sensitivity.labeled === r.labeled + r.omitted && r.sensitivity.events === r.events &&
+            r.sensitivity.unknown === r.unknown - r.omitted))) throw Error();
+      const samples = external ? rows.flatMap(r => [r, r.sensitivity]) : rows;
+      if (d.research_id !== id || pools.length !== (external ? 1 : 3) || rows.length !== pools.length * 3 ||
+          (!external && !pools.includes(training.pool)) ||
           !pools.every(pool => ["2026-08","2026-09","2026-10"].every(month =>
             rows.some(r => r.pool === pool && r.outcome === month))) ||
           !rows.every(r => r.scored_after > training.labels_filed_by && r.scored_after < r.outcome + "-01" &&
-            r.labels_filed > r.outcome + "-31" && r.labeled > 0 && r.labeled + r.unknown === r.positive_balance &&
+            r.labels_filed > r.outcome + "-31") ||
+          !samples.every(r => r.labeled > 0 && r.labeled + r.unknown === r.positive_balance &&
             r.interval.length === 2 && r.interval.every(Number.isFinite) && r.interval[0] <= r.interval[1] &&
             [r.logistic,r.boosting].every(m => m.review_slots === Math.ceil(r.labeled / 10) &&
               Number.isFinite(m.expected_caught) && m.expected_caught <= r.events) &&
             Math.abs(r.boosting.expected_caught - r.logistic.expected_caught - r.expected_caught_delta) < .00001)) throw Error();
-      const control = element("label", "Evaluation trust ");
+      const control = element("label", external ? "Outcome rule " : "Evaluation trust ");
       const select = element("select");
-      for (const pool of pools) select.add(new Option(pool + (pool === training.pool ? " · Training trust" : " · Held out"), pool));
+      if (external) {
+        select.add(new Option("Explicit amounts only", "strict"));
+        select.add(new Option("Include omitted amounts", "sensitivity"));
+      } else for (const pool of pools) select.add(new Option(pool + (pool === training.pool ? " · Training trust" : " · Held out"), pool));
       control.append(select);
       const view = element("div");
-      const bound = Math.max(1, Math.ceil(Math.max(...rows.flatMap(r => [...r.interval, r.expected_caught_delta].map(Math.abs)))));
+      const bound = Math.max(1, Math.ceil(Math.max(...samples.flatMap(r => [...r.interval, r.expected_caught_delta].map(Math.abs)))));
       const pos = value => (50 + 50 * value / bound) + "%";
       const signed = value => (value > 0 ? "+" : "") + fmt(value, 2);
       function render() {
-        const group = rows.filter(r => r.pool === select.value);
+        const group = external ? rows.map(r => select.value === "strict" ? r : {...r, ...r.sensitivity}) : rows.filter(r => r.pool === select.value);
         const chart = element("figure");
         chart.className = "audit-figure";
         chart.append(element("figcaption", "Expected cases · Boosting minus logistic · 95% paired intervals · ±" + bound));
@@ -879,23 +891,31 @@ function autoTransfer() {
           group.map(r => [r.outcome,fmt(r.labeled),fmt(r.unknown),fmt(r.events),fmt(r.logistic.review_slots),
             fmt(r.logistic.expected_caught,2),fmt(r.boosting.expected_caught,2),signed(r.expected_caught_delta),
             r.interval.map(signed).join(" to ")]));
-        const scores = table("Ranking and calibration · " + select.value,
+        const scores = table("Ranking and calibration · " + (external ? pools[0] : select.value),
           ["Outcome","Model","ROC-AUC","AP","Capture","Predicted","Observed","Log loss","Brier"],
           group.flatMap(r => [r.logistic, r.boosting].map((m,i) => [r.outcome,i ? "Boosting" : "Logistic",
             fmt(m.roc_auc,4),fmt(m.average_precision,4),pct(m.capture),pct(m.mean_prediction),
             pct(r.events/r.labeled),fmt(m.log_loss,6),fmt(m.brier,6)])));
         for (const grid of [queues, scores]) grid.tabIndex = 0;
-        view.replaceChildren(element("p", select.value === training.pool ?
+        const lead = group.filter(r => r.expected_caught_delta < 0).length;
+        view.replaceChildren(...(external ? [element("h3", "Logistic regression captured more expected cases in " +
+          lead + " of " + group.length + " monthly queues")] : []), element("p", external ?
+          (select.value === "strict" ? "Only explicit nonnegative amounts qualify." :
+            "Sensitivity only. An omitted amount on a present row counts as no positive disclosure.") +
+          " Absent rows stay unknown. Omitted by month: " + rows.map(r => r.outcome + " (" + fmt(r.omitted) + ")").join(", ") +
+          ". Reporting rules can differ across sponsors. Borrower overlap is unknown." :
+          select.value === training.pool ?
           "Later observations from the training trust. Assets can repeat." :
           "This trust was excluded from fitting. Borrower overlap across trusts is unknown."), chart, queues, scores);
       }
       select.onchange = render;
       render();
-      fold.append(element("p", "Fit on " + training.pool + " · " + fmt(training.rows) + " labeled asset-months · Labels filed by " +
+      fold.append(element("p", "Fit on Bridgecrest " + training.pool + " · " + fmt(training.rows) + " labeled asset-months · Labels filed by " +
         training.labels_filed_by + ". Both models use reported delinquency, its missing indicator and log balance."),
         element("p", "Target: positive principal charge-off in the first full calendar month after the anchor filing."),
         control, view, element("p", fmt(d.draws) + " paired resamples per queue with fixed models. Intervals are marginal. Months share assets and cannot be treated as independent trials."),
-        link("Open transfer report", rawURL(id)), element("p", "Replay: python benchmarks/auto_transfer.py --check"));
+        link(external ? "Open external report" : "Open transfer report", rawURL(id)),
+        element("p", "Replay: python benchmarks/" + id.replace("-", "_") + ".py --check"));
       status.remove();
     } catch {
       status.textContent = "Transfer evidence unavailable or inconsistent. Reload to retry.";
@@ -1020,7 +1040,7 @@ if (key === null) {
   market.append(element("h2", "Market intelligence"),
     element("p", "Monthly institution disclosures on card circulation, active cards and revolving balances."),
     link("Explore Taiwan card market", "/dashboard/taiwan-cards"));
-  intro.after(autoTransfer(), autoPilot(), market);
+  intro.after(autoTransfer(true), autoTransfer(), autoPilot(), market);
 } else if (Object.hasOwn(study,key)) {
   const [title,source,population,target,design,url]=study[key];
   document.querySelector(`.study-switch a[href="?study=${key}"]`).setAttribute("aria-current","page");
