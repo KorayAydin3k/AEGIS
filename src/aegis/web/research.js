@@ -888,7 +888,7 @@ function sponsorCalibration() {
   status.setAttribute("role", "status");
   fold.append(element("summary", "Compare raw, Exeter and sponsor-specific probabilities"), status);
   panel.append(element("h2", "Auto loans · Sponsor-specific calibration"),
-    element("p", "One adjustment per sponsor, fitted on April–May 2026 outcomes. Each comparison uses the same loans and 10% queue. The first comparison revisits five trusts. The second uses a separate trust."), fold, santanderConfirmation());
+    element("p", "One adjustment per sponsor, fitted on April–May 2026 outcomes. Each comparison uses the same loans and 10% queue. These five trusts were previously inspected."), fold);
   fold.addEventListener("toggle", async () => {
     if (!fold.open || fold.dataset.loaded) return;
     fold.dataset.loaded = "pending";
@@ -1462,6 +1462,88 @@ function autoPilot() {
   return panel;
 }
 
+// Keep the auto studies separate from the published replay registry.
+const autoStudies = [
+  ["Calibration", [
+    ["confirmation", "Santander 2024-3", santanderConfirmation],
+    ["sponsor", "Sponsor-specific fits", sponsorCalibration],
+    ["transport", "Cross-sponsor transfer", () => autoRecalibration("auto-transport")],
+    ["frozen", "Exeter 2024-2 holdout", () => autoRecalibration("auto-frozen")],
+    ["recalibration", "Exeter 2024-1 fit", autoRecalibration]
+  ]],
+  ["Ranking & review", [
+    ["exeter", "Exeter charge definitions", () => autoMonotone("auto-exeter")],
+    ["holdout", "Santander 2024-2 holdout", () => autoMonotone("auto-holdout")],
+    ["monotone", "Monotonicity stress test", autoMonotone],
+    ["shift", "Queue divergence", autoShift]
+  ]],
+  ["Cohorts & coverage", [
+    ["external", "Santander 2024-1", () => autoTransfer(true)],
+    ["transfer", "Bridgecrest trust transfer", () => autoTransfer()],
+    ["pilot", "Bridgecrest pilot", autoPilot]
+  ]]
+];
+
+function autoWorkspace(intro, overview) {
+  const root = element("section"), menu = element("nav"), view = element("div");
+  root.className = overview ? "auto-index" : "auto-workspace";
+  menu.setAttribute("aria-label","Auto loan experiments");
+  const picker = element("select");
+  picker.setAttribute("aria-label","Select auto experiment");
+  picker.addEventListener("change", () => location.assign(picker.value));
+  const choice = new URLSearchParams(location.search).get("experiment") ?? "auto-confirmation";
+  const heading = element("h2","Auto Credit Research");
+  const description = element("p","U.S. securitized auto loans · SEC ABS-EE filings. Compare principal charge-offs within each trust and month. Reporting practices differ across sponsors.");
+  if (overview) {
+    root.append(heading,description,link("Open Auto Credit Research →","?study=auto"));
+    intro.after(root);
+  } else {
+    document.querySelector('.study-switch a[href="?study=auto"]').setAttribute("aria-current","page");
+    intro.append(heading,description);
+    document.querySelector("#experiments").append(root);
+    root.append(menu,picker,view);
+  }
+  for (const [category, items] of autoStudies) {
+    const group = element("div");
+    const options = element("optgroup");
+    options.label = category;
+    picker.append(options);
+    group.append(element("h3", category));
+    (overview ? root : menu).append(group);
+    for (const [slug, label, create] of items) {
+      const id = "auto-" + slug, url = "?study=auto&experiment=" + id;
+      const jump = link(label,url);
+      if (!overview) {
+        group.append(jump);
+        options.append(new Option(label,url,false,id === choice));
+        if (id !== choice) continue;
+        jump.setAttribute("aria-current","page");
+        document.title = label + " · Auto Credit Research · AEGIS";
+      }
+      const panel = create();
+      const fold = panel.matches("details") ? panel : panel.querySelector("details");
+      if (overview) {
+        const summary = fold.querySelector("summary");
+        summary.textContent = label;
+        const description = panel.querySelector(":scope > p:not([role])");
+        if (description) summary.after(description);
+        if (panel !== fold) panel.querySelector("h2").remove();
+        fold.append(link("Open dedicated view →",url));
+        group.append(panel);
+      } else {
+        const article = panel === fold ? element("article") : panel;
+        if (panel === fold) article.append(element("h2",label),fold);
+        view.append(article);
+        fold.open = true;
+      }
+    }
+  }
+  if (!overview && !view.childElementCount) {
+    picker.selectedIndex = -1;
+    view.append(element("p","Unknown auto loan experiment. Choose a study from the list."));
+  }
+}
+
 const key=new URLSearchParams(location.search).get("study");
 if (key === null) {
   document.querySelector(".study-switch a").setAttribute("aria-current", "page");
@@ -1524,7 +1606,10 @@ if (key === null) {
   market.append(element("h2", "Market intelligence"),
     element("p", "Monthly institution disclosures on card circulation, active cards and revolving balances."),
     link("Explore Taiwan card market", "/dashboard/taiwan-cards"));
-  intro.after(sponsorCalibration(), autoRecalibration("auto-transport"), autoRecalibration("auto-frozen"), autoRecalibration(), autoMonotone("auto-exeter"), autoMonotone("auto-holdout"), autoMonotone(), autoTransfer(true), autoShift(), autoTransfer(), autoPilot(), market);
+  intro.after(market);
+  autoWorkspace(intro, true);
+} else if (key === "auto") {
+  autoWorkspace(document.querySelector("#study-intro"), false);
 } else if (Object.hasOwn(study,key)) {
   const [title,source,population,target,design,url]=study[key];
   document.querySelector(`.study-switch a[href="?study=${key}"]`).setAttribute("aria-current","page");
