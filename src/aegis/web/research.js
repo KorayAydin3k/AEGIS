@@ -818,14 +818,18 @@ async function renderExperiment([id,title,command,render]) {
     if (id === "sba-holdout-2022") showCapacity(pane, reportBytes);
   } catch {status.textContent="Report unavailable. Refresh to retry."; }
 }
-function autoMonotone(holdout = false) {
+function autoMonotone(id = "auto-monotone") {
+  const exeter = id === "auto-exeter";
+  const holdout = id !== "auto-monotone";
+  const pool = exeter ? "Exeter Automobile Receivables Trust 2024-1" : "Santander Drive 2024-2";
   const panel = element("article");
-  panel.id = holdout ? "auto-holdout" : "auto-monotone";
+  panel.id = id;
   const fold = element("details"), status = element("p", "Loading challenger results…");
   status.setAttribute("role", "status");
   fold.append(element("summary", "Compare three models at 10% review capacity"), status);
-  panel.append(element("h2", holdout ? "Auto loans · Santander Drive 2024-2 holdout" : "Auto loans · Monotonicity stress test"),
-    element("p", holdout ?
+  panel.append(element("h2", exeter ? "Auto loans · Exeter 2024-1" : holdout ? "Auto loans · Santander Drive 2024-2 holdout" : "Auto loans · Monotonicity stress test"),
+    element("p", exeter ?
+      "New sponsor · Trained on Bridgecrest. Exeter reports partial charges and small write-downs. Compare all positive charges with the subset ending at zero balance." : holdout ?
       "New trust, same sponsor and months as Santander Drive 2024-1. All three models were fit on Bridgecrest. Borrower overlap is unknown. This test does not measure performance in later months." :
       "Exploratory reuse of previously inspected cohorts. The challenger prevents predicted risk from falling as reported days past due rise, holding other inputs fixed."), fold);
   fold.addEventListener("toggle", async () => {
@@ -838,6 +842,10 @@ function autoMonotone(holdout = false) {
       const groups = {strict:"Santander · Explicit amounts", sensitivity:"Santander · Include omissions",
         reference:"Bridgecrest · Training trust, later months"};
       if (holdout) delete groups.reference;
+      if (exeter) {
+        groups.strict = "All positive principal charges";
+        groups.sensitivity = "Positive charges ending at zero balance";
+      }
       const names = {logistic:"Logistic", boosting:"Boosting", monotone:"Monotone boosting"};
       const rows = d.evaluations;
       const valid = r => Number.isInteger(r.labeled) && r.labeled >= r.events && r.events > 0 &&
@@ -853,7 +861,7 @@ function autoMonotone(holdout = false) {
             Math.abs(r.monotone.expected_caught - m.expected_caught - c.delta) < .00001;
         });
       if (d.research_id !== panel.id || JSON.stringify(d.config.monotonic_cst) !== "[1,0,0]" ||
-          (holdout && (d.pool !== "Santander Drive 2024-2" || !rows.every(r =>
+          (holdout && (d.pool !== pool || !rows.every(r =>
             r.scored_after > d.training.labels_filed_by && r.scored_after < r.outcome + "-01" &&
             r.labels_filed > r.outcome + "-31" && r.labeled + r.unknown === r.positive_balance))) ||
           rows.length !== 3 * Object.keys(groups).length || !rows.every(valid) || !Object.keys(groups).every(g =>
@@ -899,10 +907,20 @@ function autoMonotone(holdout = false) {
             pct(r[k].mean_prediction),pct(r.events/r.labeled),fmt(r[k].log_loss,5)])));
         queues.tabIndex = metrics.tabIndex = 0;
         view.replaceChildren(chart,queues,metrics);
+        if (exeter) {
+          const leader = (key, sign) => {
+            const wins = Object.keys(names).find(k => subset.every(r => Object.keys(names).every(other =>
+              other === k || sign * (r[k][key] - r[other][key]) > 0)));
+            return wins ? names[wins] : "No single leader";
+          };
+          view.prepend(element("h3", "Most cases captured · " + leader("expected_caught", 1)),
+            element("p", "Lowest portfolio log loss · " + leader("log_loss", -1) +
+              ". Each result covers all three months under the selected rule."));
+        }
         if (holdout) {
           const coverage = table("Outcome coverage · absent rows stay unknown",
-            ["Anchor", "Filing date", "Outcome", "Positive balances", "Labeled", "Unknown"],
-            subset.map(r => [r.anchor,r.scored_after,r.outcome,fmt(r.positive_balance),fmt(r.labeled),fmt(r.unknown)]));
+            ["Anchor", "Filing date", "Outcome", "Labels filed", "Positive balances", "Labeled", "Unknown"],
+            subset.map(r => [r.anchor,r.scored_after,r.outcome,r.labels_filed,fmt(r.positive_balance),fmt(r.labeled),fmt(r.unknown)]));
           coverage.tabIndex = 0;
           view.append(coverage);
         }
@@ -910,7 +928,9 @@ function autoMonotone(holdout = false) {
       sample.onchange = base.onchange = render;
       render();
       fold.append(population,comparator,view,element("p", "Fit once on " + fmt(d.training.rows) +
-        " Bridgecrest asset-months. " + fmt(d.draws) + " paired resamples per queue. Intervals are marginal. Assets can repeat across months. Omission sensitivity includes only present rows without a positive disclosure for omitted amounts."),
+        " Bridgecrest asset-months. " + fmt(d.draws) + " paired resamples per queue. Intervals are marginal. Assets can repeat across months. " +
+        (exeter ? "Both rules exclude absent rows, omitted charges and reversals. Zero ending balance does not establish a full charge-off." :
+          "Omission sensitivity counts a present row with an omitted amount as no positive disclosure.")),
         link(holdout ? "Open holdout report" : "Open challenger report",rawURL(panel.id)));
       status.remove();
       fold.dataset.loaded = "yes";
@@ -1226,7 +1246,7 @@ if (key === null) {
   market.append(element("h2", "Market intelligence"),
     element("p", "Monthly institution disclosures on card circulation, active cards and revolving balances."),
     link("Explore Taiwan card market", "/dashboard/taiwan-cards"));
-  intro.after(autoMonotone(true), autoMonotone(), autoTransfer(true), autoShift(), autoTransfer(), autoPilot(), market);
+  intro.after(autoMonotone("auto-exeter"), autoMonotone("auto-holdout"), autoMonotone(), autoTransfer(true), autoShift(), autoTransfer(), autoPilot(), market);
 } else if (Object.hasOwn(study,key)) {
   const [title,source,population,target,design,url]=study[key];
   document.querySelector(`.study-switch a[href="?study=${key}"]`).setAttribute("aria-current","page");

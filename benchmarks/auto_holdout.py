@@ -46,12 +46,7 @@ def validate(files, plan, cutoff):
             raise ValueError("Wrong holdout exhibit")
 
 
-@threadpool_limits.wrap(limits=1)
-def build(training, data, download):
-    plan = protocol()
-    published = json.loads(prior.REPORT.read_bytes())
-    files = json.loads(SOURCES.read_bytes())
-    validate(files, plan, published["training"]["labels_filed_by"])
+def replay_models(training, download, published):
     models = {}
 
     def observe(group, month, x, y, baseline):
@@ -64,6 +59,32 @@ def build(training, data, download):
                     raise ValueError("Reference replay mismatch")
 
     external.fit_reference(training, download, observe)
+    return models
+
+
+def evaluate_queue(models, x, y, audit, group, anchor, outcome, seed):
+    scores = {k: model.predict_proba(x)[:, 1] for k, model in models.items()}
+    band = (x[:, 1] == 0) & (x[:, 0] >= 60) & (x[:, 0] < 90)
+    row = dict(group=group, anchor=anchor["month"], scored_after=anchor["filed"],
+               outcome=outcome["month"], labels_filed=outcome["filed"], **audit,
+               band_events=int(y[band].sum()), band_caught={})
+    for k, score in scores.items():
+        row[k] = evaluate(y, score)
+        row["band_caught"][k] = round(float(weights(score)[band] @ y[band]), 4)
+    for k in ("logistic", "boosting"):
+        row["vs_" + k] = dict(
+            delta=round(row["monotone"]["expected_caught"] - row[k]["expected_caught"], 4),
+            interval=paired_interval(y, scores[k], scores["monotone"], seed))
+    return row
+
+
+@threadpool_limits.wrap(limits=1)
+def build(training, data, download):
+    plan = protocol()
+    published = json.loads(prior.REPORT.read_bytes())
+    files = json.loads(SOURCES.read_bytes())
+    validate(files, plan, published["training"]["labels_filed_by"])
+    models = replay_models(training, download, published)
     months = {}
     for i, f in enumerate(files):
         notes = obtain(data, dict(month=f["month"] + "-notes", url=f["notes_url"],
@@ -75,18 +96,7 @@ def build(training, data, download):
     for i, month in enumerate(plan["outcomes"]):
         for group in ("strict", "sensitivity"):
             x, y, _, audit = external.sample(months, i, group == "sensitivity")
-            scores = {k: model.predict_proba(x)[:, 1] for k, model in models.items()}
-            band = (x[:, 1] == 0) & (x[:, 0] >= 60) & (x[:, 0] < 90)
-            row = dict(group=group, anchor=files[i]["month"], scored_after=files[i]["filed"],
-                       outcome=month, labels_filed=files[i+2]["filed"], **audit,
-                       band_events=int(y[band].sum()), band_caught={})
-            for k, score in scores.items():
-                row[k] = evaluate(y, score)
-                row["band_caught"][k] = round(float(weights(score)[band] @ y[band]), 4)
-            for k in ("logistic", "boosting"):
-                row["vs_" + k] = dict(
-                    delta=round(row["monotone"]["expected_caught"] - row[k]["expected_caught"], 4),
-                    interval=paired_interval(y, scores[k], scores["monotone"], 4000 + len(rows)))
+            row = evaluate_queue(models, x, y, audit, group, files[i], files[i+2], 4000 + len(rows))
             rows.append(row)
     return dict(research_id="auto-holdout", pool=plan["pool"], plan_sha256=LOCK,
                 manifest_sha256=digest(SOURCES), config=prior.CONFIG, training=published["training"],

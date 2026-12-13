@@ -1,0 +1,29 @@
+{
+  "pool": "Exeter Automobile Receivables Trust 2024-1",
+  "cik": "2005087",
+  "selection": "Different sponsor, same vintage and outcome months. No claim of borrower independence or future performance.",
+  "anchors": [
+    "2026-06",
+    "2026-07",
+    "2026-08"
+  ],
+  "outcomes": [
+    "2026-08",
+    "2026-09",
+    "2026-10"
+  ],
+  "training": "Bridgecrest 2024-1 only, unchanged Batch 39 models, no tuning or recalibration.",
+  "primary": "Monthly monotone minus unconstrained boosting expected positive principal charge-offs captured. Explicit nonnegative amounts only. Ceiling of 10% of labeled loans, fractional cutoff ties.",
+  "secondary": "Monotone minus logistic, log loss, 60\u201389 day band and sensitivity counting only positive principal charges with zero target end balance. Exclude missing or negative target balances in sensitivity. Absent rows, omitted charges and reversals remain unknown in both rules.",
+  "uncertainty": "1000 paired monthly resamples with fixed models. Seeds 4100 through 4105 in outcome order, strict then sensitivity. Marginal 95% intervals. No pooling.",
+  "sha256": {
+    "benchmarks/auto_panel.py": "d47a764ad870e3e066718a2c32597778e73b694974dc3a1804086ecb4dd0eec9",
+    "benchmarks/auto_transfer.py": "deea48fd169a293fa3df23f26e70f44887260b1d53c26dfa3ba29376a039f04c",
+    "benchmarks/auto_external.py": "9d038a2b2fa751abeb955b337a7791f30aa8342059a79de4d5b3d8c85c403596",
+    "benchmarks/auto_shift.py": "cf1f31eebcf7247855976f2040a473dac282242a4f813a59c9c0c5e5d8ed5e26",
+    "benchmarks/auto_monotone.py": "11d4c9293b9a758773e192523681c85e8d8d6d5eb00e27f1e5cb6d8278fb00c6",
+    "reports/auto-monotone.json": "5ff99d26d71eaa26625daf5b7b35a70abfacd6414dbc9120bb697b6f9adbe971",
+    "reports/auto-transfer.json": "9e75abe0f2ac422f8d68e6d053ca5b3b6ef67cb9b1c7342037c7d5e73c2a880c",
+    "reports/auto-holdout.json": "0032fcb183ba227cf2c103df548ae496b3beb4b4bfdf96910c836d074f754e2b"
+  }
+}
