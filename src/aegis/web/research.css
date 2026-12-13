@@ -181,3 +181,17 @@
   #evidence-coverage tbody td:nth-child(2) { grid-area: 2 / 1 / 3 / 3; color: var(--muted); font-size: .8rem; }
   #evidence-coverage tbody td:last-child { grid-column: 1 / -1; }
 }
+
+#auto-confirmation [role="status"] { margin: .8rem 0; color: var(--cyan); font-weight: 600; }
+#auto-confirmation .table-wrap { margin-bottom: 1rem; }
+#auto-confirmation tbody th { white-space: nowrap; }
+@media (max-width: 830px) {
+  #auto-confirmation table { display: block; min-width: 0; width: 100%; }
+  #auto-confirmation caption, #auto-confirmation tbody { display: block; white-space: normal; }
+  #auto-confirmation thead { position: absolute; clip-path: inset(100%); width: 1px; overflow: hidden; }
+  #auto-confirmation tbody tr { display: block; padding-bottom: .5rem; }
+  #auto-confirmation tbody th { display: block; padding: .4rem; color: var(--gold); background: var(--raised); }
+  #auto-confirmation td { display: flex; justify-content: space-between; gap: .5rem; padding: .25rem .4rem;
+    border: 0; white-space: normal; font-size: .85rem; text-align: right; }
+  #auto-confirmation td::before { content: attr(data-label); color: var(--muted); text-align: left; }
+}

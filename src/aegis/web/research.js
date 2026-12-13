@@ -818,6 +818,69 @@ async function renderExperiment([id,title,command,render]) {
     if (id === "sba-holdout-2022") showCapacity(pane, reportBytes);
   } catch {status.textContent="Report unavailable. Refresh to retry."; }
 }
+function santanderConfirmation() {
+  const fold = element("details"), status = element("p","Checking the separate trust…");
+  fold.id = "auto-confirmation";
+  status.setAttribute("role","status");
+  fold.append(element("summary","Separate trust · Santander Drive 2024-3"),status);
+  fold.addEventListener("toggle", async () => {
+    if (!fold.open || fold.dataset.loaded) return;
+    fold.dataset.loaded = "pending";
+    try {
+      const [d, prior] = await Promise.all([fold.id,"auto-sponsor"].map(async id => {
+        const response = await fetch(rawURL(id));
+        if (!response.ok) throw Error();
+        return response.json();
+      }));
+      const fit = prior.calibration.Santander, rows = d.evaluations;
+      if (d.research_id !== fold.id || d.trust !== "Santander Drive 2024-3" ||
+          prior.research_id !== "auto-sponsor" || d.trust in prior.pools ||
+          fit.donor !== "Santander Drive 2024-1" || !(fit.slope > 0) ||
+          !["donor","labels_by","intercept","slope"].every(k => d.calibration[k] === fit[k]) ||
+          d.draws !== 1000 || rows.length !== 3 || !rows.every((r,i) =>
+            r.outcome === ["2026-08","2026-09","2026-10"][i] && r.queue_verified === true &&
+            fit.labels_by < r.scored_after && r.scored_after < r.outcome + "-01" &&
+            [r.events,r.unknown,r.labeled,r.raw.review_slots].every(n => Number.isInteger(n) && n >= 0) &&
+            r.labeled > 0 && r.events <= r.labeled && r.labeled + r.unknown === r.positive_balance &&
+            r.raw.review_slots === Math.ceil(r.labeled / 10) &&
+            ["review_slots","expected_caught","cutoff_ties","roc_auc","average_precision"].every(k =>
+              Number.isFinite(r.raw[k]) && r.raw[k] === r.adjusted[k]) &&
+            [r.raw,r.adjusted].every(m => Number.isFinite(m.log_loss) && m.log_loss >= 0 &&
+              [m.brier,m.mean_prediction].every(x => Number.isFinite(x) && x >= 0 && x <= 1)) &&
+            Number.isFinite(r.delta) && Math.abs(r.delta - r.adjusted.log_loss + r.raw.log_loss) < 2e-8 &&
+            r.interval.length === 2 && r.interval.every(Number.isFinite) && r.interval[0] <= r.interval[1]
+          )) throw Error();
+      const count = key => rows.filter(r => r.adjusted[key] < r.raw[key]).length;
+      const signed = x => (x > 0 ? "+" : "") + fmt(x,6);
+      const scores = table("Sponsor minus raw · Negative values favor calibration",
+        ["Outcome","Raw log loss","Sponsor log loss","Change","95% paired interval","Brier change"],
+        rows.map(r => [r.outcome,fmt(r.raw.log_loss,6),fmt(r.adjusted.log_loss,6),signed(r.delta),
+          r.interval.map(signed).join(" to "),signed(r.adjusted.brier-r.raw.brier)]));
+      const coverage = table("Coverage and review capacity · Unknown outcomes excluded",
+        ["Outcome","Labeled","Unknown","Raw risk","Sponsor risk","Observed","Slots","Caught¹"],
+        rows.map(r => [r.outcome,fmt(r.labeled),fmt(r.unknown),pct(r.raw.mean_prediction),
+          pct(r.adjusted.mean_prediction),pct(r.events/r.labeled),fmt(r.raw.review_slots),fmt(r.raw.expected_caught,2)]));
+      for (const grid of [scores,coverage]) {
+        grid.tabIndex = 0;
+        const headers = grid.querySelectorAll("thead th");
+        for (const cell of grid.querySelectorAll("td")) cell.dataset.label = headers[cell.cellIndex].textContent;
+      }
+      status.textContent = "Lower log loss in " + count("log_loss") + "/3 months · Lower Brier score in " +
+        count("brier") + "/3 · Review ranking unchanged";
+      fold.append(element("p","The fixed adjustment from " + fit.donor +
+        " was tested without refitting. The primary criterion required lower log loss in all three months."),
+        scores,coverage,element("p","¹ Expected events captured with fractional ties at 10% capacity. Both methods selected the same queue."),
+        element("p",fmt(d.draws) + " paired asset resamples per month for log loss only. Loans can recur across months. Borrower overlap across trusts is unknown."),
+        link("Open separate trust report",rawURL(fold.id)));
+      fold.dataset.loaded = "yes";
+    } catch {
+      delete fold.dataset.loaded;
+      status.textContent = "Separate trust evidence unavailable or inconsistent. Close and reopen to retry.";
+    }
+  });
+  return fold;
+}
+
 function sponsorCalibration() {
   const panel = element("article"), fold = element("details");
   panel.id = "auto-sponsor";
@@ -825,7 +888,7 @@ function sponsorCalibration() {
   status.setAttribute("role", "status");
   fold.append(element("summary", "Compare raw, Exeter and sponsor-specific probabilities"), status);
   panel.append(element("h2", "Auto loans · Sponsor-specific calibration"),
-    element("p", "One adjustment per sponsor, fitted on April–May 2026 outcomes. Each comparison uses the same loans and 10% queue. These months were previously inspected."), fold);
+    element("p", "One adjustment per sponsor, fitted on April–May 2026 outcomes. Each comparison uses the same loans and 10% queue. The first comparison revisits five trusts. The second uses a separate trust."), fold, santanderConfirmation());
   fold.addEventListener("toggle", async () => {
     if (!fold.open || fold.dataset.loaded) return;
     fold.dataset.loaded = "pending";

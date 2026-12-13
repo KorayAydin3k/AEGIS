@@ -1,0 +1,73 @@
+{
+  "trust": "Santander Drive 2024-3",
+  "cik": "2024522",
+  "calibration": {
+    "donor": "Santander Drive 2024-1",
+    "rows": 57937,
+    "events": 678,
+    "assets": 29879,
+    "intercept": 2.885354185892704,
+    "slope": 2.0069284688277014,
+    "labels_by": "2026-06-15"
+  },
+  "primary": "Monthly sponsor minus raw log loss, lower in all three months",
+  "secondary": "Monthly Brier score and unchanged 10% queue",
+  "outcomes": [
+    "2026-08",
+    "2026-09",
+    "2026-10"
+  ],
+  "draws": 1000,
+  "seeds": [
+    4600,
+    4601,
+    4602
+  ],
+  "files": [
+    {
+      "month": "2026-06",
+      "end": "2026-06-30",
+      "filed": "2026-07-15",
+      "accession": "0001193125-26-303590",
+      "url": "https://www.sec.gov/Archives/edgar/data/2024522/000119312526303590/sdart243ex102.xml"
+    },
+    {
+      "month": "2026-07",
+      "end": "2026-07-31",
+      "filed": "2026-08-17",
+      "accession": "0001193125-26-352845",
+      "url": "https://www.sec.gov/Archives/edgar/data/2024522/000119312526352845/sdart243ex102.xml"
+    },
+    {
+      "month": "2026-08",
+      "end": "2026-08-31",
+      "filed": "2026-09-15",
+      "accession": "0001193125-26-390965",
+      "url": "https://www.sec.gov/Archives/edgar/data/2024522/000119312526390965/sdart243ex102.xml"
+    },
+    {
+      "month": "2026-09",
+      "end": "2026-09-30",
+      "filed": "2026-10-15",
+      "accession": "0001193125-26-421970",
+      "url": "https://www.sec.gov/Archives/edgar/data/2024522/000119312526421970/sdart243ex102.xml"
+    },
+    {
+      "month": "2026-10",
+      "end": "2026-10-31",
+      "filed": "2026-11-16",
+      "accession": "0001193125-26-461238",
+      "url": "https://www.sec.gov/Archives/edgar/data/2024522/000119312526461238/sdart243ex102.xml"
+    }
+  ],
+  "sha256": {
+    "reports/auto-sponsor.json": "96765a4b131b952433327aae532d4855cdae0379b626e1c01165c030c27fd0d3",
+    "benchmarks/auto_sponsor.py": "f1d8015bc8c2f9768b595732fe031ef5cdbf9e33a080d5790c84393e032cd51f",
+    "benchmarks/auto_external.py": "9d038a2b2fa751abeb955b337a7791f30aa8342059a79de4d5b3d8c85c403596",
+    "benchmarks/auto_panel.py": "d47a764ad870e3e066718a2c32597778e73b694974dc3a1804086ecb4dd0eec9",
+    "benchmarks/auto_recalibration.py": "255cfc8b9d6e31f8db2348140a40b3ae760e83d4d00c565dafbe2a3f6360c58f",
+    "benchmarks/auto_transfer.py": "deea48fd169a293fa3df23f26e70f44887260b1d53c26dfa3ba29376a039f04c",
+    "benchmarks/auto_shift.py": "cf1f31eebcf7247855976f2040a473dac282242a4f813a59c9c0c5e5d8ed5e26",
+    "benchmarks/auto_transfer_sources.json": "78dc37f0272fb61910638ad1a1b8bc41612602d10da0af278533dd3891d0239b"
+  }
+}
