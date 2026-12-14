@@ -27,7 +27,7 @@ def test_published_auto_digests_and_runners(page):
         panel = page.locator(".auto-evidence")
         panel.locator("summary").click()
         expect(panel).to_contain_text(hashlib.sha256(path.read_bytes()).hexdigest())
-        expect(panel).to_contain_text("No replay record")
+        expect(panel).to_contain_text("Replay match · Byte-identical")
         runner = "benchmarks/" + ("auto_panel" if pilot else path.stem.replace("-", "_"))
         assert Path(runner + ".py").exists()
         expect(panel.locator("code")).to_have_text(f".venv/bin/python {runner}.py --download --check")
@@ -55,3 +55,20 @@ def test_changed_auto_parent_and_retry(page):
     toggle.click()
     toggle.click()
     expect(panel).to_contain_text("Direct parent hashes match")
+
+
+def test_auto_replay_integrity_and_pilot_route(page):
+    book = json.loads(Path("reports/recorded-auto-replays.json").read_bytes())
+    book["records"]["auto-transfer"]["rebuilt_sha256"] = "0" * 64
+    del book["records"]["auto-external"]
+    page.route("**/reports/recorded-auto-replays", lambda route: route.fulfill(json=book), times=1)
+    page.goto(page.url + "/benchmarks")
+    coverage = page.locator("#evidence-coverage")
+    coverage.locator("summary").click()
+    expect(coverage.get_by_role("status")).to_contain_text("Needs attention 2")
+    expect(coverage).to_contain_text("Digest mismatch")
+    expect(coverage).to_contain_text("Invalid record")
+    coverage.get_by_role("button", name="Recheck reports").click()
+    expect(coverage.get_by_role("status")).to_contain_text("Replay matches 23")
+    coverage.get_by_role("link", name="bridgecrest-2024-1-pilot").click()
+    expect(page.locator("#auto-pilot table").first).to_be_visible()

@@ -331,7 +331,34 @@ async function inspectReplay(id, reportBytes, report) {
   }
 }
 
-async function checkReport(id) {
+async function autoInventory() {
+  try {
+    const response = await fetch(rawURL("recorded-auto-replays"), {cache:"no-store", signal:AbortSignal.timeout(15000)});
+    if (!response.ok) return null;
+    return await response.json();
+  } catch { return null; }
+}
+
+function autoReplayState(book, slug, data, digest) {
+  if (!book) return "Record unavailable";
+  const {report,runner} = autoRecord(slug);
+  const record = book.records?.[report];
+  const valid = value => typeof value === "string" && /^[0-9a-f]{64}$/.test(value);
+  if (book.schema_version !== 1 || !record || data.research_id !== report ||
+      record.report_path !== "reports/" + report + ".json" || record.runner !== runner + ".py" ||
+      record.comparison !== "bytes" || !valid(record.report_sha256) ||
+      !valid(book.source_sha256?.[record.runner]) ||
+      !["python","numpy","scipy","sklearn"].every(k => typeof book.runtime?.[k] === "string" && book.runtime[k]))
+    return "Invalid record";
+  if (record.report_sha256 !== digest || record.rebuilt_sha256 !== digest) return "Digest mismatch";
+  for (const [key,suffix] of [["manifest_sha256","sources"],["source_manifest_sha256","sources"],["plan_sha256","plan"]]) {
+    if (Object.hasOwn(data,key) && (!valid(data[key]) || book.source_sha256[runner + "_" + suffix + ".json"] !== data[key]))
+      return "Source mismatch";
+  }
+  return "Replay match";
+}
+
+async function checkReport(id, slug, inventory) {
   try {
     const response = await fetch(rawURL(id), {cache: "no-store", signal: AbortSignal.timeout(15000)});
     if (!response.ok) return {state: "Report unavailable"};
@@ -339,6 +366,7 @@ async function checkReport(id) {
     const data = JSON.parse(new TextDecoder().decode(bytes));
     if (!data || typeof data !== "object" || Array.isArray(data) || !Object.keys(data).length)
       return {state: "Invalid report"};
+    if (slug) return {readable:true, state:autoReplayState(await inventory, slug, data, await reportDigest(bytes))};
     const check = replayIds.has(id) ? await inspectReplay(id, bytes, data) : {state: "Report only"};
     return {...check, readable: true};
   } catch (error) {
@@ -351,6 +379,12 @@ function evidenceCoverage() {
   panel.id = "evidence-coverage";
   const entries = Object.entries(registry).flatMap(([key, experiments]) =>
     experiments.map(([id, label]) => ({key, id, label})));
+  for (const [,group] of autoStudies) {
+    for (const [slug,label] of group) {
+      const {id,report} = autoRecord(slug);
+      entries.push({key:"auto", id:report, route:id, label, slug});
+    }
+  }
   const summary = element("summary", "Recorded replay coverage · " + entries.length + " experiments");
   const status = element("p");
   status.setAttribute("role", "status");
@@ -382,29 +416,30 @@ function evidenceCoverage() {
     empty.hidden = true;
     let done = 0;
     status.textContent = "Checking published reports…";
-    const results = await Promise.all(entries.map(async ({id}) => {
-      const result = await checkReport(id);
+    const inventory = autoInventory();
+    const results = await Promise.all(entries.map(async ({id,slug}) => {
+      const result = await checkReport(id, slug, inventory);
       status.textContent = "Checked " + (++done) + " of " + entries.length + " reports…";
       return result;
     }));
     const counts = {match: 0, only: 0, issue: 0};
     results.forEach(({state, readable, conflicts}, i) => {
-      const {key, id, label} = entries[i];
+      const {key, id, label, route, slug} = entries[i];
       const row = body.insertRow();
       const kind = state === "Replay match" ? "match" : state === "Report only" ? "only" : "issue";
       row.dataset.kind = kind;
       counts[kind]++;
       const heading = element("th");
       heading.scope = "row";
-      const jump = link(id, "?study=" + key + "&experiment=" + id);
+      const jump = link(id, "?study=" + key + "&experiment=" + (route || id));
       jump.title = label;
       heading.append(jump);
       row.append(heading);
-      row.insertCell().textContent = study[key][0];
+      row.insertCell().textContent = slug ? "Auto Credit Research" : study[key][0];
       const source = row.insertCell();
       if (readable) source.append(link("JSON", rawURL(id)));
       else source.textContent = "—";
-      const mode = modeLabel[rebuildModes[id]];
+      const mode = slug ? modeLabel.bytes : modeLabel[rebuildModes[id]];
       row.insertCell().textContent = conflicts ? state + " · " + conflicts.join(", ") :
         kind === "match" && mode ? state + " · " + mode : state;
     });
@@ -1535,7 +1570,8 @@ function autoEvidence(slug) {
       return [data,await reportDigest(bytes)];
     }
     try {
-      const [data,hash] = await read(report);
+      const [[data,hash],book] = await Promise.all([read(report),autoInventory()]);
+      const state = autoReplayState(book,slug,data,hash);
       const rows = [["Research ID",report],["Method",autoMethod[slug]],
         ["Report","reports/" + report + ".json"],["Report SHA-256",hash]];
       const inputs = autoParents[slug] || {};
@@ -1554,8 +1590,14 @@ function autoEvidence(slug) {
         if (!/^[a-f0-9]{64}$/.test(data.plan_sha256)) throw Error();
         rows.push(["Evaluation plan",runner + "_plan.json"],["Declared SHA-256",data.plan_sha256]);
       }
+      if (state === "Replay match") {
+        rows.push(["Rebuilt SHA-256",book.records[report].rebuilt_sha256],
+          ["Runner SHA-256",book.source_sha256[runner + ".py"]],
+          ["Recorded runtime",["python","numpy","scipy","sklearn"].map(k => k + " " + book.runtime[k]).join(" · ")]);
+      }
       const body = element("div");
       body.append(fields(rows),link("Open published JSON",rawURL(report)));
+      if (book) body.append(document.createTextNode(" · "),link("Replay inventory",rawURL("recorded-auto-replays")));
       for (const parent of Object.values(inputs)) {
         body.append(document.createTextNode(" · "),link("Inspect auto-" + parent,"?study=auto&experiment=auto-" + parent));
       }
@@ -1564,8 +1606,8 @@ function autoEvidence(slug) {
       body.append(element("h3","Reproduce from SEC filings"),
         element("p","Set SEC_USER_AGENT to your organization and contact email. Omit --download with a complete cache. Run from the repository root."),
         element("code",command),element("p","The browser computes the report digest. Plan and source hashes come from the report. This view does not fetch raw loans or rerun the experiment."));
-      status.textContent = Object.keys(inputs).length ? "Direct parent hashes match · No replay record" :
-        "Published report · No replay record";
+      status.textContent = (state === "Replay match" ? "Replay match · Byte-identical" : state) +
+        (Object.keys(inputs).length ? " · Direct parent hashes match" : "");
       evidence.append(body);
       evidence.dataset.loaded = "yes";
     } catch {
@@ -1693,7 +1735,7 @@ if (key === null) {
     card.append(experiments);
     grid.append(card);
   }
-  intro.append(grid, element("p","Auto studies include report fingerprints and reproduction commands. Recorded replay coverage below applies to Taiwan, SBA and South German Credit."), evidenceCoverage());
+  intro.append(grid, element("p","Check published reports against recorded replays across all four studies. Open an experiment for its method and reproduction command."), evidenceCoverage());
   const items = Array.from(grid.querySelectorAll("li"));
   function filterExperiments() {
     const query = search.value.trim().toLowerCase();

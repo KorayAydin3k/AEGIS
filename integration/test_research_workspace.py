@@ -196,9 +196,9 @@ def test_registry_coverage_and_filter(page):
     panel = page.locator("#evidence-coverage")
     panel.locator("summary").click()
     expect(panel.get_by_role("status")).to_contain_text(
-        "11/11 readable reports · Replay matches 11 · Report only 0 · Needs attention 0"
+        "23/23 readable reports · Replay matches 23 · Report only 0 · Needs attention 0"
     )
-    for kind, count in (("only", 0), ("issue", 0), ("all", 11), ("match", 11)):
+    for kind, count in (("only", 0), ("issue", 0), ("all", 23), ("match", 23)):
         panel.locator("select").select_option(kind)
         expect(panel.locator("tbody tr:visible")).to_have_count(count)
     for width in (1440, 1280, 1024, 768, 390):
@@ -214,8 +214,10 @@ def test_rebuild_comparison_modes(page):
     panel.locator("summary").click()
     record = json.loads(Path("reports/uci350-forest-study.lineage.json").read_bytes())
     labels = {"bytes": "Byte-identical", "json": "JSON equal", "numeric": "Within tolerance"}
+    auto = json.loads(Path("reports/recorded-auto-replays.json").read_bytes())["records"]
     for mode, count in (("bytes", 5), ("json", 1), ("numeric", 0)):
         expected = count + int(record["comparison"] == mode)
+        expected += sum(entry["comparison"] == mode for entry in auto.values())
         expect(panel.get_by_text("Replay match · " + labels[mode], exact=True)).to_have_count(expected)
     forest = panel.locator("tr").filter(has_text="uci350-forest-study")
     expect(forest).to_contain_text("Replay match · " + labels[record["comparison"]])

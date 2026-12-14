@@ -202,6 +202,7 @@ def benchmark_explorer() -> FileResponse:
 
 
 PUBLISHED_EVIDENCE = frozenset({
+    "recorded-auto-replays",
     "uci350-comparison.lineage",
     "uci350-capacity.lineage",
     "uci350-monitoring.lineage",
