@@ -281,3 +281,12 @@
   #intervention .sim-band b:nth-child(4) {grid-area:2/2}
   #intervention .sim-band b:nth-child(7) {grid-area:4/2}
 }
+
+#supporting-evidence {margin-block:1.3rem;padding-block:1rem;border-block:1px solid var(--line)}
+#supporting-evidence .support-row:not([hidden]) {display:grid;grid-template-columns:minmax(0,1fr) auto;gap:.5rem 1rem;padding:.85rem 0;border-top:1px solid var(--line)}
+.support-row small,.support-row code {display:block;overflow-wrap:anywhere;margin-top:.35rem}
+.support-row small {color:var(--muted)}
+.support-row > span {color:var(--gold);font-size:.85rem}
+#supporting-evidence details {grid-column:1/-1;margin:0;min-width:0}
+#supporting-evidence button {font:inherit;padding:.55rem .75rem;background:var(--raised);color:var(--ink);border:1px solid var(--line);cursor:pointer;margin:.5rem 1rem .5rem 0}
+@media(max-width:640px){#supporting-evidence .support-row:not([hidden]) {grid-template-columns:minmax(0,1fr)}}

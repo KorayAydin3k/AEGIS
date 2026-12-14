@@ -286,5 +286,10 @@ function setupSubgroupStability() {
   });
 }
 setupSubgroupStability();
+if (location.hash === "#subgroup-stability") {
+  const target = document.getElementById("subgroup-stability");
+  target.open = true;
+  target.querySelector("summary").focus();
+}
 
 Promise.all([showCard(), showAudit()]).then(([card, audit]) => compareEvidence(card, audit));

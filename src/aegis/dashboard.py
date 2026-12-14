@@ -201,7 +201,14 @@ def benchmark_explorer() -> FileResponse:
     return FileResponse(WEB / "benchmarks.html", headers={"Cache-Control": "no-cache"})
 
 
+@router.get("/api/v1/research/supporting-status")
+def supporting_status() -> dict[str, bool]:
+    from .supporting_evidence import status
+    return status()
+
+
 PUBLISHED_EVIDENCE = frozenset({
+    "supporting-replays", "sba-intervention-2022",
     "recorded-auto-replays",
     "uci350-comparison.lineage",
     "uci350-capacity.lineage",

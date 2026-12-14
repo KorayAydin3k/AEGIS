@@ -1110,3 +1110,29 @@ def test_subgroup_stability_evidence_failure(page):
     expect(page.locator("#refit-status")).to_contain_text("Results withheld")
     expect(page.locator("#refit-results")).to_be_hidden()
     expect(page.locator("#audit-data")).to_be_visible()
+
+
+def test_supporting_registry_search_and_link(page):
+    page.goto(page.url + "/benchmarks")
+    section = page.locator("#supporting-evidence")
+    expect(section.get_by_role("status")).to_contain_text("4 of 4 supporting replays matched")
+    expect(page.locator(".registry-search")).to_contain_text("23 of 23 experiments")
+    page.get_by_label("Find experiments").fill("uci350-refit-stability")
+    expect(section.locator(".support-row:visible")).to_have_count(1)
+    section.locator(".support-row:visible summary").click()
+    expect(section).to_contain_text("python -m aegis.refit_stability")
+    for width in (1440, 1280, 1024, 768, 390):
+        page.set_viewport_size({"width": width, "height": 930})
+        assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+    section.get_by_role("link", name="Training sample stability").click()
+    expect(page.locator("#refit-stability table").first).to_be_visible()
+
+
+def test_supporting_registry_recheck(page):
+    page.route("**/reports/sba-intervention-2022", lambda route: route.fulfill(json={}), times=1)
+    page.goto(page.url + "/benchmarks")
+    section = page.locator("#supporting-evidence")
+    expect(section.get_by_role("status")).to_contain_text("3 of 4")
+    expect(section.get_by_text("Needs attention", exact=True)).to_have_count(1)
+    section.get_by_role("button").click()
+    expect(section.get_by_role("status")).to_contain_text("4 of 4")

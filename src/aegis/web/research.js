@@ -375,6 +375,93 @@ async function checkReport(id, slug, inventory) {
   }
 }
 
+function supportingEvidence(intro, search) {
+  const capacity = "?study=taiwan&experiment=uci350-capacity#";
+  const studies = [
+    ["uci350-group-ablation", "Feature family ablation", capacity + "group-ablation",
+      "Taiwan · October 2005 development validation · 19 inputs, four refits. Paired bootstrap intervals are pointwise."],
+    ["uci350-refit-stability", "Training sample stability", capacity + "refit-stability",
+      "Taiwan · October 2005 development validation · Training bootstrap with a fixed review budget. Percentiles describe refits."],
+    ["uci350-subgroup-stability", "Subgroup queue turnover", "/dashboard/governance#subgroup-stability",
+      "Taiwan · October 2005 development validation · Reuses the training refits for age, recorded sex, education and repayment groups."],
+    ["sba-intervention-2022", "Intervention break-even", "?study=sba&experiment=sba-holdout-2022#intervention",
+      "SBA 7(a) · 2022 loans · 36-month charge-offs. Only the published default scenario is recorded. Savings are hypothetical."]
+  ];
+  const block = element("section");
+  block.id = "supporting-evidence";
+  block.append(element("h3", "Supporting analyses"),
+    element("p", "These analyses reuse published cohorts. They are counted separately from primary experiments."));
+  const message = element("p", "Checking recorded replays…");
+  message.setAttribute("role", "status");
+  block.append(message);
+  const rows = studies.map(([id, title, url, note]) => {
+    const row = element("div"), badge = element("span", "Checking…");
+    row.className = "support-row";
+    const info = element("div");
+    info.append(link(title, url), element("code", id), element("small", note));
+    const proof = element("details");
+    proof.append(element("summary", "Lineage"));
+    row.append(info, badge, proof);
+    block.append(row);
+    return {row, id, badge, proof, searchText: (id + " " + title + " " + note).toLowerCase()};
+  });
+  const button = element("button", "Recheck supporting reports");
+  block.append(button, link("Replay inventory (JSON)", rawURL("supporting-replays")));
+  intro.append(block);
+  function filter() {
+    const terms = search.value.toLowerCase().trim().split(/\s+/);
+    for (const item of rows) item.row.hidden = !terms.every(t => item.searchText.includes(t));
+    block.hidden = rows.every(item => item.row.hidden);
+    return rows.filter(item => !item.row.hidden).length;
+  }
+  async function check() {
+    button.disabled = true;
+    message.textContent = "Checking recorded replays…";
+    for (const {badge, proof} of rows) {
+      badge.textContent = "Checking…";
+      proof.replaceChildren(element("summary", "Lineage"));
+    }
+    const read = async url => {
+      const r = await fetch(url, {cache:"no-store"});
+      if (!r.ok) throw Error();
+      return r;
+    };
+    try {
+      const [book, states] = await Promise.all([rawURL("supporting-replays"),
+        "/api/v1/research/supporting-status"].map(async url => (await read(url)).json()));
+      const results = await Promise.all(rows.map(async ({id, badge, proof}) => {
+        try {
+          const record = book.records[id];
+          const digest = await reportDigest(await (await read(rawURL(id))).arrayBuffer());
+          if (states[id] !== true || record.research_id !== id || record.comparison !== "bytes" ||
+              digest !== record.report_sha256 || digest !== record.rebuilt_sha256) throw Error();
+          proof.append(element("p", "The published bytes match a recorded replay. The server checks parent and source hashes without retraining."),
+            link("Report JSON", rawURL(id)), fields([["Report SHA-256", digest],
+              ...Object.entries(record.parents), ["Replay environment", JSON.stringify(book.environment)],
+              ["Tracked source files", Object.keys(record.source_sha256).length]]),
+            element("code", record.command));
+          badge.textContent = "Replay match";
+          return true;
+        } catch {
+          badge.textContent = "Needs attention";
+          proof.append(element("p", "Report, lineage or source files are missing or inconsistent."));
+          return false;
+        }
+      }));
+      message.textContent = results.filter(Boolean).length + " of " + rows.length + " supporting replays matched";
+    } catch {
+      message.textContent = "Verification unavailable. Recheck supporting reports.";
+      for (const {badge, proof} of rows) {
+        badge.textContent = "Unverified";
+        proof.append(element("p", "Inventory or verification service unavailable."));
+      }
+    } finally { button.disabled = false; }
+  }
+  button.addEventListener("click", check);
+  check();
+  return filter;
+}
+
 function evidenceCoverage() {
   const panel = element("details");
   panel.id = "evidence-coverage";
@@ -1021,6 +1108,11 @@ async function renderExperiment([id,title,command,render]) {
     if (id === "uci350-capacity") showGroupAblation(pane, d);
     if (id === "uci350-capacity") showRefitStability(pane, d);
     if (id === "uci350-capacity") showThresholdStability(pane, reportBytes, d);
+    if (id === "uci350-capacity" && ["#refit-stability", "#group-ablation"].includes(location.hash)) {
+      const target = pane.querySelector(location.hash);
+      target.open = true;
+      target.querySelector("summary").focus();
+    }
     if (replay) showReplay(pane, reportBytes, id, d);
     if (id === "sba-holdout-2022") showCapacity(pane, reportBytes);
   } catch {status.textContent="Report unavailable. Refresh to retry."; }
@@ -1908,6 +2000,7 @@ if (key === null) {
     grid.append(card);
   }
   intro.append(grid, element("p","Check published reports against recorded replays across all four studies. Open an experiment for its method and reproduction command."), evidenceCoverage());
+  const filterSupporting = supportingEvidence(intro, search);
   const items = Array.from(grid.querySelectorAll("li"));
   function filterExperiments() {
     const query = search.value.trim().toLowerCase();
@@ -1921,7 +2014,9 @@ if (key === null) {
       card.hidden = !card.querySelector("li:not([hidden])");
       card.querySelector("details").open = Boolean(query);
     }
-    matches.textContent = visible ? visible + " of " + items.length + " experiments" : "No matches. Try a different search.";
+    const extra = filterSupporting();
+    matches.textContent = visible || extra ? visible + " of " + items.length + " experiments · " +
+      extra + " supporting analyses" : "No matches. Try a different search.";
   }
   search.addEventListener("input", filterExperiments);
   filterExperiments();

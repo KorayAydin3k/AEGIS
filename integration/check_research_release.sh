@@ -15,6 +15,7 @@ fi
 "$python" benchmarks/sba_temporal_sensitivity.py | cmp - reports/sba-temporal-sensitivity.json
 echo "Reproduced the locked holdout, threshold stability and SBA temporal sensitivity reports."
 "$python" -m pytest -q tests integration/test_serving.py
+"$python" -m aegis.supporting_evidence --check
 make browser-check
 if [[ -n "${AEGIS_TEST_LEDGER_DSN:-}" ]]; then
   "$python" -m pytest -q integration/test_ledger.py

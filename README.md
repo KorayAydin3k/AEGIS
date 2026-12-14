@@ -36,6 +36,10 @@ Open [the dashboard](http://127.0.0.1:8000/dashboard) or [the API documentation]
 
 In **Benchmark Explorer**, search **23 experiments** across four credit research domains by dataset, target or method. Each study has its own population, outcome and evaluation design. Compare models within a study. Only the Taiwan card model serves individual predictions.
 
+The [supporting replay inventory](reports/supporting-replays.json) tracks four additional analyses separately. Search for [feature ablation](docs/uci350-group-ablation.md), [training stability](docs/uci350-refit-stability.md), [subgroup turnover](docs/uci350-subgroup-stability.md) or [intervention break-even](docs/sba-intervention-2022.md). The subgroup study reuses the same 100 training refits. Only the default SBA scenario is recorded. Interactive exports reflect user assumptions.
+
+Run `.venv/bin/python -m aegis.supporting_evidence --check` in a prepared research checkout to reproduce all four outputs and verify their parent and source fingerprints. The dashboard checks recorded evidence without fitting models. A digest match establishes consistency with the recorded files, not independent validation or a signed attestation.
+
 ![Benchmark Explorer with four credit research domains and searchable replay evidence](docs/assets/workspace/benchmark-explorer.png)
 
 | Study | Question | Evaluation |
