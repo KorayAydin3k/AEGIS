@@ -1,0 +1,217 @@
+{
+  "research_id": "uci350-group-ablation",
+  "partition": "validation",
+  "outcome_month": "2005-10",
+  "train_accounts": 18000,
+  "customers": 6000,
+  "events": 1327,
+  "slots": 600,
+  "expected_captured": 429.0,
+  "source_archive_sha256": "56c885f84457f6680f8438f02bfcdac9579323d8a94465ee5f26e32baa727602",
+  "manifest_sha256": "dccf01813781a1d1acb9583df9ebb4438da3a1b118298623b58d65d827c0c46d",
+  "comparison_sha256": "d53654e93a59446ed61d8091f75615aa4d84d1b49b7fe325a7e241c31e65c92e",
+  "xgboost_version": "3.1.3",
+  "training_parameters": {
+    "tree__max_depth": 3,
+    "tree__n_estimators": 220
+  },
+  "design": "Exploratory refits with fixed hyperparameters. Candidate minus full model.",
+  "tie_policy": "Fractional allocation at the boundary. Displacement is half the L1 distance.",
+  "draws": 2000,
+  "seed": 42,
+  "reference": {
+    "roc_auc": 0.78045889,
+    "average_precision": 0.56338377,
+    "brier_score": 0.13245669,
+    "log_loss": 0.42531927,
+    "mean_prediction": 0.22065342,
+    "observed_fraction": 0.22116667,
+    "capture_at_10pct_capacity": 0.32328561
+  },
+  "experiments": {
+    "repayment_status": {
+      "excluded": [
+        "PAY_0",
+        "PAY_2",
+        "PAY_3",
+        "PAY_4",
+        "PAY_5",
+        "PAY_6"
+      ],
+      "inputs": [
+        "LIMIT_BAL",
+        "BILL_AMT1",
+        "BILL_AMT2",
+        "BILL_AMT3",
+        "BILL_AMT4",
+        "BILL_AMT5",
+        "BILL_AMT6",
+        "PAY_AMT1",
+        "PAY_AMT2",
+        "PAY_AMT3",
+        "PAY_AMT4",
+        "PAY_AMT5",
+        "PAY_AMT6"
+      ],
+      "metrics": {
+        "roc_auc": 0.73060444,
+        "average_precision": 0.45402417,
+        "brier_score": 0.14983891,
+        "log_loss": 0.46801316,
+        "mean_prediction": 0.22184004,
+        "observed_fraction": 0.22116667,
+        "capture_at_10pct_capacity": 0.25470987
+      },
+      "expected_captured": 338.0,
+      "displaced_slot_mass": 300.0,
+      "log_loss_change": {
+        "mean_delta": 0.04269388243632649,
+        "lower_95": 0.03613333813876401,
+        "upper_95": 0.050297395581028664
+      },
+      "capture_change": {
+        "delta": -0.0685757347400151,
+        "lower_95": -0.08666164280331573,
+        "upper_95": -0.05122456669178608
+      }
+    },
+    "statements": {
+      "excluded": [
+        "BILL_AMT1",
+        "BILL_AMT2",
+        "BILL_AMT3",
+        "BILL_AMT4",
+        "BILL_AMT5",
+        "BILL_AMT6"
+      ],
+      "inputs": [
+        "LIMIT_BAL",
+        "PAY_0",
+        "PAY_2",
+        "PAY_3",
+        "PAY_4",
+        "PAY_5",
+        "PAY_6",
+        "PAY_AMT1",
+        "PAY_AMT2",
+        "PAY_AMT3",
+        "PAY_AMT4",
+        "PAY_AMT5",
+        "PAY_AMT6"
+      ],
+      "metrics": {
+        "roc_auc": 0.78252523,
+        "average_precision": 0.56657993,
+        "brier_score": 0.13222718,
+        "log_loss": 0.42459836,
+        "mean_prediction": 0.22095287,
+        "observed_fraction": 0.22116667,
+        "capture_at_10pct_capacity": 0.32102487
+      },
+      "expected_captured": 426.0,
+      "displaced_slot_mass": 35.0,
+      "log_loss_change": {
+        "mean_delta": -0.0007209184979653666,
+        "lower_95": -0.0027345697690011805,
+        "upper_95": 0.0012743834691452188
+      },
+      "capture_change": {
+        "delta": -0.0022607385079125852,
+        "lower_95": -0.007535795026375303,
+        "upper_95": 0.005275056518462662
+      }
+    },
+    "payments": {
+      "excluded": [
+        "PAY_AMT1",
+        "PAY_AMT2",
+        "PAY_AMT3",
+        "PAY_AMT4",
+        "PAY_AMT5",
+        "PAY_AMT6"
+      ],
+      "inputs": [
+        "LIMIT_BAL",
+        "PAY_0",
+        "PAY_2",
+        "PAY_3",
+        "PAY_4",
+        "PAY_5",
+        "PAY_6",
+        "BILL_AMT1",
+        "BILL_AMT2",
+        "BILL_AMT3",
+        "BILL_AMT4",
+        "BILL_AMT5",
+        "BILL_AMT6"
+      ],
+      "metrics": {
+        "roc_auc": 0.78048864,
+        "average_precision": 0.56214641,
+        "brier_score": 0.13243196,
+        "log_loss": 0.42536006,
+        "mean_prediction": 0.2207491,
+        "observed_fraction": 0.22116667,
+        "capture_at_10pct_capacity": 0.32027129
+      },
+      "expected_captured": 425.0,
+      "displaced_slot_mass": 38.0,
+      "log_loss_change": {
+        "mean_delta": 4.0785420336169276e-05,
+        "lower_95": -0.002155145605574116,
+        "upper_95": 0.0021408922549848567
+      },
+      "capture_change": {
+        "delta": -0.003014318010550132,
+        "lower_95": -0.009042954031650341,
+        "upper_95": 0.005275056518462717
+      }
+    },
+    "credit_limit": {
+      "excluded": [
+        "LIMIT_BAL"
+      ],
+      "inputs": [
+        "PAY_0",
+        "PAY_2",
+        "PAY_3",
+        "PAY_4",
+        "PAY_5",
+        "PAY_6",
+        "BILL_AMT1",
+        "BILL_AMT2",
+        "BILL_AMT3",
+        "BILL_AMT4",
+        "BILL_AMT5",
+        "BILL_AMT6",
+        "PAY_AMT1",
+        "PAY_AMT2",
+        "PAY_AMT3",
+        "PAY_AMT4",
+        "PAY_AMT5",
+        "PAY_AMT6"
+      ],
+      "metrics": {
+        "roc_auc": 0.77453266,
+        "average_precision": 0.55989102,
+        "brier_score": 0.13311381,
+        "log_loss": 0.42797113,
+        "mean_prediction": 0.2208208,
+        "observed_fraction": 0.22116667,
+        "capture_at_10pct_capacity": 0.32328561
+      },
+      "expected_captured": 429.0,
+      "displaced_slot_mass": 24.0,
+      "log_loss_change": {
+        "mean_delta": 0.0026518549286271447,
+        "lower_95": 0.000717551080541916,
+        "upper_95": 0.0044683502329092096
+      },
+      "capture_change": {
+        "delta": 0.0,
+        "lower_95": -0.0045214770158251705,
+        "upper_95": 0.006028636021100209
+      }
+    }
+  }
+}
