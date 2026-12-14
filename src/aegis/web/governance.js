@@ -197,4 +197,94 @@ function renderCalibration(groups) {
   document.querySelector("#group-metrics").replaceChildren(...rows);
 }
 
+function setupSubgroupStability() {
+  const get = id => document.getElementById(id);
+  const panel = get("subgroup-stability"), status = get("refit-status");
+  const group = get("refit-group"), rate = get("refit-rate");
+  const descriptions = {
+    exit_share: "Share of original review slots lost by each group. No original slots means the rate is undefined.",
+    capture: "Share of recorded events in each group captured by the refitted queues.",
+    selection: "Share of all accounts in each group selected for review."
+  };
+  const text = (tag, content) => {
+    const node = document.createElement(tag);
+    node.textContent = content;
+    return node;
+  };
+  function render(d) {
+    const key = rate.value;
+    get("refit-definition").textContent = descriptions[key] + (group.value === "repayment"
+      ? " PAY_0 is a model input. Codes below 2 include undocumented values."
+      : " Demographic fields are used only for auditing.");
+    get("refit-caption").textContent = rate.selectedOptions[0].textContent + " across training refits";
+    const plot = get("refit-plot"), rows = get("refit-rows");
+    plot.replaceChildren();
+    rows.replaceChildren();
+    const percent = x => x == null ? "Undefined" : (100 * x).toFixed(2) + "%";
+    const entries = Object.entries(d.groups[group.value]);
+    if (group.value === "age") entries.sort(([a], [b]) => Number(b === "under 30") - Number(a === "under 30"));
+    for (const [name, g] of entries) {
+      const title = ({below_2: "Below 2", at_least_2: "2 or higher"})[name] || name;
+      const range = g[key], [lo, mid, hi] = range ?? [null, null, null];
+      const row = rows.insertRow(), header = text("th", title);
+      header.scope = "row";
+      row.append(header);
+      for (const n of [g.accounts, g.events, g.original_slots, g.exits[1], g.entries[1]]) {
+        row.insertCell().textContent = n.toLocaleString("en-US");
+      }
+      for (const n of [lo, mid, hi]) row.insertCell().textContent = percent(n);
+      const line = document.createElement("div"), track = document.createElement("div");
+      line.className = "audit-line";
+      track.className = "audit-track";
+      if (range) {
+        const band = document.createElement("i"), dot = document.createElement("span");
+        band.style.left = 100 * lo + "%";
+        band.style.width = 100 * (hi - lo) + "%";
+        dot.style.left = 100 * mid + "%";
+        track.append(band, dot);
+      }
+      line.append(text("span", title), track, text("b", percent(mid)));
+      plot.append(line);
+    }
+    const axis = document.createElement("div");
+    axis.className = "audit-axis";
+    for (const tick of [0, 25, 50, 75, 100]) axis.append(text("span", tick + "%"));
+    plot.append(axis);
+  }
+  async function digest(bytes) {
+    const hash = await crypto.subtle.digest("SHA-256", bytes);
+    return Array.from(new Uint8Array(hash), b => b.toString(16).padStart(2, "0")).join("");
+  }
+  panel.addEventListener("toggle", async () => {
+    if (!panel.open || panel.dataset.loaded) return;
+    panel.dataset.loaded = "pending";
+    status.textContent = "Checking published evidence…";
+    try {
+      const prefix = "/api/v1/research/reports/uci350-";
+      const [report, prior, audit] = await Promise.all([prefix + "subgroup-stability",
+        prefix + "refit-stability", "/api/v1/governance/demographics"].map(async url => {
+        const response = await fetch(url);
+        if (!response.ok) throw Error();
+        return response.arrayBuffer();
+      }));
+      const d = JSON.parse(new TextDecoder().decode(report));
+      if (await digest(report) !== "d75e9dc8f6a8a6a34d46ddc2b559db78868887dd741e098350dea6af5d0b22d5" ||
+          d.refit_sha256 !== await digest(prior) || d.demographics_sha256 !== await digest(audit)) {
+        status.textContent = "Results withheld. Published subgroup evidence does not match.";
+        return;
+      }
+      render(d);
+      for (const input of [group, rate]) input.addEventListener("change", () => render(d));
+      status.textContent = d.outcome_month + " · " + d.customers.toLocaleString("en-US") +
+        " validation accounts · " + d.refits + " refits · " + d.slots + " shared review slots";
+      get("refit-results").hidden = false;
+      panel.dataset.loaded = "yes";
+    } catch {
+      delete panel.dataset.loaded;
+      status.textContent = "Subgroup evidence unavailable. Close and reopen to retry.";
+    }
+  });
+}
+setupSubgroupStability();
+
 Promise.all([showCard(), showAudit()]).then(([card, audit]) => compareEvidence(card, audit));

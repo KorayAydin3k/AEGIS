@@ -1030,3 +1030,42 @@ def test_refit_stability_mismatch(page):
     expect(panel).to_contain_text("Results withheld")
     expect(panel.locator("table")).to_have_count(0)
     expect(page.get_by_role("table", name="Validation queues")).to_be_visible()
+
+
+def test_subgroup_stability_panel(page):
+    page.goto(page.url + "/governance")
+    panel = page.locator("#subgroup-stability")
+    panel.locator("summary").click()
+    expect(panel.get_by_role("status")).to_contain_text("100 refits")
+    report = json.loads(Path("reports/uci350-subgroup-stability.json").read_bytes())
+    for dimension, groups in report["groups"].items():
+        panel.get_by_label("Breakdown").select_option(dimension)
+        for key in ("exit_share", "selection", "capture"):
+            panel.get_by_label("Indicator").select_option(key)
+            for name, group in groups.items():
+                label = {"below_2": "Below 2", "at_least_2": "2 or higher"}.get(name, name)
+                row = panel.get_by_role("row").filter(has=page.get_by_role("rowheader", name=label, exact=True))
+                expected = [f"{n:.2%}" for n in group[key]] if group[key] else ["Undefined"] * 3
+                expect(row.locator("td:nth-last-child(-n+3)")).to_have_text(expected)
+            count = sum(g[key] is not None for g in groups.values())
+            expect(panel.locator(".audit-track span")).to_have_count(count)
+    panel.get_by_label("Breakdown").select_option("education")
+    panel.get_by_label("Indicator").select_option("exit_share")
+    for width in (1440, 1280, 1024, 768, 390):
+        page.set_viewport_size({"width": width, "height": 930})
+        assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+
+
+def test_subgroup_stability_evidence_failure(page):
+    page.goto(page.url + "/governance")
+    url = "**/reports/uci350-refit-stability"
+    page.route(url, lambda route: route.fulfill(status=503), times=1)
+    toggle = page.locator("#subgroup-stability summary")
+    toggle.click()
+    expect(page.locator("#refit-status")).to_contain_text("Close and reopen")
+    toggle.click()
+    page.route(url, lambda route: route.fulfill(json={}))
+    toggle.click()
+    expect(page.locator("#refit-status")).to_contain_text("Results withheld")
+    expect(page.locator("#refit-results")).to_be_hidden()
+    expect(page.locator("#audit-data")).to_be_visible()

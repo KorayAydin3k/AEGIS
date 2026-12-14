@@ -81,5 +81,47 @@
         <a href="/api/v1/governance/demographics">Demographic audit (JSON)</a>
       </div>
     </section>
+    <section class="panel" aria-labelledby="stability-title">
+      <h2 id="stability-title">Subgroup stability</h2>
+      <details id="subgroup-stability">
+        <summary>How does retraining change the review queue?</summary>
+        <p id="refit-status" role="status">Checking published evidence…</p>
+        <div id="refit-results" hidden>
+          <div class="audit-controls">
+            <label>Breakdown <select id="refit-group">
+              <option value="repayment">September PAY_0</option>
+              <option value="age">Age</option>
+              <option value="recorded_sex">Recorded sex</option>
+              <option value="education">Education</option>
+            </select></label>
+            <label>Indicator <select id="refit-rate">
+              <option value="exit_share">Queue exit share</option>
+              <option value="capture">Event capture</option>
+              <option value="selection">Selection rate</option>
+            </select></label>
+          </div>
+          <p id="refit-definition" aria-live="polite"></p>
+          <figure class="audit-figure">
+            <figcaption>Median and 5th–95th percentiles across refits</figcaption>
+            <div id="refit-plot" style="--label:11rem;--value:5rem" aria-hidden="true"></div>
+          </figure>
+          <div class="scroll" role="region" tabindex="0" aria-label="Subgroup refit estimates">
+            <table><caption id="refit-caption"></caption><thead><tr>
+              <th scope="col">Group</th><th scope="col">Accounts</th><th scope="col">Events</th>
+              <th scope="col">Original slots</th><th scope="col">Median exits</th>
+              <th scope="col">Median entries</th><th scope="col">P05</th>
+              <th scope="col">Median</th><th scope="col">P95</th>
+            </tr></thead><tbody id="refit-rows"></tbody></table>
+          </div>
+          <p>Each refit ranks all validation accounts together. Ties receive fractional weight. Entries and exits are relative to the original queue. Group medians need not add up.</p>
+          <p>Percentiles describe training sample variation within this cohort. They are not confidence intervals. Small groups can give unstable estimates. These results alone cannot establish fairness or future performance.</p>
+          <nav class="card-evidence" aria-label="Subgroup evidence">
+            <a href="/api/v1/research/reports/uci350-subgroup-stability">Subgroup report (JSON)</a>
+            <a href="/api/v1/research/reports/uci350-refit-stability">Training refits (JSON)</a>
+          </nav>
+          <p>Reproduce with <code>python -m aegis.subgroup_stability</code></p>
+        </div>
+      </details>
+    </section>
   </main><footer>AEGIS · Model governance</footer>
 </body></html>
