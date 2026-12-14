@@ -224,7 +224,7 @@ function drawTrend() {
   ctx.fillStyle = color("muted");
   for (const level of [0, Math.round(maximum / 2), maximum]) {
     ctx.fillText(numbers.format(level), 8, y(level) - 5);
-    ctx.strokeStyle = color("line");
+    ctx.strokeStyle = color("chart-grid");
     ctx.beginPath();
     ctx.moveTo(8, y(level));
     ctx.lineTo(width - 8, y(level));

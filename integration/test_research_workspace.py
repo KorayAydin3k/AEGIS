@@ -1194,3 +1194,48 @@ def test_intervention_selected_summary(page):
     rate.fill("0")
     expect(panel.get_by_role("slider")).to_have_attribute("aria-valuetext", "0.00%")
     expect(values).to_have_text(["5%", "-$113,250.00", "-$113,250.00"])
+
+
+def test_workspace_density_and_market_headers(page):
+    root = page.url
+    toggle = page.get_by_role("button", name="Compact tables", exact=True)
+    page.goto(root + "/taiwan-cards")
+    cell = page.locator("#institutions td").first
+    expect(cell).to_be_visible()
+    original = cell.inner_text()
+    padding = "cell => parseFloat(getComputedStyle(cell).paddingTop)"
+    normal = cell.evaluate(padding)
+    expect(toggle).to_have_attribute("aria-pressed", "false")
+    toggle.focus()
+    page.keyboard.press("Space")
+    expect(toggle).to_have_attribute("aria-pressed", "true")
+    assert cell.evaluate(padding) < normal
+    assert cell.inner_text() == original
+    region = page.locator('#observations .scroll[aria-label="Institution data"]')
+    assert region.evaluate("""el => {
+        el.scrollTop = 200;
+        const header = el.querySelector('thead th');
+        return el.scrollTop > 0 && Math.abs(header.getBoundingClientRect().top -
+            el.getBoundingClientRect().top) < 2;
+    }""")
+    for path in ("", "/benchmarks", "/validation", "/governance", "/scenarios"):
+        page.goto(root + path)
+        expect(toggle).to_have_attribute("aria-pressed", "true")
+        for width in (1440, 1280, 1024, 768, 390):
+            page.set_viewport_size({"width": width, "height": 950})
+            assert page.locator(".mast").evaluate("e => e.scrollWidth <= e.clientWidth")
+    toggle.click()
+    page.reload()
+    expect(toggle).to_have_attribute("aria-pressed", "false")
+
+
+def test_density_without_storage(page):
+    page.add_init_script("""Object.defineProperty(window, 'localStorage', {
+        get() { throw new DOMException('Storage unavailable', 'SecurityError'); }
+    });""")
+    page.reload()
+    toggle = page.get_by_role("button", name="Compact tables", exact=True)
+    toggle.click()
+    expect(toggle).to_have_attribute("aria-pressed", "true")
+    page.get_by_role("button", name="Find a view").click()
+    expect(page.get_by_role("searchbox", name="Find a view")).to_be_focused()

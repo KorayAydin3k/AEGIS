@@ -49,7 +49,7 @@ function drawReliability(bands) {
     plot.append(text);
   }
   for (const v of [0, .25, .5, .75, 1]) {
-    plot.append(svg("path", {d: `M46 ${y(v)}H326 M${x(v)} 16V296`, stroke: "var(--line)"}));
+    plot.append(svg("path", {d: `M46 ${y(v)}H326 M${x(v)} 16V296`, stroke: "var(--chart-grid)"}));
     note(38, y(v) + 4, v * 100 + "%", "end");
     note(x(v), 315, v * 100 + "%", "middle");
   }

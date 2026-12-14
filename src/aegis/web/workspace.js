@@ -65,6 +65,28 @@ const keyHint = document.createElement("kbd");
 keyHint.textContent = /Mac|iPhone|iPad/.test(navigator.platform) ? "⌘ K" : "Ctrl K";
 launcher.append(keyHint);
 document.querySelector(".mast .docs").before(launcher);
+// Persist only the display preference. Storage may be unavailable in private contexts.
+const densityKey = "aegis.tableDensity.v1";
+const density = document.createElement("button");
+density.type = "button";
+density.className = "table-density";
+density.setAttribute("aria-label", "Compact tables");
+density.innerHTML = '<svg aria-hidden="true" width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 3h14M2 7h14M2 11h14M2 15h14"/></svg><span>Compact tables</span>';
+function setDensity(compact) {
+  document.documentElement.dataset.tableDensity = compact ? "compact" : "standard";
+  density.setAttribute("aria-pressed", String(compact));
+  density.title = compact ? "Restore standard table spacing" : "Reduce table row spacing";
+}
+let initialDensity;
+try { initialDensity = localStorage.getItem(densityKey); } catch { /* Page-local fallback. */ }
+setDensity(initialDensity === "compact");
+density.addEventListener("click", () => {
+  setDensity(density.getAttribute("aria-pressed") !== "true");
+  try { localStorage.setItem(densityKey, document.documentElement.dataset.tableDensity); }
+  catch { /* Keep the current page usable without storage. */ }
+});
+launcher.after(density);
+
 const finder = document.createElement("dialog");
 finder.id = "view-finder";
 finder.setAttribute("aria-label", "Workspace navigation");

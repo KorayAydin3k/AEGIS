@@ -22,7 +22,7 @@ button:hover, .editor-tools .upload:hover { border-color: var(--cyan); }
 #sources p, #totals small { color: var(--muted); font-size: .85rem; }
 #results table { width: 100%; }
 #results caption { text-align: left; margin: 1rem 0 .5rem; }
-#results th, #results td { padding: .65rem; text-align: right; white-space: nowrap; }
+#results th, #results td { padding: var(--cell-padding); text-align: right; white-space: nowrap; }
 #results th:first-child { text-align: left; }
 #results .scroll { max-height: 28rem; }
 @media (max-width: 950px) {
@@ -64,5 +64,5 @@ button:hover, .editor-tools .upload:hover { border-color: var(--cyan); }
 @media (max-width: 560px) {
   .loss-grid { max-height: 29rem; }
   .loss-meta textarea { min-height: 5.3rem; }
-  #results th, #results td { padding: .5rem .25rem; font-size: .8rem; }
+  #results th, #results td { padding: var(--cell-padding); font-size: .8rem; }
 }

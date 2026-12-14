@@ -18,7 +18,7 @@
 .explorer dd {margin:0;overflow-wrap:anywhere}
 .explorer dt,.explorer caption {color:var(--muted)}
 .explorer table {min-width:0;width:100%;font-variant-numeric:tabular-nums}
-.explorer th,.explorer td {padding:.55rem;text-align:right}
+.explorer th,.explorer td {padding:var(--cell-padding);text-align:right}
 .explorer tr>:first-child {text-align:left}
 .explorer caption {text-align:left;padding:.5rem 0}
 .explorer .table-wrap {overflow:auto}
@@ -125,8 +125,8 @@
 .psi-panel :is(th,td):nth-child(4) { color: var(--cyan); }
 .psi-panel :is(th,td):nth-child(5) { color: var(--gold); }
 .psi-panel td:last-child { width: 32%; min-width: 12rem; }
-.psi-bars { display: grid; gap: 3px; background: var(--raised); }
-.psi-bars i { height: 6px; background: var(--cyan); }
+.psi-bars { display: grid; gap: var(--series-gap); background: var(--chart-divisions), var(--raised); }
+.psi-bars i { height: var(--series-height); background: var(--cyan); }
 .psi-bars i:last-child { background: var(--gold); }
 
 .registry-search { display: flex; gap: .75rem; align-items: center; flex-wrap: wrap; margin-block: 1rem; }
@@ -285,7 +285,7 @@
 #intervention .sim-band:hover {border-color:var(--cyan)}
 #intervention .sim-track {height:1.2rem;position:relative;background:
   linear-gradient(90deg,transparent calc(50% - .5px),var(--muted) calc(50% - .5px) calc(50% + .5px),transparent calc(50% + .5px)),
-  repeating-linear-gradient(90deg,var(--line) 0 1px,transparent 1px 25%)}
+  var(--chart-divisions)}
 #intervention .sim-track i {position:absolute;top:25%;height:50%;background:var(--cyan)}
 #intervention .sim-track .boosting {background:var(--gold)}
 #intervention .sim-readout {display:flex;flex-wrap:wrap;gap:.4rem 1.4rem;color:var(--muted);font-size:.85rem;padding-block:.6rem}

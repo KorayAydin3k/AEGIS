@@ -56,3 +56,7 @@
   #comparison:not([hidden]) { grid-template-columns: 1fr; }
   .pair-controls label { width: 100%; }
 }
+
+/* Keep the market header visible while inspecting long histories. */
+#observations .scroll { max-height: min(65vh, 36rem); scroll-padding-top: 5rem; }
+#observations .scroll:focus-visible { outline: 2px solid var(--cyan); outline-offset: -2px; }
