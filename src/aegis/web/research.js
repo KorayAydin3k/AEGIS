@@ -769,6 +769,79 @@ async function showSensitivity(pane, bytes, parent) {
   }
 }
 
+function showGroupAblation(pane, capacity) {
+  const panel = element("details");
+  panel.id = "group-ablation";
+  const status = element("p", "Checking validation evidence…");
+  status.setAttribute("role", "status");
+  panel.append(element("summary", "Feature sensitivity · Which accounts enter review?"), status);
+  pane.append(panel);
+  const id = "uci350-group-ablation";
+  panel.addEventListener("toggle", async () => {
+    if (!panel.open || panel.dataset.loaded) return;
+    panel.dataset.loaded = "pending";
+    try {
+      const [report, comparison] = await Promise.all([id, "uci350-comparison"].map(async name => {
+        const response = await fetch(rawURL(name));
+        if (!response.ok) throw Error();
+        return response.arrayBuffer();
+      }));
+      const d = JSON.parse(new TextDecoder().decode(report));
+      const budget = capacity.scenarios.find(s => s.capacity_percent === 10);
+      if (await reportDigest(report) !== "b3f4f320d62d3677b8d2b744501b1a1a0dddf64cca0369160467189e3012362a" ||
+          d.comparison_sha256 !== await reportDigest(comparison) ||
+          d.research_id !== id || d.partition !== "validation" || capacity.partition !== d.partition ||
+          d.manifest_sha256 !== capacity.manifest_sha256 || d.outcome_month !== capacity.outcome_month ||
+          d.customers !== capacity.customers || d.events !== capacity.events ||
+          d.slots !== budget?.slots || d.expected_captured !== budget.xgboost.expected_events_reviewed) {
+        status.textContent = "Results withheld. The published report or validation evidence does not match.";
+        return;
+      }
+      const label = element("label", "Measure ");
+      const select = element("select");
+      select.add(new Option("Event capture", "capture"));
+      select.add(new Option("Log loss", "loss"));
+      label.append(select);
+      const output = element("div");
+      const families = {repayment_status: "Repayment status", statements: "Statement balances",
+                        payments: "Payment amounts", credit_limit: "Credit limit"};
+      function render() {
+        const capture = select.value === "capture";
+        const delta = n => (n > 0 ? "+" : "") + fmt(n * (capture ? 100 : 1), capture ? 2 : 6);
+        const rows = Object.entries(families).map(([key, name]) => {
+          const v = d.experiments[key];
+          const change = capture ? v.capture_change : v.log_loss_change;
+          return [name, fmt(v.expected_captured), fmt(v.displaced_slot_mass),
+            capture ? pct(v.expected_captured / d.events) : fmt(v.metrics.log_loss, 6),
+            delta(capture ? change.delta : change.mean_delta),
+            delta(change.lower_95) + " to " + delta(change.upper_95)];
+        });
+        output.replaceChildren(table("Refit minus full XGBoost · " +
+          (capture ? "capture changes in percentage points" : "lower log loss is better"),
+          ["Removed inputs", "Events caught", "Slots replaced", capture ? "Capture" : "Log loss",
+           "Change", "95% interval"], [["None (reference)", fmt(d.expected_captured), "—",
+           capture ? pct(d.expected_captured / d.events) : fmt(d.reference.log_loss, 6), "—", "—"], ...rows]));
+        const wrap = output.firstElementChild;
+        wrap.tabIndex = 0;
+        wrap.setAttribute("role", "region");
+        wrap.setAttribute("aria-label", "Feature sensitivity results");
+      }
+      render();
+      select.addEventListener("change", render);
+      status.textContent = "October 2005 · " + fmt(d.customers) + " validation customers · " +
+        fmt(d.events) + " events · " + fmt(d.slots) + " review slots per model";
+      panel.append(label, output,
+        element("p", "Each refit drops one input family and keeps the original hyperparameters. Slots replaced measure changes in queue membership. Boundary ties receive fractional weight."),
+        element("p", fmt(d.draws) + " paired bootstrap draws per comparison. Intervals are pointwise and conditional on fitted models. This exploratory study uses development validation only. The serving policy is unchanged."),
+        link("Open feature sensitivity report", rawURL(id)), element("p", "Reproduce with python -m aegis.group_ablation"));
+      panel.dataset.loaded = "yes";
+    } catch {
+      status.textContent = "Feature sensitivity unavailable. Close and reopen to retry.";
+      delete panel.dataset.loaded;
+    }
+  });
+}
+
 async function showThresholdStability(pane, bytes, capacity) {
   const panel = element("details");
   panel.id = "threshold-stability";
@@ -848,6 +921,7 @@ async function renderExperiment([id,title,command,render]) {
     if (id !== "sba-holdout-2022") pane.append(link("Open source report", url));
     status.remove();
     if (id === "sba-challengers") showSensitivity(pane, reportBytes, d);
+    if (id === "uci350-capacity") showGroupAblation(pane, d);
     if (id === "uci350-capacity") showThresholdStability(pane, reportBytes, d);
     if (replay) showReplay(pane, reportBytes, id, d);
     if (id === "sba-holdout-2022") showCapacity(pane, reportBytes);

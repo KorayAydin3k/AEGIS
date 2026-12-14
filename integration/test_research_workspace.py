@@ -971,3 +971,34 @@ def test_scenario_numeric_import_preserves_decimal_text(page):
     expect(page.locator(".loss-fields").first).to_be_hidden()
     page.locator("#evaluate").click()
     expect(page.locator("#totals small")).to_contain_text("9,007,199,254,790,991.99")
+
+
+def test_group_ablation_panel(page):
+    page.goto(page.url + "/benchmarks?study=taiwan&experiment=uci350-capacity")
+    panel = page.locator("#group-ablation")
+    panel.locator("summary").click()
+    expect(panel.get_by_role("status")).to_contain_text("600 review slots")
+    row = panel.get_by_role("row").filter(has_text="Repayment status")
+    expect(row.get_by_role("cell")).to_have_text(
+        ["338", "300", "25.47%", "-6.86", "-8.67 to -5.12"])
+    panel.get_by_role("combobox").select_option("loss")
+    expect(row.get_by_role("cell").nth(3)).to_have_text("+0.042694")
+    for width in (1440, 1280, 1024, 768, 390):
+        page.set_viewport_size({"width": width, "height": 930})
+        assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+
+
+def test_group_ablation_retry_and_mismatch(page):
+    url = "**/reports/uci350-group-ablation"
+    page.route(url, lambda route: route.fulfill(status=503), times=1)
+    page.goto(page.url + "/benchmarks?study=taiwan&experiment=uci350-capacity")
+    panel = page.locator("#group-ablation")
+    toggle = panel.locator("summary")
+    toggle.click()
+    expect(panel).to_contain_text("Close and reopen to retry")
+    toggle.click()
+    page.route(url, lambda route: route.fulfill(json={"research_id": "wrong"}))
+    toggle.click()
+    expect(panel).to_contain_text("Results withheld")
+    expect(panel.locator("table")).to_have_count(0)
+    expect(page.get_by_role("table", name="Validation queues")).to_be_visible()

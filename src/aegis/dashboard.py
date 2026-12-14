@@ -211,6 +211,7 @@ PUBLISHED_EVIDENCE = frozenset({
     "sba7a-36m.lineage",
     "sba-challengers.lineage",
 
+    "uci350-group-ablation",
     "uci350-threshold-stability",
     "sba-temporal-sensitivity",
     "sba-capacity-2022", "sba-snapshot-revisions", "sba-snapshot-queues",
