@@ -54,10 +54,24 @@ export function interventionPanel(digest, el, table) {
     hold.setAttribute("aria-pressed", String(Boolean(floor)));
     render();
   });
-  tools.append(scope, hold, reset, save, retry);
+  const assumptions = el("div"), sensitivity = el("div"), actions = el("div");
+  assumptions.className = "sim-assumptions";
+  sensitivity.className = "sim-sensitivity";
+  actions.className = "sim-actions";
+  actions.append(reset, save, retry);
+  sensitivity.append(el("span", "Success rate"), el("span", "0%"), slider, el("span", "100%"));
+  assumptions.append(controls, sensitivity);
+  hold.title = "Keep the current range across scenarios. Larger values expand the scale.";
+  tools.append(el("span", "Review scope"), scope, hold, actions);
+  status.className = "sim-status";
+  status.setAttribute("aria-atomic", "true");
+  function message(text) {
+    status.className = "sim-status";
+    status.textContent = text;
+  }
   panel.append(el("summary", "Economic Decision Simulator · SBA 2022"),
     el("p", "Hypothetical USD scenario · 36-month charge-offs. Both models use the same assumptions. Historical outcomes do not establish intervention effectiveness or realized savings."),
-    controls, slider, tools, status, output,
+    assumptions, tools, status, output,
     el("p", "Expected savings = captured cases × success probability × loss avoided per success. Net value subtracts the cost of every review. Break-even is rounded up to the next 0.01 percentage point. Unattainable means even 100% success cannot cover costs."));
   let data, timer, controller, revision = 0, selected = 2;
 
@@ -143,9 +157,20 @@ export function interventionPanel(digest, el, table) {
       wrap.setAttribute("role", "region");
       wrap.setAttribute("aria-label", "Selected budget results");
       focus.replaceChildren(wrap);
-      status.textContent = title(row) + " · Logistic " + usd(row.logistic[mode].net_cents) +
-        " · Boosting " + usd(row.boosting[mode].net_cents) + " · assumed success " +
-        threshold(data.assumptions.conditional_success_bps);
+      const selection = el("div");
+      selection.append(el("span", marginal ? "Additional reviews" : "Entire queue"),
+        el("strong", title(row)), el("small", row.boosting[mode].reviews.toLocaleString("en-US") +
+          " reviews per model · " + threshold(data.assumptions.conditional_success_bps) + " success"));
+      const results = models.map(([id, name]) => {
+        const r = row[id][mode], cell = el("div");
+        cell.className = "sim-" + id;
+        cell.append(el("span", name + " · net value"), el("strong", usd(r.net_cents)),
+          el("small", (r.covers_cost ? "Costs covered" : "Costs not covered") +
+            " · Break-even " + threshold(r.break_even_bps)));
+        return cell;
+      });
+      status.className = "sim-status sim-comparison";
+      status.replaceChildren(selection, ...results);
     }
     inspect();
     output.replaceChildren(chart, focus);
@@ -167,11 +192,12 @@ export function interventionPanel(digest, el, table) {
       input.setAttribute("aria-invalid", String(value == null));
     }
     if (payload.success_bps != null) slider.value = String(payload.success_bps / 100);
+    slider.setAttribute("aria-valuetext", threshold(Math.round(Number(slider.value) * 100)));
     if (Object.values(payload).includes(null)) {
-      status.textContent = "Enter USD 0–100,000,000 and success 0–100%, with at most two decimal places.";
+      message("Enter USD 0–100,000,000 and success 0–100%, with at most two decimal places.");
       return;
     }
-    status.textContent = "Updating scenario…";
+    message("Updating scenario…");
     timer = setTimeout(async () => {
       controller = new AbortController();
       try {
@@ -192,7 +218,7 @@ export function interventionPanel(digest, el, table) {
       } catch {
         if (current !== revision) return;
         data = null;
-        status.textContent = "Scenario unavailable. Check the evidence or retry.";
+        message("Scenario unavailable. Check the evidence or retry.");
         retry.hidden = false;
       }
     }, 180);
