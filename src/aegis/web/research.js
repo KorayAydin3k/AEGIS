@@ -842,6 +842,98 @@ function showGroupAblation(pane, capacity) {
   });
 }
 
+function showRefitStability(pane, capacity) {
+  const panel = element("details");
+  panel.id = "refit-stability";
+  const status = element("p", "Checking validation evidence…");
+  status.setAttribute("role", "status");
+  panel.append(element("summary", "Model stability · How much does the review queue change?"), status);
+  pane.append(panel);
+  const id = "uci350-refit-stability";
+  panel.addEventListener("toggle", async () => {
+    if (!panel.open || panel.dataset.loaded) return;
+    panel.dataset.loaded = "pending";
+    try {
+      const [report, comparison] = await Promise.all([id, "uci350-comparison"].map(async name => {
+        const response = await fetch(rawURL(name));
+        if (!response.ok) throw Error();
+        return response.arrayBuffer();
+      }));
+      const d = JSON.parse(new TextDecoder().decode(report));
+      const budget = capacity.scenarios.find(s => s.capacity_percent === 10);
+      if (await reportDigest(report) !== "d2d74be120f5e5344267ce8ce7567862b5ac602dd6ba36b976771089b237c551" ||
+          d.comparison_sha256 !== await reportDigest(comparison) ||
+          d.research_id !== id || d.partition !== "validation" || capacity.partition !== d.partition ||
+          d.manifest_sha256 !== capacity.manifest_sha256 || d.outcome_month !== capacity.outcome_month ||
+          d.customers !== capacity.customers || d.events !== capacity.events ||
+          d.slots !== budget?.slots || d.reference.captured !== budget.xgboost.expected_events_reviewed) {
+        status.textContent = "Results withheld. The published report or validation evidence does not match.";
+        return;
+      }
+      const names = {displaced: "Slots replaced", captured: "Events captured", log_loss: "Log loss",
+        roc_auc: "ROC-AUC", average_precision: "Average precision", brier: "Brier score"};
+      const label = element("label", "Refit distribution ");
+      const select = element("select");
+      for (const [key, name] of Object.entries(names)) select.add(new Option(name, key));
+      label.append(select);
+      const output = element("div");
+      const matches = d.runs.filter(r => r.captured === d.reference.captured);
+      const changes = matches.map(r => r.displaced);
+      const insight = element("p", fmt(matches.length) + " refits matched the original " +
+        fmt(d.reference.captured) + " events captured. They replaced " + fmt(Math.min(...changes)) +
+        "–" + fmt(Math.max(...changes)) + " of " + fmt(d.slots) + " review slots.");
+      function render() {
+        const key = select.value;
+        const counts = key === "displaced" || key === "captured";
+        const scale = counts ? 1 : 1e8;
+        const values = d.runs.map(r => Math.round(r[key] * scale));
+        const lo = Math.min(...values), hi = Math.max(...values);
+        const step = counts ? Math.ceil((hi - lo + 1) / 8) : Math.ceil((hi - lo + 1) / 800) * 100;
+        const digits = counts ? 0 : 8;
+        const bins = [];
+        for (let i = 0; i < 8; i++) {
+          const lower = lo + i * step, upper = lo + (i + 1) * step;
+          if (lower > hi) break;
+          const n = values.filter(x => x >= lower && (i === 7 || x < upper)).length;
+          const range = fmt(lower / scale, digits) + (counts ? "–" : " to < ") +
+            fmt(counts ? upper - 1 : upper / scale, digits);
+          bins.push([range, n, ""]);
+        }
+        const peak = Math.max(...bins.map(row => row[1]));
+        const histogram = table(names[key] + " · frequency across refits",
+          ["Range", "Refits", "0–" + fmt(peak) + " refits"], bins);
+        histogram.querySelectorAll("tbody tr").forEach((row, i) => {
+          const bar = element("span");
+          bar.setAttribute("aria-hidden", "true");
+          bar.style.cssText = "display:block;height:.65rem;background:var(--cyan);width:" +
+            (100 * bins[i][1] / peak) + "%";
+          row.lastElementChild.style.width = "45%";
+          row.lastElementChild.append(bar);
+        });
+        histogram.tabIndex = 0;
+        const summary = table("Published model and empirical refit percentiles",
+          ["Measure", "Original", "P05", "Median", "P95"],
+          Object.keys(names).map(k => [names[k], ...[d.reference[k], ...d.summary[k]]
+            .map(x => fmt(x, ["displaced", "captured"].includes(k) ? 2 : 6))]));
+        summary.tabIndex = 0;
+        output.replaceChildren(histogram, summary);
+      }
+      render();
+      select.addEventListener("change", render);
+      status.textContent = fmt(d.refits) + " training refits · " + fmt(d.customers) +
+        " fixed validation customers · October 2005";
+      panel.append(insight, label, output,
+        element("p", "Each refit resamples training customers within outcome classes and keeps the model settings fixed. Replaced slots measure changes from the original queue with fractional weights for ties."),
+        element("p", "Interpolated percentiles describe variation across refits on this cohort. They are not confidence intervals or estimates of later performance. The serving policy is unchanged."),
+        link("Open refit stability report", rawURL(id)), element("p", "Reproduce with python -m aegis.refit_stability"));
+      panel.dataset.loaded = "yes";
+    } catch {
+      status.textContent = "Model stability unavailable. Close and reopen to retry.";
+      delete panel.dataset.loaded;
+    }
+  });
+}
+
 async function showThresholdStability(pane, bytes, capacity) {
   const panel = element("details");
   panel.id = "threshold-stability";
@@ -922,6 +1014,7 @@ async function renderExperiment([id,title,command,render]) {
     status.remove();
     if (id === "sba-challengers") showSensitivity(pane, reportBytes, d);
     if (id === "uci350-capacity") showGroupAblation(pane, d);
+    if (id === "uci350-capacity") showRefitStability(pane, d);
     if (id === "uci350-capacity") showThresholdStability(pane, reportBytes, d);
     if (replay) showReplay(pane, reportBytes, id, d);
     if (id === "sba-holdout-2022") showCapacity(pane, reportBytes);

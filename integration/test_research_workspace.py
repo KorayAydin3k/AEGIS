@@ -1002,3 +1002,31 @@ def test_group_ablation_retry_and_mismatch(page):
     expect(panel).to_contain_text("Results withheld")
     expect(panel.locator("table")).to_have_count(0)
     expect(page.get_by_role("table", name="Validation queues")).to_be_visible()
+
+
+def test_refit_stability_panel(page):
+    page.goto(page.url + "/benchmarks?study=taiwan&experiment=uci350-capacity")
+    panel = page.locator("#refit-stability")
+    panel.locator("summary").click()
+    expect(panel).to_contain_text("8 refits matched the original 429 events captured")
+    expect(panel).to_contain_text("38–51 of 600")
+    expect(panel.get_by_role("row").filter(has_text="Slots replaced").last).to_contain_text("50.00")
+    selector = panel.get_by_label("Refit distribution")
+    for option in selector.locator("option").all():
+        selector.select_option(option.get_attribute("value"))
+        chart = panel.locator("table").first
+        expect(chart.locator("caption")).to_contain_text(option.inner_text())
+        assert sum(map(int, chart.locator("tbody tr td:first-of-type").all_text_contents())) == 100
+    for width in (1440, 1280, 1024, 768, 390):
+        page.set_viewport_size({"width": width, "height": 930})
+        assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+
+
+def test_refit_stability_mismatch(page):
+    page.route("**/reports/uci350-refit-stability", lambda route: route.fulfill(json={}))
+    page.goto(page.url + "/benchmarks?study=taiwan&experiment=uci350-capacity")
+    panel = page.locator("#refit-stability")
+    panel.locator("summary").click()
+    expect(panel).to_contain_text("Results withheld")
+    expect(panel.locator("table")).to_have_count(0)
+    expect(page.get_by_role("table", name="Validation queues")).to_be_visible()
