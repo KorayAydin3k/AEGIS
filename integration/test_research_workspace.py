@@ -868,6 +868,41 @@ def test_intervention_simulator(page):
     expect(panel.get_by_text("Export JSON", exact=True)).to_be_disabled()
 
 
+def test_intervention_axis_and_focus(page):
+    page.goto(page.url + "/benchmarks?study=sba&experiment=sba-holdout-2022#intervention")
+    panel = page.locator("#intervention")
+    ruler = panel.locator(".sim-ruler")
+    expect(ruler.locator("span")).to_have_text(["-$100K", "-$50K", "$0", "$50K", "$100K"])
+    bars = panel.locator(".sim-band")
+    bars.nth(2).focus()
+    page.keyboard.press("ArrowDown")
+    expect(bars.nth(3)).to_be_focused()
+    expect(panel.locator(".sim-readout")).to_contain_text("67 cases")
+    expect(bars.nth(2)).to_have_attribute("aria-pressed", "true")
+    page.keyboard.press("Enter")
+    expect(bars.nth(3)).to_have_attribute("aria-pressed", "true")
+    expect(panel.get_by_role("table")).to_contain_text("-$46,200.00")
+    hold = panel.get_by_role("button", name="Hold scale")
+    hold.click()
+    panel.get_by_label("Review scope").select_option("total")
+    expect(ruler.locator("span").last).to_have_text("$200K")
+    panel.get_by_label("Review scope").select_option("marginal")
+    expect(ruler.locator("span").last).to_have_text("$200K")
+    hold.click()
+    expect(ruler.locator("span").last).to_have_text("$100K")
+    for width in (1440, 1280, 1024, 768, 390):
+        page.set_viewport_size({"width": width, "height": 940})
+        boxes = panel.locator(".sim-ruler, .sim-track").evaluate_all(
+            "els => els.map(el => {const r=el.getBoundingClientRect();return [r.left,r.width]})")
+        assert len(boxes) == 9
+        assert all(abs(x - boxes[0][0]) < 1 and abs(w - boxes[0][1]) < 1 and w > 0 for x, w in boxes)
+        assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+    panel.get_by_label("All-in cost per review").fill("0")
+    panel.get_by_label("Success among captured cases").fill("0")
+    expect(panel.locator(".sim-track i")).to_have_count(8)
+    assert panel.locator(".sim-track i").evaluate_all("els => els.every(el => el.style.width === '0%')")
+
+
 def test_intervention_retry(page):
     page.route("**/scenarios/sba-2022-intervention", lambda route: route.fulfill(status=503), times=1)
     page.goto(page.url + "/benchmarks?study=sba&experiment=sba-holdout-2022#intervention")

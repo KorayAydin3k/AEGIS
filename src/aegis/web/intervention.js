@@ -1,3 +1,5 @@
+import { signedScale, usdTick } from "./signed-scale.js";
+
 // All monetary results and thresholds come from the verified SBA scenario engine.
 const money = new Intl.NumberFormat("en-US", {style: "currency", currency: "USD"});
 const usd = cents => money.format(cents / 100);
@@ -42,7 +44,17 @@ export function interventionPanel(digest, el, table) {
   const retry = el("button", "Retry");
   retry.hidden = true;
   save.disabled = true;
-  tools.append(scope, reset, save, retry);
+  const hold = el("button", "Hold scale");
+  hold.type = "button";
+  hold.setAttribute("aria-pressed", "false");
+  let floor = 0, currentLimit = 0;
+  hold.disabled = true;
+  hold.addEventListener("click", () => {
+    floor = floor ? 0 : currentLimit;
+    hold.setAttribute("aria-pressed", String(Boolean(floor)));
+    render();
+  });
+  tools.append(scope, hold, reset, save, retry);
   panel.append(el("summary", "Economic Decision Simulator · SBA 2022"),
     el("p", "Hypothetical USD scenario · 36-month charge-offs. Both models use the same assumptions. Historical outcomes do not establish intervention effectiveness or realized savings."),
     controls, slider, tools, status, output,
@@ -57,19 +69,57 @@ export function interventionPanel(digest, el, table) {
     const chart = el("figure"), grid = el("div"), focus = el("div");
     chart.append(el("figcaption", (marginal ? "Additional" : "Cumulative") +
       " net value · USD · select a budget to inspect"), grid);
-    const max = Math.max(1, ...rows.flatMap(r => models.map(([id]) => Math.abs(r[id][mode].net_cents))));
+    const values = rows.flatMap(r => models.map(([id]) => r[id][mode].net_cents));
+    const scale = signedScale(values, floor);
+    currentLimit = scale.limit;
+    if (floor) floor = currentLimit;
+    hold.disabled = false;
+    const axis = el("div"), ruler = el("div"), readout = el("div");
+    axis.className = "sim-axis";
+    ruler.className = "sim-ruler";
+    readout.className = "sim-readout";
+    readout.id = "sim-preview";
+    const note = el("span", floor ? "Held · expands if needed" : "Auto scale");
+    const ticks = scale.ticks.map(v => el("span", usdTick(v)));
+    ruler.append(...ticks);
+    axis.append(el("span", "Review budget"), ruler, note);
+    grid.append(axis);
+    chart.append(readout);
+    function preview(i) {
+      const row = rows[i];
+      const parts = models.map(([id, name]) => {
+        const x = row[id][mode];
+        return name + " · " + x.captured + " cases · break-even " + threshold(x.break_even_bps);
+      });
+      readout.replaceChildren(el("strong", title(row)), ...parts.map(part => el("span", part)));
+    }
     const buttons = rows.map((row, i) => {
       const button = el("button");
       button.className = "sim-band";
+      button.type = "button";
+      button.setAttribute("aria-describedby", readout.id);
+      button.addEventListener("focus", () => preview(i));
+      button.addEventListener("pointerenter", () => preview(i));
+      button.addEventListener("pointerleave", () => {
+        const focused = buttons.indexOf(document.activeElement);
+        preview(focused < 0 ? selected : focused);
+      });
+      button.addEventListener("blur", () => preview(selected));
+      button.addEventListener("keydown", event => {
+        const step = {ArrowUp: -1, ArrowDown: 1}[event.key];
+        if (!step) return;
+        event.preventDefault();
+        buttons[(i + step + rows.length) % rows.length].focus();
+      });
       button.append(el("strong", title(row)));
       for (const [id, name] of models) {
         const net = row[id][mode].net_cents;
         const track = el("span"), bar = el("i");
         track.className = "sim-track";
         track.setAttribute("aria-hidden", "true");
-        const width = 50 * Math.abs(net) / max;
+        const {width, left} = scale.bar(net);
         bar.style.width = width + "%";
-        bar.style.left = (net < 0 ? 50 - width : 50) + "%";
+        bar.style.left = left + "%";
         bar.className = id;
         track.append(bar);
         button.append(el("span", name), track, el("b", usd(net)));
@@ -79,6 +129,7 @@ export function interventionPanel(digest, el, table) {
       return button;
     });
     function inspect() {
+      preview(selected);
       buttons.forEach((b, i) => b.setAttribute("aria-pressed", String(i === selected)));
       const row = rows[selected];
       const wrap = table(title(row) + " · " + row.boosting[mode].reviews.toLocaleString("en-US") +
@@ -107,6 +158,7 @@ export function interventionPanel(digest, el, table) {
     controller?.abort();
     data = null;
     output.replaceChildren();
+    hold.disabled = true;
     save.disabled = true;
     retry.hidden = true;
     const payload = {capacity_sha256: digest, cost_cents: scaled(cost, 1e10),
@@ -152,6 +204,8 @@ export function interventionPanel(digest, el, table) {
     for (const input of [cost, avoided, rate]) input.value = input.defaultValue;
     scope.value = "marginal";
     selected = 2;
+    floor = 0;
+    hold.setAttribute("aria-pressed", "false");
     update();
   });
   retry.addEventListener("click", update);
