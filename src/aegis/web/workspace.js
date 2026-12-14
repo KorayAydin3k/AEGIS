@@ -50,6 +50,7 @@ const destinations = [
   ["Taiwan", "Threshold stability and capacity", "/dashboard/benchmarks?study=taiwan&experiment=uci350-capacity"],
   ["Taiwan", "Score and input distributions · PSI", "/dashboard/benchmarks?study=taiwan&experiment=uci350-monitoring"],
   ["SBA 7(a)", "Review economics · 2022", "/dashboard/benchmarks?study=sba&experiment=sba-holdout-2022#review-economics"],
+  ["SBA 7(a)", "Intervention simulator · 2022", "/dashboard/benchmarks?study=sba&experiment=sba-holdout-2022#intervention"],
   ["SBA 7(a)", "Calibration · 2023", "/dashboard/benchmarks?study=sba&experiment=sba-calibration-2023"],
   ["Credit research", "Auto Credit Research", "/dashboard/benchmarks?study=auto"],
   ["Credit research", "South German Credit", "/dashboard/benchmarks?study=german"]

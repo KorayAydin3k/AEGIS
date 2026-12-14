@@ -1,3 +1,4 @@
+import { interventionPanel } from "./intervention.js";
 // Study descriptors identify the experimental design. All numerical results come from reports.
 const fmt = (v, digits = 0) => v == null ? "Unavailable" : v.toLocaleString("en-US", {
   minimumFractionDigits: digits, maximumFractionDigits: digits
@@ -681,18 +682,22 @@ async function showCapacity(pane, reportBytes) {
         r.paired_95_interval?.map(v => new Intl.NumberFormat("en-US", {signDisplay:"exceptZero", maximumFractionDigits:3}).format(v)).join(" to ") ?? "Unavailable"])),
       captureIntervals(data.capacities),
       marginalCapture(data.capacities),
+      interventionPanel(await reportDigest(capacityBytes), element, table),
       reviewEconomics(await reportDigest(capacityBytes)),
       element("p", "Each band uses the additional loans in each model’s own ranked queue. Reviews per case equals additional reviews divided by charge-offs captured in that band."),
       link("Open capacity study report", url), element("p", "Reproduce with python benchmarks/sba_capacity_2022.py"));
     status.textContent = data.scope;
-    if (location.hash === "#review-economics") {
-      const scenario = detail.querySelector("#review-economics");
+    function openScenario() {
+      if (!["#review-economics", "#intervention"].includes(location.hash)) return;
+      const scenario = detail.querySelector(location.hash);
       detail.open = scenario.open = true;
       scenario.querySelector("summary").focus();
       scenario.scrollIntoView({block: "center"});
     }
+    openScenario();
+    window.addEventListener("hashchange", openScenario);
   } catch {
-    if (location.hash === "#review-economics") detail.open = true;
+    if (["#review-economics", "#intervention"].includes(location.hash)) detail.open = true;
     status.textContent = "Matching capacity study unavailable.";
   }
 }

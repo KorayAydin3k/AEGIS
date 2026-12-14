@@ -836,6 +836,47 @@ def test_monthly_timing_evidence(page):
     expect(page.locator("#monthly-audit")).to_be_hidden()
 
 
+def test_intervention_simulator(page):
+    page.goto(page.url + "/benchmarks?study=sba&experiment=sba-holdout-2022#intervention")
+    panel = page.locator("#intervention")
+    table = panel.get_by_role("table")
+    expect(table).to_contain_text("$2,800.00")
+    expect(table).to_contain_text("9.76%")
+    rate = panel.get_by_label("Success among captured cases")
+    rate.fill("9")
+    expect(table).to_contain_text("-$8,800.00")
+    expect(panel.get_by_role("slider")).to_have_value("9")
+    panel.get_by_role("slider").press("Home")
+    expect(rate).to_have_value("0")
+    expect(table).to_contain_text("-$113,200.00")
+    panel.get_by_text("Reset example", exact=True).click()
+    expect(table).to_contain_text("$2,800.00")
+    panel.get_by_label("Review scope").select_option("total")
+    panel.locator(".sim-band").last.click()
+    expect(table).to_contain_text("$73,150.00")
+    with page.expect_download() as download:
+        panel.get_by_text("Export JSON", exact=True).click()
+    assert json.loads(download.value.path().read_bytes()) == json.loads(
+        Path("reports/sba-intervention-2022.json").read_bytes())
+    panel.get_by_label("Loss avoided per success").fill("0")
+    expect(table).to_contain_text("Unattainable")
+    for width in (1440, 1280, 1024, 768, 390):
+        page.set_viewport_size({"width": width, "height": 930})
+        assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+    rate.fill("100.01")
+    expect(table).to_have_count(0)
+    expect(panel.get_by_text("Export JSON", exact=True)).to_be_disabled()
+
+
+def test_intervention_retry(page):
+    page.route("**/scenarios/sba-2022-intervention", lambda route: route.fulfill(status=503), times=1)
+    page.goto(page.url + "/benchmarks?study=sba&experiment=sba-holdout-2022#intervention")
+    panel = page.locator("#intervention")
+    expect(panel.get_by_role("status")).to_contain_text("Scenario unavailable")
+    panel.get_by_role("button", name="Retry").click()
+    expect(panel.get_by_role("table")).to_contain_text("$2,800.00")
+
+
 def test_sba_review_economics(page):
     page.goto(page.url + "/benchmarks?study=sba&experiment=sba-holdout-2022")
     page.get_by_text("Annual review capacity sensitivity", exact=True).click()

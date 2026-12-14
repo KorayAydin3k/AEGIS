@@ -248,3 +248,36 @@
   .methodology-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
 }
 @media(max-width:650px) { .auto-evidence dl { grid-template-columns:1fr; } }
+
+#intervention {border-block:1px solid var(--line);padding-block:1rem;container-type:inline-size}
+#intervention summary {color:var(--gold);font-weight:650}
+#intervention .sim-inputs {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,14rem),1fr));gap:.8rem}
+#intervention label {display:grid;align-content:end;gap:.5rem;font-size:.875rem;min-width:0}
+#intervention :is(input,button,select) {box-sizing:border-box;min-width:0;max-width:100%;font:inherit}
+#intervention :is(input:not([type=range]),button,select) {color:var(--ink);background:var(--canvas);padding:.6rem;border:1px solid var(--line);border-radius:4px}
+#intervention input[type=range] {width:100%;margin:.75rem 0;accent-color:var(--cyan);height:1.8rem}
+#intervention input[aria-invalid=true] {border-color:var(--gold)}
+#intervention .sim-tools {display:flex;flex-wrap:wrap;gap:.5rem;font-size:.875rem}
+#intervention button {cursor:pointer}
+#intervention button:disabled {opacity:.6;cursor:default}
+#intervention :focus-visible {outline:2px solid var(--cyan);outline-offset:2px}
+#intervention [role=status] {color:var(--ink);font-weight:600}
+#intervention figure {margin:1rem 0}
+#intervention figcaption {color:var(--muted);font-size:.875rem;margin-bottom:.6rem}
+#intervention .sim-band {display:grid;align-items:center;width:100%;grid-template-columns:7rem 5rem minmax(0,1fr) minmax(9rem,auto);gap:.35rem .75rem;text-align:left;font-size:.875rem;margin:.35rem 0}
+#intervention .sim-band strong {grid-row:span 2}
+#intervention .sim-band b {text-align:right;overflow-wrap:anywhere}
+#intervention .sim-band[aria-pressed=true] {border-color:var(--gold);background:var(--raised)}
+#intervention .sim-band:hover {border-color:var(--cyan)}
+#intervention .sim-track {height:1.1rem;position:relative;background:linear-gradient(to right,transparent calc(50% - 1px),var(--muted) 50%,transparent calc(50% + 1px))}
+#intervention .sim-track i {position:absolute;top:25%;height:50%;background:var(--cyan)}
+#intervention .sim-track .boosting {background:var(--gold)}
+#intervention td {white-space:nowrap}
+#intervention caption {color:var(--cyan)}
+@container (max-width: 40rem) {
+  #intervention .sim-band {grid-template-columns:5rem minmax(0,1fr);gap:.25rem}
+  #intervention .sim-band strong {grid-column:1/-1;grid-row:1}
+  #intervention .sim-track {grid-column:1/-1}
+  #intervention .sim-band b:nth-child(4) {grid-area:2/2}
+  #intervention .sim-band b:nth-child(7) {grid-area:4/2}
+}

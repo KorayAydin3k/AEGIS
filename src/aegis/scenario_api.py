@@ -6,9 +6,10 @@ from typing import Literal
 
 from fastapi import APIRouter, HTTPException
 from fastapi.responses import FileResponse
-from pydantic import BaseModel, ConfigDict, ValidationError
+from pydantic import BaseModel, ConfigDict, Field, ValidationError
 
 from .loss_scenario import Scenario, calculate, compare
+from .intervention import CAPACITY_SHA, build as evaluate_intervention
 from .review_cost import ReviewCost, evaluate_queues
 
 router = APIRouter(prefix="/api/v1/scenarios")
@@ -60,3 +61,22 @@ def sba_review(payload: ReviewCost) -> dict:
         return evaluate_queues(payload)
     except (OSError, ValueError, KeyError, TypeError, AttributeError) as error:
         raise HTTPException(503, "Matching SBA capacity evidence unavailable. Refresh and retry.") from error
+
+
+class InterventionRequest(BaseModel):
+    model_config = ConfigDict(strict=True, extra="forbid")
+    capacity_sha256: str = Field(pattern=r"^[0-9a-f]{64}$")
+    cost_cents: int = Field(ge=0, le=10**10)
+    avoided_cents: int = Field(ge=0, le=10**10)
+    success_bps: int = Field(ge=0, le=10000)
+
+
+@router.post("/sba-2022-intervention")
+def intervention(payload: InterventionRequest) -> dict:
+    """Hypothetical cumulative and marginal economics for the published annual queues."""
+    if payload.capacity_sha256 != CAPACITY_SHA:
+        raise HTTPException(409, "Capacity evidence changed. Reload the study.")
+    try:
+        return evaluate_intervention(payload.cost_cents, payload.avoided_cents, payload.success_bps)
+    except (OSError, ValueError, KeyError, TypeError, AttributeError) as error:
+        raise HTTPException(503, "Matching SBA evidence unavailable.") from error
