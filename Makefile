@@ -91,4 +91,4 @@ demo-check:
 
 .PHONY: browser-check
 browser-check:
-	.venv/bin/python -m pytest -q integration/test_browser.py integration/test_research_workspace.py
+	.venv/bin/python -m pytest -q integration/test_browser.py integration/test_research_workspace.py integration/test_auto_*_browser.py

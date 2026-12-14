@@ -1451,7 +1451,7 @@ function autoPilot() {
   status.setAttribute("role", "status");
   fold.append(element("summary", "Inspect the later cohort and monthly coverage"), status);
   panel.append(element("h2", "Auto loan performance · Research pilot"),
-    element("p", "Bridgecrest 2024-1 · One securitized pool followed over time. Separate from the replay registry."), fold);
+    element("p", "Bridgecrest 2024-1 · One securitized pool followed over time. See Recorded replay coverage for the pilot report."), fold);
   const id = "bridgecrest-2024-1-pilot";
   fold.addEventListener("toggle", async () => {
     if (!fold.open) return;
@@ -1497,7 +1497,7 @@ function autoPilot() {
   return panel;
 }
 
-// Keep the auto studies separate from the published replay registry.
+// The workspace and replay registry share these study routes.
 const autoStudies = [
   ["Calibration", [
     ["confirmation", "Santander 2024-3", santanderConfirmation],

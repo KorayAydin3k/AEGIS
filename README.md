@@ -14,7 +14,7 @@
 
 **Which accounts should a team review when capacity is limited?** AEGIS measures how many recorded events a review queue captures, how closely predicted risks match observed rates, and how the answers change across customer groups.
 
-![Research Command Center showing three independent credit studies, market intelligence and the Taiwan holdout portfolio](docs/assets/workspace/command-center.png)
+![Research Command Center showing four credit research domains, market intelligence and the Taiwan holdout portfolio](docs/assets/workspace/command-center.png)
 
 On the **Taiwan holdout**, the model flagged **580 of 6,000 accounts** for review. Those accounts contained **414 of 1,327 recorded payment defaults**. The queue covered **9.67%** of customers and captured **31.20%** of events. [Inspect the frozen evaluation](reports/uci350-holdout.json)
 
@@ -34,15 +34,16 @@ Open [the dashboard](http://127.0.0.1:8000/dashboard) or [the API documentation]
 
 ## Research portfolio
 
-In **Benchmark Explorer**, search 11 experiments by dataset, target or method. Each study has its own population, outcome and evaluation design. Compare models within a study. Only the Taiwan card model serves individual predictions.
+In **Benchmark Explorer**, search **23 experiments** across four credit research domains by dataset, target or method. Each study has its own population, outcome and evaluation design. Compare models within a study. Only the Taiwan card model serves individual predictions.
 
-![Benchmark Explorer with searchable evidence for Taiwan credit cards, SBA loans and South German Credit](docs/assets/workspace/benchmark-explorer.png)
+![Benchmark Explorer with four credit research domains and searchable replay evidence](docs/assets/workspace/benchmark-explorer.png)
 
 | Study | Question | Evaluation |
 | --- | --- | --- |
 | [Taiwan credit cards](#taiwan-credit-cards) | Will an existing account record a payment default next month? | Stratified customer holdout within October 2005 |
 | [SBA 7(a) loans](#sba-7a-loans) | Will a funded loan record a charge-off within 36 months of first disbursement? | Year-separated cohorts from retrospective loan snapshots |
 | [South German Credit](#south-german-credit) | Which loans carry the recorded bad-credit label? | Five stratified folds with pooled out-of-fold scores |
+| [Auto Credit Research](#auto-credit-research) | Which loans record a positive principal charge-off in the first full month after filing? | Monthly queues within securitized trusts, including separate-trust evaluations |
 
 ### Taiwan credit cards
 
@@ -95,6 +96,16 @@ Retrospective snapshots cannot establish which field values were available at or
 Logistic regression ranked 1,000 loans using 17 inputs. Each loan received a score from a model trained on the other four folds. The highest-scored 100 loans contained **67 of 300 bad credits**, compared with **30** expected under random review. Log loss was **0.516** versus **0.611** for the training-fold event-rate baseline.
 
 Because the sample overrepresents bad credits, the probabilities and review yield describe this sample. The dataset specifies no fixed prediction horizon. [Study code](benchmarks/south_german.py) · [Results](reports/south-german-credit.json) · [UCI source and attribution](RESEARCH.md#south-german-credit)
+
+### Auto Credit Research
+
+[Explore the auto studies](http://127.0.0.1:8000/dashboard/benchmarks?study=auto) to trace how a model trained on Bridgecrest loans behaves across trusts and sponsors. The 12 experiments use SEC ABS-EE filings and examine coverage, ranking at a fixed review budget and probability calibration.
+
+**Did recalibration improve the review queue?** On Santander Drive 2024-3, the fixed adjustment lowered log loss in all three evaluation months and Brier score in two. Both models selected the same loans. The improvement affected estimated probabilities without increasing the number of charge-offs captured.
+
+![Santander Drive 2024-3 comparison showing monthly log loss, Brier changes and unchanged review allocation](docs/assets/workspace/auto-credit.png)
+
+The evaluation spans August through October 2026, the same months examined in earlier trusts. Loans can recur. The comparison excludes unknown outcomes and cannot establish performance in later months. [Study design](docs/auto-confirmation.md) · [Monthly results](reports/auto-confirmation.json) · [Replay protocol](docs/auto-replays.md)
 
 ## Governance and monitoring
 
@@ -156,7 +167,7 @@ Institution-level data provide market context. They cannot validate account-leve
 
 **Python 3.12** · FastAPI · scikit-learn · XGBoost · PostgreSQL (optional) · Playwright
 
-The [technical reference](RESEARCH.md) covers the data audit, customer split, training, API contracts and model verification. Four published replay records connect reports to their inputs and code.
+The [technical reference](RESEARCH.md) covers the data audit, customer split, training, API contracts and model verification. The registry covers 6 Taiwan, 4 SBA, 1 South German and 12 auto experiments. Eleven individual lineage files and one [auto replay inventory](reports/recorded-auto-replays.json) record the evidence. Each experiment retains its own comparison rule. **Recheck reports** compares the served files with recorded evidence. It does not retrain the models.
 
 [Taiwan holdout](reports/uci350-holdout.lineage.json) · [SBA 2022](reports/sba-holdout-2022.lineage.json) · [SBA 2023](reports/sba-calibration-2023.lineage.json) · [South German Credit](reports/south-german-credit.lineage.json)
 
@@ -168,6 +179,6 @@ For the full checks, first [prepare the data](RESEARCH.md#reproduce-in-github-co
 bash integration/check_research_release.sh
 ```
 
-The script verifies the locked Taiwan holdout, threshold stability and SBA period sensitivity, then runs the unit, API and browser suites. [PostgreSQL integration tests](RESEARCH.md#recorded-predictions-in-postgresql) run when `AEGIS_TEST_LEDGER_DSN` is configured with the ledger extra installed.
+The script verifies the locked Taiwan holdout, threshold stability and SBA period sensitivity, then runs unit and API checks. It shares the `make browser-check` target with CI, including every `integration/test_auto_*_browser.py` module. Browser checks use published reports. [Rebuilding the auto studies](docs/auto-replays.md) requires source filings and is a separate operation. [PostgreSQL integration tests](RESEARCH.md#recorded-predictions-in-postgresql) run when `AEGIS_TEST_LEDGER_DSN` is configured with the ledger extra installed.
 
 [CI workflow](.github/workflows/checks.yml) · [Research reports](reports/) · [Release review](docs/research-release-review.md) · [Research roadmap](docs/research-roadmap.md)

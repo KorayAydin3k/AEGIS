@@ -2,11 +2,17 @@
 
 # AEGIS · Credit Risk Research and Model Governance
 
-The Research Command Center at `/dashboard` connects three independent credit studies and Taiwan institutional card statistics. Open `/dashboard/benchmarks` for study-specific results, methodology, source fingerprints and reproduction commands. [Platform review](docs/research-platform-review.md)
+The Research Command Center at `/dashboard` connects four credit research domains and Taiwan institutional card statistics. Open `/dashboard/benchmarks` for study-specific results, methodology, source fingerprints and reproduction commands. [Platform review](docs/research-platform-review.md)
 
 The Taiwan serving model estimates the probability that an existing Taiwanese credit card account records a payment default in the following month. It connects each prediction to a frozen model, its evaluation evidence and the review policy that flagged the account.
 
 ## Independent credit benchmarks
+
+### Auto loan performance
+
+The [auto workspace](http://127.0.0.1:8000/dashboard/benchmarks?study=auto) groups twelve experiments by calibration, ranking and coverage. A positive reported principal charge-off in the first full month after filing defines the primary event. The main comparison requires explicit nonnegative amounts. Omitted, negative and missing observations remain unknown. Reporting conventions differ across sponsors.
+
+Start with the [Bridgecrest pilot](docs/auto-panel.md), then inspect [external evaluation](docs/auto-external.md), [frozen Exeter transfer](docs/auto-transport.md), [sponsor-specific calibration](docs/auto-sponsor.md) and the [separate Santander trust](docs/auto-confirmation.md). The same calendar months can recur across experiments. The [inventory](reports/recorded-auto-replays.json) records exact output comparisons and source fingerprints. See [reproduction instructions](docs/auto-replays.md) for the raw-data workflow.
 
 ### SBA 7(a) small-business loans
 
