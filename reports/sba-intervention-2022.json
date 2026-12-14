@@ -1,0 +1,209 @@
+{
+  "research_id": "sba-intervention-2022",
+  "capacity_sha256": "6f19cd6efe86f4d8d304ea2224946f49d880816d8184e439b778fa3ea6696caf",
+  "parent_report_sha256": "bff74a91e2180edf9c48f08e9890002359a8cad2d278b121490db2d3c3c1a1c4",
+  "currency": "USD",
+  "loans": 45285,
+  "events": 992,
+  "horizon_months": 36,
+  "scope": "Hypothetical sensitivity on retrospective SBA 2022 queues. No causal effect estimated.",
+  "assumptions": {
+    "all_in_review_cost_cents": 5000,
+    "avoided_loss_per_success_cents": 1000000,
+    "conditional_success_bps": 1000
+  },
+  "rows": [
+    {
+      "from_percent": 0,
+      "to_percent": 5,
+      "logistic": {
+        "total": {
+          "reviews": 2265,
+          "captured": 199,
+          "cost_cents": 11325000,
+          "expected_savings_cents": 19900000,
+          "net_cents": 8575000,
+          "break_even_bps": 570,
+          "attainable": true,
+          "covers_cost": true
+        },
+        "marginal": {
+          "reviews": 2265,
+          "captured": 199,
+          "cost_cents": 11325000,
+          "expected_savings_cents": 19900000,
+          "net_cents": 8575000,
+          "break_even_bps": 570,
+          "attainable": true,
+          "covers_cost": true
+        }
+      },
+      "boosting": {
+        "total": {
+          "reviews": 2265,
+          "captured": 210,
+          "cost_cents": 11325000,
+          "expected_savings_cents": 21000000,
+          "net_cents": 9675000,
+          "break_even_bps": 540,
+          "attainable": true,
+          "covers_cost": true
+        },
+        "marginal": {
+          "reviews": 2265,
+          "captured": 210,
+          "cost_cents": 11325000,
+          "expected_savings_cents": 21000000,
+          "net_cents": 9675000,
+          "break_even_bps": 540,
+          "attainable": true,
+          "covers_cost": true
+        }
+      }
+    },
+    {
+      "from_percent": 5,
+      "to_percent": 10,
+      "logistic": {
+        "total": {
+          "reviews": 4529,
+          "captured": 316,
+          "cost_cents": 22645000,
+          "expected_savings_cents": 31600000,
+          "net_cents": 8955000,
+          "break_even_bps": 717,
+          "attainable": true,
+          "covers_cost": true
+        },
+        "marginal": {
+          "reviews": 2264,
+          "captured": 117,
+          "cost_cents": 11320000,
+          "expected_savings_cents": 11700000,
+          "net_cents": 380000,
+          "break_even_bps": 968,
+          "attainable": true,
+          "covers_cost": true
+        }
+      },
+      "boosting": {
+        "total": {
+          "reviews": 4529,
+          "captured": 343,
+          "cost_cents": 22645000,
+          "expected_savings_cents": 34300000,
+          "net_cents": 11655000,
+          "break_even_bps": 661,
+          "attainable": true,
+          "covers_cost": true
+        },
+        "marginal": {
+          "reviews": 2264,
+          "captured": 133,
+          "cost_cents": 11320000,
+          "expected_savings_cents": 13300000,
+          "net_cents": 1980000,
+          "break_even_bps": 852,
+          "attainable": true,
+          "covers_cost": true
+        }
+      }
+    },
+    {
+      "from_percent": 10,
+      "to_percent": 15,
+      "logistic": {
+        "total": {
+          "reviews": 6793,
+          "captured": 424,
+          "cost_cents": 33965000,
+          "expected_savings_cents": 42400000,
+          "net_cents": 8435000,
+          "break_even_bps": 802,
+          "attainable": true,
+          "covers_cost": true
+        },
+        "marginal": {
+          "reviews": 2264,
+          "captured": 108,
+          "cost_cents": 11320000,
+          "expected_savings_cents": 10800000,
+          "net_cents": -520000,
+          "break_even_bps": 1049,
+          "attainable": true,
+          "covers_cost": false
+        }
+      },
+      "boosting": {
+        "total": {
+          "reviews": 6793,
+          "captured": 459,
+          "cost_cents": 33965000,
+          "expected_savings_cents": 45900000,
+          "net_cents": 11935000,
+          "break_even_bps": 740,
+          "attainable": true,
+          "covers_cost": true
+        },
+        "marginal": {
+          "reviews": 2264,
+          "captured": 116,
+          "cost_cents": 11320000,
+          "expected_savings_cents": 11600000,
+          "net_cents": 280000,
+          "break_even_bps": 976,
+          "attainable": true,
+          "covers_cost": true
+        }
+      }
+    },
+    {
+      "from_percent": 15,
+      "to_percent": 20,
+      "logistic": {
+        "total": {
+          "reviews": 9057,
+          "captured": 503,
+          "cost_cents": 45285000,
+          "expected_savings_cents": 50300000,
+          "net_cents": 5015000,
+          "break_even_bps": 901,
+          "attainable": true,
+          "covers_cost": true
+        },
+        "marginal": {
+          "reviews": 2264,
+          "captured": 79,
+          "cost_cents": 11320000,
+          "expected_savings_cents": 7900000,
+          "net_cents": -3420000,
+          "break_even_bps": 1433,
+          "attainable": true,
+          "covers_cost": false
+        }
+      },
+      "boosting": {
+        "total": {
+          "reviews": 9057,
+          "captured": 526,
+          "cost_cents": 45285000,
+          "expected_savings_cents": 52600000,
+          "net_cents": 7315000,
+          "break_even_bps": 861,
+          "attainable": true,
+          "covers_cost": true
+        },
+        "marginal": {
+          "reviews": 2264,
+          "captured": 67,
+          "cost_cents": 11320000,
+          "expected_savings_cents": 6700000,
+          "net_cents": -4620000,
+          "break_even_bps": 1690,
+          "attainable": true,
+          "covers_cost": false
+        }
+      }
+    }
+  ]
+}
