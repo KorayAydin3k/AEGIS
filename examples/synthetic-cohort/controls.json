@@ -1,0 +1,7 @@
+{
+  "sample": "synthetic",
+  "source_release": "Synthetic two-account example",
+  "first_outcome": "2025-01",
+  "last_outcome": "2025-01",
+  "expected_accounts": {"2025-01": 2}
+}

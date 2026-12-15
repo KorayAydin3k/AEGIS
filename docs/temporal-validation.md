@@ -40,7 +40,7 @@ The output counts accounts and finalized labels by outcome month. Across the ful
 From the repository root, run this synthetic two-account smoke test and import the resulting JSON in Dashboard → Monthly outcomes.
 
 ```bash
-.venv/bin/python -m aegis.cohort_replay examples/synthetic-cohort/metadata.csv examples/synthetic-cohort/accounts.jsonl --as-of 2025-01-31 --source "Synthetic two-account replay" > monthly-demo.json
+.venv/bin/python -m aegis.cohort_replay examples/synthetic-cohort/metadata.csv examples/synthetic-cohort/accounts.jsonl --as-of 2025-01-31 --synthetic --source "Synthetic two-account replay" > monthly-demo.json
 ```
 
 For a candidate cohort provide the same two file formats. Each JSONL row carries the pseudonymous key, score date, 19 account inputs in serving order by month, and a binary event or null while pending. Join keys must cover the entire timing manifest exactly once. Use a month-end snapshot and identify its source release. The output contains cohort aggregates. The source owner must verify field semantics, payment-event definition and posting times before interpreting a real cohort.
@@ -60,3 +60,19 @@ A later evaluation remains open. Request a dictionary and permitted-use statemen
 Run `python benchmarks/replay_registry.py STUDY_ID` from a checkout with the source data. Use the project Python environment for Taiwan (including the research-catboost extra for CatBoost), or the SBA environment with pandas for SBA studies. The runner reads the pinned local CSV under data/raw/sba7a or the UCI archive and customer splits. It uses a temporary directory and the packaged model where needed. Use `--output NEW_PATH` for a separate new record. The dashboard reads recorded evidence without refitting.
 
 The comparison, capacity, monitoring, CatBoost and SBA amount-only studies reproduced byte for byte. SBA challengers reproduced the same JSON values with a different object key order. The forest study compares the published JSON with the archived rebuild in reports/uci350-forest-study.rebuilt.json. The lineage record lists the actual differences for this checkout. Its record includes both digests and each changed value. Only forest result floats allow absolute differences up to 1e-12. Integer counts, configuration, keys and array order remain exact. This tolerance describes numerical reproduction and has no statistical interpretation. The recorded Git HEAD identifies the base of a working tree, not a clean release. Source digests identify the files used.
+
+## Before opening later outcomes
+
+The [UCI dictionary](https://archive.ics.uci.edu/dataset/350) describes six months of input history in 2005. The [Banking Bureau series](https://data.gov.tw/en/datasets/45209) describes institutions. The [historical JCIC platform description](https://member.jcic.org.tw/main_member/fileRename.aspx?fid=711&kid=1) documents controlled access. This review has established neither a permitted later account extract nor an equivalent label. The Taiwan temporal question remains open.
+
+**First request only the dictionary and aggregate eligibility totals.** Ask the source owner for the release ID, allowed uses, account definition, six months of as-of inputs, exact payment-event rule, finalization policy and counts by outcome month. Clarify whether closed accounts and unresolved labels remain in the eligible population. Document any mismatch before obtaining records.
+
+Freeze a calendar window and independent counts before looking at results. Use the [example schema](../examples/synthetic-cohort/controls.json) with sample set to `unverified` for a real candidate. Count eligible account-months, including pending outcomes, from a separate servicing census. Do not derive the controls from the timing CSV. Use a non-sensitive release ID. Keep manifests and outputs outside Git.
+
+```bash
+.venv/bin/python -m aegis.temporal_coverage examples/synthetic-cohort/metadata.csv examples/synthetic-cohort/controls.json --as-of 2025-01-31
+```
+
+The command reads timing metadata and counts only. Exit 0 means every declared month is populated, counts match and all supplied labels are marked final. Exit 2 returns a diagnostic report for missing, empty, mismatched, pending or incomplete months. Exit 1 indicates rejected inputs. A missing denominator produces a null share. Counts cannot detect substitutions of equal size, validate field semantics or prove the sample is genuine. The existing replay command remains independent.
+
+Resolve discrepancies before evaluating the entire window. Preserve the original window and report exclusions. For an eligible cohort, lock the existing pipeline and threshold, reconcile observations one to one, report workload and performance by month and account for repeated accounts when estimating uncertainty. Keep the synthetic example out of the evidence registry.
