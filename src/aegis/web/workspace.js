@@ -140,3 +140,53 @@ document.addEventListener("keydown", event => {
     if (!finder.open) openFinder();
   }
 });
+
+// Horizontal table cues follow the rendered table, including late API responses.
+;(() => {
+  const main = document.querySelector("main");
+  if (!main || !window.ResizeObserver) return;
+  const selector = ".scroll, .table-wrap";
+  const tracked = new Map();
+  const addedTabStop = new WeakSet();
+  function update(box) {
+    const wide = box.clientWidth > 0 && box.scrollWidth > box.clientWidth + 1 &&
+      ["auto", "scroll"].includes(getComputedStyle(box).overflowX);
+    box.toggleAttribute("data-more-columns", wide);
+    if (wide && !box.hasAttribute("tabindex")) {
+      box.tabIndex = 0;
+      addedTabStop.add(box);
+    } else if (!wide && addedTabStop.has(box)) {
+      if (box.tabIndex === 0) box.removeAttribute("tabindex");
+      addedTabStop.delete(box);
+    }
+  }
+  const observer = new ResizeObserver(entries => {
+    const changed = new Set(entries.map(e => e.target.closest(selector)));
+    for (const box of changed) if (tracked.has(box)) update(box);
+  });
+  function scan() {
+    for (const [box, table] of tracked) {
+      if (main.contains(box) && box.contains(table)) continue;
+      observer.unobserve(box);
+      observer.unobserve(table);
+      tracked.delete(box);
+      box.removeAttribute("data-more-columns");
+      if (addedTabStop.has(box) && box.tabIndex === 0) box.removeAttribute("tabindex");
+      addedTabStop.delete(box);
+    }
+    for (const box of main.querySelectorAll(selector)) {
+      if (tracked.has(box)) continue;
+      const table = box.querySelector("table");
+      if (!table) continue;
+      tracked.set(box, table);
+      observer.observe(box);
+      observer.observe(table);
+    }
+  }
+  scan();
+  new MutationObserver(records => {
+    if (records.some(r => [...r.addedNodes, ...r.removedNodes].some(
+      n => n.nodeType === 1 && (n.matches("table") || n.querySelector("table"))
+    ))) scan();
+  }).observe(main, {childList:true, subtree:true});
+})();

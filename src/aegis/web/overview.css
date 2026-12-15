@@ -384,3 +384,30 @@ main :is(section,article)[id] { scroll-margin-top: 1rem; }
   .mast .find-view { padding-inline: .4rem; }
   .mast .docs { max-width: 4.8rem; overflow-wrap: anywhere; }
 }
+
+/* Shared by governance and validation, including pages without research.css. */
+.audit-scale-controls {
+  display: flex; align-items: center; flex-wrap: wrap; gap: .6rem 1rem;
+  margin-block: .65rem .85rem;
+}
+.audit-scale-controls small { font-size: .8rem; color: var(--muted); line-height: 1.45; }
+#audit-scale {
+  font: 600 .82rem system-ui; color: var(--ink); background: var(--raised);
+  border: 1px solid var(--line); border-radius: 4px; cursor: pointer;
+  min-height: 2.5rem; padding: .5rem .75rem;
+}
+#audit-scale[aria-pressed="true"] { color: var(--cyan); border-color: currentColor; }
+#audit-scale:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+#calibrationRows button small, #reliability .single-bin-note { color: var(--gold); }
+#reliability .single-bin-note { display: block; line-height: 1.45; margin-top: .35rem; }
+main [data-more-columns]::before {
+  content: "↔ Scroll horizontally";
+  position: sticky; left: 0; display: block; width: fit-content; max-width: 100%;
+  color: var(--cyan); font: 500 .78rem/1.5 system-ui; padding-block: .25rem;
+  white-space: normal; overflow-wrap: anywhere; pointer-events: none;
+}
+main [data-more-columns]:focus-visible { outline: 2px solid var(--cyan); outline-offset: -2px; }
+@media (max-width: 550px) {
+  .audit-scale-controls { align-items: flex-start; flex-direction: column; }
+  #audit-scale { min-height: 44px; }
+}
