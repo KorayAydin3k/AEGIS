@@ -111,6 +111,15 @@ Because the sample overrepresents bad credits, the probabilities and review yiel
 
 The evaluation spans August through October 2026, the same months examined in earlier trusts. Loans can recur. The comparison excludes unknown outcomes and cannot establish performance in later months. [Study design](docs/auto-confirmation.md) · [Monthly results](reports/auto-confirmation.json) · [Replay protocol](docs/auto-replays.md)
 
+<details>
+<summary><strong>Exeter · Ranking at a fixed review budget</strong></summary>
+
+The selected comparison shows monotone boosting against boosting. Logistic regression captured the most cases overall. Monotone boosting had the lowest portfolio log loss. The preferred model depends on the question.
+
+![Exeter 2024-1 monthly differences in expected cases with paired 95% intervals at 10% capacity](docs/assets/workspace/exeter-charge-definitions.png)
+
+</details>
+
 ## Governance and monitoring
 
 Follow a prediction from the [model card](docs/model-card.md) to the [frozen policy](reports/uci350-operating-point.json), then inspect group-level errors and reconcile predictions with finalized outcomes.
@@ -140,6 +149,15 @@ The population stability index compares validation and test distributions from O
 The optional PostgreSQL ledger links recorded predictions to monthly results. AEGIS leaves performance metrics null while the outcome month is open or final labels are incomplete.
 
 [Monitoring report](reports/uci350-monitoring.json) · [Ledger setup](RESEARCH.md#recorded-predictions-in-postgresql) · [Outcome reconciliation](RESEARCH.md#performance-after-outcomes-arrive)
+
+</details>
+
+<details>
+<summary><strong>Taiwan · Where the score distribution changed</strong></summary>
+
+The largest absolute difference is 1.50 percentage points. Both partitions share the October 2005 outcome month, so this comparison cannot establish temporal drift.
+
+![Validation and test score shares, signed percentage-point changes and a PSI of 0.004496](docs/assets/workspace/taiwan-score-differences.png)
 
 </details>
 
@@ -180,6 +198,15 @@ Explore cards in circulation, active cards and revolving balances in TWD million
 ![Taiwan card market with September 2026 revolving balance rankings and institution-level card counts](docs/assets/workspace/market.png)
 
 Institution-level data provide market context. They cannot validate account-level predictions. [Source and exclusions](docs/taiwan-card-market.md) · [Coverage report](reports/fsc45209-market.json)
+
+</details>
+
+<details>
+<summary><strong>Taiwan market · One institution over time</strong></summary>
+
+The selected institution reports TWD 892 million in revolving balances in September 2026. The series contains 140 accepted months. Gaps indicate unavailable observations.
+
+![Monthly revolving balance for one institution from January 2015 through September 2026](docs/assets/workspace/institution-history.png)
 
 </details>
 
