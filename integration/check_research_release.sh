@@ -5,6 +5,7 @@ cd "$(dirname "$0")/.."
 export OMP_NUM_THREADS=2 OPENBLAS_NUM_THREADS=1
 python=.venv/bin/python
 "$python" -m pip check
+"$python" -m aegis.source_integrity
 if command -v node >/dev/null; then
   for file in src/aegis/web/*.js; do node --input-type=module --check < "$file"; done
 else
