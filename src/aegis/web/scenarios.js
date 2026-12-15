@@ -205,6 +205,103 @@ function amount(value) {
   return whole.replace(/\B(?=(\d{3})+(?!\d))/g, ",") + "." + fraction;
 }
 
+// The API quantizes both rates to eight decimal places, including 1E-8.
+function lossRate(value) {
+  const [whole, decimals] = (Number(value) * 100).toFixed(6).split(".");
+  return whole + "." + decimals.replace(/0+$/, "").padEnd(2, "0") + "%";
+}
+
+// Compare exact API amounts at the finest possible PD × LGD × EAD scale.
+// Only visual widths and the displayed share are rounded.
+function lossUnits(value) {
+  const [whole, fraction = ""] = value.replace(/^-/, "").split(".");
+  return (value.startsWith("-") ? -1n : 1n) * BigInt(whole + fraction.padEnd(18, "0"));
+}
+
+function lossDrivers(data, rows) {
+  const paired = Boolean(data.stress);
+  const panel = node("section");
+  panel.id = "loss-drivers";
+  panel.setAttribute("aria-labelledby", "driver-heading");
+  const heading = node("h3", "Largest contributions · TWD");
+  heading.id = "driver-heading";
+  const header = node("div");
+  header.className = "driver-header";
+  header.append(heading);
+  const choice = node("select");
+  choice.setAttribute("aria-label", "Contribution measure");
+  if (paired) {
+    choice.add(new Option("Stress minus base", "change"));
+    choice.add(new Option("Base loss", "base_expected_loss"));
+    choice.add(new Option("Stress loss", "stress_expected_loss"));
+    header.append(choice);
+  }
+  const note = node("p");
+  note.setAttribute("aria-live", "polite");
+  const chart = node("div");
+  panel.append(header, note, chart);
+  const abs = x => x < 0n ? -x : x;
+  const ratio = (x, y) => Number((abs(x) * 10000n + y / 2n) / y) / 100;
+  function draw() {
+    const key = paired ? choice.value : "expected_loss";
+    const signed = key === "change";
+    const entries = data.accounts.map((item, index) => ({
+      item, index, value: lossUnits(item[key]),
+    }));
+    const total = signed ? null : lossUnits(
+      (paired ? (key === "base_expected_loss" ? data.base : data.stress) : data).total_expected_loss
+    );
+    entries.sort((a, b) => abs(a.value) === abs(b.value) ? a.index - b.index :
+      abs(a.value) > abs(b.value) ? -1 : 1);
+    const scale = signed ? abs(entries[0]?.value ?? 0n) : total;
+    chart.replaceChildren();
+    if (scale === 0n) {
+      note.textContent = signed ? "No account changed its expected loss." :
+        "Total expected loss is zero. Portfolio shares are undefined.";
+      return;
+    }
+    const top = entries.slice(0, 8);
+    note.textContent = (entries.length > top.length ? "Top 8 of " + entries.length + " accounts. " : "") +
+      (signed ? "Largest absolute change sets the scale. Left of zero means lower loss under stress, right means higher." :
+        "Bars show each account’s share of total expected loss across all accounts.") +
+      " Select an account to inspect its row.";
+    for (const {item, index, value} of top) {
+      const button = node("button");
+      button.type = "button";
+      button.className = "driver-row";
+      const track = node("span");
+      track.className = signed ? "driver-track diverging" : "driver-track";
+      track.setAttribute("aria-hidden", "true");
+      const bar = node("i");
+      const share = ratio(value, scale);
+      bar.style.width = (signed ? share / 2 : share) + "%";
+      if (signed) {
+        bar.style.left = (value < 0n ? 50 - share / 2 : 50) + "%";
+        if (value > 0n) bar.className = "increase";
+      }
+      track.append(bar);
+      const label = node("span", item.account_id);
+      const amountText = (signed && value > 0n ? "+" : "") + amount(item[key]);
+      const figure = node("strong", amountText);
+      if (!signed) {
+        const pct = share === 0 && value > 0n ? "<0.01" : share.toFixed(2);
+        figure.append(node("small", " · " + pct + "%"));
+      }
+      button.append(label, track, figure);
+      button.addEventListener("click", () => {
+        const target = rows[index];
+        target.tabIndex = -1;
+        target.focus({preventScroll:true});
+        target.scrollIntoView({block:"nearest", inline:"nearest"});
+      });
+      chart.append(button);
+    }
+  }
+  choice.addEventListener("change", draw);
+  draw();
+  return panel;
+}
+
 function render(data) {
   const paired = Boolean(data.stress);
   get("context").textContent = data.as_of + " · " + data.currency + " · " + data.default_event;
@@ -234,11 +331,13 @@ function render(data) {
     id.scope = "row";
     row.append(id);
     const values = paired ? [item.base_expected_loss, item.stress_expected_loss, item.change].map(amount)
-      : [item.pd, item.lgd, amount(item.ead), amount(item.expected_loss)];
+      : [lossRate(item.pd), lossRate(item.lgd), amount(item.ead), amount(item.expected_loss)];
     for (const value of values) row.append(node("td", value));
     return row;
   });
   results.querySelector("tbody").replaceChildren(...rows);
+  get("loss-drivers")?.remove();
+  sources.after(lossDrivers(data, rows));
   results.hidden = false;
 }
 
