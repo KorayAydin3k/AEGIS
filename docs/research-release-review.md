@@ -1,5 +1,7 @@
 # AEGIS | P0–P2 research release review
 
+> Historical review. Counts and completion states describe this milestone. See the [current roadmap and release evidence](research-roadmap.md).
+
 This review covers the local research workspace through batches 25 and 26. It updates the [initial capability audit](research-platform-review.md). The local working tree contained changes beyond the Git snapshot. The remote branch and ownership of individual changes were unverified.
 
 ## Capability audit before batches 25 and 26

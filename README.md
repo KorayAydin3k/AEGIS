@@ -146,6 +146,22 @@ The optional PostgreSQL ledger links recorded predictions to monthly results. AE
 ## Scenario analysis and market intelligence
 
 <details>
+<summary><strong>SBA 2022</strong> · Would another 2,264 reviews cover their cost?</summary>
+
+In **Benchmark Explorer → SBA 7(a) → Economic Decision Simulator**, select **Additional reviews** and the **10% → 15%** band. The example assumes $50 per review, $10,000 avoided per successful intervention and a 10% success rate among captured cases.
+
+| Model | Additional charge-offs captured | Break-even success rate | Hypothetical net value |
+| --- | ---: | ---: | ---: |
+| Logistic regression | 108 | 10.49% | −$5,200 |
+| Histogram gradient boosting | 116 | 9.76% | +$2,800 |
+
+Lower the success rate to 9% and the boosting estimate falls to **−$8,800**. The historical data measure capture. They cannot tell us how often an intervention would work.
+
+**Export selection** saves the active budget, assumptions, both results and source fingerprints. **Export JSON** keeps all budgets. [Reproduce the selection](docs/sba-intervention-2022.md#reproduce-a-selected-budget) · [Default scenario](reports/sba-intervention-2022.json)
+
+</details>
+
+<details>
 <summary><strong>Expected loss</strong> · Compare base and stress assumptions in TWD</summary>
 
 Load the [base](examples/loss-scenario.json) and [stress](examples/loss-stress.json) examples. For each account, the scenario engine multiplies the supplied probability of default, loss given default and exposure at default. The synthetic one-month total rises from **TWD 2,700 to TWD 5,160**.
@@ -175,6 +191,8 @@ The [technical reference](RESEARCH.md) covers the data audit, customer split, tr
 
 [Taiwan holdout](reports/uci350-holdout.lineage.json) · [SBA 2022](reports/sba-holdout-2022.lineage.json) · [SBA 2023](reports/sba-calibration-2023.lineage.json) · [South German Credit](reports/south-german-credit.lineage.json)
 
+**Verify the checkout** with `.venv/bin/python -m aegis.source_integrity` after setup. The command checks the primary reports and four supporting analyses, then compares the declared source files with recorded hashes. [Source integrity](docs/source-integrity.md) · [Verification guide](RESEARCH.md#verify-research-evidence)
+
 For the full checks, first [prepare the data](RESEARCH.md#reproduce-in-github-codespaces), [create the customer split](RESEARCH.md#freeze-the-modelling-cohort) and [rebuild the fitted model](RESEARCH.md#xgboost-probability-calibration). Then run the following from the repository root.
 
 ```bash
@@ -183,6 +201,6 @@ For the full checks, first [prepare the data](RESEARCH.md#reproduce-in-github-co
 bash integration/check_research_release.sh
 ```
 
-The script verifies the locked Taiwan holdout, threshold stability and SBA period sensitivity, then runs unit and API checks. It shares the `make browser-check` target with CI, including every `integration/test_auto_*_browser.py` module. Browser checks use published reports. [Rebuilding the auto studies](docs/auto-replays.md) requires source filings and is a separate operation. [PostgreSQL integration tests](RESEARCH.md#recorded-predictions-in-postgresql) run when `AEGIS_TEST_LEDGER_DSN` is configured with the ledger extra installed.
+The script verifies the locked Taiwan holdout, threshold stability and SBA period sensitivity, runs unit and API checks, and rebuilds the four supporting analyses. It shares the `make browser-check` target with CI, including every `integration/test_auto_*_browser.py` module. Browser checks use published reports. [Rebuilding the auto studies](docs/auto-replays.md) requires source filings and is a separate operation. [PostgreSQL integration tests](RESEARCH.md#recorded-predictions-in-postgresql) run when `AEGIS_TEST_LEDGER_DSN` is configured with the ledger extra installed.
 
-[CI workflow](.github/workflows/checks.yml) · [Research reports](reports/) · [Release review](docs/research-release-review.md) · [Research roadmap](docs/research-roadmap.md)
+[CI workflow](.github/workflows/checks.yml) · [Research reports](reports/) · [Current review](docs/research-roadmap.md#release-evidence) · [Historical review](docs/research-release-review.md) · [Research roadmap](docs/research-roadmap.md)

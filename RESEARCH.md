@@ -2,9 +2,24 @@
 
 # AEGIS · Credit Risk Research and Model Governance
 
-The Research Command Center at `/dashboard` connects four credit research domains and Taiwan institutional card statistics. Open `/dashboard/benchmarks` for study-specific results, methodology, source fingerprints and reproduction commands. [Platform review](docs/research-platform-review.md)
+The Research Command Center at `/dashboard` connects four credit research domains and Taiwan institutional card statistics. Open `/dashboard/benchmarks` for study-specific results, methodology, source fingerprints and reproduction commands. [Current roadmap](docs/research-roadmap.md) · [Initial platform review](docs/research-platform-review.md)
 
 The Taiwan serving model estimates the probability that an existing Taiwanese credit card account records a payment default in the following month. It connects each prediction to a frozen model, its evaluation evidence and the review policy that flagged the account.
+
+## Verify research evidence
+
+Choose the check that answers your question. Run commands from the repository root after setup.
+
+| Question | Check | Scope |
+| --- | --- | --- |
+| Does the served report match its recorded evidence? | **Benchmark Explorer → Recheck reports** | Published bytes and study metadata. The browser reads existing evidence. |
+| Are the declared source files consistent with the records? | `.venv/bin/python -m aegis.source_integrity` | Report digests followed by current file hashes. Auto studies share a source inventory. |
+| Can I reproduce the supporting analyses? | `.venv/bin/python -m aegis.supporting_evidence --check` | Rebuilds four published outputs in a prepared research checkout. |
+| Can I reproduce one SBA decision? | `.venv/bin/python -m aegis.decision_receipt sba-2022-marginal-10-15.json` | Supply the downloaded **Export selection** file. Recomputes both models’ results under the supplied assumptions. |
+
+The [original SBA 2022 record](reports/sba-holdout-2022.lineage.json) preserves the historical recording helper. The [current source receipt](reports/sba-holdout-2022.current-source.json) links a separate replay to that history. Its revision identifies the checkout used to generate the receipt. The [source check](docs/source-integrity.md) accepts that documented helper change and checks the current files. File equality alone cannot establish authorship.
+
+For SBA decisions, **Entire queue** starts at zero and **Additional reviews** starts at the previous budget. A preview leaves the selected row unchanged. The [selection format](docs/sba-intervention-2022.md#reproduce-a-selected-budget) uses integer USD cents and basis points. A successful check establishes arithmetic consistency under the chosen assumptions.
 
 ## Independent credit benchmarks
 

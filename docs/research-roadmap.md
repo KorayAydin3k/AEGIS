@@ -1,27 +1,40 @@
 # AEGIS research and engineering priorities
 
-AEGIS estimates the provider's next-month payment-default label for existing card accounts. The strongest current evidence covers the October 2005 Taiwanese cohort. The research use case is review prioritisation. Data on actual reviews, intervention effectiveness, collateral recovery and lending decisions would be needed to estimate financial benefits from acting on the score.
+**Next research decision — Can the frozen Taiwan model be evaluated on a later cohort?** The October 2005 test measures generalization to other customers in the same month. A new dataset is useful for this question only if the input timing, account population and outcome definition are comparable.
 
-## Evidence and remaining questions
+[Research portfolio](../README.md#research-portfolio) · [Verification guide](../RESEARCH.md#verify-research-evidence) · [Temporal protocol](temporal-validation.md)
 
-| Area | Current evidence | Next decision or experiment |
-|---|---|---|
-| Data and labels | Source checksum, 30,000 unique clients, customer splits, signed statements and undocumented status codes preserved. Exact intramonth posting times and the target's days-past-due definition are unknown. | Test sensitivity to the latest month across development folds. Document when each candidate feature would actually become available. Use an ablation to measure the cost of delayed reporting. |
-| Models and explanations | Logistic and XGBoost comparisons, out-of-fold calibration, grouped TreeSHAP reconstruction and a one-field benchmark. | Run development-only ablations for payment history, statements and payment amounts. Compare probability quality and capacity-constrained capture with paired intervals. Freeze the experiment before examining a new test period. |
-| Review decisions | A validation-frozen threshold, queue sizes, missed events and descriptive segment capture. | Produce a capacity curve for 5%, 10% and 20% review budgets, with explicit ties. Compare gains and paired uncertainty. If costs become available, distinguish hypothetical costs from measured losses and intervention benefits. |
-| Segment disparities | Two exploratory repayment-code segments, event denominators, Wilson intervals and calibration gaps. Demographics are excluded from prediction. | Define an audit question and eligible groups before computing results. Keep demographic fields in a separate audit path. Show sample sizes, incomplete or unknown groups, queue selection, false-negative rates and calibration with uncertainty. |
-| Temporal evidence | One outcome month, same-period PSI and an outcome reconciliation workflow. | Evaluate a separately dated series with mature outcomes. For repeated account observations, account for customer dependence and overlapping label windows. Show missing-label coverage and calibration, discrimination and capture by month. |
-| Product and usability | Portfolio analysis, account reporting, imported portfolios and a dedicated historical validation view. | Test three workflows: identify a missed segment, explain one account and inspect a batch with incomplete labels. Add a monitoring view when dated observations support it. Verify loading, empty and error states, keyboard navigation, contrast and mobile layout. |
-| Release engineering | Codespace configuration, CI, pinned direct dependencies, frozen model and report fingerprints. | Build and test a clean serving container. Verify the whole preprocessing-plus-model artifact before loading, lock the runtime, reconcile the holdout report in CI and add a repeatable browser smoke check. Record request latency, throughput and memory for one account and a maximum supported batch on a named machine. |
-| Portfolio presentation | Versioned reports, dashboard, printable individual assessment and a detailed README. | Publish a compact model card and an example decision walkthrough linked to the evidence. Record exactly which tests, data, model and thresholds belong to the version released. |
+## Current priorities
 
-## Delivery order
+| Priority | Evidence available | Remaining decision |
+| --- | --- | --- |
+| P0 · Product and navigation | The Command Center and Benchmark Explorer separate four credit domains from institution-level market data. Shared navigation, compact tables and keyboard previews are implemented. | Check the candidate build across five widths, keyboard navigation and screen readers. |
+| P1 · Evidence and lineage | The registry covers 23 experiments. Four supporting analyses have their own [inventory](../reports/supporting-replays.json). [Source verification](source-integrity.md) checks recorded paths. | Investigate changes before accepting a new replay. Preserve earlier records and identify the generating revision. |
+| P1 · Taiwan temporal evaluation | [Timing intake and replay](temporal-validation.md) support later account cohorts. Comparable finalized outcomes remain unavailable. | Apply the eligibility checks below before opening any candidate results. |
+| P1 · SBA robustness | The [snapshot audit](../reports/sba-snapshot-revisions.json) found six input changes and two target changes among 39,917 matched loans. [Period sensitivity](../reports/sba-temporal-sensitivity.json) uses published counts. | Seek records of field values at origination. Changed keys and unmatched loans limit the revision audit. |
+| P2 · Review economics | The [SBA simulator](sba-intervention-2022.md) separates marginal from cumulative budgets. Selected scenarios can be reproduced. | Estimate realized benefits only with observed costs and credible evidence of intervention effects. |
+| P2 · Model robustness | [Feature ablation](uci350-group-ablation.md), [training refits](uci350-refit-stability.md) and [subgroup stability](uci350-subgroup-stability.md) use Taiwan development evidence. | Prespecify subgroup denominators, missing outcomes and uncertainty before testing a later cohort. |
 
-1. **Validation workspace**. Reproduce the segment totals, equal-capacity benchmark and paired log-loss interval with `make segments`. The posted study uses validation customers only.
-2. **Decision study and model card**. Prespecify the capacity/ablation study, document limitations and release the analysis even when the simple benchmark wins. Preserve the existing holdout as a published result. Reusing it for tuning would require a new independent evaluation.
-3. **Distributable research demo**. From a fresh checkout build the container, start the API, compare golden predictions with offline scores, open the dashboard and publish measured resource usage. Use a deterministic fixture for UI checks.
-4. **Longitudinal study**. First audit a dated sample, terms, product, event definitions and coverage. Freddie Mac monthly mortgage performance is a candidate for a separate mortgage experiment. Define the eligible population, anchor date, future horizon and treatment of prepayment, missing months and censoring before training. Reserve a later matured period. Different loan products and labels require their own model IDs and dashboards.
-5. **Advanced financial analytics**. A monetary loss estimate requires defensible exposure and severity inputs. With suitable data, start with a transparent cash-flow example, document recoveries and discounting, and backtest against measured losses. Until then report expected event counts and review workload.
+## Later-cohort eligibility
+
+1. Obtain permitted-use terms and a data dictionary. Confirm the same existing-account population, units, six statement months and 19 inputs available at score time.
+2. Confirm a comparable next-month payment label and its finalization date. Keep pending outcomes missing. Check stable account keys, overlap and repeated observations.
+3. Freeze the candidate window, exclusions, model version, threshold and evaluation plan. Report label coverage by month before interpreting discrimination, calibration and review capture.
+4. If the target or population differs materially, register an independent study. Taiwan market disclosures describe institutions. South German Credit uses an oversampled sample and stratified folds. [Auto studies](auto-confirmation.md) can share months and recurring loans. None supplies later Taiwanese customer labels.
+
+## Release evidence
+
+| Evidence | Establishes | Still required |
+| --- | --- | --- |
+| [Registry](../README.md#research-portfolio) | 6 Taiwan, 4 SBA, 1 South German and 12 auto experiments with study-specific comparison rules | Rebuild from original inputs for fresh replication. |
+| [Research release script](../integration/check_research_release.sh) | Runs source, holdout, sensitivity, unit, API, supporting replay and browser checks in a prepared environment | Inspect the exit status and any skipped checks for the candidate revision. PostgreSQL requires a dedicated test DSN. |
+| [CI workflow](../.github/workflows/checks.yml) | Defines the automated checks and PostgreSQL service | Confirm a successful run for the exact remote commit. |
+
+For manual acceptance, inspect 1440, 1280, 1024, 768 and 390 px. Check navigation, visible keyboard focus, review selection, incomplete monthly outcomes and table overflow. Confirm the simulator clears stale results when inputs change. A local check cannot certify a remote release.
+
+### Historical reviews
+
+[Initial platform audit](research-platform-review.md) · [Batches 25–26](research-release-review.md)
 
 ## Methodology references
 

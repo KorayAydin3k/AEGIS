@@ -1,5 +1,7 @@
 # AEGIS research platform engineering review
 
+> Historical review. Counts and completion states describe this milestone. See the [current roadmap and release evidence](research-roadmap.md).
+
 ## Initial capability audit
 
 Inspected the main working tree at eeab73a, including changes outside the committed snapshot. Existing frontend and report files determined the implementation scope. Authorship of individual uncommitted changes was unavailable.
