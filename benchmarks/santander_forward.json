@@ -1,0 +1,59 @@
+{
+  "study": "santander-forward-2027",
+  "trust": "Santander Drive 2024-3",
+  "cik": "2024522",
+  "calibration": {
+    "donor": "Santander Drive 2024-1",
+    "rows": 57937,
+    "events": 678,
+    "assets": 29879,
+    "intercept": 2.885354185892704,
+    "slope": 2.0069284688277014,
+    "labels_by": "2026-06-15"
+  },
+  "reference": "Reconstruct the fixed Bridgecrest 2024-1 logistic specification using the original training data only.",
+  "primary": "Adjusted minus raw log loss rounded to eight decimals below zero in every month. No pooled claim.",
+  "secondary": "Monthly Brier, AP, AUC, 10% labeled queue with fractional ties, label coverage and paired 95% percentile intervals for log loss change.",
+  "eligible": "All positive anchor balances. Predict before the first full month after filing.",
+  "event": "Positive charged-off principal in the target month. Absent record, omitted amount or negative amount is unknown.",
+  "failure": "Require all three original windows, both classes each month and unchanged ranking and queue. No substitution.",
+  "draws": 1000,
+  "windows": [
+    {
+      "anchor": "2026-12",
+      "interim": "2027-01",
+      "outcome": "2027-02",
+      "seed": 7200
+    },
+    {
+      "anchor": "2027-01",
+      "interim": "2027-02",
+      "outcome": "2027-03",
+      "seed": 7201
+    },
+    {
+      "anchor": "2027-02",
+      "interim": "2027-03",
+      "outcome": "2027-04",
+      "seed": 7202
+    }
+  ],
+  "dependencies": {
+    "benchmarks/santander_forward.py": "5d1bb7b367ae88199a65c408ea9e02b23be57766a0d4283ddd792a5db6456976",
+    "benchmarks/auto_confirmation.py": "9e1ab431ad78ceefce9f4480a4a2ced6e8ff53bae3ece70b6f639895ce9f35f3",
+    "benchmarks/auto_confirmation_plan.json": "aad54970e367e2e483fac467127d377364a9ab371d3a468072ce5f45c4890651",
+    "benchmarks/auto_transport.py": "71a733bb671671c23c4cabe854726734864a9c0faa350a72502d0e9a79d495ab",
+    "benchmarks/auto_frozen.py": "53027cdbd5136b809daf32884dc4572d18cef623dd3ca005d88d196b32a3bbe9",
+    "benchmarks/auto_holdout.py": "da7e6eb5e93ce32d9f4cb15cfea8f8c94402c35f72d8acd8d042d5fb7f38ffb8",
+    "reports/auto-transfer.json": "9e75abe0f2ac422f8d68e6d053ca5b3b6ef67cb9b1c7342037c7d5e73c2a880c",
+    "reports/auto-confirmation.json": "a2cee8f4d65d08a8010a1d06cb8f6d612431bd38bef8557bc8f43f359841483c",
+    "reports/auto-sponsor.json": "96765a4b131b952433327aae532d4855cdae0379b626e1c01165c030c27fd0d3",
+    "benchmarks/auto_sponsor.py": "f1d8015bc8c2f9768b595732fe031ef5cdbf9e33a080d5790c84393e032cd51f",
+    "benchmarks/auto_external.py": "9d038a2b2fa751abeb955b337a7791f30aa8342059a79de4d5b3d8c85c403596",
+    "benchmarks/auto_panel.py": "d47a764ad870e3e066718a2c32597778e73b694974dc3a1804086ecb4dd0eec9",
+    "benchmarks/auto_recalibration.py": "255cfc8b9d6e31f8db2348140a40b3ae760e83d4d00c565dafbe2a3f6360c58f",
+    "benchmarks/auto_transfer.py": "deea48fd169a293fa3df23f26e70f44887260b1d53c26dfa3ba29376a039f04c",
+    "benchmarks/auto_shift.py": "cf1f31eebcf7247855976f2040a473dac282242a4f813a59c9c0c5e5d8ed5e26",
+    "benchmarks/auto_transfer_sources.json": "78dc37f0272fb61910638ad1a1b8bc41612602d10da0af278533dd3891d0239b"
+  }
+}

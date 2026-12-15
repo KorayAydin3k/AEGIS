@@ -4,6 +4,8 @@
 
 [Research portfolio](../README.md#research-portfolio) · [Verification guide](../RESEARCH.md#verify-research-evidence) · [Temporal protocol](temporal-validation.md)
 
+[Santander forward evaluation](santander-forward.md) · Planned February–April 2027 outcomes. This independent study remains outside the published experiment count pending evidence.
+
 ## Current priorities
 
 | Priority | Evidence available | Remaining decision |
