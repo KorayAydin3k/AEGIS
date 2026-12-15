@@ -484,3 +484,70 @@ el("file").addEventListener("change", async (event) => {
     notice(e.message);
   }
 })();
+
+// Published study findings stay independent of the selected portfolio.
+;(() => {
+  const nav = document.querySelector(".command .domains");
+  if (!nav) return;
+  const n = value => value.toLocaleString("en-US");
+  const signed = value => (value > 0 ? "+" : "") + n(value);
+  const valid = condition => { if (!condition) throw Error("Unexpected study report"); };
+  const counts = (...values) => valid(values.every(x => Number.isSafeInteger(x) && x >= 0));
+  const reports = "/api/v1/research/reports/";
+  const studies = {
+    taiwan: [reports + "uci350-holdout", d => {
+      const {reviewed, true_positive: hits} = d.review;
+      counts(hits, reviewed, d.customers);
+      valid(hits <= reviewed && reviewed > 0 && reviewed <= d.customers && d.cohort === "October 2005");
+      return [n(hits) + " defaults captured", n(reviewed) + " accounts reviewed · Oct 2005"];
+    }],
+    sba: ["/api/v1/benchmarks/sba-2022", d => {
+      const {logistic_without_term: a, hist_boost_without_term: b} = d.periods.year.models;
+      const [lo, hi] = d.annual_extra_caught_paired_loan_bootstrap_95;
+      counts(a.reviewed, a.caught, b.caught);
+      valid(a.reviewed > 0 && a.reviewed === b.reviewed && Math.max(a.caught,b.caught) <= a.reviewed &&
+        Number.isFinite(lo) && Number.isFinite(hi) && lo <= hi);
+      return [signed(b.caught - a.caught) + " cases vs logistic",
+        "2022 · Boosting · 95% CI " + signed(lo) + " to " + signed(hi)];
+    }],
+    german: [reports + "south-german-credit", d => {
+      counts(d.bad_in_review, d.reviewed, d.loans, d.bad);
+      valid(d.reviewed > 0 && d.reviewed <= d.loans && d.bad <= d.loans &&
+        d.bad_in_review <= Math.min(d.reviewed,d.bad) && Number.isFinite(d.random_expected) &&
+        Math.abs(d.random_expected - d.reviewed * d.bad / d.loans) < 1e-6);
+      return [n(d.bad_in_review) + " bad credits in top " + n(d.reviewed),
+        n(d.random_expected) + " expected at random · Oversampled"];
+    }],
+    auto: [reports + "auto-confirmation", d => {
+      const rows = d.evaluations;
+      valid(d.research_id === "auto-confirmation" && d.trust === "Santander Drive 2024-3" &&
+        Array.isArray(rows) && rows.length === 3 && rows.every((r,i) =>
+          r.outcome === ["2026-08","2026-09","2026-10"][i] && r.queue_verified === true &&
+          [r.raw,r.adjusted].every(m => Number.isFinite(m.log_loss) && m.log_loss >= 0) &&
+          Number.isFinite(r.delta) && Math.abs(r.adjusted.log_loss - r.raw.log_loss - r.delta) < 2e-8));
+      const wins = rows.filter(r => r.adjusted.log_loss < r.raw.log_loss).length;
+      return ["Lower log loss in " + wins + "/" + rows.length + " months",
+        "Santander 2024-3 · Same review queue"];
+    }]
+  };
+  for (const [key,[url,read]] of Object.entries(studies)) {
+    const link = nav.querySelector('a[href$="?study=' + key + '"]');
+    if (!link || link.querySelector(".study-finding")) continue;
+    const output = document.createElement("div");
+    output.className = "study-finding";
+    output.textContent = "Loading report…";
+    link.append(output);
+    (async () => {
+      try {
+        const response = await fetch(url, {signal: AbortSignal.timeout(10000)});
+        valid(response.ok);
+        const [finding, context] = read(await response.json());
+        const label = document.createElement("b");
+        label.textContent = finding;
+        output.replaceChildren(label, document.createTextNode(context));
+      } catch {
+        output.textContent = "Summary unavailable · Open study";
+      }
+    })();
+  }
+})();

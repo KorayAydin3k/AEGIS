@@ -364,3 +364,30 @@
   #intervention .sim-sensitivity {gap:.35rem}
   #intervention .sim-actions {width:100%}
 }
+
+/* Keep the published result inside its own study link. */
+.command .domains > a:has(.study-finding) {
+  display: flex; flex-direction: column; align-items: stretch;
+  min-width: 0; height: auto; white-space: normal; overflow-wrap: anywhere;
+}
+.command .study-finding {
+  margin-top: .45rem; padding-top: .45rem; border-top: 1px solid var(--line);
+  font-size: .78rem; line-height: 1.38; color: var(--muted);
+  font-variant-numeric: tabular-nums; min-height: 4.8em;
+}
+.command .study-finding b {
+  display: block; font-size: .9rem; font-weight: 600; color: var(--cyan);
+  margin-bottom: .12rem;
+}
+@media (max-width: 1150px) {
+  .command .domains:has(.study-finding) { grid-template-columns: repeat(2,minmax(0,1fr)); }
+}
+@media (max-width: 550px) {
+  .command .domains:has(.study-finding) { grid-template-columns: minmax(0,1fr); }
+  .command .domains > a:has(.study-finding) { display: grid; grid-template-columns: 1fr 1fr; column-gap: .6rem; }
+  .command .domains > a:has(.study-finding) > :not(.study-finding) { grid-column: 1; }
+  .command .study-finding {
+    grid-column: 2; grid-row: 1 / 4; align-self: center; min-height: 0;
+    margin: 0; padding: 0 0 0 .6rem; border-top: none; border-left: 1px solid var(--line);
+  }
+}
