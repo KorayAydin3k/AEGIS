@@ -1,3 +1,4 @@
+import { decisionReceipt } from "./decision-receipt.js";
 import { signedScale, usdTick } from "./signed-scale.js";
 
 // All monetary results and thresholds come from the verified SBA scenario engine.
@@ -41,9 +42,12 @@ export function interventionPanel(digest, el, table) {
   scope.add(new Option("Additional reviews", "marginal"));
   scope.add(new Option("Entire queue", "total"));
   const reset = el("button", "Reset example"), save = el("button", "Export JSON");
+  const receipt = el("button", "Export selection");
+  receipt.title = "Download this budget, assumptions, model results and source fingerprints as JSON";
+  save.title = "Download the full scenario for all budgets";
   const retry = el("button", "Retry");
   retry.hidden = true;
-  save.disabled = true;
+  receipt.disabled = save.disabled = true;
   const hold = el("button", "Hold scale");
   hold.type = "button";
   hold.setAttribute("aria-pressed", "false");
@@ -58,7 +62,7 @@ export function interventionPanel(digest, el, table) {
   assumptions.className = "sim-assumptions";
   sensitivity.className = "sim-sensitivity";
   actions.className = "sim-actions";
-  actions.append(reset, save, retry);
+  actions.append(reset, save, receipt, retry);
   sensitivity.append(el("span", "Success rate"), el("span", "0%"), slider, el("span", "100%"));
   assumptions.append(controls, sensitivity);
   hold.title = "Keep the current range across scenarios. Larger values expand the scale.";
@@ -174,7 +178,7 @@ export function interventionPanel(digest, el, table) {
     }
     inspect();
     output.replaceChildren(chart, focus);
-    save.disabled = false;
+    receipt.disabled = save.disabled = false;
   }
 
   function update() {
@@ -184,7 +188,7 @@ export function interventionPanel(digest, el, table) {
     data = null;
     output.replaceChildren();
     hold.disabled = true;
-    save.disabled = true;
+    receipt.disabled = save.disabled = true;
     retry.hidden = true;
     const payload = {capacity_sha256: digest, cost_cents: scaled(cost, 1e10),
       avoided_cents: scaled(avoided, 1e10), success_bps: scaled(rate, 10000)};
@@ -209,7 +213,9 @@ export function interventionPanel(digest, el, table) {
         const result = await response.json();
         if (current !== revision) return;
         const a = result.assumptions;
-        if (result.capacity_sha256 !== digest || result.currency !== "USD" ||
+        if (result.research_id !== "sba-intervention-2022" || result.horizon_months !== 36 ||
+            !/^[a-f0-9]{64}$/.test(result.parent_report_sha256) ||
+            result.capacity_sha256 !== digest || result.currency !== "USD" ||
             result.rows.length !== 4 || a.conditional_success_bps !== payload.success_bps ||
             a.all_in_review_cost_cents !== payload.cost_cents ||
             a.avoided_loss_per_success_cents !== payload.avoided_cents) throw Error();
@@ -235,13 +241,21 @@ export function interventionPanel(digest, el, table) {
     update();
   });
   retry.addEventListener("click", update);
-  save.addEventListener("click", () => {
-    if (!data) return;
+  function download(payload, filename) {
     const a = el("a");
-    a.href = URL.createObjectURL(new Blob([JSON.stringify(data, null, 2)], {type: "application/json"}));
-    a.download = "sba-2022-intervention.json";
+    a.href = URL.createObjectURL(new Blob([JSON.stringify(payload, null, 2)], {type: "application/json"}));
+    a.download = filename;
     a.click();
     setTimeout(() => URL.revokeObjectURL(a.href), 30000);
+  }
+  save.addEventListener("click", () => {
+    if (data) download(data, "sba-2022-intervention.json");
+  });
+  receipt.addEventListener("click", () => {
+    if (!data) return;
+    const snapshot = decisionReceipt(data, selected, scope.value);
+    const {scope: mode, from_percent: start, to_percent: end} = snapshot.selection;
+    download(snapshot, `sba-2022-${mode}-${start}-${end}.json`);
   });
   panel.addEventListener("toggle", () => { if (panel.open && !revision) update(); });
   return panel;

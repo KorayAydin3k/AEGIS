@@ -32,3 +32,9 @@ set -o pipefail
 .venv/bin/python -m aegis.intervention | cmp - reports/sba-intervention-2022.json
 .venv/bin/python -m aegis.intervention --cost-cents 5000 --avoided-cents 1000000 --success-bps 900
 ```
+
+## Reproduce a selected budget
+
+**Export JSON** downloads the full scenario across all budgets. **Export selection** records the active budget, assumptions, both model outcomes and parent report hashes. A keyboard or pointer preview leaves the selection unchanged. Entire queue starts at zero. Additional reviews start at the prior budget. Monetary amounts use USD cents and probabilities use basis points.
+
+From the repository root, run `.venv/bin/python -m aegis.decision_receipt sba-2022-marginal-10-15.json` with the downloaded path. The checker recomputes both results using the local pinned evidence. A match establishes consistency with the supplied assumptions. It cannot establish authorship, actual savings or intervention effectiveness.

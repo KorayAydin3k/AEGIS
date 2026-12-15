@@ -1239,3 +1239,32 @@ def test_density_without_storage(page):
     expect(toggle).to_have_attribute("aria-pressed", "true")
     page.get_by_role("button", name="Find a view").click()
     expect(page.get_by_role("searchbox", name="Find a view")).to_be_focused()
+
+
+def test_decision_receipt_download(page):
+    from aegis.decision_receipt import verify
+
+    page.goto(page.url + "/benchmarks?study=sba&experiment=sba-holdout-2022#intervention")
+    panel = page.locator("#intervention")
+    export = panel.get_by_role("button", name="Export selection")
+    expect(export).to_be_enabled()
+    panel.locator(".sim-band").first.focus()
+    with page.expect_download() as event:
+        export.click()
+    assert event.value.suggested_filename == "sba-2022-marginal-10-15.json"
+    receipt = json.loads(event.value.path().read_bytes())
+    verify(receipt)
+    assert receipt["results"]["boosting"]["net_cents"] == 280000
+    panel.get_by_label("Review scope").select_option("total")
+    panel.locator(".sim-band").last.click()
+    rate = panel.get_by_label("Success among captured cases")
+    rate.fill("101")
+    expect(export).to_be_disabled()
+    rate.fill("9")
+    expect(export).to_be_enabled()
+    with page.expect_download() as event:
+        export.click()
+    assert event.value.suggested_filename == "sba-2022-total-0-20.json"
+    receipt = json.loads(event.value.path().read_bytes())
+    verify(receipt)
+    assert receipt["scenario"]["assumptions"]["conditional_success_bps"] == 900
