@@ -68,11 +68,20 @@ function drawReliability(bands) {
       (b.customers === 1 ? " account" : " accounts")),
       element("span", percent(b.observed_fraction) + " observed − " + percent(b.mean_prediction) + " predicted"),
       element("b", "Gap " + signed));
+    if (b.customers === 1) {
+      const warning = element("span", "One account only. Its outcome sets the entire observed rate for this bin.");
+      warning.className = "single-bin-note";
+      readout.append(warning);
+    }
   }
   bands.forEach((b, i) => {
     if (!b.customers) return;
     const button = element("button", rows[i].cells[0].textContent);
     button.type = "button";
+    if (b.customers === 1) {
+      button.title = "One account only";
+      button.append(element("small", " · n=1"));
+    }
     rows[i].cells[0].replaceChildren(button);
     const dot = svg("circle", {cx: x(b.mean_prediction), cy: y(b.observed_fraction), r: 5});
     const title = svg("title", {});

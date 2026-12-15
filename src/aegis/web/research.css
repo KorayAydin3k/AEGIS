@@ -391,3 +391,21 @@
     margin: 0; padding: 0 0 0 .6rem; border-top: none; border-left: 1px solid var(--line);
   }
 }
+
+.audit-scale-controls {
+  display: flex; align-items: center; gap: .55rem 1rem; flex-wrap: wrap; margin-bottom: .75rem;
+}
+.audit-scale-controls small, .pair-direction { color: var(--muted); font-size: .8rem; }
+#audit-scale[aria-pressed="true"] { color: var(--cyan); border-color: currentColor; }
+#audit-scale:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+.audit-figure.paired-capture { padding-bottom: 2.4rem; }
+.paired-capture .interval-track { overflow: visible; }
+.paired-capture .pair-axis {
+  position: absolute; inset: 100% 0 auto; display: grid; grid-template-columns: 1fr 1fr 1fr;
+  border-top: 1px solid var(--line); color: var(--muted); font-variant-numeric: tabular-nums;
+}
+.pair-axis small { font-size: .75rem; text-align: center; padding-top: .15rem; }
+.pair-axis small:first-child { text-align: left; }
+.pair-axis small:last-child { text-align: right; }
+#calibrationRows button small, #reliability .single-bin-note { color: var(--gold); }
+#reliability .single-bin-note { display: block; line-height: 1.45; margin-top: .35rem; }

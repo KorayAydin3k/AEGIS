@@ -1460,6 +1460,10 @@ function autoMonotone(id = "auto-monotone") {
         chart.className = "audit-figure";
         chart.append(element("figcaption", "Expected cases · Monotone boosting minus " + names[base.value] +
           " · 95% paired intervals · ±" + limit));
+        const direction = element("p", "Positive differences favor monotone boosting. Negative differences favor " +
+          names[base.value] + ". Zero means equal expected capture.");
+        direction.className = "pair-direction";
+        chart.append(direction);
         for (const r of subset) {
           const {delta,interval:[lo,hi]} = gap(r);
           const line = element("div"), track = element("div"), bar = element("i"), dot = element("b");
@@ -1472,6 +1476,14 @@ function autoMonotone(id = "auto-monotone") {
           track.append(bar,dot);
           line.append(element("span",r.outcome),track,element("b",signed(delta)));
           chart.append(line);
+          if (r === subset[subset.length - 1]) {
+            const axis = element("div");
+            axis.className = "pair-axis";
+            axis.setAttribute("aria-hidden", "true");
+            for (const tick of ["−" + limit, "0", "+" + limit]) axis.append(element("small", tick));
+            track.append(axis);
+            chart.classList.add("paired-capture");
+          }
         }
         const queues = table("Expected cases with fractional allocation at tied scores",
           ["Month","Slots","Events","Logistic","Boosting","Monotone","Difference","95% interval"],

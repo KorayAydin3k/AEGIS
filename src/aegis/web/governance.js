@@ -67,8 +67,32 @@ async function showAudit() {
     for (const key of Object.keys(data.groups)) {
       select.add(new Option(key.replaceAll("_", " "), key));
     }
+    const scaleButton = document.createElement("button");
+    scaleButton.type = "button";
+    scaleButton.id = "audit-scale";
+    scaleButton.textContent = "Focus rate scale";
+    scaleButton.setAttribute("aria-pressed", "false");
+    const scaleNote = document.createElement("small");
+    scaleNote.setAttribute("aria-live", "polite");
+    const scaleControls = document.createElement("div");
+    scaleControls.className = "audit-scale-controls";
+    scaleControls.append(scaleButton, scaleNote);
+    document.querySelector("#audit-plot").before(scaleControls);
+    scaleButton.addEventListener("click", () => {
+      scaleButton.setAttribute("aria-pressed", String(scaleButton.getAttribute("aria-pressed") !== "true"));
+      render();
+    });
     function render() {
       renderCalibration(data.groups[select.value]);
+      const bounds = Object.values(data.groups[select.value]).flatMap(group => {
+        const item = group[measure.value];
+        return item.rate == null ? [] : [item.rate, ...(item.wilson_95 || [])].filter(Number.isFinite);
+      });
+      const peak = Math.max(0, ...bounds);
+      const zoom = scaleButton.getAttribute("aria-pressed") === "true";
+      const maxPct = zoom && bounds.length ? Math.min(100, Math.max(20, Math.ceil(peak * 5) * 20)) : 100;
+      const position = rate => rate * 10000 / maxPct;
+      scaleNote.textContent = "Axis 0–" + maxPct + "%" + (zoom ? " · Includes all available intervals" : "");
       const [countLabel, explanation] = definitions[measure.value];
       document.querySelector("#audit-count").textContent = countLabel;
       document.querySelector("#audit-rate").textContent = measure.selectedOptions[0].textContent;
@@ -94,12 +118,12 @@ async function showAudit() {
           if (s.wilson_95?.length === 2 && s.wilson_95.every(Number.isFinite)) {
             const [low, high] = s.wilson_95;
             const interval = document.createElement("i");
-            interval.style.left = 100 * low + "%";
-            interval.style.width = 100 * (high - low) + "%";
+            interval.style.left = position(low) + "%";
+            interval.style.width = position(high - low) + "%";
             track.append(interval);
           }
           const point = document.createElement("span");
-          point.style.left = 100 * s.rate + "%";
+          point.style.left = position(s.rate) + "%";
           track.append(point);
         }
         line.append(label, track, value);
@@ -113,7 +137,7 @@ async function showAudit() {
       document.querySelector("#audit-rows").replaceChildren(...rows);
       const axis = document.createElement("div");
       axis.className = "audit-axis";
-      for (const tick of ["0%", "25%", "50%", "75%", "100%"]) {
+      for (const tick of [0, 1, 2, 3, 4].map(i => (i * maxPct / 4) + "%")) {
         const label = document.createElement("span");
         label.textContent = tick;
         axis.append(label);
