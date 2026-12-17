@@ -7,16 +7,19 @@
   <a href="#quickstart">Quickstart</a> ·
   <a href="#research-portfolio">Research portfolio</a> ·
   <a href="#governance-and-monitoring">Governance</a> ·
+  <a href="#scenario-analysis-and-market-intelligence">Scenarios</a> ·
   <a href="#reproducibility">Reproducibility</a> ·
   <a href="RESEARCH.md">Technical reference</a> ·
   <a href="https://github.com/KorayAydin3k/AEGIS/actions/workflows/checks.yml">CI runs</a>
 </p>
 
-**Which accounts should a team review when capacity is limited?** AEGIS measures how many recorded events a review queue captures, how closely predicted risks match observed rates, and how the answers change across customer groups.
+**What changes when a credit team can review only one loan in ten?** AEGIS compares the cases each model finds, checks whether predicted probabilities match observed outcomes and traces each result back to its data and code.
 
-![Research Command Center showing four credit research domains, market intelligence and the Taiwan holdout portfolio](docs/assets/workspace/command-center.png)
+In the [2022 SBA study](#sba-7a-loans), two models each selected **4,529 loans**. Boosting captured **343 charge-offs** against **316** for logistic regression. Even with those **27 additional cases**, boosting underestimated the portfolio’s overall risk.
 
-On the **Taiwan holdout**, the model flagged **580 of 6,000 accounts** for review. Those accounts contained **414 of 1,327 recorded payment defaults**. The queue covered **9.67%** of customers and captured **31.20%** of events. [Inspect the frozen evaluation](reports/uci350-holdout.json)
+![AEGIS Research Command Center with four independent credit studies, Taiwan market data and the frozen card portfolio](docs/assets/workspace/command-center.png)
+
+**Research use only.** The dashboard serves individual predictions for Taiwan cards. The other studies use independent models and evaluation protocols. Historical capture cannot establish the effect of a lending decision or intervention.
 
 ## Quickstart
 
@@ -30,28 +33,40 @@ make api
 
 Open [the dashboard](http://127.0.0.1:8000/dashboard) or [the API documentation](http://127.0.0.1:8000/docs). In Codespaces, open forwarded port **8000** and append `/dashboard` to the forwarded URL.
 
-**Try it first** · Choose **Two-account example** in the portfolio selector. Switch between the accounts to see which features moved each score above or below the review threshold. Download the account report to inspect the signed TreeSHAP contributions in log-odds.
+| Try a workflow | What to look for |
+| --- | --- |
+| [Explain a score](http://127.0.0.1:8000/dashboard) | Select **Two-account example**. Inspect the signed TreeSHAP contributions in log-odds and download the account report. |
+| [Compare models](http://127.0.0.1:8000/dashboard/benchmarks) | Search by dataset, target or method. Open a study to inspect its population, report and replay evidence. |
+| [Check calibration](http://127.0.0.1:8000/dashboard/validation#calibrationPanel) | Select a point or probability bin to see its size and the gap between observed and predicted risk. |
+| [Run a scenario](http://127.0.0.1:8000/dashboard/scenarios) | Load the synthetic accounts and select a contribution bar to inspect the corresponding row. |
+
+Use **Ctrl K** to find a view and **Compact tables** to change row spacing. These links use the local server. In Codespaces, use the same paths on the forwarded host.
 
 ## Research portfolio
 
-In **Benchmark Explorer**, search **23 experiments** across four credit research domains by dataset, target or method. Each study has its own population, outcome and evaluation design. Compare models within a study. Only the Taiwan card model serves individual predictions.
-
-The [supporting replay inventory](reports/supporting-replays.json) tracks four additional analyses separately. Search for [feature ablation](docs/uci350-group-ablation.md), [training stability](docs/uci350-refit-stability.md), [subgroup turnover](docs/uci350-subgroup-stability.md) or [intervention break-even](docs/sba-intervention-2022.md). The subgroup study reuses the same 100 training refits. Only the default SBA scenario is recorded. Interactive exports reflect user assumptions.
-
-Run `.venv/bin/python -m aegis.supporting_evidence --check` in a prepared research checkout to reproduce all four outputs and verify their parent and source fingerprints. The dashboard checks recorded evidence without fitting models. A digest match establishes consistency with the recorded files, not independent validation or a signed attestation.
-
-![Benchmark Explorer with four credit research domains and searchable replay evidence](docs/assets/workspace/benchmark-explorer.png)
+The Research Evidence Registry covers **23 experiments** across four credit domains. Each has its own event definition, population and review policy. Compare results within the same study and evaluation partition.
 
 | Study | Question | Evaluation |
 | --- | --- | --- |
 | [Taiwan credit cards](#taiwan-credit-cards) | Will an existing account record a payment default next month? | Stratified customer holdout within October 2005 |
 | [SBA 7(a) loans](#sba-7a-loans) | Will a funded loan record a charge-off within 36 months of first disbursement? | Year-separated cohorts from retrospective loan snapshots |
 | [South German Credit](#south-german-credit) | Which loans carry the recorded bad-credit label? | Five stratified folds with pooled out-of-fold scores |
-| [Auto Credit Research](#auto-credit-research) | Which loans record a positive principal charge-off in the first full month after filing? | Monthly queues within securitized trusts, including separate-trust evaluations |
+| [Auto Credit Research](#auto-credit-research) | Which securitized loans record a positive principal charge-off in the first full month after filing? | Monthly queues within trusts, with separate tests across trusts and sponsors |
+
+<details>
+<summary><strong>Browse the registry and inspect replay coverage</strong></summary>
+
+![Benchmark Explorer showing study populations, horizons and evaluation designs](docs/assets/workspace/benchmark-explorer.png)
+
+**Recheck reports** compares the served files with recorded evidence. Training a model again requires its original inputs and environment. See [Reproducibility](#reproducibility).
+
+</details>
 
 ### Taiwan credit cards
 
-The [UCI dataset](docs/dataset.md) contains 30,000 customers. The model uses 19 inputs covering the credit limit and six months of repayment status, bills and payments. Development validation favored raw XGBoost. AEGIS froze the review threshold at **0.569774** before scoring the holdout.
+The frozen review policy flagged **580 of 6,000** held-out accounts. Those accounts contained **414 of 1,327** recorded payment defaults. The queue covered **9.67%** of accounts and captured **31.20%** of events. [Locked evaluation](reports/uci350-holdout.json)
+
+The [UCI dataset](docs/dataset.md) contains 30,000 customers. The model uses 19 inputs covering the credit limit and six months of repayment status, bills and payments. The selection process compared logistic regression and XGBoost. The serving model uses raw XGBoost probabilities. AEGIS froze the review threshold at **0.569774** before scoring the holdout.
 
 | Locked test · 6,000 customers | Result |
 | --- | ---: |
@@ -70,7 +85,7 @@ The locked test measures generalization to other customers in the same historica
 
 ![Frozen Taiwan holdout with model inputs, the fixed threshold, review counts and evaluation metrics](docs/assets/workspace/taiwan-holdout.png)
 
-**Development validation** uses a separate set of 6,000 customers. In the 50–60% bin, the model predicted 55.30% on average and 67.25% of the 171 customers recorded an event. The overall error can hide differences within a bin.
+**Development validation** uses a separate set of 6,000 customers. In the 50–60% bin, the model predicted 55.30% on average and 67.25% of the 171 customers recorded an event. The overall error can hide local gaps. At the other extreme, the 90–100% bin contains one account, so a single outcome determines the entire observed rate.
 
 ![Development validation calibration by probability bin with account counts and predicted versus observed rates](docs/assets/workspace/calibration.png)
 
@@ -82,43 +97,52 @@ Across 2,000 bootstrap samples, reapplying each estimated threshold to the origi
 
 ### SBA 7(a) loans
 
-**Same workload, 27 more recorded charge-offs.** In the separately selected 2022 cohort, each model reviewed 4,529 of 45,285 loans. Histogram gradient boosting captured **343** of 992 charge-offs and logistic regression captured **316**. The paired loan-bootstrap 95% interval for the difference was **+2 to +56 cases**.
+The target is a recorded charge-off within 36 months of first disbursement. In 2022 the two annual queues covered the same number of loans out of **45,285**, with **992** recorded charge-offs. The paired loan-bootstrap 95% interval for the difference in capture was **+2 to +56 cases**.
 
-Ranking and calibration tell different stories. Boosting captured more cases in all four quarterly queues, yet its annual mean risk estimate was **1.49%** against **2.19%** observed.
+Boosting led in all four independently ranked quarterly queues. Its mean prediction was **1.49%** against **2.19%** observed. Quarterly counts need not sum to the annual result because each quarter has its own cutoff.
 
 | Experiment | What changed | Finding |
 | --- | --- | --- |
 | [2017–2018](reports/sba7a-36m.json) | Amount alone versus five origination fields | 195 additional cases across two years at 10% review capacity |
 | [2017–Sep 2019](reports/sba-challengers.json) | Logistic regression versus boosting with four common inputs | 587 versus 619 cases. Removing loan term after inspecting results makes this exploratory. |
 | [2022](reports/sba-holdout-2022.json) | Same four inputs on a separately selected cohort | Boosting led by 27 cases at the same annual workload. |
-| [Jan–Sep 2023](reports/sba-calibration-2023.json) | Intercept adjustment fitted on mature 2019 outcomes | Log loss worsened from 0.13208 to 0.13255. Both scores captured 275 cases. |
+| [Jan–Sep 2023](reports/sba-calibration-2023.json) | Intercept adjustment fitted on mature 2019 outcomes | Log loss worsened from 0.13208 to 0.13255. Both scores captured 275 cases. Mean risk fell from 1.65% to 1.60% against 3.07% observed. |
 
 Retrospective snapshots cannot establish which field values were available at origination. The [revision audit](reports/sba-snapshot-revisions.json) and [period sensitivity analysis](reports/sba-temporal-sensitivity.json) examine this limitation. The [capacity study](reports/sba-capacity-2022.json) also supports cost scenarios using user-supplied assumptions. Capturing a case does not establish that a loss could have been prevented.
 
+<details>
+<summary><strong>Inspect the 2022 annual and quarterly queues</strong></summary>
+
+The four common inputs are amount, sector, processing method and state. The design uses training outcomes whose observation windows closed before the evaluation period.
+
+![SBA 2022 annual differences, paired interval and quarterly review counts](docs/assets/workspace/sba-review.png)
+
+</details>
+
 ### South German Credit
 
-Logistic regression ranked 1,000 loans using 17 inputs. Each loan received a score from a model trained on the other four folds. The highest-scored 100 loans contained **67 of 300 bad credits**, compared with **30** expected under random review. Log loss was **0.516** versus **0.611** for the training-fold event-rate baseline.
+Logistic regression ranked 1,000 loans using 17 inputs. Each loan received a score from a model trained on the other four folds. The highest-scored 100 loans contained **67 of 300 bad credits**, compared with **30** expected under random review. ROC-AUC was **0.771**. Log loss was **0.516** versus **0.611** for the training-fold event-rate baseline.
 
 Because the sample overrepresents bad credits, the probabilities and review yield describe this sample. The dataset specifies no fixed prediction horizon. [Study code](benchmarks/south_german.py) · [Results](reports/south-german-credit.json) · [UCI source and attribution](RESEARCH.md#south-german-credit)
 
 ### Auto Credit Research
 
-[Explore the auto studies](http://127.0.0.1:8000/dashboard/benchmarks?study=auto) to trace how a model trained on Bridgecrest loans behaves across trusts and sponsors. The 12 experiments use SEC ABS-EE filings and examine coverage, ranking at a fixed review budget and probability calibration.
+**Can probabilities improve while the review queue stays the same?** On Santander Drive 2024-3, an adjustment fitted on Santander Drive 2024-1 lowered log loss in **three of three months** and Brier score in **two of three**. Within each month, both methods selected exactly the same loans.
 
-**Did recalibration improve the review queue?** On Santander Drive 2024-3, the fixed adjustment lowered log loss in all three evaluation months and Brier score in two. Both models selected the same loans. The improvement affected estimated probabilities without increasing the number of charge-offs captured.
-
-![Santander Drive 2024-3 comparison showing monthly log loss, Brier changes and unchanged review allocation](docs/assets/workspace/auto-credit.png)
-
-The evaluation spans August through October 2026, the same months examined in earlier trusts. Loans can recur. The comparison excludes unknown outcomes and cannot establish performance in later months. [Study design](docs/auto-confirmation.md) · [Monthly results](reports/auto-confirmation.json) · [Replay protocol](docs/auto-replays.md)
+The study uses SEC ABS-EE filings. Loans may recur across months. The comparison excludes unknown outcomes and covers August–October 2026, the same months studied in other trusts. [Study design](docs/auto-confirmation.md) · [Monthly results](reports/auto-confirmation.json) · [Sponsor calibration](docs/auto-sponsor.md)
 
 <details>
-<summary><strong>Exeter · Ranking at a fixed review budget</strong></summary>
+<summary><strong>Inspect probability calibration and ranking across sponsors</strong></summary>
 
-The selected comparison shows monotone boosting against boosting. Logistic regression captured the most cases overall. Monotone boosting had the lowest portfolio log loss. The preferred model depends on the question.
+![Santander Drive 2024-3 monthly log loss and Brier changes after the fixed adjustment](docs/assets/workspace/auto-credit.png)
 
-![Exeter 2024-1 monthly differences in expected cases with paired 95% intervals at 10% capacity](docs/assets/workspace/exeter-charge-definitions.png)
+In the [Exeter comparison](reports/auto-exeter.json), the definition of a charge matters because the sponsor reports partial charges. For all positive principal charges, logistic regression captured the most cases and monotone boosting had the lowest portfolio log loss. The chart compares the selected pair at a fixed review budget.
+
+![Exeter monthly differences in expected capture with paired intervals](docs/assets/workspace/exeter-charge-definitions.png)
 
 </details>
+
+**Planned evaluation** · The [Santander forward protocol](docs/santander-forward.md) specifies February–April 2027 outcomes. It remains outside the published count. A later test on the same trust can include returning loans.
 
 ## Governance and monitoring
 
@@ -127,9 +151,9 @@ Follow a prediction from the [model card](docs/model-card.md) to the [frozen pol
 <details>
 <summary><strong>Model identity and demographic review</strong> · Selection rates, missed events and uncertainty</summary>
 
-The governance workspace links the selected model to its booster and policy fingerprints. The audit uses validation customers and reports group counts alongside rates.
+The governance workspace links the selected model to its booster and policy fingerprints. The audit uses validation customers. Focus the rate scale to compare groups while keeping the available confidence intervals in view.
 
-![Model governance showing the selected model identity, artifact fingerprints and selection rates by recorded sex](docs/assets/workspace/governance.png)
+![Validation selection rates, Wilson intervals and group calibration by recorded sex](docs/assets/workspace/governance.png)
 
 Switching to **False negative rate** changes the denominator to customers with a recorded event. The intervals are marginal 95% Wilson intervals. Group differences warrant investigation and do not establish causality.
 
@@ -144,7 +168,7 @@ Switching to **False negative rate** changes the denominator to customers with a
 
 The population stability index compares validation and test distributions from October 2005. These customers share one outcome month, so the comparison cannot measure time drift.
 
-![Validation and test score distributions with raw counts, percentages and population stability index](docs/assets/workspace/monitoring.png)
+![Validation and test score distributions with raw counts, percentages and population stability index](docs/assets/workspace/taiwan-score-differences.png)
 
 The optional PostgreSQL ledger links recorded predictions to monthly results. AEGIS leaves performance metrics null while the outcome month is open or final labels are incomplete.
 
@@ -152,14 +176,7 @@ The optional PostgreSQL ledger links recorded predictions to monthly results. AE
 
 </details>
 
-<details>
-<summary><strong>Taiwan · Where the score distribution changed</strong></summary>
-
-The largest absolute difference is 1.50 percentage points. Both partitions share the October 2005 outcome month, so this comparison cannot establish temporal drift.
-
-![Validation and test score shares, signed percentage-point changes and a PSI of 0.004496](docs/assets/workspace/taiwan-score-differences.png)
-
-</details>
+For Taiwan, the holdout tests other customers in **October 2005**. Assessing later performance requires comparable account-level observations and finalized outcomes. [Eligibility protocol](docs/temporal-validation.md) · [Subgroup stability](docs/uci350-subgroup-stability.md)
 
 ## Scenario analysis and market intelligence
 
@@ -184,7 +201,9 @@ Lower the success rate to 9% and the boosting estimate falls to **−$8,800**. T
 
 Load the [base](examples/loss-scenario.json) and [stress](examples/loss-stress.json) examples. For each account, the scenario engine multiplies the supplied probability of default, loss given default and exposure at default. The synthetic one-month total rises from **TWD 2,700 to TWD 5,160**.
 
-![Expected loss workspace with separate base and stress JSON inputs and matched comparison controls](docs/assets/workspace/scenarios.png)
+Switch between base loss, stress loss and signed change. The chart displays up to eight accounts. Portfolio shares use the entire portfolio, including accounts outside the chart.
+
+![Account contributions to the synthetic base loss of TWD 2,700](docs/assets/workspace/scenarios.png)
 
 The user defines the event and supplies the assumptions. The engine makes no automatic substitution from the Taiwan payment score. These estimates do not represent an IFRS 9 allowance.
 
@@ -197,28 +216,34 @@ Explore cards in circulation, active cards and revolving balances in TWD million
 
 ![Taiwan card market with September 2026 revolving balance rankings and institution-level card counts](docs/assets/workspace/market.png)
 
+![Monthly revolving balances for a selected institution in TWD million](docs/assets/workspace/institution-history.png)
+
 Institution-level data provide market context. They cannot validate account-level predictions. [Source and exclusions](docs/taiwan-card-market.md) · [Coverage report](reports/fsc45209-market.json)
-
-</details>
-
-<details>
-<summary><strong>Taiwan market · One institution over time</strong></summary>
-
-The selected institution reports TWD 892 million in revolving balances in September 2026. The series contains 140 accepted months. Gaps indicate unavailable observations.
-
-![Monthly revolving balance for one institution from January 2015 through September 2026](docs/assets/workspace/institution-history.png)
 
 </details>
 
 ## Reproducibility
 
-**Python 3.12** · FastAPI · scikit-learn · XGBoost · PostgreSQL (optional) · Playwright
+The registry covers 6 Taiwan, 4 SBA, 1 South German and 12 auto experiments. Eleven individual lineage records and the [auto replay inventory](reports/recorded-auto-replays.json) connect primary reports to their sources. The [four supporting analyses](reports/supporting-replays.json) cover [feature ablation](docs/uci350-group-ablation.md), [refit stability](docs/uci350-refit-stability.md), [subgroup stability](docs/uci350-subgroup-stability.md) and [review economics](docs/sba-intervention-2022.md). The subgroup study reuses the 100 training refits. Only the default economic scenario belongs to this inventory. Run `.venv/bin/python -m aegis.supporting_evidence --check` in a prepared research checkout to rebuild all four.
 
-The [technical reference](RESEARCH.md) covers the data audit, customer split, training, API contracts and model verification. The registry covers 6 Taiwan, 4 SBA, 1 South German and 12 auto experiments. Eleven individual lineage files and one [auto replay inventory](reports/recorded-auto-replays.json) record the evidence. Each experiment retains its own comparison rule. **Recheck reports** compares the served files with recorded evidence. It does not retrain the models.
+| What to verify | Where to start |
+| --- | --- |
+| Inputs, splits and model selection | [Technical reference](RESEARCH.md) · [Model card](docs/model-card.md) |
+| Published report and code fingerprints | [Source integrity](docs/source-integrity.md) · [Verification guide](RESEARCH.md#verify-research-evidence) |
+| Study lineage | [Taiwan](reports/uci350-holdout.lineage.json) · [SBA 2022](reports/sba-holdout-2022.lineage.json) · [SBA 2023](reports/sba-calibration-2023.lineage.json) · [South German](reports/south-german-credit.lineage.json) |
+| Rebuild from raw filings | [Auto replay instructions](docs/auto-replays.md) |
+| Implementation | [Python and FastAPI](src/aegis/) · [Dashboard](src/aegis/web/) · [Benchmark runners](benchmarks/) · [Published reports](reports/) |
 
-[Taiwan holdout](reports/uci350-holdout.lineage.json) · [SBA 2022](reports/sba-holdout-2022.lineage.json) · [SBA 2023](reports/sba-calibration-2023.lineage.json) · [South German Credit](reports/south-german-credit.lineage.json)
+For SBA 2022, the [current source receipt](reports/sba-holdout-2022.current-source.json) preserves the link to the original replay after a change to the recording helper. File hashes establish consistency with the recorded evidence. They cannot establish authorship or independent validation.
 
-**Verify the checkout** with `.venv/bin/python -m aegis.source_integrity` after setup. The command checks the primary reports and four supporting analyses, then compares the declared source files with recorded hashes. [Source integrity](docs/source-integrity.md) · [Verification guide](RESEARCH.md#verify-research-evidence)
+After setup, check the declared source files and report digests.
+
+```bash
+.venv/bin/python -m aegis.source_integrity
+```
+
+<details>
+<summary><strong>Run the research release checks</strong></summary>
 
 For the full checks, first [prepare the data](RESEARCH.md#reproduce-in-github-codespaces), [create the customer split](RESEARCH.md#freeze-the-modelling-cohort) and [rebuild the fitted model](RESEARCH.md#xgboost-probability-calibration). Then run the following from the repository root.
 
@@ -228,6 +253,10 @@ For the full checks, first [prepare the data](RESEARCH.md#reproduce-in-github-co
 bash integration/check_research_release.sh
 ```
 
-The script verifies the locked Taiwan holdout, threshold stability and SBA period sensitivity, runs unit and API checks, and rebuilds the four supporting analyses. It shares the `make browser-check` target with CI, including every `integration/test_auto_*_browser.py` module. Browser checks use published reports. [Rebuilding the auto studies](docs/auto-replays.md) requires source filings and is a separate operation. [PostgreSQL integration tests](RESEARCH.md#recorded-predictions-in-postgresql) run when `AEGIS_TEST_LEDGER_DSN` is configured with the ledger extra installed.
+The release script checks dependencies, source integrity, the locked Taiwan evaluation, threshold stability and SBA period sensitivity. It runs unit, API and browser checks and rebuilds the supporting analyses. Individual replay rules may require identical bytes, equal parsed JSON or agreement within a stated numerical tolerance.
 
-[CI workflow](.github/workflows/checks.yml) · [Research reports](reports/) · [Current review](docs/research-roadmap.md#release-evidence) · [Historical review](docs/research-release-review.md) · [Research roadmap](docs/research-roadmap.md)
+[PostgreSQL integration tests](RESEARCH.md#recorded-predictions-in-postgresql) require the ledger extra and a dedicated test database configured through `AEGIS_TEST_LEDGER_DSN`. Check the run output for skipped integrations. Rebuilding the auto studies from source filings is a separate operation.
+
+</details>
+
+[CI workflow](.github/workflows/checks.yml) · [Release evidence](docs/research-roadmap.md#release-evidence) · [Research roadmap](docs/research-roadmap.md) · [Historical review](docs/research-release-review.md)

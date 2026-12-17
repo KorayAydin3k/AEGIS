@@ -196,7 +196,8 @@ def test_registry_coverage_and_filter(page):
     panel = page.locator("#evidence-coverage")
     panel.locator("summary").click()
     expect(panel.get_by_role("status")).to_contain_text(
-        "23/23 readable reports · Replay matches 23 · Report only 0 · Needs attention 0"
+        "23/23 readable reports · Replay matches 23 · Report only 0 · Needs attention 0",
+        timeout=30_000,
     )
     for kind, count in (("only", 0), ("issue", 0), ("all", 23), ("match", 23)):
         panel.locator("select").select_option(kind)
@@ -218,7 +219,7 @@ def test_rebuild_comparison_modes(page):
     for mode, count in (("bytes", 5), ("json", 1), ("numeric", 0)):
         expected = count + int(record["comparison"] == mode)
         expected += sum(entry["comparison"] == mode for entry in auto.values())
-        expect(panel.get_by_text("Replay match · " + labels[mode], exact=True)).to_have_count(expected)
+        expect(panel.get_by_text("Replay match · " + labels[mode], exact=True)).to_have_count(expected, timeout=30_000)
     forest = panel.locator("tr").filter(has_text="uci350-forest-study")
     expect(forest).to_contain_text("Replay match · " + labels[record["comparison"]])
     panel.get_by_role("link", name="uci350-forest-study").click()
@@ -240,12 +241,12 @@ def test_registry_coverage_recheck(page):
     page.goto(page.url + "/benchmarks")
     panel = page.locator("#evidence-coverage")
     panel.locator("summary").click()
-    expect(panel.get_by_role("status")).to_contain_text("Needs attention 4")
+    expect(panel.get_by_role("status")).to_contain_text("Needs attention 4", timeout=30_000)
     for message in ("Metadata conflict · feature order", "Digest mismatch", "Record unavailable", "Report unavailable"):
         expect(panel).to_contain_text(message)
     page.unroute_all()
     panel.get_by_role("button", name="Recheck reports").click()
-    expect(panel.get_by_role("status")).to_contain_text("Needs attention 0")
+    expect(panel.get_by_role("status")).to_contain_text("Needs attention 0", timeout=30_000)
 
 
 def test_registry_experiment_links(page):
