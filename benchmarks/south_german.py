@@ -81,7 +81,7 @@ def main():
         manifest = {
             "schema_version": 1, "research_id": "south-german-credit",
             "evidence_type": "verified replay of published JSON",
-            "report_path": str(path), "report_sha256": hashlib.sha256(published).hexdigest(),
+            "report_path": path.as_posix(), "report_sha256": hashlib.sha256(published).hexdigest(),
             "replay_checkout_head": subprocess.check_output(
                 ["git", "rev-parse", "HEAD"], cwd=repo, text=True).strip(),
             "replay_source_sha256": {generator.relative_to(repo).as_posix(): source_hash},
@@ -98,14 +98,14 @@ def main():
         with NamedTemporaryFile(dir=dest.parent, delete=False) as f:
             temp = Path(f.name)
         try:
-            temp.write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
+            temp.write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8", newline="\n")
             temp.replace(dest)
         finally:
             temp.unlink(missing_ok=True)
         print(f"Verified {path} and wrote {dest.name}")
         return
     path.parent.mkdir(exist_ok=True)
-    path.write_text(report)
+    path.write_text(report, encoding="utf-8", newline="\n")
     print(report, end="")
 
 
