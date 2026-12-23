@@ -94,8 +94,12 @@ The small-cell suppression guarantee covers neither the five exceptions nor thes
 5. **Repeat** steps 2 to 4 until nothing changes. Ties go to the earlier cell in the order fixed by the plan.
 6. **Proof.** Search for a witness for every withheld positive count, as defined below. Only `witness_found` passes.
 7. **Extend.** If a count does not pass, withhold the smallest printed cell sharing a line or equation with it, row totals last, and return to step 2.
-8. **Omit.** If no such cell is left, omit the whole breakdown and everything that depends on it, and return to step 2. An omitted coverage block also omits its indicator. An omitted breakdown is final and is not searched again.
-9. **State the reason.** Label the omitted breakdown by the search outcome that caused it: `not_protectable` or `search_incomplete`.
+8. **Omit.** If no such cell is left, omit the whole breakdown and everything that depends on it, and return to step 2. An omitted coverage block also omits its indicator. An omitted breakdown is never restored. Its counts are checked in step 10.
+9. **State the reason.** Label the omitted breakdown by the search outcome that caused it: `not_protectable` or `search_incomplete`, unless step 11 changes it.
+10. **Final check.** Once step 6 passes, serialize the report and read it back as a reader would. From that text alone, take what is hidden, and search again for every withheld positive count, suppressed or in an omitted breakdown. For the first that does not pass, withhold the nearest printed cell and return to step 2. If none can be reached, omit the count's own breakdown if it is still published, otherwise coverage with its indicator, and return to step 2.
+11. **State what stays open.** If nothing is left to withhold or omit, list the breakdown under `unprotected` and check the next count. It reads `search_incomplete` if any search for it was incomplete, and `not_protectable` only if every search completed and at least one count is proven fixed. Steps 1 to 11 end when step 10 changes nothing.
+12. **Star Rule.** If steps 1 to 11 omitted every protected breakdown, go to step 13. Otherwise publish the text of steps 1 to 11 only if the table is a good centre or lies in the star of one, as defined below.
+13. **Fall back.** Otherwise omit every protected breakdown, the indicator and the published relations, all labelled `search_incomplete`, and list every breakdown under `unprotected`. Nothing is claimed for this report.
 
 Withheld cells read `suppressed`. Omitted breakdowns read `omitted`, with their reason.
 
@@ -111,19 +115,101 @@ The class and reason are recomputed from the witness with the locked order. The 
 
 Witnesses move one loan between groups, term types, exit cells, coverage counts or contrast sides, in a fixed order. Bounds and failed attacks never prove protection. A witness is never published, and the report does not say which withheld count failed.
 
+### Final check
+
+Removing a breakdown does not by itself protect its counts. Suppose every loan in the file is charged off and at risk, and the CHGOFF row count is printed. It then fixes the coverage denominator, the published totals fix the numerator, and the numerator fixes one side of the contrast, even with coverage and contrast both omitted.
+
+- **View.** The check reads the serialized report itself. Every printed value must match the exact analysis. This includes the disclosure metadata. Any mismatch, missing metadata or unknown field withholds that comparison, as described under Publication status.
+- **Nearest cell.** Printed cells reached through the fewest lines, equations and constraints, passing hidden cells only. Among them the smallest, row totals last.
+- **Published reason.** With the indicator omitted, the reason still limits coverage: `no_change` means that it met the minimum or was skipped, and `coverage_below_minimum` with sufficient overall coverage means that it fell below.
+- **Search.** First the listed exchanges, for at most half of the budget, then branch and bound from the exact table: first with no cell moving by more than one, then over the whole domain.
+- **Proof.** Only the search of the whole domain can prove that a count is fixed, and only when every branch is ruled out within the budget.
+- **Public status.** The report names the omitted breakdown and one generic status. Which count, how many counts, their values, second tables, equations and search details are never published. No protection is claimed for a breakdown listed under `unprotected`.
+
+### Star Rule
+
+The pattern of suppression carries information. Suppose status groups hold 9, 10, 10, 40, 50, 60 and 70 loans. The first two are withheld and must total 19. A reader who reruns steps 1 to 11 on the possible splits finds that only 9 and 10 give the published text. The Star Rule publishes a text only when other tables provably get the same bytes from the complete algorithm.
+
+**Definitions**
+
+- **Publication view.** `text(T)` is the canonical serialization of everything that steps 1 to 11 publish for the exact counts `T`: printed cells, shares, intervals, published relations, omitted breakdowns with reasons, indicator, class, reason, totals and `unprotected`. Everything outside the protected breakdowns is constant for one comparison. The published relations are always in it, because a table whose breakdowns are all omitted never reaches this rule. Source digests identify the public files, and the list of attempts tells how long a run took. Both lie outside the guarantee.
+- **Count box.** The range of each cell that the text itself leaves open: the printed value for a printed cell, and 0 up to the published total that caps it for a cell that is not printed.
+- **States.** Every table of whole numbers inside the count box that satisfies all equations, published relations and constraints.
+- **Moves.** `M` is an ordered list computed from the set of cells that the text does not print and from nothing else. For each such cell in canonical order, take the locked exchanges that touch it and change only such cells. Use the first 6, then 12 evenly spaced ones. Add each one and its inverse. The plan gives the exact rule.
+- **Adjacent.** `T` and `V` are adjacent when both are states, `V = T + g` for a move `g` in `M`, and `text(V) = text(T)`.
+- **Need.** `need(C)` holds the cells of `C` that are not printed and are positive. A cell that is never printed counts only from 1 through 9.
+- **Good centre.** `C` is a good centre when every cell of `need(C)` has another value in some table adjacent to `C`.
+- **Closed star.** `C` and every table adjacent to it.
+- **Accept.** `accept(T)` holds when `T` is a good centre or is adjacent to one.
+- **Publish.** `P(T)` is `text(T)` if `accept(T)` holds, and the report of step 13 otherwise.
+
+**Proof**
+
+1. *Adjacent tables use the same moves.* The cells that are not printed can be read from the text, and `M` depends on them alone. Equal texts give equal lists.
+2. *Adjacency is symmetric.* Let `V = T + g` be adjacent to `T`. The inverse of `g` is in `M`, and `V` minus `g` is `T`. Both tables are states by definition, so totals, limits and signs hold at both ends. They are checked at both ends and not inferred from the inverse. The published relations are always part of a text that reaches this rule, so both tables satisfy the same equations. A step to a table that is not a state or has another text is no adjacency in either direction.
+3. *A closed star is accepted as a whole.* Let `C` be a good centre and `V` adjacent to `C`. By step 2, `C` is adjacent to `V`. Whether `C` is a good centre depends on `C` alone. So `accept(V)` holds through `C`, even if `V` is not a good centre.
+4. *Same bytes.* Let `accept(T)` hold through the good centre `C`. For every table `V` of the closed star of `C`, `P(V) = text(V) = text(C) = text(T) = P(T)`.
+5. *Another value for every count.* Take a cell `k` of `need(T)`. If `C` differs from `T` at `k`, `C` is the second table. Otherwise `k` is in `need(C)`, and a table adjacent to `C` has another value there. ∎
+
+**What the proof does not use.** Symmetry of moves does not make the neighbourhoods of two adjacent tables equal, and they usually differ. An adjacent table need not be a good centre. A rule that accepts only tables that are good centres themselves would therefore fail. Other tables with the same text may fall back. They are never used as second tables.
+
+**Cost.** At most `1 + m` centres with `m` tables each, where `m` is the length of `M`: at most 36 for each cell that is not printed. Both bounds follow from the text. There is no recursion. A table whose evaluation fails does not have the same text.
+
+### Published relations
+
+For `ChargeOffDate` and `PaidInFullDate` the report says whether the exit cells sum to the status rows and whether exits that cannot be computed equal the unusable terms. A second table must have the same answers. Without this, a move could be possible in one direction only. When every breakdown is omitted, the relations are omitted too.
+
+### Publication status
+
+`publication_status` is `published` or `withheld` and is reported apart from the class and its reason.
+
+- **Withheld.** No checked text exists. Class and reason are null and no count is published. The other comparison is not affected.
+- **Reasons.** `publication_check_failed`: the serialized report failed its check. `internal_error`: an unexpected error. `time_limit_reached`: the clock ran out. `interrupted`: the attempt never ended.
+- **Meaning.** This is a fault or limit of the run and not a finding about the data. The interpretation of a class does not apply.
+
+### Attempts
+
+| Attempt | Allowed | Time |
+| --- | --- | --- |
+| First | Once | 600 seconds |
+| After `time_limit_reached` | Once for each comparison, with the same commit and modules, plan, sources, Python version and parameters | 3,600 seconds |
+| After `publication_check_failed` or `internal_error` | Only once the defect is fixed in a new commit whose modules no earlier attempt used, with the same plan and sources | 600 seconds |
+
+- At most three attempts for one comparison. A published comparison is never repeated, and neither is an interrupted attempt. Anything more needs an amendment.
+- The clock is outside the algorithm. It decides whether a text is produced and never what the text says. A retry after a time limit can therefore turn `withheld` into `published`, but it cannot change the publication.
+- A corrected defect may change the publication. Both attempts and both commits are then named.
+- Each attempt writes a start record before it runs and an end record after it, both as new files. No record is ever replaced or deleted. One that cannot be read counts as interrupted. The plan lists the fields.
+- The code commit is the last one that changed a module of the audit, so committing records is not a change of code.
+- **One folder.** All records lie in `benchmarks/sba_term_attempt_records` of the repository that holds the audit. Any other folder is refused, also a nested one or one behind a link.
+- **Git is the anchor.** Before anything runs, the records in every commit that a local or remote-tracking ref reaches are read, not only those of the current branch. Each must be in the folder with the same bytes. Two versions of one record are refused, and equal copies on several branches count once. A retry needs every earlier record of its comparison in a commit.
+- **Refused history.** A shallow repository, a remote without any fetched branch, a git error, or a JSON file in the folder that is no record of the plan stops the run.
+
+**Boundary.** Git shows only what this repository holds. These attempts stay unseen:
+
+- records that were never committed and then deleted,
+- records on a branch that was not fetched, or that is newer than the last fetch,
+- records on a branch that was deleted here and is in no other ref,
+- records in another clone that were never pushed and fetched.
+
+Fetch before each run, and commit and push the records after it. The limit of three attempts therefore holds for the history in this repository and not across all machines. That would need an external register, which is a possible later addition and not part of this audit.
+
 ### Search outcomes
 
 | Outcome | When | What follows |
 | --- | --- | --- |
 | `witness_found` | A second feasible table was constructed. An independent validation confirmed that it preserves every published output and differs at the withheld count. | The count is not unique under the modeled constraints and stays withheld. |
 | `exhaustive_no_witness` | Only with an exhaustive proof that no other feasible table differs at that count: a complete enumeration, or valid lower and upper bounds that both equal the count. | Go to step 7. If the breakdown is omitted, it reads `not_protectable`. |
-| `search_incomplete` | Timeout, exhausted search limit, solver failure, failed validation, or no witness found without an exhaustive proof. | Go to step 7. If the breakdown is omitted, it reads `search_incomplete`, never `not_protectable`. |
+| `search_incomplete` | Exhausted search limit, solver failure, failed validation, or no witness found without an exhaustive proof. | Go to step 7. If the breakdown is omitted, it reads `search_incomplete`, never `not_protectable`. |
 
 **`search_incomplete` is not proof of uniqueness.** Trying every listed exchange is a bounded search, not an exhaustive proof.
 
 **Fail closed.** Every outcome other than `witness_found` counts as unprotected. The affected breakdown and its dependent outputs are never published in that state.
 
-Search limits are counted in candidate tables, fixed before the first run and reported. A wall-clock timeout is reported as such.
+**Budget.** One withheld positive count may use at most 2,000 candidates in one evaluation of steps 1 to 11. Steps 6 and 10, all their rounds and all methods share this budget, and it never starts anew within the evaluation. One candidate is one complete table proposed by an exchange or an enumeration, or one partial table: a set of cell ranges examined by branch and bound. An exhausted budget gives `search_incomplete`. A proof counts only if it is complete within the budget.
+
+**Budget and total cost.** Each further table that the Star Rule evaluates is a separate evaluation with its own budgets, because its text must not depend on who asked for it. The 2,000 candidates are therefore not a limit for the whole comparison. The total is bounded by the number of evaluations, and the clock limits the run.
+
+The budget is fixed before the first run and reported.
 
 **What a witness proves.** The published values, under the modeled equations and constraints, do not determine the withheld count. It does not prove immunity from arbitrary external auxiliary information, or from relations the plan does not list.
 
@@ -135,12 +221,25 @@ Search limits are counted in candidate tables, fixed before the first run and re
 - Attacks use coverage counts, exit totals, status margins, overlapping groups, snapshot differences, shares, intervals and the indicator, each on a report built to be vulnerable.
 - With steps 3 to 9 disabled, the proof must fail.
 - Boundaries 0, 1, 9 and 10 are covered, as are cases that force steps 7, 8 and 9.
+- Four counts that could once be computed after omission stay as regression cases and must no longer be computable.
+- Each breakdown is removed in turn, and every hidden positive count is rechecked against the serialized report alone.
+- The branch and bound search is compared with brute force on small systems.
+- A breakdown with both a fixed count and an incomplete search reads `search_incomplete`.
+- The report in which rerunning the algorithm recovered a count stays as a regression case and must now fall back.
+- An oracle enumerates every table of small state spaces. It builds moves and acceptance from this protocol and not from the program.
+- Every table of used stars is rerun from nothing and must give the same bytes, including tables that are not good centres.
+- Moves that only one side allows and tables with other published relations are refused.
+- Candidates are counted across all rounds of one evaluation. Another evaluation starts with full budgets.
+- A clock that runs out at any moment withholds the comparison and never changes a text.
+- An error in one comparison leaves the bytes of the other unchanged.
+- Attempt records are never replaced, and a retry outside the rules is refused. Real git repositories show that another folder, another branch, a shallow history or contradicting records do not buy an attempt.
+- Changed or missing disclosure metadata must withhold the comparison, with class and reason null.
 - Each search outcome is forced: a valid witness, a count proven unique, and a search stopped by its limit, by a solver failure and by a rejected witness. A stopped search must omit the breakdown and its dependents and must never read `not_protectable`.
 - Shuffled rows give the same bytes. The class is the same with disclosure control on or off.
 
 ### What this is not
 
-This is statistical disclosure control of a report. It is not anonymization: the SBA files are public and name borrowers. It is not differential privacy: no noise is added and no privacy budget is claimed. It does not protect against outside data, or against what a reader could infer by rerunning the published algorithm on candidate counts.
+This is statistical disclosure control of a report. It is not anonymization: the SBA files are public and name borrowers. It is not differential privacy: no noise is added and no privacy budget is claimed. It does not protect against outside data. A reader who reruns the complete algorithm is covered by the Star Rule. It leaves at least two values possible for each withheld count and says nothing about how many there are or how likely they are. A report that falls back makes no such claim.
 
 ## Interpretation
 
@@ -159,11 +258,15 @@ Unmatched loans may differ from matched loans, for example after a borrower chan
 
 The first plan (`d825eb48…`, commit `cec3117`) withheld breakdown cells below 10 without saying which counts are breakdown cells, whether zero is one, or which file Tier 2 describes. On synthetic data, other published numbers revealed withheld cells. The rules under Disclosure control replace that line. Matching, changes, coverage and classification are unchanged. The amendment was made before any June file was downloaded and before any comparison was run.
 
+## Amendment 2
+
+The amended plan (`69f7adeb…`, commit `0e7614d`) treated an omitted breakdown as final and did not check its counts again. In 4,000 synthetic reports, 14 omitted counts, four of them from 1 through 9, could still be computed from what stayed published. Steps 10 and 11 add a final check of the serialized report. Steps 12 and 13 add the Star Rule, because rerunning the algorithm on a synthetic report recovered a withheld count of 9. One budget of 2,000 candidates for each count replaces search limits that were left open. One constraint was added: an exit table holds at most as many loans as the file. Four relations between counts are now published. A comparison without a checked report is withheld without a class, and every attempt is recorded in one folder that is checked against every branch. Matching, changes, coverage and classification are unchanged. The amendment was made before any June file was downloaded and before any comparison was run.
+
 ## Order of work
 
 1. Commit this protocol, the plan and its digest.
 2. Write the runner against synthetic files only.
 3. Download the June files, then commit the missing P1 digest before analysis.
-4. Run once and publish the result, whatever it is.
+4. Run once and publish the result, whatever it is. Only a withheld comparison may be repeated, as described under Attempts.
 
 Raw files contain borrower names and addresses. Keep keys in memory and publish aggregates only.
