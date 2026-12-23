@@ -1,0 +1,118 @@
+{
+  "schema_version": 1,
+  "study": "sba-term-availability",
+  "question": "Does the published SBA 7(a) TermInMonths value change after a loan has been disbursed?",
+  "timestamps": {
+    "credit_decision": "ApprovalDate",
+    "pipeline_score_date": "FirstDisbursementDate"
+  },
+  "source_base": "https://data.sba.gov/sites/default/files/uploaded_resources/",
+  "comparisons": [
+    {
+      "id": "P1",
+      "earlier": {
+        "file": "FOIA_7a_FY2010_FY2019_asof_260630.csv",
+        "as_of": "2026-06-30",
+        "sha256": null
+      },
+      "later": {
+        "file": "FOIA_7a_FY2010_FY2019_asof_260930.csv",
+        "as_of": "2026-09-30",
+        "sha256": "39aa32b71fb5dbb4bfb178c9b3d597c92bb6903622027c2f8360d13e57d0abb2"
+      }
+    },
+    {
+      "id": "P2",
+      "earlier": {
+        "file": "FOIA_7a_FY2020_Present_asof_260630.csv",
+        "as_of": "2026-06-30",
+        "sha256": "6c1e9132b5141a19f82bdc8ccafb86c9a01662461cad41ddb36a3cf409d8a4fe"
+      },
+      "later": {
+        "file": "FOIA_7a_FY2020_Present_asof_260930.csv",
+        "as_of": "2026-09-30",
+        "sha256": "b56194df6da2c22c318fcfc9f8f087152bc54e2be391c4cc70316514c37ef8e6"
+      }
+    }
+  ],
+  "pooling": "None. Classify P1 and P2 separately.",
+  "missing_hash_rule": "Record the P1 earlier digest in a separate committed source file after download and before any analysis.",
+  "key": ["BorrName", "BorrStreet", "BorrZip", "LocationID", "ApprovalDate"],
+  "key_rule": "Strip surrounding whitespace. Every part must be present and the full key unique within each complete file. Drop every copy of a repeated key.",
+  "at_risk": "Rows in the earlier file with ApprovalDate <= FirstDisbursementDate <= the earlier as_of date.",
+  "concordance": ["FirstDisbursementDate", "GrossApproval"],
+  "numeric_equality": {
+    "fields": ["GrossApproval", "InitialInterestRate"],
+    "type": "Python decimal.Decimal built directly from the stripped text. Never convert through binary floating point and never round.",
+    "accepted_text": "^[+-]?([0-9]+(\\.[0-9]*)?|\\.[0-9]+)([Ee][+-]?[0-9]+)?$",
+    "equal": "Equal numeric values, so 6.5 equals 6.50",
+    "missing": "Empty after stripping whitespace",
+    "invalid": "Any other text, including NaN, infinities, currency symbols and digit grouping",
+    "handling": "Count missing and invalid values separately for each field and file. Neither equals anything, including another missing or invalid value.",
+    "effect": "Without two valid, equal GrossApproval values a row does not qualify. Without two valid, equal InitialInterestRate values a term difference is ambiguous."
+  },
+  "qualifying": "At-risk rows with a usable key that match one row in the later file and agree on every concordance field.",
+  "term_states": {
+    "informative": "Whole number of months above zero",
+    "uninformative": ["missing", "zero", "invalid"]
+  },
+  "linkage_control": "InitialInterestRate",
+  "clean_change": "A qualifying row with informative, different terms and valid, equal InitialInterestRate values.",
+  "ambiguous_change": "Any other term difference in a qualifying row, including moves to or from an uninformative state.",
+  "coverage": {
+    "minimum": 0.8,
+    "overall": "Qualifying rows divided by at-risk rows",
+    "charged_off": "The same ratio among at-risk rows with LoanStatus CHGOFF in the earlier file. Skip only when that denominator is zero."
+  },
+  "classification_order": [
+    {
+      "when": "Digest, schema or as_of check fails, or no row qualifies",
+      "class": "not_determinable"
+    },
+    {
+      "when": "At least one clean change",
+      "class": "evidence_of_post_origination_change"
+    },
+    {
+      "when": "At least one ambiguous change",
+      "class": "not_determinable"
+    },
+    {
+      "when": "Either coverage ratio is below the minimum",
+      "class": "not_determinable"
+    },
+    {
+      "when": "Otherwise",
+      "class": "no_change_observed_in_available_window"
+    }
+  ],
+  "primary_contrast": "Clean-change counts and shares for rows that move to CHGOFF between files versus all other qualifying rows. Descriptive only.",
+  "interval": "Two-sided 95% Clopper-Pearson interval for each clean-change share",
+  "tier_2": {
+    "effect_on_class": "None",
+    "term_shares": ["missing", "zero", "invalid", "not a multiple of 12"],
+    "term_share_groups": ["LoanStatus", "RevolverStatus"],
+    "completed_months": {
+      "forward": "For A <= B: 12 * (B.year - A.year) + B.month - A.month, minus 1 when B.day < A.day",
+      "backward": "For A > B: the negative of months(B, A)",
+      "month_end": "No adjustment. January 31 to February 28 is 0 and January 31 to March 1 is 1.",
+      "examples": [
+        ["2026-01-15", "2026-02-14", 0],
+        ["2026-01-15", "2026-02-15", 1],
+        ["2026-02-14", "2026-01-15", 0],
+        ["2026-02-15", "2026-01-15", -1],
+        ["2026-01-31", "2026-02-28", 0],
+        ["2026-01-31", "2026-03-01", 1]
+      ]
+    },
+    "exit_gap": "Completed months from FirstDisbursementDate to the exit date, minus TermInMonths",
+    "exit_dates": ["ChargeOffDate", "PaidInFullDate"],
+    "exit_gap_bins": ["<=-13", "-12..-2", "-1..1", "2..12", ">=13"]
+  },
+  "privacy": {
+    "output": "Aggregates only. No key part, borrower field, row digest or row number.",
+    "errors": "File name and line number only",
+    "suppress_breakdown_cells_below": 10
+  },
+  "failure": "Report every outcome, including a failed or undeterminable comparison. No substitute snapshot, key, threshold or bin after the first run."
+}
