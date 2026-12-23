@@ -2,12 +2,12 @@
   "schema_version": 1,
   "research_id": "sba-holdout-2022",
   "evidence_type": "verified replay of published JSON",
-  "replay_checkout_head": "57d7d532fd72b43864b18431288c04d651252ee3",
+  "replay_checkout_head": "a5dc6b52228a437882cd4f8adf6763361b5de42f",
   "replay_source_sha256": {
     "benchmarks/sba_holdout_2022.py": "b08f8ffe9d4bb768f2dad130fe6526d8cc63ee5577bd4787be078353c9b3d5bf",
     "benchmarks/sba_challengers.py": "f63a420475d1643d53d32cc2d4c752e3e75fda067b55ab0f7d101f9add3d0d28",
     "benchmarks/aegis_sba_batch.py": "5303fc5d74cf0e32c4b28bff46ed9dcf20afeb1cef3435be7858df498820db85",
-    "benchmarks/record_sba_2022.py": "918b07a4d187af3868127b2b12c4864d150dfda29cb7edd74e13280cf86ecdad"
+    "benchmarks/record_sba_2022.py": "7b851e809b020ccc065a17ee45faf07d1a3cff1bfdab37874f35eb574ea744fc"
   },
   "runtime": {
     "python": "3.12.11",
