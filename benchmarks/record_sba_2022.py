@@ -43,7 +43,7 @@ def record_replay(study, report, generator, sources, cohort, command):
         "evaluation_cohort": cohort,
         "feature_contract": ["log_approval", "sector", "ProcessingMethod", "ProjectState"],
         "dataset_sha256_in_generator_order": result["source_hashes"],
-        "report_path": str(report), "report_sha256": hashlib.sha256(reference).hexdigest(),
+        "report_path": report.as_posix(), "report_sha256": hashlib.sha256(reference).hexdigest(),
         "reproduction_command": command,
         "limitation": "Retrospective snapshots cannot establish historical field availability."
     }
@@ -54,7 +54,7 @@ def record_replay(study, report, generator, sources, cohort, command):
     with NamedTemporaryFile(dir=dest.parent, delete=False) as f:
         temp = Path(f.name)
     try:
-        temp.write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
+        temp.write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8", newline="\n")
         temp.replace(dest)
     finally:
         temp.unlink(missing_ok=True)

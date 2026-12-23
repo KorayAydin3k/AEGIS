@@ -4,9 +4,9 @@
   "evidence_type": "verified replay of published JSON",
   "report_path": "reports/south-german-credit.json",
   "report_sha256": "a86bbbb1c7ca95a1698bf832fbb71b66db0ecdc28c40d5b991952f660dfb7638",
-  "replay_checkout_head": "9ca6cc16fe34835a4b36bef32b4cd0055bf87c82",
+  "replay_checkout_head": "a5dc6b52228a437882cd4f8adf6763361b5de42f",
   "replay_source_sha256": {
-    "benchmarks/south_german.py": "70819545a8e235aa0961ca32fea763a24b9dde40f697b2e8ed336d01f0b3a542"
+    "benchmarks/south_german.py": "cb138f4ddafe28d648bf771786f4d540ab3a0fb90d2ed586ddabbca83303cd0d"
   },
   "runtime": {
     "python": "3.12.11",

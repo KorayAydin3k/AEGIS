@@ -1,0 +1,7 @@
+# Reports, plans and sources are pinned by SHA-256 of their bytes,
+# so every checkout must keep LF line endings, including on Windows.
+* text=auto eol=lf
+
+*.joblib binary
+*.gz binary
+*.png binary
