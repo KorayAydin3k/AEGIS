@@ -15,6 +15,13 @@
       "made": "Before any June snapshot was downloaded or any comparison was run",
       "scope": "Final check of the serialized report, the Star Rule, one search budget for each count, one public status per omitted block, published relations, one more constraint, a publication status apart from the class and a record of every attempt. No matching, change, coverage or classification rule changed.",
       "reason": "On synthetic data, counts in omitted breakdowns could still be computed from what stayed in the report, and rerunning the algorithm recovered a withheld count from the pattern of suppression."
+    },
+    {
+      "id": 3,
+      "replaces_sha256": "bf26eb79ea754fc25f3a034b66ba452504bc4bcd50a93f49ad30f1824a2067b3",
+      "made": "After the files were downloaded and each was checked for quality on its own, before any loan was matched, any term compared or any attempt started",
+      "scope": "The spelling of three source labels, applied before Tier 2 grouping. No key, matching, change, coverage, classification or disclosure rule, threshold or source file changed.",
+      "reason": "The files write some status labels differently from the data dictionary. Loans marked P I F, N or Y would have been counted as other."
     }
   ],
   "question": "Does the published SBA 7(a) TermInMonths value change after a loan has been disbursed?",
@@ -108,6 +115,27 @@
     "effect_on_class": "None",
     "term_shares": ["missing", "zero", "invalid", "not a multiple of 12"],
     "term_share_groups": ["LoanStatus", "RevolverStatus"],
+    "source_labels": {
+      "map": {
+        "LoanStatus": {"P I F": "PIF"},
+        "RevolverStatus": {"N": "0", "Y": "1"}
+      },
+      "canonical": "The labels under privacy.disclosure_control.order. They are the codes of the SBA data dictionary, and every rule that names a label means the canonical one.",
+      "rule": "Strip surrounding whitespace. Empty text is missing. A listed text or a canonical label of the same field counts as that label. Everything else is other. Letter case, inner whitespace and characters must match exactly.",
+      "applied": "In memory, once for each row, before Tier 2 grouping and so before every disclosure step. The report prints canonical labels only. The CSV files are never changed.",
+      "unrecognized": "Counted as other, never dropped, guessed or printed. It does not stop the run and does not change eligibility, coverage or the class.",
+      "tier_1": "Unaffected. Coverage and the contrast read CHGOFF after stripping, and no other text maps to it.",
+      "basis": {
+        "dictionary": "PIF is paid in full. RevolverStatus 0 is a term loan and 1 a revolving line of credit.",
+        "interpretation": "The dictionary lists neither P I F nor N and Y. P I F is read as PIF with spaces between the letters. N and Y are read as no and yes to the question whether the loan is a revolver. Both are interpretations of the source format, not dictionary text.",
+        "evidence": [
+          "SBA permits revolving lines in standard 7(a) lending only under SBA Express, Export Express or CAPLines: https://www.sba.gov/partners/lenders/7a-loan-program/types-7a-loans",
+          "In all four files Y is rare in the standard, Preferred Lenders and International Trade programs and is the usual value in Working Capital CAPLines",
+          "A codebook for older SBA loan data defines its revolving credit flag as Y = Yes: https://www.stats.uwo.ca/faculty/aim/2017/sdm/notebooks/01-sba/DataDescription-2017.pdf"
+        ],
+        "uncertainty": "No SBA document found defines N and Y for this field. Single loans may be flagged wrongly."
+      }
+    },
     "completed_months": {
       "forward": "For A <= B: 12 * (B.year - A.year) + B.month - A.month, minus 1 when B.day < A.day",
       "backward": "For A > B: the negative of months(B, A)",

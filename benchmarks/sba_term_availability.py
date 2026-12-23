@@ -35,7 +35,9 @@ EXCLUSIONS = ("approval_date_missing", "approval_date_invalid", "disbursement_da
 # anything else could carry borrower text into the report.
 PLAN_PATH = Path(__file__).with_name("sba_term_availability_plan.json")
 # The approved protocol. A different plan needs a reviewed change here, not only a new digest file.
-LOCK = "bf26eb79ea754fc25f3a034b66ba452504bc4bcd50a93f49ad30f1824a2067b3"
+LOCK = "291dd6c1d0cdaf5234919d102752fdfdd78be877bada75933627edde56c294fc"
+# How the files write labels that the data dictionary spells differently (Amendment 3).
+SOURCE_LABELS = {"LoanStatus": {"P I F": "PIF"}, "RevolverStatus": {"N": "0", "Y": "1"}}
 DATE = re.compile(r"[0-9]{4}-[0-9]{2}-[0-9]{2}")
 NUMBER = re.compile(r"[+-]?([0-9]+(\.[0-9]*)?|\.[0-9]+)([Ee][+-]?[0-9]+)?")
 
@@ -207,12 +209,18 @@ def key_digest(row, salt):
     return hmac.digest(salt, json.dumps(parts).encode(), "sha256") if all(parts) else None
 
 
+def group_label(field, text):
+    """The Tier 2 group of a status text. Spellings outside the plan are never guessed."""
+    text = text.strip()
+    label = SOURCE_LABELS[field].get(text, text)
+    return label if label in GROUPS[field] else "other" if text else "missing"
+
+
 def describe_terms(row, groups, gaps):
     """Tier 2 tallies for one row."""
     state, months = term_state(row["TermInMonths"])
-    for field, known in GROUPS.items():
-        text = row[field].strip()
-        cell = groups[field][text if text in known else "missing" if not text else "other"]
+    for field in GROUPS:
+        cell = groups[field][group_label(field, row[field])]
         cell["rows"] += 1
         if state != "informative":
             cell[state] += 1

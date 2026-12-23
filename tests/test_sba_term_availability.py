@@ -16,6 +16,7 @@ import tempfile
 import time
 import traceback
 import unittest
+from collections import Counter
 from datetime import date
 from decimal import Decimal
 from fractions import Fraction
@@ -86,14 +87,23 @@ COLUMNS = ["AsOfDate", "LocationID", "BorrName", "BorrStreet", "BorrZip", "Appro
            "FirstDisbursementDate", "GrossApproval", "InitialInterestRate", "TermInMonths", "LoanStatus",
            "ChargeOffDate", "PaidInFullDate", "RevolverStatus"]
 JUNE, SEPTEMBER = "2026-06-30", "2026-09-30"
-APPROVED = "bf26eb79ea754fc25f3a034b66ba452504bc4bcd50a93f49ad30f1824a2067b3"
+APPROVED = "291dd6c1d0cdaf5234919d102752fdfdd78be877bada75933627edde56c294fc"
+AMENDMENT_2 = "bf26eb79ea754fc25f3a034b66ba452504bc4bcd50a93f49ad30f1824a2067b3"
 AMENDMENT_1 = "69f7adeb7b060f16c7695120ae4cdabed2a9f6ca89ef14ff03718c1f88a312cc"
 SUPERSEDED = "d825eb48558ea3d0ae81443bf3008e61c7fc8648932f79aecf2fbade025f6fb3"
 
 
+def amendment_2_plan():
+    """The bytes of the plan that Amendment 3 replaced, rebuilt from the approved one."""
+    text = (ROOT / "benchmarks/sba_term_availability_plan.json").read_text(encoding="utf-8")
+    for pattern in (r',\n    \{\n      "id": 3,.*?\n    \}', r'    "source_labels": \{\n.*?\n    \},\n'):
+        text = re.sub(pattern, "", text, flags=re.S)
+    return text.encode()
+
+
 def amendment_1_plan():
     """The bytes of the plan that Amendment 2 replaced, rebuilt from the approved one."""
-    text = (ROOT / "benchmarks/sba_term_availability_plan.json").read_text(encoding="utf-8")
+    text = amendment_2_plan().decode()
     for pattern, replacement in (
             (r',\n    \{\n      "id": 2,.*?\n    \}', ""),
             (r"An omitted block is never restored\. .*?step 10\.", "An omitted block is final and is not searched again."),
@@ -114,7 +124,7 @@ def amendment_1_plan():
 
 def superseded_plan():
     """The bytes of the plan that Amendment 1 replaced, rebuilt from the approved one."""
-    text = (ROOT / "benchmarks/sba_term_availability_plan.json").read_text(encoding="utf-8")
+    text = amendment_2_plan().decode()
     text = re.sub(r'  "amendments": \[.*?\n  \],\n', "", text, flags=re.S)
     return re.sub(r'"disclosure_control": \{.*?\n    \}\n  \},', '"suppress_breakdown_cells_below": 10\n  },',
                   text, flags=re.S).encode()
@@ -566,6 +576,112 @@ class RunCase(SnapshotCase):
         return path
 
 
+class SourceLabelTest(SnapshotCase):
+    """The files spell some labels differently from the data dictionary (Amendment 3)."""
+
+    def counted(self, field, *texts):
+        """Loans per group when the field holds each text once."""
+        groups = {name: {label: Counter() for label in (*known, "missing", "other")}
+                  for name, known in audit.GROUPS.items()}
+        for text in texts:
+            audit.describe_terms(loan(**{field: text}), groups, {name: Counter() for name in audit.EXIT_DATES})
+        return {label: cell["rows"] for label, cell in groups[field].items() if cell["rows"]}
+
+    def test_paid_in_full_as_the_files_write_it(self):
+        self.assertEqual(self.counted("LoanStatus", "P I F"), {"PIF": 1})
+
+    def test_dictionary_status_labels_keep_their_meaning(self):
+        for label in ("CANCLD", "CHGOFF", "COMMIT", "EXEMPT", "PIF"):
+            self.assertEqual(self.counted("LoanStatus", label), {label: 1})
+
+    def test_other_status_spellings_are_not_guessed(self):
+        for text in ("p i f", "P  I  F", "PI F", "P\u00a0I\u00a0F", "P\tI\tF", "P.I.F", "P-I-F", "P I F.", "PIFF",
+                     "\uff30 \uff29 \uff26", "\u0420 I F", "P I F\u200b", "\ufeffP I F", "C H G O F F", "chgoff",
+                     "CHARGEOFF", "0", "missing", "other"):
+            self.assertEqual(self.counted("LoanStatus", text), {"other": 1}, ascii(text))
+
+    def test_revolver_flags_as_the_files_write_them(self):
+        self.assertEqual(self.counted("RevolverStatus", "N"), {"0": 1})
+        self.assertEqual(self.counted("RevolverStatus", "Y"), {"1": 1})
+
+    def test_dictionary_revolver_codes_keep_their_meaning(self):
+        self.assertEqual(self.counted("RevolverStatus", "0"), {"0": 1})
+        self.assertEqual(self.counted("RevolverStatus", "1"), {"1": 1})
+
+    def test_both_revolver_spellings_share_a_group(self):
+        self.assertEqual(self.counted("RevolverStatus", "N", "0", "N", "Y", "1"), {"0": 3, "1": 2})
+
+    def test_other_revolver_texts_are_not_guessed(self):
+        for text in ("n", "y", "NO", "YES", "N/A", "NY", "N Y", "0.0", "1.0", "01", "2", "-1", "True", "T", "R",
+                     "\uff2e", "\u0661", "N\u200b"):
+            self.assertEqual(self.counted("RevolverStatus", text), {"other": 1}, ascii(text))
+
+    def test_empty_labels_are_missing(self):
+        for field in audit.GROUPS:
+            for text in ("", "   ", "\t", "\u00a0"):
+                self.assertEqual(self.counted(field, text), {"missing": 1}, (field, ascii(text)))
+
+    def test_only_outer_whitespace_is_ignored(self):
+        for text in (" P I F", "P I F  ", "\tP I F\r\n", "\u00a0P I F"):
+            self.assertEqual(self.counted("LoanStatus", text), {"PIF": 1}, ascii(text))
+        self.assertEqual(self.counted("RevolverStatus", " Y ", "N\t"), {"0": 1, "1": 1})
+
+    def test_a_spelling_counts_in_its_own_field_only(self):
+        self.assertEqual(self.counted("LoanStatus", "N", "Y"), {"other": 2})
+        self.assertEqual(self.counted("RevolverStatus", "P I F", "PIF"), {"other": 2})
+
+    def test_the_plan_lists_the_spellings_that_are_applied(self):
+        spellings = PLAN["tier_2"].get("source_labels", {}).get("map")
+        self.assertEqual(spellings, {"LoanStatus": {"P I F": "PIF"}, "RevolverStatus": {"N": "0", "Y": "1"}})
+        for field, known in spellings.items():
+            for text, label in known.items():
+                self.assertEqual(self.counted(field, text), {label: 1})
+
+    def tier_two(self, rows):
+        return self.compare(rows, rows)["tier_2"]["earlier"]
+
+    def report(self, paid, term, revolver, change=False):
+        """A comparison without its file digests. Three paid loans with a zero term need suppression."""
+        june = (cohort(100, RevolverStatus=term)[0]
+                + cohort(40, start=150, LoanStatus=paid, RevolverStatus=revolver, PaidInFullDate="2030-02-10")[0]
+                + cohort(3, start=300, LoanStatus=paid, RevolverStatus=term, TermInMonths="0",
+                         PaidInFullDate="2030-02-10")[0])
+        later = [{**june[0], "TermInMonths": "84"}, *june[1:]] if change else june
+        result = self.compare(june, later)
+        for side in ("earlier", "later"):
+            del result[side]["sha256"], result[side]["expected_sha256"]
+        return result
+
+    def test_both_spellings_give_the_same_report(self):
+        as_written = self.report("P I F", "N", "Y")
+        self.assertEqual(json.dumps(as_written), json.dumps(self.report("PIF", "0", "1")))
+        shares = as_written["tier_2"]["earlier"]["term_shares"]
+        self.assertEqual((shares["LoanStatus"]["PIF"]["rows"], shares["LoanStatus"]["PIF"]["zero"]),
+                         (43, {"count": "suppressed", "share": None}))
+        self.assertEqual((shares["RevolverStatus"]["0"]["rows"], shares["RevolverStatus"]["1"]["rows"]), (103, 40))
+        self.assertNotIn("P I F", json.dumps(as_written))
+
+    def test_both_spellings_give_the_same_class_and_fallback(self):
+        as_written = self.report("P I F", "N", "Y", change=True)
+        self.assertEqual(json.dumps(as_written), json.dumps(self.report("PIF", "0", "1", change=True)))
+        self.assertEqual(as_written["classification"], "evidence_of_post_origination_change")
+
+    def test_paid_in_full_exits_are_tied_to_their_status_group(self):
+        rows = cohort(40)[0] + cohort(20, start=100, LoanStatus="P I F", PaidInFullDate="2030-02-10")[0]
+        result = self.tier_two(rows)["relations"]["PaidInFullDate"]
+        self.assertEqual(result, {"exits_equal_status_rows": True, "not_computable_equals_unusable_terms": True})
+
+    def test_spelling_never_reaches_the_direct_evidence(self):
+        """Tier 1 reads CHGOFF exactly, before and after the amendment."""
+        for text, charged_off in ((" CHGOFF ", 12), ("C H G O F F", 0), ("P I F", 0)):
+            rows = cohort(12, LoanStatus=text)[0]
+            result = self.compare(rows, rows)
+            self.assertEqual((result["classification"], result["at_risk"]),
+                             ("no_change_observed_in_available_window", 12))
+            coverage = json.dumps(result["coverage"]["charged_off"])
+            self.assertEqual('"denominator": 12' in coverage, charged_off == 12, (text, coverage))
+
+
 class RunTest(RunCase):
     JUNE_P1 = "FOIA_7a_FY2010_FY2019_asof_260630.csv"
 
@@ -748,8 +864,14 @@ class PlanLockTest(RunCase):
         with self.assertRaisesRegex(ValueError, "not the approved plan"):
             audit.load_plan(self.approved_copy(raw))
 
+    def test_the_amendment_2_plan_is_refused(self):
+        raw = amendment_2_plan()
+        self.assertEqual(hashlib.sha256(raw).hexdigest(), AMENDMENT_2)
+        with self.assertRaisesRegex(ValueError, "not the approved plan"):
+            audit.load_plan(self.approved_copy(raw))
+
     def test_the_amendment_1_plan_is_refused(self):
-        self.assertNotIn(audit.LOCK, (AMENDMENT_1, SUPERSEDED))
+        self.assertNotIn(audit.LOCK, (AMENDMENT_2, AMENDMENT_1, SUPERSEDED))
         raw = amendment_1_plan()
         self.assertEqual(hashlib.sha256(raw).hexdigest(), AMENDMENT_1)
         with self.assertRaisesRegex(ValueError, "not the approved plan"):

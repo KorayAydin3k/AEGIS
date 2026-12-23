@@ -57,6 +57,32 @@ Apply the first rule that matches, separately for each comparison.
 
 Always report the number and share of changed loans beside the class. The 80% minimum is a judgment made before seeing the data.
 
+## Source labels
+
+The files write three labels differently from the data dictionary. Tier 2 groups loans by the canonical label.
+
+| Field | In the files | Canonical label | Meaning in the dictionary |
+| --- | --- | --- | --- |
+| `LoanStatus` | `P I F` | `PIF` | Paid in full |
+| `RevolverStatus` | `N` | `0` | Term loan |
+| `RevolverStatus` | `Y` | `1` | Revolving line of credit |
+
+`CANCLD`, `CHGOFF`, `COMMIT`, `EXEMPT`, `PIF`, `0` and `1` are already canonical and keep their meaning.
+
+**Rule.** Surrounding whitespace is stripped, and empty text is `missing`. The remaining text must equal a label in this section exactly, in its own field. Letter case and inner whitespace are not adjusted, so `p i f`, `P  I  F` and `0.0` are not recognized.
+
+**Unrecognized text** is counted as `other`. It is never dropped, guessed or printed. It does not stop the run, and it does not change which loans qualify, the coverage or the class.
+
+**Where it applies.** The label is translated in memory for each row before Tier 2 groups are counted, so every disclosure step sees canonical labels only. The CSV files are never changed. Tier 1 reads `CHGOFF` as before, and no other text maps to it.
+
+**Definition and interpretation.** The dictionary defines the canonical labels. It lists neither `P I F` nor `N` and `Y`, so the mapping is this study's reading of the file format:
+
+- `P I F` is `PIF` with spaces between the letters. No other dictionary status resembles it.
+- `N` and `Y` are read as no and yes to "is this loan a revolver?". [SBA](https://www.sba.gov/partners/lenders/7a-loan-program/types-7a-loans) permits revolving lines in standard 7(a) lending only under SBA Express, Export Express or CAPLines. In all four files `Y` is rare in the standard, Preferred Lenders and International Trade programs and is the usual value in Working Capital CAPLines. The opposite reading would make nearly all standard loans revolvers.
+- A [codebook for older SBA data](https://www.stats.uwo.ca/faculty/aim/2017/sdm/notebooks/01-sba/DataDescription-2017.pdf) defines its revolving credit flag as "Y = Yes" and does not define N.
+
+**What stays uncertain.** No SBA document was found that defines `N` and `Y` for this field, and single loans may be flagged wrongly. Tier 2 never affects the class.
+
 ## Disclosure control
 
 The class always comes from exact counts. Disclosure control is the last step and cannot change it. The plan holds the exact order, equations and constraints.
@@ -261,6 +287,12 @@ The first plan (`d825eb48…`, commit `cec3117`) withheld breakdown cells below 
 ## Amendment 2
 
 The amended plan (`69f7adeb…`, commit `0e7614d`) treated an omitted breakdown as final and did not check its counts again. In 4,000 synthetic reports, 14 omitted counts, four of them from 1 through 9, could still be computed from what stayed published. Steps 10 and 11 add a final check of the serialized report. Steps 12 and 13 add the Star Rule, because rerunning the algorithm on a synthetic report recovered a withheld count of 9. One budget of 2,000 candidates for each count replaces search limits that were left open. One constraint was added: an exit table holds at most as many loans as the file. Four relations between counts are now published. A comparison without a checked report is withheld without a class, and every attempt is recorded in one folder that is checked against every branch. Matching, changes, coverage and classification are unchanged. The amendment was made before any June file was downloaded and before any comparison was run.
+
+## Amendment 3
+
+The second amended plan (`bf26eb79…`, commit `fb3be6e`) took its status labels from the data dictionary. The files spell three of them differently, so loans marked `P I F`, `N` or `Y` would have been counted as `other`. The section Source labels adds the translation. Keys, matching, changes, coverage, classification, the Star Rule, suppression thresholds and source files are unchanged.
+
+This amendment was made after the June files were downloaded. Each file had been checked for quality on its own: format, missing and invalid values, dates, repeated keys and label spellings. No loan had been matched between files, no term compared and no attempt started. No rule was changed because of those counts.
 
 ## Order of work
 
