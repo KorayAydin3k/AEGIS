@@ -1,0 +1,166 @@
+name: Provenance replay (temporary)
+
+# Temporary. Re-runs three recorded studies on Linux and uploads the new replay manifests.
+# It commits nothing. Delete this file once the records have been reviewed.
+on:
+  push:
+    branches: [fix/lf-line-endings]
+    paths: [.github/workflows/provenance-replay.yml]
+
+permissions:
+  contents: read
+
+jobs:
+  replay:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    env:
+      REPLAY_COMMIT: a5dc6b52228a437882cd4f8adf6763361b5de42f
+      # The thread counts used by the SBA recorder and the release check script.
+      OMP_NUM_THREADS: '2'
+      OPENBLAS_NUM_THREADS: '1'
+    steps:
+      - name: Check out the replay commit
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          ref: ${{ env.REPLAY_COMMIT }}
+          persist-credentials: false
+
+      - name: Verify the checked-out commit
+        run: |
+          head=$(git rev-parse HEAD)
+          echo "HEAD is $head"
+          test "$head" = "$REPLAY_COMMIT"
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951  # v10.4.2
+        with:
+          version: '0.10.8'
+          enable-cache: false
+
+      - name: Download and verify datasets
+        run: |
+          fetch() {
+            curl --fail --silent --show-error --location --proto '=https' --proto-redir '=https' \
+              --retry 5 --retry-delay 10 --retry-all-errors --connect-timeout 30 --max-time 900 \
+              --output "$1" "$2"
+          }
+          mkdir -p data/raw/south-german data/raw/sba7a
+          sba=https://data.sba.gov/sites/default/files/uploaded_resources
+          fetch data/raw/south-german/uci.zip https://archive.ics.uci.edu/static/public/522/south+german+credit.zip
+          for name in FOIA_7a_FY2010_FY2019_asof_260930.csv FOIA_7a_FY2020_Present_asof_260930.csv; do
+            fetch "data/raw/sba7a/$name" "$sba/$name"
+          done
+          sha256sum --check --strict <<'SUMS'
+          0b40d40eb7321693d559e247a556f88a6cc8df8489c3cb2ae084db7592584551  data/raw/south-german/uci.zip
+          39aa32b71fb5dbb4bfb178c9b3d597c92bb6903622027c2f8360d13e57d0abb2  data/raw/sba7a/FOIA_7a_FY2010_FY2019_asof_260930.csv
+          b56194df6da2c22c318fcfc9f8f087152bc54e2be391c4cc70316514c37ef8e6  data/raw/sba7a/FOIA_7a_FY2020_Present_asof_260930.csv
+          SUMS
+
+      - name: Record the existing lineage digests
+        id: baseline
+        run: sha256sum reports/*.lineage.json | tee "$RUNNER_TEMP/lineage-before.sha256"
+
+      # Each replay runs even if an earlier one failed. Any failure still fails the job.
+      - name: Replay South German
+        id: south_german
+        if: ${{ !cancelled() && steps.baseline.outcome == 'success' }}
+        run: uv run --no-project --python 3.12.11 --with numpy==2.3.5 --with scipy==1.17.0 --with scikit-learn==1.8.0 python benchmarks/south_german.py --archive data/raw/south-german/uci.zip --verify-replay
+
+      - name: Replay SBA calibration 2023
+        id: sba_calibration
+        if: ${{ !cancelled() && steps.baseline.outcome == 'success' }}
+        run: uv run --no-project --python 3.12.11 --with numpy==2.3.5 --with scipy==1.18.1 --with scikit-learn==1.8.0 --with pandas==3.1.2 python benchmarks/record_sba_calibration_2023.py
+
+      - name: Replay SBA holdout 2022
+        id: sba_holdout
+        if: ${{ !cancelled() && steps.baseline.outcome == 'success' }}
+        run: uv run --no-project --python 3.12.11 --with numpy==2.3.5 --with scipy==1.18.1 --with scikit-learn==1.8.0 --with pandas==3.1.2 python benchmarks/record_sba_2022.py
+
+      - name: Check and collect new manifests
+        id: collect
+        if: ${{ !cancelled() && steps.baseline.outcome == 'success' }}
+        env:
+          SOUTH_GERMAN: ${{ steps.south_german.outcome }}
+          SBA_CALIBRATION: ${{ steps.sba_calibration.outcome }}
+          SBA_HOLDOUT: ${{ steps.sba_holdout.outcome }}
+        run: |
+          python3 - <<'PY'
+          import hashlib, json, os, shutil, subprocess
+          from pathlib import Path
+
+          commit = os.environ["REPLAY_COMMIT"]
+          temp = Path(os.environ["RUNNER_TEMP"])
+          out = temp / "replay-out"
+          out.mkdir()
+          digest = lambda data: hashlib.sha256(data).hexdigest()
+          before = {}
+          for line in (temp / "lineage-before.sha256").read_text().splitlines():
+              value, path = line.split(maxsplit=1)
+              before[path.lstrip("*")] = value
+          root = Path.cwd().resolve()
+
+          def source_problems(sources):
+              """Recalculate every recorded source digest against the checked-out files."""
+              if not isinstance(sources, dict) or not sources:
+                  return ["replay_source_sha256 is missing or empty"]
+              problems = []
+              for source, expected in sources.items():
+                  resolved = (root / source).resolve()
+                  if Path(source).is_absolute():
+                      problems.append(f"source path is absolute: {source}")
+                  elif not resolved.is_relative_to(root):
+                      problems.append(f"source path leaves the repository: {source}")
+                  elif not resolved.is_file():
+                      problems.append(f"source file does not exist: {source}")
+                  else:
+                      actual = digest(resolved.read_bytes())
+                      if actual != expected:
+                          problems.append(f"source digest mismatch: {source} (recorded {expected}, actual {actual})")
+              return problems
+
+          lines, invalid = [], False
+          for study, variable, name in (
+                  ("south-german-credit", "SOUTH_GERMAN", "south-german-credit.lineage.json"),
+                  ("sba-calibration-2023", "SBA_CALIBRATION", "sba-calibration-2023.lineage.json"),
+                  ("sba-holdout-2022", "SBA_HOLDOUT", "sba-holdout-2022.replay.lineage.json")):
+              outcome = os.environ[variable]
+              if outcome != "success":
+                  lines.append(f"{study}: replay {outcome}; no manifest collected")
+                  continue
+              record = f"reports/{study}.lineage.json"
+              report = f"reports/{study}.json"
+              data = Path(record).read_bytes()
+              manifest = json.loads(data)
+              published = subprocess.check_output(["git", "cat-file", "blob", f"{commit}:{report}"])
+              checks = {
+                  "manifest changed": digest(data) != before[record],
+                  "replay_checkout_head is the replay commit": manifest["replay_checkout_head"] == commit,
+                  "report_path uses forward slashes": manifest["report_path"] == report,
+                  "published report unchanged": Path(report).read_bytes() == published,
+                  "report_sha256 matches the published report": manifest["report_sha256"] == digest(published),
+              }
+              failed = [f"check failed: {label}" for label, passed in checks.items() if not passed]
+              failed += source_problems(manifest.get("replay_source_sha256"))
+              if failed:
+                  invalid = True
+                  lines.append(f"{study}: replay succeeded but the manifest was not collected")
+                  lines += [f"{study}: {problem}" for problem in failed]
+                  continue
+              shutil.copyfile(record, out / name)
+              lines.append(f"{study}: replay succeeded; collected {name} (sha256 {digest(data)})")
+
+          print("\n".join(lines))
+          with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as summary:
+              summary.write("### Provenance replay\n\n" + "".join(f"- {line}\n" for line in lines))
+          raise SystemExit(1 if invalid else 0)
+          PY
+
+      - name: Upload new manifests
+        if: ${{ !cancelled() && steps.baseline.outcome == 'success' }}
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9  # v7.0.2
+        with:
+          name: provenance-replay
+          path: ${{ runner.temp }}/replay-out/
+          retention-days: 3
+          if-no-files-found: error
