@@ -1,0 +1,109 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://aegis.invalid/ftc/0.1.1/semantic-claim.schema.json",
+  "allOf": [
+    {
+      "$ref": "common.schema.json#/$defs/envelope"
+    }
+  ],
+  "unevaluatedProperties": false,
+  "required": [
+    "source_field",
+    "provider",
+    "topic",
+    "statement",
+    "scope",
+    "evidence"
+  ],
+  "properties": {
+    "record_type": {
+      "const": "semantic-claim"
+    },
+    "record_id": {
+      "pattern": "^ftc:semantic-claim:"
+    },
+    "record_version": {
+      "const": 1
+    },
+    "supersedes": {
+      "properties": {
+        "record": {
+          "properties": {
+            "record_id": {
+              "pattern": "^ftc:semantic-claim:"
+            }
+          }
+        }
+      }
+    },
+    "source_field": {
+      "$ref": "common.schema.json#/$defs/ref_source_field"
+    },
+    "provider": {
+      "$ref": "common.schema.json#/$defs/text"
+    },
+    "topic": {
+      "enum": [
+        "definition",
+        "unit",
+        "missing_value",
+        "special_code"
+      ]
+    },
+    "statement": {
+      "$ref": "common.schema.json#/$defs/text"
+    },
+    "scope": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "releases"
+      ],
+      "properties": {
+        "releases": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "$ref": "common.schema.json#/$defs/ref_source_release"
+          }
+        },
+        "exclusions": {
+          "$ref": "common.schema.json#/$defs/text_list"
+        }
+      }
+    },
+    "evidence": {
+      "$ref": "common.schema.json#/$defs/evidence_refs"
+    },
+    "concept_mapping": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "concept",
+        "relation",
+        "limits",
+        "evidence"
+      ],
+      "properties": {
+        "concept": {
+          "$ref": "common.schema.json#/$defs/ref_canonical_concept"
+        },
+        "relation": {
+          "enum": [
+            "same",
+            "close",
+            "broader",
+            "narrower"
+          ]
+        },
+        "limits": {
+          "$ref": "common.schema.json#/$defs/text"
+        },
+        "evidence": {
+          "$ref": "common.schema.json#/$defs/evidence_refs"
+        }
+      }
+    }
+  }
+}

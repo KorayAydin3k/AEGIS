@@ -1,0 +1,479 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://aegis.invalid/ftc/0.1.1/review-record.schema.json",
+  "allOf": [
+    {
+      "$ref": "common.schema.json#/$defs/envelope"
+    },
+    {
+      "if": {
+        "properties": {
+          "status": {
+            "const": "external_review_deferred"
+          }
+        },
+        "required": [
+          "status"
+        ]
+      },
+      "then": {
+        "required": [
+          "deferral",
+          "visible_notice",
+          "review_process"
+        ],
+        "properties": {
+          "actor": false,
+          "actor_role": false
+        }
+      },
+      "else": {
+        "required": [
+          "actor",
+          "actor_role"
+        ],
+        "properties": {
+          "deferral": false
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "status": {
+            "const": "prepared"
+          }
+        },
+        "required": [
+          "status"
+        ]
+      },
+      "then": {
+        "properties": {
+          "actor_role": {
+            "const": "preparer"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "status": {
+            "enum": [
+              "independently_reviewed",
+              "reviewed_with_unresolved_disagreement"
+            ]
+          }
+        },
+        "required": [
+          "status"
+        ]
+      },
+      "then": {
+        "properties": {
+          "actor_role": {
+            "const": "independent_reviewer"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "actor_role": {
+            "const": "independent_reviewer"
+          }
+        },
+        "required": [
+          "actor_role"
+        ]
+      },
+      "then": {
+        "required": [
+          "independence",
+          "own_check",
+          "review_process"
+        ],
+        "properties": {
+          "actor": {
+            "properties": {
+              "actor_type": {
+                "const": "person"
+              }
+            }
+          },
+          "ai_contribution": {
+            "properties": {
+              "level": {
+                "enum": [
+                  "none",
+                  "assisted"
+                ]
+              }
+            }
+          },
+          "prepared_by": {
+            "properties": {
+              "actor_type": {
+                "const": "person"
+              }
+            }
+          }
+        }
+      },
+      "else": {
+        "properties": {
+          "independence": false,
+          "own_check": false
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "status": {
+            "const": "changes_requested"
+          }
+        },
+        "required": [
+          "status"
+        ]
+      },
+      "then": {
+        "required": [
+          "requested_changes"
+        ],
+        "properties": {
+          "actor_role": {
+            "enum": [
+              "independent_reviewer",
+              "project_owner"
+            ]
+          }
+        }
+      },
+      "else": {
+        "properties": {
+          "requested_changes": false
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "status": {
+            "const": "reviewed_with_unresolved_disagreement"
+          }
+        },
+        "required": [
+          "status"
+        ]
+      },
+      "then": {
+        "required": [
+          "disagreement"
+        ]
+      },
+      "else": {
+        "properties": {
+          "disagreement": false
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "status": {
+            "const": "project_approved"
+          }
+        },
+        "required": [
+          "status"
+        ]
+      },
+      "then": {
+        "required": [
+          "approval"
+        ],
+        "properties": {
+          "actor_role": {
+            "const": "project_owner"
+          },
+          "actor": {
+            "properties": {
+              "actor_type": {
+                "const": "person"
+              }
+            }
+          }
+        },
+        "if": {
+          "properties": {
+            "approval": {
+              "properties": {
+                "external_review": {
+                  "properties": {
+                    "state": {
+                      "const": "completed"
+                    }
+                  },
+                  "required": [
+                    "state"
+                  ]
+                }
+              },
+              "required": [
+                "external_review"
+              ]
+            }
+          },
+          "required": [
+            "approval"
+          ]
+        },
+        "else": {
+          "required": [
+            "visible_notice"
+          ]
+        }
+      },
+      "else": {
+        "properties": {
+          "approval": false
+        }
+      }
+    },
+    {
+      "if": {
+        "anyOf": [
+          {
+            "properties": {
+              "actor_role": {
+                "const": "independent_reviewer"
+              }
+            },
+            "required": [
+              "actor_role"
+            ]
+          },
+          {
+            "properties": {
+              "status": {
+                "const": "external_review_deferred"
+              }
+            },
+            "required": [
+              "status"
+            ]
+          }
+        ]
+      },
+      "else": {
+        "properties": {
+          "review_process": false
+        }
+      }
+    }
+  ],
+  "unevaluatedProperties": false,
+  "required": [
+    "reviewed_record",
+    "status"
+  ],
+  "properties": {
+    "record_type": {
+      "const": "review-record"
+    },
+    "record_id": {
+      "pattern": "^ftc:review-record:"
+    },
+    "record_version": {
+      "const": 1
+    },
+    "supersedes": {
+      "properties": {
+        "record": {
+          "$ref": "common.schema.json#/$defs/ref_review"
+        }
+      }
+    },
+    "reviewed_record": {
+      "$ref": "common.schema.json#/$defs/pinned_ref"
+    },
+    "status": {
+      "enum": [
+        "prepared",
+        "independently_reviewed",
+        "changes_requested",
+        "reviewed_with_unresolved_disagreement",
+        "project_approved",
+        "external_review_deferred"
+      ]
+    },
+    "actor": {
+      "$ref": "common.schema.json#/$defs/actor"
+    },
+    "actor_role": {
+      "enum": [
+        "preparer",
+        "independent_reviewer",
+        "project_owner"
+      ]
+    },
+    "independence": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "preparer_id",
+        "relationship",
+        "statement"
+      ],
+      "properties": {
+        "preparer_id": {
+          "$ref": "common.schema.json#/$defs/person_actor_id"
+        },
+        "relationship": {
+          "const": "different_person"
+        },
+        "statement": {
+          "$ref": "common.schema.json#/$defs/text"
+        }
+      }
+    },
+    "own_check": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "method",
+        "sources"
+      ],
+      "properties": {
+        "method": {
+          "$ref": "common.schema.json#/$defs/text"
+        },
+        "sources": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "common.schema.json#/$defs/source_basis"
+          }
+        }
+      }
+    },
+    "requested_changes": {
+      "$ref": "common.schema.json#/$defs/text_list"
+    },
+    "disagreement": {
+      "$ref": "common.schema.json#/$defs/text"
+    },
+    "approval": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "approved_use",
+        "external_review",
+        "counts_as_independent_verification"
+      ],
+      "properties": {
+        "approved_use": {
+          "$ref": "common.schema.json#/$defs/text"
+        },
+        "external_review": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "process",
+            "state"
+          ],
+          "properties": {
+            "process": {
+              "$ref": "common.schema.json#/$defs/review_process"
+            },
+            "state": {
+              "enum": [
+                "pending",
+                "deferred",
+                "completed"
+              ]
+            },
+            "independent_reviews": {
+              "type": "array",
+              "minItems": 1,
+              "uniqueItems": true,
+              "items": {
+                "$ref": "common.schema.json#/$defs/pinned_ref_review"
+              }
+            }
+          },
+          "allOf": [
+            {
+              "if": {
+                "properties": {
+                  "state": {
+                    "const": "completed"
+                  }
+                },
+                "required": [
+                  "state"
+                ]
+              },
+              "then": {
+                "required": [
+                  "independent_reviews"
+                ],
+                "if": {
+                  "properties": {
+                    "process": {
+                      "properties": {
+                        "kind": {
+                          "const": "two_person_consistency"
+                        }
+                      }
+                    }
+                  }
+                },
+                "then": {
+                  "properties": {
+                    "independent_reviews": {
+                      "minItems": 2
+                    }
+                  }
+                }
+              }
+            }
+          ]
+        },
+        "counts_as_independent_verification": {
+          "const": false
+        }
+      }
+    },
+    "deferral": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "reason",
+        "open_items",
+        "reviewers"
+      ],
+      "properties": {
+        "reason": {
+          "$ref": "common.schema.json#/$defs/text"
+        },
+        "open_items": {
+          "$ref": "common.schema.json#/$defs/text_list"
+        },
+        "reviewers": {
+          "$ref": "common.schema.json#/$defs/missing"
+        }
+      }
+    },
+    "visible_notice": {
+      "$ref": "common.schema.json#/$defs/text"
+    },
+    "review_process": {
+      "$ref": "common.schema.json#/$defs/review_process"
+    }
+  }
+}

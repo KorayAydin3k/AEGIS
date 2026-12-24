@@ -1,0 +1,5301 @@
+{
+  "records": [
+    {
+      "schema_version": "0.1.1",
+      "record_type": "data-source",
+      "record_id": "ftc:data-source:sba-7a",
+      "record_version": 1,
+      "created_at": "2026-12-24T15:30:00Z",
+      "prepared_by": {
+        "actor_id": "org-aegis",
+        "actor_type": "organization"
+      },
+      "ai_contribution": {
+        "level": "drafted",
+        "system": "Claude",
+        "description": "Candidate fixture for schema review."
+      },
+      "publisher": "U.S. Small Business Administration",
+      "dataset_name": "SBA 7(a) FOIA loan data"
+    },
+    {
+      "schema_version": "0.1.1",
+      "record_type": "source-release",
+      "record_id": "ftc:source-release:sba-7a.fy2010-2019-2026-09-30",
+      "record_version": 1,
+      "created_at": "2026-12-24T15:30:00Z",
+      "prepared_by": {
+        "actor_id": "org-aegis",
+        "actor_type": "organization"
+      },
+      "ai_contribution": {
+        "level": "drafted",
+        "system": "Claude",
+        "description": "Candidate fixture for schema review."
+      },
+      "data_source": {
+        "record_id": "ftc:data-source:sba-7a",
+        "record_version": 1
+      },
+      "sha256": "39aa32b71fb5dbb4bfb178c9b3d597c92bb6903622027c2f8360d13e57d0abb2",
+      "sha256_scope": "complete_file_bytes",
+      "file_name": "FOIA_7a_FY2010_FY2019_asof_260930.csv",
+      "source_url": {
+        "state": "present",
+        "value": "https://data.sba.gov/sites/default/files/uploaded_resources/FOIA_7a_FY2010_FY2019_asof_260930.csv",
+        "source": {
+          "repository": {
+            "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+            "path": "benchmarks/aegis_sba_batch.py",
+            "file_sha256": "5303fc5d74cf0e32c4b28bff46ed9dcf20afeb1cef3435be7858df498820db85",
+            "lines": {
+              "start": 24,
+              "end": 26
+            }
+          }
+        }
+      },
+      "pinned_at": [
+        {
+          "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+          "path": "benchmarks/aegis_sba_batch.py",
+          "file_sha256": "5303fc5d74cf0e32c4b28bff46ed9dcf20afeb1cef3435be7858df498820db85",
+          "lines": {
+            "start": 24,
+            "end": 26
+          }
+        }
+      ],
+      "existing_release_id": "fy2010-2019-2026-09-30",
+      "declared_marker": {
+        "state": "present",
+        "kind": "snapshot_date",
+        "value": "2026-09-30",
+        "source": {
+          "repository": {
+            "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+            "path": "reports/sba7a-36m.json",
+            "file_sha256": "65bb1979ba9e07829f65832dea2920f3bc5091d3e61e35ef68c600711741f07d",
+            "json_pointer": "/snapshot"
+          }
+        }
+      }
+    },
+    {
+      "schema_version": "0.1.1",
+      "record_type": "source-field",
+      "record_id": "ftc:source-field:sba-7a.terminmonths",
+      "record_version": 1,
+      "created_at": "2026-12-24T15:30:00Z",
+      "prepared_by": {
+        "actor_id": "org-aegis",
+        "actor_type": "organization"
+      },
+      "ai_contribution": {
+        "level": "drafted",
+        "system": "Claude",
+        "description": "Candidate fixture for schema review."
+      },
+      "data_source": {
+        "record_id": "ftc:data-source:sba-7a",
+        "record_version": 1
+      },
+      "original_name": "TermInMonths",
+      "provider": "U.S. Small Business Administration",
+      "schema_context": {
+        "name": "SBA 7(a) FOIA CSV",
+        "version": {
+          "state": "not_investigated",
+          "open_question": "Does SBA publish a version for this file layout?"
+        }
+      },
+      "observed_in": [
+        {
+          "record_id": "ftc:source-release:sba-7a.fy2010-2019-2026-09-30",
+          "record_version": 1
+        }
+      ]
+    },
+    {
+      "schema_version": "0.1.1",
+      "record_type": "evidence-record",
+      "record_id": "ftc:evidence-record:sba.term-rule",
+      "record_version": 1,
+      "created_at": "2026-12-24T15:30:00Z",
+      "prepared_by": {
+        "actor_id": "org-aegis",
+        "actor_type": "organization"
+      },
+      "ai_contribution": {
+        "level": "drafted",
+        "system": "Claude",
+        "description": "Candidate fixture for schema review."
+      },
+      "collected_at": {
+        "state": "not_applicable",
+        "reason": "Read from the committed file at the pinned commit; the pin fixes the content."
+      },
+      "access_channel": {
+        "state": "not_applicable",
+        "reason": "The source is a file in the repository."
+      },
+      "content_sha256": {
+        "state": "present",
+        "value": "5303fc5d74cf0e32c4b28bff46ed9dcf20afeb1cef3435be7858df498820db85",
+        "source": {
+          "repository": {
+            "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+            "path": "benchmarks/aegis_sba_batch.py",
+            "file_sha256": "5303fc5d74cf0e32c4b28bff46ed9dcf20afeb1cef3435be7858df498820db85",
+            "lines": {
+              "start": 72,
+              "end": 72
+            }
+          }
+        }
+      },
+      "exclusions": {
+        "state": "not_applicable",
+        "reason": "The scope names one exact file location."
+      },
+      "currency_when_recorded": "current",
+      "evidence_type": "repository_observation",
+      "observation": "The pipeline divides TermInMonths by 12 to build term_years.",
+      "sources": [
+        {
+          "repository": {
+            "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+            "path": "benchmarks/aegis_sba_batch.py",
+            "file_sha256": "5303fc5d74cf0e32c4b28bff46ed9dcf20afeb1cef3435be7858df498820db85",
+            "lines": {
+              "start": 72,
+              "end": 72
+            }
+          }
+        }
+      ],
+      "scope": "The sba7a-36m pipeline.",
+      "collection_method": "Direct reading of the pinned repository file.",
+      "basis": "repository_reproducible",
+      "coverage": "full_for_stated_scope",
+      "consistency": "single_source",
+      "limitations": [
+        "Shows the code, not when a value became known."
+      ]
+    },
+    {
+      "schema_version": "0.1.1",
+      "record_type": "derivation",
+      "record_id": "ftc:derivation:sba-7a.term-years",
+      "record_version": 1,
+      "created_at": "2026-12-24T15:30:00Z",
+      "prepared_by": {
+        "actor_id": "org-aegis",
+        "actor_type": "organization"
+      },
+      "ai_contribution": {
+        "level": "drafted",
+        "system": "Claude",
+        "description": "Candidate fixture for schema review."
+      },
+      "pipeline": "sba7a-36m",
+      "kind": "fixed_rule",
+      "inputs": [
+        {
+          "input": {
+            "record_id": "ftc:source-field:sba-7a.terminmonths",
+            "record_version": 1
+          },
+          "requirement": "required"
+        }
+      ],
+      "rule": "TermInMonths divided by 12.",
+      "established_at": [
+        {
+          "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+          "path": "benchmarks/aegis_sba_batch.py",
+          "file_sha256": "5303fc5d74cf0e32c4b28bff46ed9dcf20afeb1cef3435be7858df498820db85",
+          "lines": {
+            "start": 72,
+            "end": 72
+          }
+        }
+      ],
+      "missing_value_behavior": {
+        "state": "present",
+        "value": "Loans need a positive TermInMonths before this step.",
+        "source": {
+          "repository": {
+            "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+            "path": "benchmarks/aegis_sba_batch.py",
+            "file_sha256": "5303fc5d74cf0e32c4b28bff46ed9dcf20afeb1cef3435be7858df498820db85",
+            "lines": {
+              "start": 65,
+              "end": 65
+            }
+          }
+        }
+      },
+      "temporal_effect": {
+        "state": "present",
+        "value": "Keeps the timing of the input unchanged.",
+        "source": {
+          "repository": {
+            "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+            "path": "benchmarks/aegis_sba_batch.py",
+            "file_sha256": "5303fc5d74cf0e32c4b28bff46ed9dcf20afeb1cef3435be7858df498820db85",
+            "lines": {
+              "start": 72,
+              "end": 72
+            }
+          }
+        }
+      }
+    },
+    {
+      "schema_version": "0.1.1",
+      "record_type": "derived-feature",
+      "record_id": "ftc:derived-feature:sba-7a.term-years",
+      "record_version": 1,
+      "created_at": "2026-12-24T15:30:00Z",
+      "prepared_by": {
+        "actor_id": "org-aegis",
+        "actor_type": "organization"
+      },
+      "ai_contribution": {
+        "level": "drafted",
+        "system": "Claude",
+        "description": "Candidate fixture for schema review."
+      },
+      "feature_name": "term_years",
+      "pipeline": "sba7a-36m",
+      "derivation": {
+        "record_id": "ftc:derivation:sba-7a.term-years",
+        "record_version": 1
+      },
+      "meaning": {
+        "state": "present",
+        "value": "Recorded loan term in years.",
+        "source": {
+          "repository": {
+            "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+            "path": "benchmarks/aegis_sba_batch.py",
+            "file_sha256": "5303fc5d74cf0e32c4b28bff46ed9dcf20afeb1cef3435be7858df498820db85",
+            "lines": {
+              "start": 72,
+              "end": 72
+            }
+          }
+        }
+      }
+    },
+    {
+      "schema_version": "0.1.1",
+      "record_type": "feature-usage",
+      "record_id": "ftc:feature-usage:sba7a-36m.origination.term-years",
+      "record_version": 1,
+      "created_at": "2026-12-24T15:30:00Z",
+      "prepared_by": {
+        "actor_id": "org-aegis",
+        "actor_type": "organization"
+      },
+      "ai_contribution": {
+        "level": "drafted",
+        "system": "Claude",
+        "description": "Candidate fixture for schema review."
+      },
+      "subject": {
+        "record_id": "ftc:derived-feature:sba-7a.term-years",
+        "record_version": 1
+      },
+      "role": "derived_input",
+      "target": {
+        "kind": "model",
+        "identity_status": "existing_id",
+        "existing_id": "sba7a-36m/origination",
+        "definition": {
+          "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+          "path": "benchmarks/aegis_sba_batch.py",
+          "file_sha256": "5303fc5d74cf0e32c4b28bff46ed9dcf20afeb1cef3435be7858df498820db85",
+          "lines": {
+            "start": 101,
+            "end": 106
+          }
+        }
+      },
+      "rule": "Numeric input of the origination model.",
+      "established_at": [
+        {
+          "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+          "path": "benchmarks/aegis_sba_batch.py",
+          "file_sha256": "5303fc5d74cf0e32c4b28bff46ed9dcf20afeb1cef3435be7858df498820db85",
+          "lines": {
+            "start": 30,
+            "end": 30
+          }
+        },
+        {
+          "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+          "path": "benchmarks/aegis_sba_batch.py",
+          "file_sha256": "5303fc5d74cf0e32c4b28bff46ed9dcf20afeb1cef3435be7858df498820db85",
+          "lines": {
+            "start": 101,
+            "end": 106
+          }
+        }
+      ],
+      "mapping_method": "manual",
+      "decision_context": {
+        "record_id": "ftc:decision-context:sba.first-disbursement",
+        "record_version": 1
+      }
+    },
+    {
+      "schema_version": "0.1.1",
+      "record_type": "feature-usage",
+      "record_id": "ftc:feature-usage:sba7a-36m.cohort.terminmonths",
+      "record_version": 1,
+      "created_at": "2026-12-24T15:30:00Z",
+      "prepared_by": {
+        "actor_id": "org-aegis",
+        "actor_type": "organization"
+      },
+      "ai_contribution": {
+        "level": "drafted",
+        "system": "Claude",
+        "description": "Candidate fixture for schema review."
+      },
+      "subject": {
+        "record_id": "ftc:source-field:sba-7a.terminmonths",
+        "record_version": 1
+      },
+      "role": "cohort_eligibility",
+      "target": {
+        "kind": "cohort",
+        "identity_status": "code_location_only",
+        "description": "Eligible FY2010-FY2019 loans with 36 months of follow-up",
+        "definition": {
+          "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+          "path": "benchmarks/aegis_sba_batch.py",
+          "file_sha256": "5303fc5d74cf0e32c4b28bff46ed9dcf20afeb1cef3435be7858df498820db85",
+          "lines": {
+            "start": 64,
+            "end": 67
+          }
+        }
+      },
+      "rule": "TermInMonths must be greater than zero.",
+      "established_at": [
+        {
+          "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+          "path": "benchmarks/aegis_sba_batch.py",
+          "file_sha256": "5303fc5d74cf0e32c4b28bff46ed9dcf20afeb1cef3435be7858df498820db85",
+          "lines": {
+            "start": 65,
+            "end": 65
+          }
+        }
+      ],
+      "mapping_method": "manual",
+      "decision_context": {
+        "record_id": "ftc:decision-context:sba.first-disbursement",
+        "record_version": 1
+      },
+      "dependencies": [
+        {
+          "relation": "trains",
+          "source": {
+            "study_target": {
+              "kind": "cohort",
+              "identity_status": "code_location_only",
+              "description": "Eligible FY2010-FY2019 loans with 36 months of follow-up",
+              "definition": {
+                "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+                "path": "benchmarks/aegis_sba_batch.py",
+                "file_sha256": "5303fc5d74cf0e32c4b28bff46ed9dcf20afeb1cef3435be7858df498820db85",
+                "lines": {
+                  "start": 64,
+                  "end": 67
+                }
+              }
+            }
+          },
+          "target": {
+            "study_target": {
+              "kind": "model",
+              "identity_status": "existing_id",
+              "existing_id": "sba7a-36m/origination",
+              "definition": {
+                "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+                "path": "benchmarks/aegis_sba_batch.py",
+                "file_sha256": "5303fc5d74cf0e32c4b28bff46ed9dcf20afeb1cef3435be7858df498820db85",
+                "lines": {
+                  "start": 101,
+                  "end": 106
+                }
+              }
+            }
+          },
+          "effect": "indirect_through_cohort",
+          "established_at": [
+            {
+              "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+              "path": "benchmarks/aegis_sba_batch.py",
+              "file_sha256": "5303fc5d74cf0e32c4b28bff46ed9dcf20afeb1cef3435be7858df498820db85",
+              "lines": {
+                "start": 95,
+                "end": 106
+              }
+            }
+          ]
+        },
+        {
+          "relation": "trains",
+          "source": {
+            "study_target": {
+              "kind": "cohort",
+              "identity_status": "code_location_only",
+              "description": "Eligible FY2010-FY2019 loans with 36 months of follow-up",
+              "definition": {
+                "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+                "path": "benchmarks/aegis_sba_batch.py",
+                "file_sha256": "5303fc5d74cf0e32c4b28bff46ed9dcf20afeb1cef3435be7858df498820db85",
+                "lines": {
+                  "start": 64,
+                  "end": 67
+                }
+              }
+            }
+          },
+          "target": {
+            "study_target": {
+              "kind": "model",
+              "identity_status": "existing_id",
+              "existing_id": "sba7a-36m/amount_only",
+              "definition": {
+                "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+                "path": "benchmarks/aegis_sba_batch.py",
+                "file_sha256": "5303fc5d74cf0e32c4b28bff46ed9dcf20afeb1cef3435be7858df498820db85",
+                "lines": {
+                  "start": 101,
+                  "end": 106
+                }
+              }
+            }
+          },
+          "effect": "indirect_through_cohort",
+          "established_at": [
+            {
+              "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+              "path": "benchmarks/aegis_sba_batch.py",
+              "file_sha256": "5303fc5d74cf0e32c4b28bff46ed9dcf20afeb1cef3435be7858df498820db85",
+              "lines": {
+                "start": 95,
+                "end": 106
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "schema_version": "0.1.1",
+      "record_type": "temporal-claim",
+      "record_id": "ftc:temporal-claim:sba-7a.terminmonths.availability",
+      "record_version": 1,
+      "created_at": "2026-12-24T15:30:00Z",
+      "prepared_by": {
+        "actor_id": "org-aegis",
+        "actor_type": "organization"
+      },
+      "ai_contribution": {
+        "level": "drafted",
+        "system": "Claude",
+        "description": "Candidate fixture for schema review."
+      },
+      "subject": {
+        "record_id": "ftc:source-field:sba-7a.terminmonths",
+        "record_version": 1
+      },
+      "dimension": "actual_availability",
+      "source_release": {
+        "record_id": "ftc:source-release:sba-7a.fy2010-2019-2026-09-30",
+        "record_version": 1
+      },
+      "scope": "Value on record at first disbursement.",
+      "statement": {
+        "state": "investigated_unknown",
+        "searched": [
+          "reports/sba-term-assessment.json",
+          "docs/sba-term-availability.md"
+        ],
+        "searched_on": "2026-12-24"
+      },
+      "evidence": [
+        {
+          "record_id": "ftc:evidence-record:sba.term-assessment",
+          "record_version": 1
+        }
+      ],
+      "access": {
+        "accessing_party": {
+          "state": "not_defined_by_study",
+          "study": {
+            "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+            "path": "benchmarks/aegis_sba_batch.py",
+            "file_sha256": "5303fc5d74cf0e32c4b28bff46ed9dcf20afeb1cef3435be7858df498820db85",
+            "lines": {
+              "start": 60,
+              "end": 72
+            }
+          },
+          "explanation": "The study names no accessing party."
+        },
+        "access_channel": {
+          "state": "not_defined_by_study",
+          "study": {
+            "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+            "path": "benchmarks/aegis_sba_batch.py",
+            "file_sha256": "5303fc5d74cf0e32c4b28bff46ed9dcf20afeb1cef3435be7858df498820db85",
+            "lines": {
+              "start": 60,
+              "end": 72
+            }
+          },
+          "explanation": "The study names no access channel."
+        }
+      }
+    },
+    {
+      "schema_version": "0.1.1",
+      "record_type": "evidence-record",
+      "record_id": "ftc:evidence-record:sba.term-assessment",
+      "record_version": 1,
+      "created_at": "2026-12-24T15:30:00Z",
+      "prepared_by": {
+        "actor_id": "org-aegis",
+        "actor_type": "organization"
+      },
+      "ai_contribution": {
+        "level": "drafted",
+        "system": "Claude",
+        "description": "Candidate fixture for schema review."
+      },
+      "collected_at": {
+        "state": "not_applicable",
+        "reason": "Read from the committed file at the pinned commit; the pin fixes the content."
+      },
+      "access_channel": {
+        "state": "not_applicable",
+        "reason": "The source is a file in the repository."
+      },
+      "content_sha256": {
+        "state": "present",
+        "value": "f65adb00c33b06651d8e3c43f8889daa625b98562740c5bfd2205602fdba0148",
+        "source": {
+          "repository": {
+            "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+            "path": "reports/sba-term-assessment.json",
+            "file_sha256": "f65adb00c33b06651d8e3c43f8889daa625b98562740c5bfd2205602fdba0148",
+            "json_pointer": "/audit_finding"
+          }
+        }
+      },
+      "exclusions": {
+        "state": "not_applicable",
+        "reason": "The scope names one exact file location."
+      },
+      "currency_when_recorded": "current",
+      "evidence_type": "repository_observation",
+      "observation": "The authoritative SBA assessment holds the findings about TermInMonths.",
+      "sources": [
+        {
+          "repository": {
+            "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+            "path": "reports/sba-term-assessment.json",
+            "file_sha256": "f65adb00c33b06651d8e3c43f8889daa625b98562740c5bfd2205602fdba0148",
+            "json_pointer": "/audit_finding"
+          }
+        }
+      ],
+      "scope": "The audit finding section of the committed assessment.",
+      "collection_method": "Direct reading of the pinned repository file.",
+      "basis": "repository_reproducible",
+      "coverage": "partial",
+      "consistency": "single_source",
+      "limitations": [
+        "Findings are not copied here. Read them at the referenced location."
+      ]
+    },
+    {
+      "schema_version": "0.1.1",
+      "record_type": "assessment",
+      "record_id": "ftc:assessment:sba.term.mutability",
+      "record_version": 1,
+      "created_at": "2026-12-24T15:30:00Z",
+      "prepared_by": {
+        "actor_id": "org-aegis",
+        "actor_type": "organization"
+      },
+      "ai_contribution": {
+        "level": "drafted",
+        "system": "Claude",
+        "description": "Candidate fixture for schema review."
+      },
+      "family": "post_origination_mutability",
+      "subject": {
+        "record_id": "ftc:source-field:sba-7a.terminmonths",
+        "record_version": 1
+      },
+      "authority": "external_reference",
+      "scope": "As stated by the authoritative assessment.",
+      "evidence_coverage": "held_by_authoritative_source",
+      "authoritative_source": {
+        "location": {
+          "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+          "path": "reports/sba-term-assessment.json",
+          "file_sha256": "f65adb00c33b06651d8e3c43f8889daa625b98562740c5bfd2205602fdba0148",
+          "json_pointer": "/audit_finding/post_origination_mutability"
+        },
+        "findings_copied": false
+      },
+      "limitations": [
+        "This record adds no finding of its own."
+      ],
+      "reassess_when": [
+        "A new version of the authoritative assessment is committed",
+        "SBA publishes another snapshot"
+      ]
+    },
+    {
+      "schema_version": "0.1.1",
+      "record_type": "assessment",
+      "record_id": "ftc:assessment:sba.term.availability",
+      "record_version": 1,
+      "created_at": "2026-12-24T15:30:00Z",
+      "prepared_by": {
+        "actor_id": "org-aegis",
+        "actor_type": "organization"
+      },
+      "ai_contribution": {
+        "level": "drafted",
+        "system": "Claude",
+        "description": "Candidate fixture for schema review."
+      },
+      "family": "point_in_time_availability",
+      "subject": {
+        "record_id": "ftc:source-field:sba-7a.terminmonths",
+        "record_version": 1
+      },
+      "authority": "external_reference",
+      "scope": "As stated by the authoritative assessment.",
+      "evidence_coverage": "held_by_authoritative_source",
+      "authoritative_source": {
+        "location": {
+          "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+          "path": "reports/sba-term-assessment.json",
+          "file_sha256": "f65adb00c33b06651d8e3c43f8889daa625b98562740c5bfd2205602fdba0148",
+          "json_pointer": "/audit_finding/point_in_time_availability"
+        },
+        "findings_copied": false
+      },
+      "limitations": [
+        "The original term is not mapped to a catalog outcome."
+      ],
+      "reassess_when": [
+        "Evidence of the term at approval or disbursement appears"
+      ]
+    },
+    {
+      "schema_version": "0.1.1",
+      "record_type": "assessment",
+      "record_id": "ftc:assessment:sba.term.leakage",
+      "record_version": 1,
+      "created_at": "2026-12-24T15:30:00Z",
+      "prepared_by": {
+        "actor_id": "org-aegis",
+        "actor_type": "organization"
+      },
+      "ai_contribution": {
+        "level": "drafted",
+        "system": "Claude",
+        "description": "Candidate fixture for schema review."
+      },
+      "family": "feature_leakage",
+      "subject": {
+        "record_id": "ftc:feature-usage:sba7a-36m.origination.term-years",
+        "record_version": 1
+      },
+      "authority": "external_reference",
+      "scope": "As stated by the authoritative assessment.",
+      "evidence_coverage": "held_by_authoritative_source",
+      "authoritative_source": {
+        "location": {
+          "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+          "path": "reports/sba-term-assessment.json",
+          "file_sha256": "f65adb00c33b06651d8e3c43f8889daa625b98562740c5bfd2205602fdba0148",
+          "json_pointer": "/direct_feature_dependencies/0/leakage_status"
+        },
+        "findings_copied": false
+      },
+      "limitations": [
+        "This record adds no finding of its own."
+      ],
+      "reassess_when": [
+        "A new version of the authoritative assessment is committed"
+      ]
+    },
+    {
+      "schema_version": "0.1.1",
+      "record_type": "assessment",
+      "record_id": "ftc:assessment:sba.term.performance",
+      "record_version": 1,
+      "created_at": "2026-12-24T15:30:00Z",
+      "prepared_by": {
+        "actor_id": "org-aegis",
+        "actor_type": "organization"
+      },
+      "ai_contribution": {
+        "level": "drafted",
+        "system": "Claude",
+        "description": "Candidate fixture for schema review."
+      },
+      "family": "model_performance_impact",
+      "subject": {
+        "record_id": "ftc:feature-usage:sba7a-36m.origination.term-years",
+        "record_version": 1
+      },
+      "authority": "external_reference",
+      "scope": "As stated by the authoritative assessment.",
+      "evidence_coverage": "held_by_authoritative_source",
+      "authoritative_source": {
+        "location": {
+          "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+          "path": "reports/sba-term-assessment.json",
+          "file_sha256": "f65adb00c33b06651d8e3c43f8889daa625b98562740c5bfd2205602fdba0148",
+          "json_pointer": "/unresolved_questions/2/status"
+        },
+        "findings_copied": false
+      },
+      "limitations": [
+        "An open question is not evidence of no impact."
+      ],
+      "reassess_when": [
+        "A test of the effect is approved and completed"
+      ]
+    },
+    {
+      "schema_version": "0.1.1",
+      "record_type": "assessment",
+      "record_id": "ftc:assessment:sba.term.selection",
+      "record_version": 1,
+      "created_at": "2026-12-24T15:30:00Z",
+      "prepared_by": {
+        "actor_id": "org-aegis",
+        "actor_type": "organization"
+      },
+      "ai_contribution": {
+        "level": "drafted",
+        "system": "Claude",
+        "description": "Candidate fixture for schema review."
+      },
+      "family": "post_decision_selection",
+      "subject": {
+        "record_id": "ftc:feature-usage:sba7a-36m.cohort.terminmonths",
+        "record_version": 1
+      },
+      "authority": "external_reference",
+      "scope": "As stated by the authoritative assessment.",
+      "evidence_coverage": "held_by_authoritative_source",
+      "authoritative_source": {
+        "location": {
+          "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+          "path": "reports/sba-term-assessment.json",
+          "file_sha256": "f65adb00c33b06651d8e3c43f8889daa625b98562740c5bfd2205602fdba0148",
+          "json_pointer": "/sample_selection_dependencies"
+        },
+        "findings_copied": false
+      },
+      "limitations": [
+        "Protected counts are not repeated."
+      ],
+      "reassess_when": [
+        "The filter or a cohort changes"
+      ]
+    },
+    {
+      "schema_version": "0.1.1",
+      "record_type": "learned-transformation",
+      "record_id": "ftc:learned-transformation:sba7a-36m.origination.scaler",
+      "record_version": 1,
+      "created_at": "2026-12-24T15:30:00Z",
+      "prepared_by": {
+        "actor_id": "org-aegis",
+        "actor_type": "organization"
+      },
+      "ai_contribution": {
+        "level": "drafted",
+        "system": "Claude",
+        "description": "Candidate fixture for schema review."
+      },
+      "target": {
+        "kind": "model",
+        "identity_status": "existing_id",
+        "existing_id": "sba7a-36m/origination",
+        "definition": {
+          "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+          "path": "benchmarks/aegis_sba_batch.py",
+          "file_sha256": "5303fc5d74cf0e32c4b28bff46ed9dcf20afeb1cef3435be7858df498820db85",
+          "lines": {
+            "start": 101,
+            "end": 106
+          }
+        }
+      },
+      "step": "StandardScaler for numeric inputs",
+      "step_scope": "preprocessing",
+      "parameter_kinds": [
+        "mean",
+        "scale"
+      ],
+      "inputs": [
+        {
+          "record_id": "ftc:derived-feature:sba-7a.term-years",
+          "record_version": 1
+        }
+      ],
+      "training_cohort": {
+        "kind": "cohort",
+        "identity_status": "code_location_only",
+        "description": "Loans whose 36-month window ended before the test year",
+        "definition": {
+          "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+          "path": "benchmarks/aegis_sba_batch.py",
+          "file_sha256": "5303fc5d74cf0e32c4b28bff46ed9dcf20afeb1cef3435be7858df498820db85",
+          "lines": {
+            "start": 94,
+            "end": 95
+          }
+        }
+      },
+      "training_releases": [
+        {
+          "record_id": "ftc:source-release:sba-7a.fy2010-2019-2026-09-30",
+          "record_version": 1
+        }
+      ],
+      "label_use": "no_labels",
+      "training_data_ready": {
+        "state": "not_investigated",
+        "open_question": "When were the training values available to the accessing party?"
+      },
+      "parameters_ready": {
+        "state": "not_investigated",
+        "open_question": "When could the scaler have been fitted?"
+      },
+      "established_at": [
+        {
+          "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+          "path": "benchmarks/aegis_sba_batch.py",
+          "file_sha256": "5303fc5d74cf0e32c4b28bff46ed9dcf20afeb1cef3435be7858df498820db85",
+          "lines": {
+            "start": 103,
+            "end": 106
+          }
+        }
+      ]
+    },
+    {
+      "schema_version": "0.1.1",
+      "record_type": "assessment",
+      "record_id": "ftc:assessment:sba.term.scaler-readiness",
+      "record_version": 1,
+      "created_at": "2026-12-24T15:30:00Z",
+      "prepared_by": {
+        "actor_id": "org-aegis",
+        "actor_type": "organization"
+      },
+      "ai_contribution": {
+        "level": "drafted",
+        "system": "Claude",
+        "description": "Candidate fixture for schema review."
+      },
+      "family": "learned_transformation_readiness",
+      "subject": {
+        "record_id": "ftc:learned-transformation:sba7a-36m.origination.scaler",
+        "record_version": 1
+      },
+      "authority": "native",
+      "outcome": "not_assessed",
+      "open_question": "Was the scaler ready at first disbursement?",
+      "scope": "Fixture scope only.",
+      "evidence_coverage": "none",
+      "limitations": [
+        "Nobody has examined this question for this record."
+      ],
+      "reassess_when": [
+        "The question is taken up"
+      ]
+    },
+    {
+      "schema_version": "0.1.1",
+      "record_type": "data-source",
+      "record_id": "ftc:data-source:sec-abs-ee-autoloan",
+      "record_version": 1,
+      "created_at": "2026-12-24T15:30:00Z",
+      "prepared_by": {
+        "actor_id": "org-aegis",
+        "actor_type": "organization"
+      },
+      "ai_contribution": {
+        "level": "drafted",
+        "system": "Claude",
+        "description": "Candidate fixture for schema review."
+      },
+      "publisher": "U.S. Securities and Exchange Commission",
+      "dataset_name": "Form ABS-EE Exhibit 102 auto loan asset data"
+    },
+    {
+      "schema_version": "0.1.1",
+      "record_type": "source-release",
+      "record_id": "ftc:source-release:bridgecrest-2024-1.2026-06",
+      "record_version": 1,
+      "created_at": "2026-12-24T15:30:00Z",
+      "prepared_by": {
+        "actor_id": "org-aegis",
+        "actor_type": "organization"
+      },
+      "ai_contribution": {
+        "level": "drafted",
+        "system": "Claude",
+        "description": "Candidate fixture for schema review."
+      },
+      "data_source": {
+        "record_id": "ftc:data-source:sec-abs-ee-autoloan",
+        "record_version": 1
+      },
+      "sha256": "238c216a01dfbf5e5a0f1302c619b93724b478c2e3c78b96b4ce5e3ae0ea04f6",
+      "sha256_scope": "complete_file_bytes",
+      "file_name": "exh_102.xml",
+      "source_url": {
+        "state": "present",
+        "value": "https://www.sec.gov/Archives/edgar/data/2006743/000110465926083778/exh_102.xml",
+        "source": {
+          "repository": {
+            "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+            "path": "benchmarks/auto_transfer_sources.json",
+            "file_sha256": "78dc37f0272fb61910638ad1a1b8bc41612602d10da0af278533dd3891d0239b",
+            "json_pointer": "/2024-1/5"
+          }
+        }
+      },
+      "pinned_at": [
+        {
+          "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+          "path": "benchmarks/auto_transfer_sources.json",
+          "file_sha256": "78dc37f0272fb61910638ad1a1b8bc41612602d10da0af278533dd3891d0239b",
+          "json_pointer": "/2024-1/5"
+        }
+      ],
+      "declared_marker": {
+        "state": "present",
+        "kind": "reporting_period_end",
+        "value": "2026-06-30",
+        "source": {
+          "repository": {
+            "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+            "path": "benchmarks/auto_transfer_sources.json",
+            "file_sha256": "78dc37f0272fb61910638ad1a1b8bc41612602d10da0af278533dd3891d0239b",
+            "json_pointer": "/2024-1/5/end"
+          }
+        }
+      },
+      "registry_entry": {
+        "registry": "SEC EDGAR",
+        "accession": "0001104659-26-083778"
+      }
+    },
+    {
+      "schema_version": "0.1.1",
+      "record_type": "source-field",
+      "record_id": "ftc:source-field:bridgecrest.currentdelinquencystatus",
+      "record_version": 1,
+      "created_at": "2026-12-24T15:30:00Z",
+      "prepared_by": {
+        "actor_id": "org-aegis",
+        "actor_type": "organization"
+      },
+      "ai_contribution": {
+        "level": "drafted",
+        "system": "Claude",
+        "description": "Candidate fixture for schema review."
+      },
+      "data_source": {
+        "record_id": "ftc:data-source:sec-abs-ee-autoloan",
+        "record_version": 1
+      },
+      "original_name": "currentDelinquencyStatus",
+      "provider": "Bridgecrest 2024-1",
+      "schema_context": {
+        "name": "ABS-EE auto loan asset data",
+        "version": {
+          "state": "not_investigated",
+          "open_question": "Which schema version does this exhibit declare?"
+        }
+      },
+      "observed_in": [
+        {
+          "record_id": "ftc:source-release:bridgecrest-2024-1.2026-06",
+          "record_version": 1
+        }
+      ]
+    },
+    {
+      "schema_version": "0.1.1",
+      "record_type": "evidence-record",
+      "record_id": "ftc:evidence-record:auto.delinquency-rule",
+      "record_version": 1,
+      "created_at": "2026-12-24T15:30:00Z",
+      "prepared_by": {
+        "actor_id": "org-aegis",
+        "actor_type": "organization"
+      },
+      "ai_contribution": {
+        "level": "drafted",
+        "system": "Claude",
+        "description": "Candidate fixture for schema review."
+      },
+      "collected_at": {
+        "state": "not_applicable",
+        "reason": "Read from the committed file at the pinned commit; the pin fixes the content."
+      },
+      "access_channel": {
+        "state": "not_applicable",
+        "reason": "The source is a file in the repository."
+      },
+      "content_sha256": {
+        "state": "present",
+        "value": "a9ec6f3a87d4224f8789d37726f7887566842f2306c894b25c482755144efa1f",
+        "source": {
+          "repository": {
+            "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+            "path": "docs/auto-transfer.md",
+            "file_sha256": "a9ec6f3a87d4224f8789d37726f7887566842f2306c894b25c482755144efa1f",
+            "lines": {
+              "start": 19,
+              "end": 19
+            }
+          }
+        }
+      },
+      "exclusions": {
+        "state": "not_applicable",
+        "reason": "The scope names one exact file location."
+      },
+      "currency_when_recorded": "current",
+      "evidence_type": "source_declaration",
+      "observation": "The study says missing delinquency is filled with zero and marked by a separate indicator.",
+      "sources": [
+        {
+          "repository": {
+            "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+            "path": "docs/auto-transfer.md",
+            "file_sha256": "a9ec6f3a87d4224f8789d37726f7887566842f2306c894b25c482755144efa1f",
+            "lines": {
+              "start": 19,
+              "end": 19
+            }
+          }
+        }
+      ],
+      "scope": "The Bridgecrest transfer study.",
+      "collection_method": "Direct reading of the pinned repository file.",
+      "basis": "declared",
+      "coverage": "partial",
+      "consistency": "single_source",
+      "limitations": [
+        "A project document, not a provider definition."
+      ]
+    },
+    {
+      "schema_version": "0.1.1",
+      "record_type": "semantic-claim",
+      "record_id": "ftc:semantic-claim:bridgecrest.delinquency.missing",
+      "record_version": 1,
+      "created_at": "2026-12-24T15:30:00Z",
+      "prepared_by": {
+        "actor_id": "org-aegis",
+        "actor_type": "organization"
+      },
+      "ai_contribution": {
+        "level": "drafted",
+        "system": "Claude",
+        "description": "Candidate fixture for schema review."
+      },
+      "source_field": {
+        "record_id": "ftc:source-field:bridgecrest.currentdelinquencystatus",
+        "record_version": 1
+      },
+      "provider": "Bridgecrest 2024-1",
+      "topic": "missing_value",
+      "statement": "A missing status is not the same as a reported zero.",
+      "scope": {
+        "releases": [
+          {
+            "record_id": "ftc:source-release:bridgecrest-2024-1.2026-06",
+            "record_version": 1
+          }
+        ],
+        "exclusions": [
+          "Exeter and Santander files need their own claims"
+        ]
+      },
+      "evidence": [
+        {
+          "record_id": "ftc:evidence-record:auto.delinquency-rule",
+          "record_version": 1
+        }
+      ]
+    },
+    {
+      "schema_version": "0.1.1",
+      "record_type": "derivation",
+      "record_id": "ftc:derivation:auto.zero-filled",
+      "record_version": 1,
+      "created_at": "2026-12-24T15:30:00Z",
+      "prepared_by": {
+        "actor_id": "org-aegis",
+        "actor_type": "organization"
+      },
+      "ai_contribution": {
+        "level": "drafted",
+        "system": "Claude",
+        "description": "Candidate fixture for schema review."
+      },
+      "pipeline": "auto-transfer",
+      "kind": "fixed_rule",
+      "inputs": [
+        {
+          "input": {
+            "record_id": "ftc:source-field:bridgecrest.currentdelinquencystatus",
+            "record_version": 1
+          },
+          "requirement": "optional_with_fallback",
+          "fallback": "Missing becomes zero."
+        }
+      ],
+      "rule": "The reported status, or zero when it is missing.",
+      "established_at": [
+        {
+          "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+          "path": "benchmarks/auto_panel.py",
+          "file_sha256": "d47a764ad870e3e066718a2c32597778e73b694974dc3a1804086ecb4dd0eec9",
+          "lines": {
+            "start": 93,
+            "end": 93
+          }
+        }
+      ],
+      "missing_value_behavior": {
+        "state": "present",
+        "value": "Missing becomes zero.",
+        "source": {
+          "repository": {
+            "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+            "path": "benchmarks/auto_panel.py",
+            "file_sha256": "d47a764ad870e3e066718a2c32597778e73b694974dc3a1804086ecb4dd0eec9",
+            "lines": {
+              "start": 93,
+              "end": 93
+            }
+          }
+        }
+      },
+      "temporal_effect": {
+        "state": "present",
+        "value": "Keeps the timing of the input. Absence is also only known once the file is read.",
+        "source": {
+          "repository": {
+            "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+            "path": "benchmarks/auto_panel.py",
+            "file_sha256": "d47a764ad870e3e066718a2c32597778e73b694974dc3a1804086ecb4dd0eec9",
+            "lines": {
+              "start": 93,
+              "end": 93
+            }
+          }
+        }
+      }
+    },
+    {
+      "schema_version": "0.1.1",
+      "record_type": "derived-feature",
+      "record_id": "ftc:derived-feature:auto.zero-filled",
+      "record_version": 1,
+      "created_at": "2026-12-24T15:30:00Z",
+      "prepared_by": {
+        "actor_id": "org-aegis",
+        "actor_type": "organization"
+      },
+      "ai_contribution": {
+        "level": "drafted",
+        "system": "Claude",
+        "description": "Candidate fixture for schema review."
+      },
+      "feature_name": "delinquency_zero_filled",
+      "pipeline": "auto-transfer",
+      "derivation": {
+        "record_id": "ftc:derivation:auto.zero-filled",
+        "record_version": 1
+      },
+      "meaning": {
+        "state": "present",
+        "value": "The reported status, or zero when it is missing.",
+        "source": {
+          "repository": {
+            "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+            "path": "benchmarks/auto_panel.py",
+            "file_sha256": "d47a764ad870e3e066718a2c32597778e73b694974dc3a1804086ecb4dd0eec9",
+            "lines": {
+              "start": 93,
+              "end": 93
+            }
+          }
+        }
+      }
+    },
+    {
+      "schema_version": "0.1.1",
+      "record_type": "feature-usage",
+      "record_id": "ftc:feature-usage:auto-transfer.logistic.zero-filled",
+      "record_version": 1,
+      "created_at": "2026-12-24T15:30:00Z",
+      "prepared_by": {
+        "actor_id": "org-aegis",
+        "actor_type": "organization"
+      },
+      "ai_contribution": {
+        "level": "drafted",
+        "system": "Claude",
+        "description": "Candidate fixture for schema review."
+      },
+      "subject": {
+        "record_id": "ftc:derived-feature:auto.zero-filled",
+        "record_version": 1
+      },
+      "role": "derived_input",
+      "target": {
+        "kind": "model",
+        "identity_status": "code_location_only",
+        "description": "Bridgecrest transfer logistic regression",
+        "definition": {
+          "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+          "path": "benchmarks/auto_transfer.py",
+          "file_sha256": "deea48fd169a293fa3df23f26e70f44887260b1d53c26dfa3ba29376a039f04c",
+          "lines": {
+            "start": 94,
+            "end": 94
+          }
+        }
+      },
+      "rule": "Input column of the logistic model.",
+      "established_at": [
+        {
+          "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+          "path": "reports/auto-transfer.json",
+          "file_sha256": "9e75abe0f2ac422f8d68e6d053ca5b3b6ef67cb9b1c7342037c7d5e73c2a880c",
+          "json_pointer": "/features"
+        }
+      ],
+      "mapping_method": "manual",
+      "decision_context": {
+        "record_id": "ftc:decision-context:auto.scored-after-2026-07-15.outcome-2026-08",
+        "record_version": 1
+      }
+    },
+    {
+      "schema_version": "0.1.1",
+      "record_type": "derivation",
+      "record_id": "ftc:derivation:auto.missing-indicator",
+      "record_version": 1,
+      "created_at": "2026-12-24T15:30:00Z",
+      "prepared_by": {
+        "actor_id": "org-aegis",
+        "actor_type": "organization"
+      },
+      "ai_contribution": {
+        "level": "drafted",
+        "system": "Claude",
+        "description": "Candidate fixture for schema review."
+      },
+      "pipeline": "auto-transfer",
+      "kind": "fixed_rule",
+      "inputs": [
+        {
+          "input": {
+            "record_id": "ftc:source-field:bridgecrest.currentdelinquencystatus",
+            "record_version": 1
+          },
+          "requirement": "optional_with_fallback",
+          "fallback": "Missing becomes one."
+        }
+      ],
+      "rule": "One when the status is missing, otherwise zero.",
+      "established_at": [
+        {
+          "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+          "path": "benchmarks/auto_panel.py",
+          "file_sha256": "d47a764ad870e3e066718a2c32597778e73b694974dc3a1804086ecb4dd0eec9",
+          "lines": {
+            "start": 93,
+            "end": 93
+          }
+        }
+      ],
+      "missing_value_behavior": {
+        "state": "present",
+        "value": "Missing becomes one.",
+        "source": {
+          "repository": {
+            "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+            "path": "benchmarks/auto_panel.py",
+            "file_sha256": "d47a764ad870e3e066718a2c32597778e73b694974dc3a1804086ecb4dd0eec9",
+            "lines": {
+              "start": 93,
+              "end": 93
+            }
+          }
+        }
+      },
+      "temporal_effect": {
+        "state": "present",
+        "value": "Keeps the timing of the input. Absence is also only known once the file is read.",
+        "source": {
+          "repository": {
+            "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+            "path": "benchmarks/auto_panel.py",
+            "file_sha256": "d47a764ad870e3e066718a2c32597778e73b694974dc3a1804086ecb4dd0eec9",
+            "lines": {
+              "start": 93,
+              "end": 93
+            }
+          }
+        }
+      }
+    },
+    {
+      "schema_version": "0.1.1",
+      "record_type": "derived-feature",
+      "record_id": "ftc:derived-feature:auto.missing-indicator",
+      "record_version": 1,
+      "created_at": "2026-12-24T15:30:00Z",
+      "prepared_by": {
+        "actor_id": "org-aegis",
+        "actor_type": "organization"
+      },
+      "ai_contribution": {
+        "level": "drafted",
+        "system": "Claude",
+        "description": "Candidate fixture for schema review."
+      },
+      "feature_name": "missing_indicator",
+      "pipeline": "auto-transfer",
+      "derivation": {
+        "record_id": "ftc:derivation:auto.missing-indicator",
+        "record_version": 1
+      },
+      "meaning": {
+        "state": "present",
+        "value": "One when the status is missing, otherwise zero.",
+        "source": {
+          "repository": {
+            "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+            "path": "benchmarks/auto_panel.py",
+            "file_sha256": "d47a764ad870e3e066718a2c32597778e73b694974dc3a1804086ecb4dd0eec9",
+            "lines": {
+              "start": 93,
+              "end": 93
+            }
+          }
+        }
+      }
+    },
+    {
+      "schema_version": "0.1.1",
+      "record_type": "feature-usage",
+      "record_id": "ftc:feature-usage:auto-transfer.logistic.missing-indicator",
+      "record_version": 1,
+      "created_at": "2026-12-24T15:30:00Z",
+      "prepared_by": {
+        "actor_id": "org-aegis",
+        "actor_type": "organization"
+      },
+      "ai_contribution": {
+        "level": "drafted",
+        "system": "Claude",
+        "description": "Candidate fixture for schema review."
+      },
+      "subject": {
+        "record_id": "ftc:derived-feature:auto.missing-indicator",
+        "record_version": 1
+      },
+      "role": "derived_input",
+      "target": {
+        "kind": "model",
+        "identity_status": "code_location_only",
+        "description": "Bridgecrest transfer logistic regression",
+        "definition": {
+          "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+          "path": "benchmarks/auto_transfer.py",
+          "file_sha256": "deea48fd169a293fa3df23f26e70f44887260b1d53c26dfa3ba29376a039f04c",
+          "lines": {
+            "start": 94,
+            "end": 94
+          }
+        }
+      },
+      "rule": "Input column of the logistic model.",
+      "established_at": [
+        {
+          "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+          "path": "reports/auto-transfer.json",
+          "file_sha256": "9e75abe0f2ac422f8d68e6d053ca5b3b6ef67cb9b1c7342037c7d5e73c2a880c",
+          "json_pointer": "/features"
+        }
+      ],
+      "mapping_method": "manual",
+      "decision_context": {
+        "record_id": "ftc:decision-context:auto.scored-after-2026-07-15.outcome-2026-08",
+        "record_version": 1
+      }
+    },
+    {
+      "schema_version": "0.1.1",
+      "record_type": "evidence-record",
+      "record_id": "ftc:evidence-record:auto.edgar-check",
+      "record_version": 1,
+      "created_at": "2026-12-24T15:30:00Z",
+      "prepared_by": {
+        "actor_id": "org-aegis",
+        "actor_type": "organization"
+      },
+      "ai_contribution": {
+        "level": "drafted",
+        "system": "Claude",
+        "description": "Candidate fixture for schema review."
+      },
+      "evidence_type": "external_verification",
+      "observation": "The filing dates of the pinned files were reported to match SEC submission lists.",
+      "sources": [
+        {
+          "external_url": "https://data.sec.gov/submissions/CIK0002006743.json"
+        },
+        {
+          "repository": {
+            "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+            "path": "benchmarks/auto_transfer_sources.json",
+            "file_sha256": "78dc37f0272fb61910638ad1a1b8bc41612602d10da0af278533dd3891d0239b",
+            "json_pointer": "/2024-1/5"
+          }
+        }
+      ],
+      "scope": "Filing dates of the pinned auto exhibits.",
+      "exclusions": {
+        "state": "not_investigated",
+        "open_question": "Which parts of each filing were not compared?"
+      },
+      "collection_method": "Manual comparison with SEC submission lists.",
+      "collected_at": {
+        "state": "present",
+        "value": {
+          "form": "date_only",
+          "on": {
+            "granularity": "day",
+            "value": "2026-12-24",
+            "zone": {
+              "kind": "unknown",
+              "detail": {
+                "state": "not_investigated",
+                "open_question": "Which time zone was used for the check date?"
+              }
+            }
+          }
+        },
+        "source": {
+          "assumption": "Taken from the project working notes."
+        }
+      },
+      "access_channel": {
+        "state": "present",
+        "value": {
+          "channel_id": "sec-edgar",
+          "description": "SEC EDGAR public filing access"
+        },
+        "source": {
+          "assumption": "The compared lists are public SEC pages."
+        }
+      },
+      "content_sha256": {
+        "state": "investigated_unknown",
+        "searched": [
+          "Project working notes"
+        ],
+        "searched_on": "2026-12-24"
+      },
+      "basis": "reported_external_check",
+      "coverage": "unknown",
+      "consistency": "single_source",
+      "currency_when_recorded": "current",
+      "limitations": [
+        "The check cannot be repeated from the record alone."
+      ],
+      "verification": {
+        "verifier": {
+          "state": "present",
+          "value": {
+            "actor_id": "org-aegis",
+            "actor_type": "organization"
+          },
+          "source": {
+            "assumption": "The check was made within the project with AI assistance."
+          }
+        },
+        "verified_at": {
+          "state": "investigated_unknown",
+          "searched": [
+            "Project working notes"
+          ],
+          "searched_on": "2026-12-24"
+        },
+        "steps": {
+          "state": "investigated_unknown",
+          "searched": [
+            "Project working notes"
+          ],
+          "searched_on": "2026-12-24"
+        },
+        "external_sources": [
+          "https://data.sec.gov/submissions/CIK0002006743.json"
+        ],
+        "comparison_scope": "Accession number and filing date.",
+        "result": "all_compared_items_match",
+        "exceptions": {
+          "state": "not_investigated",
+          "open_question": "Were any items skipped?"
+        },
+        "stored_response_sha256": {
+          "state": "investigated_unknown",
+          "searched": [
+            "Project working notes"
+          ],
+          "searched_on": "2026-12-24"
+        },
+        "independent_review": "pending"
+      }
+    },
+    {
+      "schema_version": "0.1.1",
+      "record_type": "evidence-record",
+      "record_id": "ftc:evidence-record:auto.declared-filing",
+      "record_version": 1,
+      "created_at": "2026-12-24T15:30:00Z",
+      "prepared_by": {
+        "actor_id": "org-aegis",
+        "actor_type": "organization"
+      },
+      "ai_contribution": {
+        "level": "drafted",
+        "system": "Claude",
+        "description": "Candidate fixture for schema review."
+      },
+      "collected_at": {
+        "state": "not_applicable",
+        "reason": "Read from the committed file at the pinned commit; the pin fixes the content."
+      },
+      "access_channel": {
+        "state": "not_applicable",
+        "reason": "The source is a file in the repository."
+      },
+      "content_sha256": {
+        "state": "present",
+        "value": "78dc37f0272fb61910638ad1a1b8bc41612602d10da0af278533dd3891d0239b",
+        "source": {
+          "repository": {
+            "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+            "path": "benchmarks/auto_transfer_sources.json",
+            "file_sha256": "78dc37f0272fb61910638ad1a1b8bc41612602d10da0af278533dd3891d0239b",
+            "json_pointer": "/2024-1/5/filed"
+          }
+        }
+      },
+      "exclusions": {
+        "state": "not_applicable",
+        "reason": "The scope names one exact file location."
+      },
+      "currency_when_recorded": "current",
+      "evidence_type": "source_declaration",
+      "observation": "The pinned source list declares the filing date.",
+      "sources": [
+        {
+          "repository": {
+            "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+            "path": "benchmarks/auto_transfer_sources.json",
+            "file_sha256": "78dc37f0272fb61910638ad1a1b8bc41612602d10da0af278533dd3891d0239b",
+            "json_pointer": "/2024-1/5/filed"
+          }
+        }
+      ],
+      "scope": "One filing.",
+      "collection_method": "Direct reading of the pinned repository file.",
+      "basis": "declared",
+      "coverage": "partial",
+      "consistency": "single_source",
+      "limitations": [
+        "No time of day and no time zone are recorded."
+      ]
+    },
+    {
+      "schema_version": "0.1.1",
+      "record_type": "temporal-claim",
+      "record_id": "ftc:temporal-claim:bridgecrest-2024-1.2026-06.publication",
+      "record_version": 1,
+      "created_at": "2026-12-24T15:30:00Z",
+      "prepared_by": {
+        "actor_id": "org-aegis",
+        "actor_type": "organization"
+      },
+      "ai_contribution": {
+        "level": "drafted",
+        "system": "Claude",
+        "description": "Candidate fixture for schema review."
+      },
+      "subject": {
+        "record_id": "ftc:source-release:bridgecrest-2024-1.2026-06",
+        "record_version": 1
+      },
+      "dimension": "publication",
+      "scope": "Declared filing date.",
+      "statement": {
+        "state": "present",
+        "value": {
+          "form": "date_only",
+          "on": {
+            "granularity": "day",
+            "value": "2026-07-15",
+            "zone": {
+              "kind": "unknown",
+              "detail": {
+                "state": "not_investigated",
+                "open_question": "Which time zone applies to the recorded filing date?"
+              }
+            }
+          }
+        }
+      },
+      "evidence": [
+        {
+          "record_id": "ftc:evidence-record:auto.declared-filing",
+          "record_version": 1
+        },
+        {
+          "record_id": "ftc:evidence-record:auto.edgar-check",
+          "record_version": 1
+        }
+      ],
+      "publication_channel": {
+        "channel_id": "sec-edgar",
+        "description": "SEC EDGAR public filing access"
+      }
+    },
+    {
+      "schema_version": "0.1.1",
+      "record_type": "temporal-claim",
+      "record_id": "ftc:temporal-claim:bridgecrest.delinquency.observation",
+      "record_version": 1,
+      "created_at": "2026-12-24T15:30:00Z",
+      "prepared_by": {
+        "actor_id": "org-aegis",
+        "actor_type": "organization"
+      },
+      "ai_contribution": {
+        "level": "drafted",
+        "system": "Claude",
+        "description": "Candidate fixture for schema review."
+      },
+      "subject": {
+        "record_id": "ftc:source-field:bridgecrest.currentdelinquencystatus",
+        "record_version": 1
+      },
+      "dimension": "observation",
+      "source_release": {
+        "record_id": "ftc:source-release:bridgecrest-2024-1.2026-06",
+        "record_version": 1
+      },
+      "scope": "The June 2026 reporting period.",
+      "statement": {
+        "state": "present",
+        "value": {
+          "form": "month",
+          "in": {
+            "granularity": "month",
+            "value": "2026-06",
+            "zone": {
+              "kind": "unknown",
+              "detail": {
+                "state": "not_investigated",
+                "open_question": "Which calendar does the servicer use?"
+              }
+            }
+          }
+        }
+      },
+      "evidence": [
+        {
+          "record_id": "ftc:evidence-record:auto.declared-filing",
+          "record_version": 1
+        }
+      ],
+      "observation_event": "new_period_observation"
+    },
+    {
+      "schema_version": "0.1.1",
+      "record_type": "temporal-claim",
+      "record_id": "ftc:temporal-claim:bridgecrest.delinquency.availability",
+      "record_version": 1,
+      "created_at": "2026-12-24T15:30:00Z",
+      "prepared_by": {
+        "actor_id": "org-aegis",
+        "actor_type": "organization"
+      },
+      "ai_contribution": {
+        "level": "drafted",
+        "system": "Claude",
+        "description": "Candidate fixture for schema review."
+      },
+      "subject": {
+        "record_id": "ftc:source-field:bridgecrest.currentdelinquencystatus",
+        "record_version": 1
+      },
+      "dimension": "actual_availability",
+      "source_release": {
+        "record_id": "ftc:source-release:bridgecrest-2024-1.2026-06",
+        "record_version": 1
+      },
+      "scope": "First access by a public EDGAR user.",
+      "statement": {
+        "state": "investigated_unknown",
+        "searched": [
+          "benchmarks/auto_transfer_sources.json",
+          "docs/auto-transfer.md"
+        ],
+        "searched_on": "2026-12-24"
+      },
+      "evidence": [
+        {
+          "record_id": "ftc:evidence-record:auto.declared-filing",
+          "record_version": 1
+        }
+      ],
+      "access": {
+        "accessing_party": {
+          "state": "present",
+          "value": {
+            "party_class": "public-data-user",
+            "description": "A person reading public EDGAR filings"
+          },
+          "source": {
+            "assumption": "Inferred from the study design."
+          }
+        },
+        "access_channel": {
+          "state": "present",
+          "value": {
+            "channel_id": "sec-edgar",
+            "description": "SEC EDGAR public filing access"
+          },
+          "source": {
+            "repository": {
+              "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+              "path": "docs/auto-transfer.md",
+              "file_sha256": "a9ec6f3a87d4224f8789d37726f7887566842f2306c894b25c482755144efa1f",
+              "lines": {
+                "start": 7,
+                "end": 7
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "schema_version": "0.1.1",
+      "record_type": "decision-context",
+      "record_id": "ftc:decision-context:auto.scored-after-2026-07-15.outcome-2026-08",
+      "record_version": 1,
+      "created_at": "2026-12-24T15:30:00Z",
+      "prepared_by": {
+        "actor_id": "org-aegis",
+        "actor_type": "organization"
+      },
+      "ai_contribution": {
+        "level": "drafted",
+        "system": "Claude",
+        "description": "Candidate fixture for schema review."
+      },
+      "question": "Which June 2026 loans will report a charge-off in the outcome month?",
+      "decision_unit": "Loan in one trust and one reporting month",
+      "accessing_party": {
+        "state": "present",
+        "value": {
+          "party_class": "public-data-user",
+          "description": "A person reading public EDGAR filings"
+        },
+        "source": {
+          "assumption": "Inferred from the study design."
+        }
+      },
+      "access_channel": {
+        "state": "present",
+        "value": {
+          "channel_id": "sec-edgar",
+          "description": "SEC EDGAR public filing access"
+        },
+        "source": {
+          "repository": {
+            "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+            "path": "docs/auto-transfer.md",
+            "file_sha256": "a9ec6f3a87d4224f8789d37726f7887566842f2306c894b25c482755144efa1f",
+            "lines": {
+              "start": 7,
+              "end": 7
+            }
+          }
+        }
+      },
+      "decision_time": {
+        "state": "not_defined_by_study",
+        "study": {
+          "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+          "path": "reports/auto-transfer.json",
+          "file_sha256": "9e75abe0f2ac422f8d68e6d053ca5b3b6ef67cb9b1c7342037c7d5e73c2a880c",
+          "json_pointer": "/evaluations/0/scored_after"
+        },
+        "explanation": "The study gives no separate decision time."
+      },
+      "score_time": {
+        "state": "not_defined_by_study",
+        "study": {
+          "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+          "path": "reports/auto-transfer.json",
+          "file_sha256": "9e75abe0f2ac422f8d68e6d053ca5b3b6ef67cb9b1c7342037c7d5e73c2a880c",
+          "json_pointer": "/evaluations/0/scored_after"
+        },
+        "explanation": "scored_after gives the filing day only, not a score time."
+      },
+      "outcome_window": {
+        "state": "present",
+        "value": {
+          "form": "month",
+          "in": {
+            "granularity": "month",
+            "value": "2026-08",
+            "zone": {
+              "kind": "unknown",
+              "detail": {
+                "state": "not_investigated",
+                "open_question": "Which calendar does the servicer use?"
+              }
+            }
+          }
+        },
+        "source": {
+          "repository": {
+            "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+            "path": "reports/auto-transfer.json",
+            "file_sha256": "9e75abe0f2ac422f8d68e6d053ca5b3b6ef67cb9b1c7342037c7d5e73c2a880c",
+            "json_pointer": "/evaluations/0/outcome"
+          }
+        }
+      },
+      "label_observation": {
+        "method": {
+          "state": "present",
+          "value": "Observed positive chargedoffPrincipalAmount during the first complete calendar month after the anchor filing.",
+          "source": {
+            "repository": {
+              "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+              "path": "docs/auto-transfer.md",
+              "file_sha256": "a9ec6f3a87d4224f8789d37726f7887566842f2306c894b25c482755144efa1f",
+              "lines": {
+                "start": 17,
+                "end": 17
+              }
+            }
+          }
+        },
+        "event": "label_published",
+        "time": {
+          "state": "present",
+          "value": {
+            "form": "date_only",
+            "on": {
+              "granularity": "day",
+              "value": "2026-09-15",
+              "zone": {
+                "kind": "unknown",
+                "detail": {
+                  "state": "not_investigated",
+                  "open_question": "Which time zone applies to the recorded filing date?"
+                }
+              }
+            }
+          },
+          "source": {
+            "repository": {
+              "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+              "path": "reports/auto-transfer.json",
+              "file_sha256": "9e75abe0f2ac422f8d68e6d053ca5b3b6ef67cb9b1c7342037c7d5e73c2a880c",
+              "json_pointer": "/evaluations/0/labels_filed"
+            }
+          }
+        }
+      },
+      "completeness": "incomplete",
+      "notes": "The scored_after value does not establish an exact score time.",
+      "monthly_period": {
+        "scored_after_filing_day": "2026-07-15",
+        "input_month": "2026-06",
+        "result_month": "2026-08",
+        "established_at": {
+          "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+          "path": "reports/auto-transfer.json",
+          "file_sha256": "9e75abe0f2ac422f8d68e6d053ca5b3b6ef67cb9b1c7342037c7d5e73c2a880c",
+          "json_pointer": "/evaluations/0"
+        }
+      }
+    },
+    {
+      "schema_version": "0.1.1",
+      "record_type": "assessment",
+      "record_id": "ftc:assessment:auto.zero-filled.availability",
+      "record_version": 1,
+      "created_at": "2026-12-24T15:30:00Z",
+      "prepared_by": {
+        "actor_id": "org-aegis",
+        "actor_type": "organization"
+      },
+      "ai_contribution": {
+        "level": "drafted",
+        "system": "Claude",
+        "description": "Candidate fixture for schema review."
+      },
+      "family": "point_in_time_availability",
+      "subject": {
+        "record_id": "ftc:derived-feature:auto.zero-filled",
+        "record_version": 1
+      },
+      "authority": "native",
+      "outcome": "not_established",
+      "decision_context": {
+        "record_id": "ftc:decision-context:auto.scored-after-2026-07-15.outcome-2026-08",
+        "record_version": 1
+      },
+      "scope": "One trust and the June 2026 exhibit.",
+      "rationale": "The filing date is declared, its external check is not documented and the score time is unknown.",
+      "evidence_coverage": "partial",
+      "evidence": [
+        {
+          "record_id": "ftc:evidence-record:auto.declared-filing",
+          "record_version": 1
+        },
+        {
+          "record_id": "ftc:evidence-record:auto.edgar-check",
+          "record_version": 1
+        }
+      ],
+      "temporal_claims": [
+        {
+          "record_id": "ftc:temporal-claim:bridgecrest-2024-1.2026-06.publication",
+          "record_version": 1
+        }
+      ],
+      "unmet_conditions": [
+        "Publication date is not independently verified",
+        "Score time is unknown"
+      ],
+      "limitations": [
+        "Draft without independent review."
+      ],
+      "reassess_when": [
+        "The EDGAR check is documented",
+        "The meaning of scored_after is settled",
+        "A corrected exhibit is filed"
+      ]
+    },
+    {
+      "schema_version": "0.1.1",
+      "record_type": "assessment",
+      "record_id": "ftc:assessment:auto.zero-filled.leakage",
+      "record_version": 1,
+      "created_at": "2026-12-24T15:30:00Z",
+      "prepared_by": {
+        "actor_id": "org-aegis",
+        "actor_type": "organization"
+      },
+      "ai_contribution": {
+        "level": "drafted",
+        "system": "Claude",
+        "description": "Candidate fixture for schema review."
+      },
+      "family": "feature_leakage",
+      "subject": {
+        "record_id": "ftc:feature-usage:auto-transfer.logistic.zero-filled",
+        "record_version": 1
+      },
+      "authority": "native",
+      "outcome": "not_assessed",
+      "open_question": "Is there evidence of leakage through this input?",
+      "scope": "Fixture scope only.",
+      "evidence_coverage": "none",
+      "limitations": [
+        "Nobody has examined this question for this record."
+      ],
+      "reassess_when": [
+        "The question is taken up"
+      ]
+    },
+    {
+      "schema_version": "0.1.1",
+      "record_type": "review-record",
+      "record_id": "ftc:review-record:auto.zero-filled.availability.deferred",
+      "record_version": 1,
+      "created_at": "2026-12-24T15:30:00Z",
+      "prepared_by": {
+        "actor_id": "org-aegis",
+        "actor_type": "organization"
+      },
+      "ai_contribution": {
+        "level": "drafted",
+        "system": "Claude",
+        "description": "Candidate fixture for schema review."
+      },
+      "reviewed_record": {
+        "record_id": "ftc:assessment:auto.zero-filled.availability",
+        "record_version": 1,
+        "record_sha256": "827d47878ed9be417fdc081087aae65ce98ce36555445aab26f456802c12c486"
+      },
+      "status": "external_review_deferred",
+      "deferral": {
+        "reason": "No independent human reviewer has been named.",
+        "open_items": [
+          "Independent consistency review by two people"
+        ],
+        "reviewers": {
+          "state": "not_investigated",
+          "open_question": "Who will review this record?"
+        }
+      },
+      "visible_notice": "External human consistency review is pending.",
+      "review_process": {
+        "process_id": "auto.zero-filled.availability.consistency-1",
+        "kind": "two_person_consistency"
+      }
+    },
+    {
+      "schema_version": "0.1.1",
+      "record_type": "data-source",
+      "record_id": "ftc:data-source:uci-350",
+      "record_version": 1,
+      "created_at": "2026-12-24T15:30:00Z",
+      "prepared_by": {
+        "actor_id": "org-aegis",
+        "actor_type": "organization"
+      },
+      "ai_contribution": {
+        "level": "drafted",
+        "system": "Claude",
+        "description": "Candidate fixture for schema review."
+      },
+      "publisher": "UCI Machine Learning Repository",
+      "dataset_name": "Default of Credit Card Clients"
+    },
+    {
+      "schema_version": "0.1.1",
+      "record_type": "source-release",
+      "record_id": "ftc:source-release:uci-350.archive",
+      "record_version": 1,
+      "created_at": "2026-12-24T15:30:00Z",
+      "prepared_by": {
+        "actor_id": "org-aegis",
+        "actor_type": "organization"
+      },
+      "ai_contribution": {
+        "level": "drafted",
+        "system": "Claude",
+        "description": "Candidate fixture for schema review."
+      },
+      "data_source": {
+        "record_id": "ftc:data-source:uci-350",
+        "record_version": 1
+      },
+      "sha256": "56c885f84457f6680f8438f02bfcdac9579323d8a94465ee5f26e32baa727602",
+      "sha256_scope": "complete_file_bytes",
+      "file_name": "default+of+credit+card+clients.zip",
+      "source_url": {
+        "state": "present",
+        "value": "https://archive.ics.uci.edu/static/public/350/default+of+credit+card+clients.zip",
+        "source": {
+          "repository": {
+            "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+            "path": "src/aegis/audit.py",
+            "file_sha256": "0d363422008d133f8abd0ab436c17b6005287bf769aa4b9480d07b02c03fdd35",
+            "lines": {
+              "start": 17,
+              "end": 17
+            }
+          }
+        }
+      },
+      "pinned_at": [
+        {
+          "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+          "path": "src/aegis/audit.py",
+          "file_sha256": "0d363422008d133f8abd0ab436c17b6005287bf769aa4b9480d07b02c03fdd35",
+          "lines": {
+            "start": 17,
+            "end": 18
+          }
+        }
+      ],
+      "declared_marker": {
+        "state": "not_investigated",
+        "open_question": "Does the archive declare a version?"
+      }
+    },
+    {
+      "schema_version": "0.1.1",
+      "record_type": "source-field",
+      "record_id": "ftc:source-field:uci-350.limit-bal",
+      "record_version": 1,
+      "created_at": "2026-12-24T15:30:00Z",
+      "prepared_by": {
+        "actor_id": "org-aegis",
+        "actor_type": "organization"
+      },
+      "ai_contribution": {
+        "level": "drafted",
+        "system": "Claude",
+        "description": "Candidate fixture for schema review."
+      },
+      "data_source": {
+        "record_id": "ftc:data-source:uci-350",
+        "record_version": 1
+      },
+      "original_name": "LIMIT_BAL",
+      "provider": "UCI Machine Learning Repository",
+      "schema_context": {
+        "name": "default of credit card clients.xls",
+        "version": {
+          "state": "not_investigated",
+          "open_question": "Does the workbook declare a version?"
+        }
+      },
+      "observed_in": [
+        {
+          "record_id": "ftc:source-release:uci-350.archive",
+          "record_version": 1
+        }
+      ]
+    },
+    {
+      "schema_version": "0.1.1",
+      "record_type": "evidence-record",
+      "record_id": "ftc:evidence-record:uci.limit-time",
+      "record_version": 1,
+      "created_at": "2026-12-24T15:30:00Z",
+      "prepared_by": {
+        "actor_id": "org-aegis",
+        "actor_type": "organization"
+      },
+      "ai_contribution": {
+        "level": "drafted",
+        "system": "Claude",
+        "description": "Candidate fixture for schema review."
+      },
+      "collected_at": {
+        "state": "not_applicable",
+        "reason": "Read from the committed file at the pinned commit; the pin fixes the content."
+      },
+      "access_channel": {
+        "state": "not_applicable",
+        "reason": "The source is a file in the repository."
+      },
+      "content_sha256": {
+        "state": "present",
+        "value": "0958e2087f98fb3122b1058ccc88bf636040ca591d642d707ab8355689b3ad39",
+        "source": {
+          "repository": {
+            "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+            "path": "docs/temporal-validation.md",
+            "file_sha256": "0958e2087f98fb3122b1058ccc88bf636040ca591d642d707ab8355689b3ad39",
+            "lines": {
+              "start": 5,
+              "end": 5
+            }
+          }
+        }
+      },
+      "exclusions": {
+        "state": "not_applicable",
+        "reason": "The scope names one exact file location."
+      },
+      "currency_when_recorded": "current",
+      "evidence_type": "source_declaration",
+      "observation": "The project states that the historical timestamp of the credit limit is unknown.",
+      "sources": [
+        {
+          "repository": {
+            "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+            "path": "docs/temporal-validation.md",
+            "file_sha256": "0958e2087f98fb3122b1058ccc88bf636040ca591d642d707ab8355689b3ad39",
+            "lines": {
+              "start": 5,
+              "end": 5
+            }
+          }
+        }
+      ],
+      "scope": "The credit limit in the UCI workbook.",
+      "collection_method": "Direct reading of the pinned repository file.",
+      "basis": "declared",
+      "coverage": "partial",
+      "consistency": "single_source",
+      "limitations": [
+        "No provider record of the limit date was found."
+      ]
+    },
+    {
+      "schema_version": "0.1.1",
+      "record_type": "evidence-record",
+      "record_id": "ftc:evidence-record:uci.training-code",
+      "record_version": 1,
+      "created_at": "2026-12-24T15:30:00Z",
+      "prepared_by": {
+        "actor_id": "org-aegis",
+        "actor_type": "organization"
+      },
+      "ai_contribution": {
+        "level": "drafted",
+        "system": "Claude",
+        "description": "Candidate fixture for schema review."
+      },
+      "collected_at": {
+        "state": "not_applicable",
+        "reason": "Read from the committed file at the pinned commit; the pin fixes the content."
+      },
+      "access_channel": {
+        "state": "not_applicable",
+        "reason": "The source is a file in the repository."
+      },
+      "content_sha256": {
+        "state": "present",
+        "value": "4db6a9f10d1bbe2957d01a683374197cac4a77bb822be813494371f146e5e205",
+        "source": {
+          "repository": {
+            "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+            "path": "src/aegis/baseline.py",
+            "file_sha256": "4db6a9f10d1bbe2957d01a683374197cac4a77bb822be813494371f146e5e205",
+            "lines": {
+              "start": 112,
+              "end": 119
+            }
+          }
+        }
+      },
+      "exclusions": {
+        "state": "not_applicable",
+        "reason": "The scope names one exact file location."
+      },
+      "currency_when_recorded": "current",
+      "evidence_type": "repository_observation",
+      "observation": "The models are fitted on the training partition and its outcome.",
+      "sources": [
+        {
+          "repository": {
+            "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+            "path": "src/aegis/baseline.py",
+            "file_sha256": "4db6a9f10d1bbe2957d01a683374197cac4a77bb822be813494371f146e5e205",
+            "lines": {
+              "start": 112,
+              "end": 119
+            }
+          }
+        }
+      ],
+      "scope": "The logistic baseline.",
+      "collection_method": "Direct reading of the pinned repository file.",
+      "basis": "repository_reproducible",
+      "coverage": "full_for_stated_scope",
+      "consistency": "single_source",
+      "limitations": [
+        "Shows the fitting step only."
+      ]
+    },
+    {
+      "schema_version": "0.1.1",
+      "record_type": "temporal-claim",
+      "record_id": "ftc:temporal-claim:uci-350.limit-bal.observation",
+      "record_version": 1,
+      "created_at": "2026-12-24T15:30:00Z",
+      "prepared_by": {
+        "actor_id": "org-aegis",
+        "actor_type": "organization"
+      },
+      "ai_contribution": {
+        "level": "drafted",
+        "system": "Claude",
+        "description": "Candidate fixture for schema review."
+      },
+      "subject": {
+        "record_id": "ftc:source-field:uci-350.limit-bal",
+        "record_version": 1
+      },
+      "dimension": "observation",
+      "source_release": {
+        "record_id": "ftc:source-release:uci-350.archive",
+        "record_version": 1
+      },
+      "scope": "The date the limit was in force.",
+      "statement": {
+        "state": "investigated_unknown",
+        "searched": [
+          "docs/temporal-validation.md",
+          "docs/dataset.md"
+        ],
+        "searched_on": "2026-12-24"
+      },
+      "evidence": [
+        {
+          "record_id": "ftc:evidence-record:uci.limit-time",
+          "record_version": 1
+        }
+      ],
+      "observation_event": "not_determined"
+    },
+    {
+      "schema_version": "0.1.1",
+      "record_type": "learned-transformation",
+      "record_id": "ftc:learned-transformation:uci.baseline.scaler",
+      "record_version": 1,
+      "created_at": "2026-12-24T15:30:00Z",
+      "prepared_by": {
+        "actor_id": "org-aegis",
+        "actor_type": "organization"
+      },
+      "ai_contribution": {
+        "level": "drafted",
+        "system": "Claude",
+        "description": "Candidate fixture for schema review."
+      },
+      "target": {
+        "kind": "model",
+        "identity_status": "code_location_only",
+        "description": "UCI logistic regression baseline",
+        "definition": {
+          "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+          "path": "src/aegis/baseline.py",
+          "file_sha256": "4db6a9f10d1bbe2957d01a683374197cac4a77bb822be813494371f146e5e205",
+          "lines": {
+            "start": 71,
+            "end": 74
+          }
+        }
+      },
+      "step": "StandardScaler for amount fields",
+      "step_scope": "preprocessing",
+      "parameter_kinds": [
+        "mean",
+        "scale"
+      ],
+      "inputs": [
+        {
+          "record_id": "ftc:source-field:uci-350.limit-bal",
+          "record_version": 1
+        }
+      ],
+      "training_cohort": {
+        "kind": "cohort",
+        "identity_status": "code_location_only",
+        "description": "UCI training partition",
+        "definition": {
+          "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+          "path": "src/aegis/baseline.py",
+          "file_sha256": "4db6a9f10d1bbe2957d01a683374197cac4a77bb822be813494371f146e5e205",
+          "lines": {
+            "start": 112,
+            "end": 119
+          }
+        }
+      },
+      "training_releases": [
+        {
+          "record_id": "ftc:source-release:uci-350.archive",
+          "record_version": 1
+        }
+      ],
+      "label_use": "no_labels",
+      "training_data_ready": {
+        "state": "investigated_unknown",
+        "searched": [
+          "docs/temporal-validation.md"
+        ],
+        "searched_on": "2026-12-24"
+      },
+      "parameters_ready": {
+        "state": "not_investigated",
+        "open_question": "When could the scaler have been fitted?"
+      },
+      "established_at": [
+        {
+          "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+          "path": "src/aegis/baseline.py",
+          "file_sha256": "4db6a9f10d1bbe2957d01a683374197cac4a77bb822be813494371f146e5e205",
+          "lines": {
+            "start": 62,
+            "end": 68
+          }
+        }
+      ]
+    },
+    {
+      "schema_version": "0.1.1",
+      "record_type": "learned-transformation",
+      "record_id": "ftc:learned-transformation:uci.baseline.fitted-model",
+      "record_version": 1,
+      "created_at": "2026-12-24T15:30:00Z",
+      "prepared_by": {
+        "actor_id": "org-aegis",
+        "actor_type": "organization"
+      },
+      "ai_contribution": {
+        "level": "drafted",
+        "system": "Claude",
+        "description": "Candidate fixture for schema review."
+      },
+      "target": {
+        "kind": "model",
+        "identity_status": "code_location_only",
+        "description": "UCI logistic regression baseline",
+        "definition": {
+          "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+          "path": "src/aegis/baseline.py",
+          "file_sha256": "4db6a9f10d1bbe2957d01a683374197cac4a77bb822be813494371f146e5e205",
+          "lines": {
+            "start": 71,
+            "end": 74
+          }
+        }
+      },
+      "step": "Logistic regression fit",
+      "step_scope": "fitted_model",
+      "parameter_kinds": [
+        "coefficients",
+        "intercept"
+      ],
+      "inputs": [
+        {
+          "record_id": "ftc:derived-feature:uci.limit-bal-standardized",
+          "record_version": 1
+        }
+      ],
+      "training_cohort": {
+        "kind": "cohort",
+        "identity_status": "code_location_only",
+        "description": "UCI training partition",
+        "definition": {
+          "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+          "path": "src/aegis/baseline.py",
+          "file_sha256": "4db6a9f10d1bbe2957d01a683374197cac4a77bb822be813494371f146e5e205",
+          "lines": {
+            "start": 112,
+            "end": 119
+          }
+        }
+      },
+      "training_releases": [
+        {
+          "record_id": "ftc:source-release:uci-350.archive",
+          "record_version": 1
+        }
+      ],
+      "label_use": "uses_labels",
+      "training_data_ready": {
+        "state": "investigated_unknown",
+        "searched": [
+          "docs/temporal-validation.md"
+        ],
+        "searched_on": "2026-12-24"
+      },
+      "parameters_ready": {
+        "state": "investigated_unknown",
+        "searched": [
+          "docs/temporal-validation.md"
+        ],
+        "searched_on": "2026-12-24"
+      },
+      "established_at": [
+        {
+          "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+          "path": "src/aegis/baseline.py",
+          "file_sha256": "4db6a9f10d1bbe2957d01a683374197cac4a77bb822be813494371f146e5e205",
+          "lines": {
+            "start": 112,
+            "end": 119
+          }
+        }
+      ]
+    },
+    {
+      "schema_version": "0.1.1",
+      "record_type": "derivation",
+      "record_id": "ftc:derivation:uci.limit-bal-standardized",
+      "record_version": 1,
+      "created_at": "2026-12-24T15:30:00Z",
+      "prepared_by": {
+        "actor_id": "org-aegis",
+        "actor_type": "organization"
+      },
+      "ai_contribution": {
+        "level": "drafted",
+        "system": "Claude",
+        "description": "Candidate fixture for schema review."
+      },
+      "pipeline": "uci350-baseline",
+      "kind": "learned",
+      "inputs": [
+        {
+          "input": {
+            "record_id": "ftc:source-field:uci-350.limit-bal",
+            "record_version": 1
+          },
+          "requirement": "required"
+        }
+      ],
+      "rule": "Subtract the training mean and divide by the training scale.",
+      "established_at": [
+        {
+          "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+          "path": "src/aegis/baseline.py",
+          "file_sha256": "4db6a9f10d1bbe2957d01a683374197cac4a77bb822be813494371f146e5e205",
+          "lines": {
+            "start": 62,
+            "end": 68
+          }
+        }
+      ],
+      "missing_value_behavior": {
+        "state": "not_investigated",
+        "open_question": "What happens when the limit is missing?"
+      },
+      "temporal_effect": {
+        "state": "present",
+        "value": "Adds a dependency on the training customers.",
+        "source": {
+          "repository": {
+            "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+            "path": "src/aegis/baseline.py",
+            "file_sha256": "4db6a9f10d1bbe2957d01a683374197cac4a77bb822be813494371f146e5e205",
+            "lines": {
+              "start": 112,
+              "end": 119
+            }
+          }
+        }
+      },
+      "learned_transformation": {
+        "record_id": "ftc:learned-transformation:uci.baseline.scaler",
+        "record_version": 1
+      }
+    },
+    {
+      "schema_version": "0.1.1",
+      "record_type": "derived-feature",
+      "record_id": "ftc:derived-feature:uci.limit-bal-standardized",
+      "record_version": 1,
+      "created_at": "2026-12-24T15:30:00Z",
+      "prepared_by": {
+        "actor_id": "org-aegis",
+        "actor_type": "organization"
+      },
+      "ai_contribution": {
+        "level": "drafted",
+        "system": "Claude",
+        "description": "Candidate fixture for schema review."
+      },
+      "feature_name": "LIMIT_BAL standardized",
+      "pipeline": "uci350-baseline",
+      "derivation": {
+        "record_id": "ftc:derivation:uci.limit-bal-standardized",
+        "record_version": 1
+      },
+      "meaning": {
+        "state": "present",
+        "value": "Credit limit on the training scale.",
+        "source": {
+          "repository": {
+            "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+            "path": "src/aegis/baseline.py",
+            "file_sha256": "4db6a9f10d1bbe2957d01a683374197cac4a77bb822be813494371f146e5e205",
+            "lines": {
+              "start": 62,
+              "end": 68
+            }
+          }
+        }
+      }
+    },
+    {
+      "schema_version": "0.1.1",
+      "record_type": "feature-usage",
+      "record_id": "ftc:feature-usage:uci.baseline.limit-bal-standardized",
+      "record_version": 1,
+      "created_at": "2026-12-24T15:30:00Z",
+      "prepared_by": {
+        "actor_id": "org-aegis",
+        "actor_type": "organization"
+      },
+      "ai_contribution": {
+        "level": "drafted",
+        "system": "Claude",
+        "description": "Candidate fixture for schema review."
+      },
+      "subject": {
+        "record_id": "ftc:derived-feature:uci.limit-bal-standardized",
+        "record_version": 1
+      },
+      "role": "derived_input",
+      "target": {
+        "kind": "model",
+        "identity_status": "code_location_only",
+        "description": "UCI logistic regression baseline",
+        "definition": {
+          "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+          "path": "src/aegis/baseline.py",
+          "file_sha256": "4db6a9f10d1bbe2957d01a683374197cac4a77bb822be813494371f146e5e205",
+          "lines": {
+            "start": 71,
+            "end": 74
+          }
+        }
+      },
+      "rule": "Standardized amount input.",
+      "established_at": [
+        {
+          "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+          "path": "src/aegis/baseline.py",
+          "file_sha256": "4db6a9f10d1bbe2957d01a683374197cac4a77bb822be813494371f146e5e205",
+          "lines": {
+            "start": 62,
+            "end": 74
+          }
+        }
+      ],
+      "mapping_method": "manual",
+      "decision_context": {
+        "record_id": "ftc:decision-context:uci.september-close",
+        "record_version": 1
+      }
+    },
+    {
+      "schema_version": "0.1.1",
+      "record_type": "feature-usage",
+      "record_id": "ftc:feature-usage:uci.catboost.limit-bal-raw",
+      "record_version": 1,
+      "created_at": "2026-12-24T15:30:00Z",
+      "prepared_by": {
+        "actor_id": "org-aegis",
+        "actor_type": "organization"
+      },
+      "ai_contribution": {
+        "level": "drafted",
+        "system": "Claude",
+        "description": "Candidate fixture for schema review."
+      },
+      "subject": {
+        "record_id": "ftc:source-field:uci-350.limit-bal",
+        "record_version": 1
+      },
+      "role": "direct_input",
+      "target": {
+        "kind": "model",
+        "identity_status": "code_location_only",
+        "description": "UCI CatBoost study model",
+        "definition": {
+          "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+          "path": "src/aegis/catboost_study.py",
+          "file_sha256": "8cc4cca511160b18c84fac908ab3fa629e950d7431762ac2e75ba02c85931261",
+          "lines": {
+            "start": 36,
+            "end": 57
+          }
+        }
+      },
+      "rule": "Passed without standardization.",
+      "established_at": [
+        {
+          "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+          "path": "src/aegis/catboost_study.py",
+          "file_sha256": "8cc4cca511160b18c84fac908ab3fa629e950d7431762ac2e75ba02c85931261",
+          "lines": {
+            "start": 26,
+            "end": 33
+          }
+        }
+      ],
+      "mapping_method": "manual",
+      "decision_context": {
+        "record_id": "ftc:decision-context:uci.september-close",
+        "record_version": 1
+      }
+    },
+    {
+      "schema_version": "0.1.1",
+      "record_type": "decision-context",
+      "record_id": "ftc:decision-context:uci.september-close",
+      "record_version": 1,
+      "created_at": "2026-12-24T15:30:00Z",
+      "prepared_by": {
+        "actor_id": "org-aegis",
+        "actor_type": "organization"
+      },
+      "ai_contribution": {
+        "level": "drafted",
+        "system": "Claude",
+        "description": "Candidate fixture for schema review."
+      },
+      "question": "Will the customer default on the next payment?",
+      "decision_unit": "Customer",
+      "accessing_party": {
+        "state": "not_defined_by_study",
+        "study": {
+          "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+          "path": "docs/temporal-validation.md",
+          "file_sha256": "0958e2087f98fb3122b1058ccc88bf636040ca591d642d707ab8355689b3ad39",
+          "lines": {
+            "start": 5,
+            "end": 7
+          }
+        },
+        "explanation": "The study names no accessing party."
+      },
+      "access_channel": {
+        "state": "not_defined_by_study",
+        "study": {
+          "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+          "path": "docs/temporal-validation.md",
+          "file_sha256": "0958e2087f98fb3122b1058ccc88bf636040ca591d642d707ab8355689b3ad39",
+          "lines": {
+            "start": 5,
+            "end": 7
+          }
+        },
+        "explanation": "The study names no access channel."
+      },
+      "decision_time": {
+        "state": "present",
+        "value": {
+          "form": "month",
+          "in": {
+            "granularity": "month",
+            "value": "2005-09",
+            "zone": {
+              "kind": "unknown",
+              "detail": {
+                "state": "not_investigated",
+                "open_question": "Which calendar closes the month?"
+              }
+            }
+          }
+        },
+        "source": {
+          "assumption": "Scoring is assumed at the September 2005 close."
+        }
+      },
+      "score_time": {
+        "state": "present",
+        "value": {
+          "form": "month",
+          "in": {
+            "granularity": "month",
+            "value": "2005-09",
+            "zone": {
+              "kind": "unknown",
+              "detail": {
+                "state": "not_investigated",
+                "open_question": "Which calendar closes the month?"
+              }
+            }
+          }
+        },
+        "source": {
+          "assumption": "Scoring is assumed at the September 2005 close."
+        }
+      },
+      "outcome_window": {
+        "state": "present",
+        "value": {
+          "form": "month",
+          "in": {
+            "granularity": "month",
+            "value": "2005-10",
+            "zone": {
+              "kind": "unknown",
+              "detail": {
+                "state": "not_investigated",
+                "open_question": "Which calendar defines the outcome month?"
+              }
+            }
+          }
+        },
+        "source": {
+          "repository": {
+            "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+            "path": "docs/temporal-validation.md",
+            "file_sha256": "0958e2087f98fb3122b1058ccc88bf636040ca591d642d707ab8355689b3ad39",
+            "lines": {
+              "start": 5,
+              "end": 5
+            }
+          }
+        }
+      },
+      "label_observation": {
+        "method": {
+          "state": "present",
+          "value": "Published outcome column.",
+          "source": {
+            "repository": {
+              "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+              "path": "src/aegis/audit.py",
+              "file_sha256": "0d363422008d133f8abd0ab436c17b6005287bf769aa4b9480d07b02c03fdd35",
+              "lines": {
+                "start": 17,
+                "end": 20
+              }
+            }
+          }
+        },
+        "time": {
+          "state": "investigated_unknown",
+          "searched": [
+            "docs/temporal-validation.md"
+          ],
+          "searched_on": "2026-12-24"
+        }
+      },
+      "completeness": "incomplete"
+    },
+    {
+      "schema_version": "0.1.1",
+      "record_type": "assessment",
+      "record_id": "ftc:assessment:uci.limit-bal.availability",
+      "record_version": 1,
+      "created_at": "2026-12-24T15:30:00Z",
+      "prepared_by": {
+        "actor_id": "org-aegis",
+        "actor_type": "organization"
+      },
+      "ai_contribution": {
+        "level": "drafted",
+        "system": "Claude",
+        "description": "Candidate fixture for schema review."
+      },
+      "family": "point_in_time_availability",
+      "subject": {
+        "record_id": "ftc:source-field:uci-350.limit-bal",
+        "record_version": 1
+      },
+      "authority": "native",
+      "outcome": "not_established",
+      "decision_context": {
+        "record_id": "ftc:decision-context:uci.september-close",
+        "record_version": 1
+      },
+      "scope": "The credit limit at the September 2005 close.",
+      "rationale": "The date of the limit and the publication history are unknown.",
+      "evidence_coverage": "partial",
+      "evidence": [
+        {
+          "record_id": "ftc:evidence-record:uci.limit-time",
+          "record_version": 1
+        }
+      ],
+      "unmet_conditions": [
+        "Accessing party is not defined",
+        "Access channel is not defined",
+        "Publication time is unknown"
+      ],
+      "limitations": [
+        "Draft without independent review."
+      ],
+      "reassess_when": [
+        "A provider record of the limit date appears"
+      ]
+    },
+    {
+      "schema_version": "0.1.1",
+      "record_type": "assessment",
+      "record_id": "ftc:assessment:uci.baseline.model-readiness",
+      "record_version": 1,
+      "created_at": "2026-12-24T15:30:00Z",
+      "prepared_by": {
+        "actor_id": "org-aegis",
+        "actor_type": "organization"
+      },
+      "ai_contribution": {
+        "level": "drafted",
+        "system": "Claude",
+        "description": "Candidate fixture for schema review."
+      },
+      "family": "learned_transformation_readiness",
+      "subject": {
+        "record_id": "ftc:learned-transformation:uci.baseline.fitted-model",
+        "record_version": 1
+      },
+      "authority": "native",
+      "outcome": "not_ready",
+      "decision_context": {
+        "record_id": "ftc:decision-context:uci.september-close",
+        "record_version": 1
+      },
+      "scope": "That historical moment only.",
+      "rationale": "The fit uses October 2005 outcomes, which follow the September close.",
+      "evidence_coverage": "full_for_stated_scope",
+      "evidence": [
+        {
+          "record_id": "ftc:evidence-record:uci.training-code",
+          "record_version": 1
+        }
+      ],
+      "limitations": [
+        "Does not invalidate the customer holdout test."
+      ],
+      "reassess_when": [
+        "The training split or the scoring moment changes"
+      ]
+    },
+    {
+      "schema_version": "0.1.1",
+      "record_type": "assessment",
+      "record_id": "ftc:assessment:uci.baseline.scaler-readiness",
+      "record_version": 1,
+      "created_at": "2026-12-24T15:30:00Z",
+      "prepared_by": {
+        "actor_id": "org-aegis",
+        "actor_type": "organization"
+      },
+      "ai_contribution": {
+        "level": "drafted",
+        "system": "Claude",
+        "description": "Candidate fixture for schema review."
+      },
+      "family": "learned_transformation_readiness",
+      "subject": {
+        "record_id": "ftc:learned-transformation:uci.baseline.scaler",
+        "record_version": 1
+      },
+      "authority": "native",
+      "outcome": "not_assessed",
+      "open_question": "When could the scaler have been fitted?",
+      "scope": "Fixture scope only.",
+      "evidence_coverage": "none",
+      "limitations": [
+        "Nobody has examined this question for this record."
+      ],
+      "reassess_when": [
+        "The question is taken up"
+      ]
+    },
+    {
+      "schema_version": "0.1.1",
+      "record_type": "source-release",
+      "record_id": "ftc:source-release:sba-7a.fy2020-present-2026-06-30",
+      "record_version": 1,
+      "created_at": "2026-12-24T15:30:00Z",
+      "prepared_by": {
+        "actor_id": "org-aegis",
+        "actor_type": "organization"
+      },
+      "ai_contribution": {
+        "level": "drafted",
+        "system": "Claude",
+        "description": "Candidate fixture for schema review."
+      },
+      "data_source": {
+        "record_id": "ftc:data-source:sba-7a",
+        "record_version": 1
+      },
+      "sha256": "6c1e9132b5141a19f82bdc8ccafb86c9a01662461cad41ddb36a3cf409d8a4fe",
+      "sha256_scope": "complete_file_bytes",
+      "file_name": "FOIA_7a_FY2020_Present_asof_260630.csv",
+      "source_url": {
+        "state": "present",
+        "value": "https://data.sba.gov/sites/default/files/uploaded_resources/FOIA_7a_FY2020_Present_asof_260630.csv",
+        "source": {
+          "repository": {
+            "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+            "path": "benchmarks/sba_snapshot_revisions.py",
+            "file_sha256": "013dfdb33f2ef18ea42ca73df2d0c959e293f6727883f70d9b9befb2381da086",
+            "lines": {
+              "start": 11,
+              "end": 12
+            }
+          }
+        }
+      },
+      "pinned_at": [
+        {
+          "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+          "path": "benchmarks/sba_snapshot_revisions.py",
+          "file_sha256": "013dfdb33f2ef18ea42ca73df2d0c959e293f6727883f70d9b9befb2381da086",
+          "lines": {
+            "start": 11,
+            "end": 12
+          }
+        }
+      ],
+      "existing_release_id": "fy2020-present-2026-06-30",
+      "declared_marker": {
+        "state": "present",
+        "kind": "snapshot_date",
+        "value": "2026-06-30",
+        "source": {
+          "repository": {
+            "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+            "path": "benchmarks/sba_snapshot_revisions.py",
+            "file_sha256": "013dfdb33f2ef18ea42ca73df2d0c959e293f6727883f70d9b9befb2381da086",
+            "lines": {
+              "start": 11,
+              "end": 12
+            }
+          }
+        }
+      }
+    },
+    {
+      "schema_version": "0.1.1",
+      "record_type": "source-release",
+      "record_id": "ftc:source-release:sba-7a.fy2020-present-2026-09-30",
+      "record_version": 1,
+      "created_at": "2026-12-24T15:30:00Z",
+      "prepared_by": {
+        "actor_id": "org-aegis",
+        "actor_type": "organization"
+      },
+      "ai_contribution": {
+        "level": "drafted",
+        "system": "Claude",
+        "description": "Candidate fixture for schema review."
+      },
+      "data_source": {
+        "record_id": "ftc:data-source:sba-7a",
+        "record_version": 1
+      },
+      "sha256": "b56194df6da2c22c318fcfc9f8f087152bc54e2be391c4cc70316514c37ef8e6",
+      "sha256_scope": "complete_file_bytes",
+      "file_name": "FOIA_7a_FY2020_Present_asof_260930.csv",
+      "source_url": {
+        "state": "present",
+        "value": "https://data.sba.gov/sites/default/files/uploaded_resources/FOIA_7a_FY2020_Present_asof_260930.csv",
+        "source": {
+          "repository": {
+            "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+            "path": "benchmarks/sba_holdout_2022.py",
+            "file_sha256": "b08f8ffe9d4bb768f2dad130fe6526d8cc63ee5577bd4787be078353c9b3d5bf",
+            "lines": {
+              "start": 14,
+              "end": 15
+            }
+          }
+        }
+      },
+      "pinned_at": [
+        {
+          "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+          "path": "benchmarks/sba_holdout_2022.py",
+          "file_sha256": "b08f8ffe9d4bb768f2dad130fe6526d8cc63ee5577bd4787be078353c9b3d5bf",
+          "lines": {
+            "start": 14,
+            "end": 15
+          }
+        }
+      ],
+      "existing_release_id": "fy2020-present-2026-09-30",
+      "declared_marker": {
+        "state": "present",
+        "kind": "snapshot_date",
+        "value": "2026-09-30",
+        "source": {
+          "repository": {
+            "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+            "path": "benchmarks/sba_holdout_2022.py",
+            "file_sha256": "b08f8ffe9d4bb768f2dad130fe6526d8cc63ee5577bd4787be078353c9b3d5bf",
+            "lines": {
+              "start": 14,
+              "end": 15
+            }
+          }
+        }
+      }
+    },
+    {
+      "schema_version": "0.1.1",
+      "record_type": "source-field",
+      "record_id": "ftc:source-field:sba-7a.chargeoffdate",
+      "record_version": 1,
+      "created_at": "2026-12-24T15:30:00Z",
+      "prepared_by": {
+        "actor_id": "org-aegis",
+        "actor_type": "organization"
+      },
+      "ai_contribution": {
+        "level": "drafted",
+        "system": "Claude",
+        "description": "Candidate fixture for schema review."
+      },
+      "data_source": {
+        "record_id": "ftc:data-source:sba-7a",
+        "record_version": 1
+      },
+      "original_name": "ChargeOffDate",
+      "provider": "U.S. Small Business Administration",
+      "schema_context": {
+        "name": "SBA 7(a) FOIA CSV",
+        "version": {
+          "state": "not_investigated",
+          "open_question": "Does SBA publish a version for this file layout?"
+        }
+      },
+      "observed_in": [
+        {
+          "record_id": "ftc:source-release:sba-7a.fy2010-2019-2026-09-30",
+          "record_version": 1
+        },
+        {
+          "record_id": "ftc:source-release:sba-7a.fy2020-present-2026-06-30",
+          "record_version": 1
+        },
+        {
+          "record_id": "ftc:source-release:sba-7a.fy2020-present-2026-09-30",
+          "record_version": 1
+        }
+      ]
+    },
+    {
+      "schema_version": "0.1.1",
+      "record_type": "evidence-record",
+      "record_id": "ftc:evidence-record:sba.chargeoff-revisions",
+      "record_version": 1,
+      "created_at": "2026-12-24T15:30:00Z",
+      "prepared_by": {
+        "actor_id": "org-aegis",
+        "actor_type": "organization"
+      },
+      "ai_contribution": {
+        "level": "drafted",
+        "system": "Claude",
+        "description": "Candidate fixture for schema review."
+      },
+      "collected_at": {
+        "state": "not_applicable",
+        "reason": "Read from the committed file at the pinned commit; the pin fixes the content."
+      },
+      "access_channel": {
+        "state": "not_applicable",
+        "reason": "The source is a file in the repository."
+      },
+      "content_sha256": {
+        "state": "present",
+        "value": "905b90f9cb18ca5c01af7a846e72c8aa2995158b9459f3dd736866aa6059c5f6",
+        "source": {
+          "repository": {
+            "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+            "path": "reports/sba-snapshot-revisions.json",
+            "file_sha256": "905b90f9cb18ca5c01af7a846e72c8aa2995158b9459f3dd736866aa6059c5f6",
+            "json_pointer": "/changed"
+          }
+        }
+      },
+      "exclusions": {
+        "state": "not_applicable",
+        "reason": "The scope names one exact file location."
+      },
+      "currency_when_recorded": "current",
+      "evidence_type": "repository_observation",
+      "observation": "The June and September 2026 snapshots hold different charge-off dates for some matched loans.",
+      "sources": [
+        {
+          "repository": {
+            "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+            "path": "reports/sba-snapshot-revisions.json",
+            "file_sha256": "905b90f9cb18ca5c01af7a846e72c8aa2995158b9459f3dd736866aa6059c5f6",
+            "json_pointer": "/changed"
+          }
+        }
+      ],
+      "scope": "Matched loans first disbursed in 2022.",
+      "collection_method": "Direct reading of the pinned repository file.",
+      "basis": "repository_reproducible",
+      "coverage": "partial",
+      "consistency": "single_source",
+      "limitations": [
+        "The cause of each difference is unknown.",
+        "Newly recorded charge-offs are not separated from corrections."
+      ]
+    },
+    {
+      "schema_version": "0.1.1",
+      "record_type": "evidence-record",
+      "record_id": "ftc:evidence-record:sba.target-rule",
+      "record_version": 1,
+      "created_at": "2026-12-24T15:30:00Z",
+      "prepared_by": {
+        "actor_id": "org-aegis",
+        "actor_type": "organization"
+      },
+      "ai_contribution": {
+        "level": "drafted",
+        "system": "Claude",
+        "description": "Candidate fixture for schema review."
+      },
+      "collected_at": {
+        "state": "not_applicable",
+        "reason": "Read from the committed file at the pinned commit; the pin fixes the content."
+      },
+      "access_channel": {
+        "state": "not_applicable",
+        "reason": "The source is a file in the repository."
+      },
+      "content_sha256": {
+        "state": "present",
+        "value": "5303fc5d74cf0e32c4b28bff46ed9dcf20afeb1cef3435be7858df498820db85",
+        "source": {
+          "repository": {
+            "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+            "path": "benchmarks/aegis_sba_batch.py",
+            "file_sha256": "5303fc5d74cf0e32c4b28bff46ed9dcf20afeb1cef3435be7858df498820db85",
+            "lines": {
+              "start": 61,
+              "end": 69
+            }
+          }
+        }
+      },
+      "exclusions": {
+        "state": "not_applicable",
+        "reason": "The scope names one exact file location."
+      },
+      "currency_when_recorded": "current",
+      "evidence_type": "repository_observation",
+      "observation": "The target and the eligibility rules read ChargeOffDate.",
+      "sources": [
+        {
+          "repository": {
+            "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+            "path": "benchmarks/aegis_sba_batch.py",
+            "file_sha256": "5303fc5d74cf0e32c4b28bff46ed9dcf20afeb1cef3435be7858df498820db85",
+            "lines": {
+              "start": 61,
+              "end": 69
+            }
+          }
+        }
+      ],
+      "scope": "The sba7a-36m pipeline.",
+      "collection_method": "Direct reading of the pinned repository file.",
+      "basis": "repository_reproducible",
+      "coverage": "full_for_stated_scope",
+      "consistency": "single_source",
+      "limitations": [
+        "Shows the code, not when a charge-off was recorded."
+      ]
+    },
+    {
+      "schema_version": "0.1.1",
+      "record_type": "derivation",
+      "record_id": "ftc:derivation:sba-7a.target",
+      "record_version": 1,
+      "created_at": "2026-12-24T15:30:00Z",
+      "prepared_by": {
+        "actor_id": "org-aegis",
+        "actor_type": "organization"
+      },
+      "ai_contribution": {
+        "level": "drafted",
+        "system": "Claude",
+        "description": "Candidate fixture for schema review."
+      },
+      "pipeline": "sba7a-36m",
+      "kind": "fixed_rule",
+      "inputs": [
+        {
+          "input": {
+            "record_id": "ftc:source-field:sba-7a.chargeoffdate",
+            "record_version": 1
+          },
+          "requirement": "optional_with_fallback",
+          "fallback": "An empty date gives target zero."
+        },
+        {
+          "input": {
+            "record_id": "ftc:source-field:sba-7a.firstdisbursementdate",
+            "record_version": 1
+          },
+          "requirement": "required"
+        }
+      ],
+      "rule": "One when the charge-off date is on or before first disbursement plus 36 calendar months.",
+      "established_at": [
+        {
+          "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+          "path": "benchmarks/aegis_sba_batch.py",
+          "file_sha256": "5303fc5d74cf0e32c4b28bff46ed9dcf20afeb1cef3435be7858df498820db85",
+          "lines": {
+            "start": 61,
+            "end": 63
+          }
+        },
+        {
+          "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+          "path": "benchmarks/aegis_sba_batch.py",
+          "file_sha256": "5303fc5d74cf0e32c4b28bff46ed9dcf20afeb1cef3435be7858df498820db85",
+          "lines": {
+            "start": 69,
+            "end": 69
+          }
+        }
+      ],
+      "missing_value_behavior": {
+        "state": "present",
+        "value": "An empty charge-off date gives zero.",
+        "source": {
+          "repository": {
+            "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+            "path": "benchmarks/aegis_sba_batch.py",
+            "file_sha256": "5303fc5d74cf0e32c4b28bff46ed9dcf20afeb1cef3435be7858df498820db85",
+            "lines": {
+              "start": 69,
+              "end": 69
+            }
+          }
+        }
+      },
+      "temporal_effect": {
+        "state": "present",
+        "value": "Combines two dates. The later input decides when the label can be known.",
+        "source": {
+          "repository": {
+            "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+            "path": "benchmarks/aegis_sba_batch.py",
+            "file_sha256": "5303fc5d74cf0e32c4b28bff46ed9dcf20afeb1cef3435be7858df498820db85",
+            "lines": {
+              "start": 61,
+              "end": 69
+            }
+          }
+        }
+      }
+    },
+    {
+      "schema_version": "0.1.1",
+      "record_type": "derived-feature",
+      "record_id": "ftc:derived-feature:sba-7a.target",
+      "record_version": 1,
+      "created_at": "2026-12-24T15:30:00Z",
+      "prepared_by": {
+        "actor_id": "org-aegis",
+        "actor_type": "organization"
+      },
+      "ai_contribution": {
+        "level": "drafted",
+        "system": "Claude",
+        "description": "Candidate fixture for schema review."
+      },
+      "feature_name": "target",
+      "pipeline": "sba7a-36m",
+      "derivation": {
+        "record_id": "ftc:derivation:sba-7a.target",
+        "record_version": 1
+      },
+      "meaning": {
+        "state": "present",
+        "value": "Recorded charge-off within 36 calendar months, inclusive.",
+        "source": {
+          "repository": {
+            "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+            "path": "benchmarks/aegis_sba_batch.py",
+            "file_sha256": "5303fc5d74cf0e32c4b28bff46ed9dcf20afeb1cef3435be7858df498820db85",
+            "lines": {
+              "start": 124,
+              "end": 125
+            }
+          }
+        }
+      }
+    },
+    {
+      "schema_version": "0.1.1",
+      "record_type": "feature-usage",
+      "record_id": "ftc:feature-usage:sba7a-36m.target",
+      "record_version": 1,
+      "created_at": "2026-12-24T15:30:00Z",
+      "prepared_by": {
+        "actor_id": "org-aegis",
+        "actor_type": "organization"
+      },
+      "ai_contribution": {
+        "level": "drafted",
+        "system": "Claude",
+        "description": "Candidate fixture for schema review."
+      },
+      "subject": {
+        "record_id": "ftc:derived-feature:sba-7a.target",
+        "record_version": 1
+      },
+      "role": "label",
+      "target": {
+        "kind": "model",
+        "identity_status": "existing_id",
+        "existing_id": "sba7a-36m/origination",
+        "definition": {
+          "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+          "path": "benchmarks/aegis_sba_batch.py",
+          "file_sha256": "5303fc5d74cf0e32c4b28bff46ed9dcf20afeb1cef3435be7858df498820db85",
+          "lines": {
+            "start": 101,
+            "end": 106
+          }
+        }
+      },
+      "rule": "Outcome the model is trained and evaluated on.",
+      "established_at": [
+        {
+          "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+          "path": "benchmarks/aegis_sba_batch.py",
+          "file_sha256": "5303fc5d74cf0e32c4b28bff46ed9dcf20afeb1cef3435be7858df498820db85",
+          "lines": {
+            "start": 106,
+            "end": 107
+          }
+        }
+      ],
+      "mapping_method": "manual",
+      "decision_context": {
+        "record_id": "ftc:decision-context:sba.first-disbursement",
+        "record_version": 1
+      }
+    },
+    {
+      "schema_version": "0.1.1",
+      "record_type": "feature-usage",
+      "record_id": "ftc:feature-usage:sba7a-36m.cohort.chargeoffdate",
+      "record_version": 1,
+      "created_at": "2026-12-24T15:30:00Z",
+      "prepared_by": {
+        "actor_id": "org-aegis",
+        "actor_type": "organization"
+      },
+      "ai_contribution": {
+        "level": "drafted",
+        "system": "Claude",
+        "description": "Candidate fixture for schema review."
+      },
+      "subject": {
+        "record_id": "ftc:source-field:sba-7a.chargeoffdate",
+        "record_version": 1
+      },
+      "role": "cohort_eligibility",
+      "target": {
+        "kind": "cohort",
+        "identity_status": "code_location_only",
+        "description": "Eligible FY2010-FY2019 loans with 36 months of follow-up",
+        "definition": {
+          "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+          "path": "benchmarks/aegis_sba_batch.py",
+          "file_sha256": "5303fc5d74cf0e32c4b28bff46ed9dcf20afeb1cef3435be7858df498820db85",
+          "lines": {
+            "start": 64,
+            "end": 67
+          }
+        }
+      },
+      "rule": "A charge-off date must fall between disbursement and snapshot. A CHGOFF status without a date is excluded.",
+      "established_at": [
+        {
+          "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+          "path": "benchmarks/aegis_sba_batch.py",
+          "file_sha256": "5303fc5d74cf0e32c4b28bff46ed9dcf20afeb1cef3435be7858df498820db85",
+          "lines": {
+            "start": 66,
+            "end": 67
+          }
+        }
+      ],
+      "mapping_method": "manual",
+      "decision_context": {
+        "record_id": "ftc:decision-context:sba.first-disbursement",
+        "record_version": 1
+      },
+      "dependencies": [
+        {
+          "relation": "trains",
+          "source": {
+            "study_target": {
+              "kind": "cohort",
+              "identity_status": "code_location_only",
+              "description": "Eligible FY2010-FY2019 loans with 36 months of follow-up",
+              "definition": {
+                "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+                "path": "benchmarks/aegis_sba_batch.py",
+                "file_sha256": "5303fc5d74cf0e32c4b28bff46ed9dcf20afeb1cef3435be7858df498820db85",
+                "lines": {
+                  "start": 64,
+                  "end": 67
+                }
+              }
+            }
+          },
+          "target": {
+            "study_target": {
+              "kind": "model",
+              "identity_status": "existing_id",
+              "existing_id": "sba7a-36m/origination",
+              "definition": {
+                "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+                "path": "benchmarks/aegis_sba_batch.py",
+                "file_sha256": "5303fc5d74cf0e32c4b28bff46ed9dcf20afeb1cef3435be7858df498820db85",
+                "lines": {
+                  "start": 101,
+                  "end": 106
+                }
+              }
+            }
+          },
+          "effect": "indirect_through_cohort",
+          "established_at": [
+            {
+              "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+              "path": "benchmarks/aegis_sba_batch.py",
+              "file_sha256": "5303fc5d74cf0e32c4b28bff46ed9dcf20afeb1cef3435be7858df498820db85",
+              "lines": {
+                "start": 95,
+                "end": 106
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "schema_version": "0.1.1",
+      "record_type": "temporal-claim",
+      "record_id": "ftc:temporal-claim:sba-7a.target.label-observation",
+      "record_version": 1,
+      "created_at": "2026-12-24T15:30:00Z",
+      "prepared_by": {
+        "actor_id": "org-aegis",
+        "actor_type": "organization"
+      },
+      "ai_contribution": {
+        "level": "drafted",
+        "system": "Claude",
+        "description": "Candidate fixture for schema review."
+      },
+      "subject": {
+        "record_id": "ftc:derived-feature:sba-7a.target",
+        "record_version": 1
+      },
+      "dimension": "label_observation",
+      "source_release": {
+        "record_id": "ftc:source-release:sba-7a.fy2010-2019-2026-09-30",
+        "record_version": 1
+      },
+      "scope": "When each outcome became known.",
+      "statement": {
+        "state": "investigated_unknown",
+        "searched": [
+          "benchmarks/aegis_sba_batch.py",
+          "reports/sba7a-36m.json"
+        ],
+        "searched_on": "2026-12-24"
+      },
+      "evidence": [
+        {
+          "record_id": "ftc:evidence-record:sba.target-rule",
+          "record_version": 1
+        }
+      ]
+    },
+    {
+      "schema_version": "0.1.1",
+      "record_type": "assessment",
+      "record_id": "ftc:assessment:sba.chargeoff.mutability",
+      "record_version": 1,
+      "created_at": "2026-12-24T15:30:00Z",
+      "prepared_by": {
+        "actor_id": "org-aegis",
+        "actor_type": "organization"
+      },
+      "ai_contribution": {
+        "level": "drafted",
+        "system": "Claude",
+        "description": "Candidate fixture for schema review."
+      },
+      "family": "post_origination_mutability",
+      "subject": {
+        "record_id": "ftc:source-field:sba-7a.chargeoffdate",
+        "record_version": 1
+      },
+      "authority": "native",
+      "outcome": "observed",
+      "scope": "Matched loans first disbursed in 2022, June to September 2026.",
+      "rationale": "The two snapshots hold different dates for some matched loans.",
+      "evidence_coverage": "partial",
+      "evidence": [
+        {
+          "record_id": "ftc:evidence-record:sba.chargeoff-revisions",
+          "record_version": 1
+        }
+      ],
+      "compared_releases": [
+        {
+          "record_id": "ftc:source-release:sba-7a.fy2020-present-2026-06-30",
+          "record_version": 1
+        },
+        {
+          "record_id": "ftc:source-release:sba-7a.fy2020-present-2026-09-30",
+          "record_version": 1
+        }
+      ],
+      "limitations": [
+        "The cause is unknown, so the differences are not called corrections."
+      ],
+      "reassess_when": [
+        "Another snapshot is published",
+        "The cause of the differences is documented"
+      ]
+    },
+    {
+      "schema_version": "0.1.1",
+      "record_type": "assessment",
+      "record_id": "ftc:assessment:sba.chargeoff.selection",
+      "record_version": 1,
+      "created_at": "2026-12-24T15:30:00Z",
+      "prepared_by": {
+        "actor_id": "org-aegis",
+        "actor_type": "organization"
+      },
+      "ai_contribution": {
+        "level": "drafted",
+        "system": "Claude",
+        "description": "Candidate fixture for schema review."
+      },
+      "family": "post_decision_selection",
+      "subject": {
+        "record_id": "ftc:feature-usage:sba7a-36m.cohort.chargeoffdate",
+        "record_version": 1
+      },
+      "authority": "native",
+      "outcome": "uses_post_decision_information",
+      "decision_context": {
+        "record_id": "ftc:decision-context:sba.first-disbursement",
+        "record_version": 1
+      },
+      "scope": "The eligibility rule of the sba7a-36m cohort.",
+      "rationale": "The rule reads charge-off information that arises after first disbursement.",
+      "evidence_coverage": "full_for_stated_scope",
+      "evidence": [
+        {
+          "record_id": "ftc:evidence-record:sba.target-rule",
+          "record_version": 1
+        }
+      ],
+      "limitations": [
+        "This is not proof of feature leakage or of a performance effect."
+      ],
+      "reassess_when": [
+        "The eligibility rule changes"
+      ]
+    },
+    {
+      "schema_version": "0.1.1",
+      "record_type": "reassessment-trigger",
+      "record_id": "ftc:reassessment-trigger:sba.chargeoff.example-new-release",
+      "record_version": 1,
+      "created_at": "2026-12-24T15:30:00Z",
+      "prepared_by": {
+        "actor_id": "org-aegis",
+        "actor_type": "organization"
+      },
+      "ai_contribution": {
+        "level": "drafted",
+        "system": "Claude",
+        "description": "Candidate fixture for schema review."
+      },
+      "action": "opened",
+      "event": "new_release",
+      "description": "Illustration only: a later SBA snapshot would reopen the mutability question.",
+      "detected_at": {
+        "state": "not_applicable",
+        "reason": "This trigger is an example. No new release was detected."
+      },
+      "evidence": [
+        {
+          "record_id": "ftc:evidence-record:sba.chargeoff-revisions",
+          "record_version": 1
+        }
+      ],
+      "affected": [
+        {
+          "record_id": "ftc:assessment:sba.chargeoff.mutability",
+          "record_version": 1
+        }
+      ]
+    },
+    {
+      "schema_version": "0.1.1",
+      "record_type": "source-field",
+      "record_id": "ftc:source-field:sba-7a.firstdisbursementdate",
+      "record_version": 1,
+      "created_at": "2026-12-24T15:30:00Z",
+      "prepared_by": {
+        "actor_id": "org-aegis",
+        "actor_type": "organization"
+      },
+      "ai_contribution": {
+        "level": "drafted",
+        "system": "Claude",
+        "description": "Candidate fixture for schema review."
+      },
+      "data_source": {
+        "record_id": "ftc:data-source:sba-7a",
+        "record_version": 1
+      },
+      "original_name": "FirstDisbursementDate",
+      "provider": "U.S. Small Business Administration",
+      "schema_context": {
+        "name": "SBA 7(a) FOIA CSV",
+        "version": {
+          "state": "not_investigated",
+          "open_question": "Does SBA publish a version for this file layout?"
+        }
+      },
+      "observed_in": [
+        {
+          "record_id": "ftc:source-release:sba-7a.fy2010-2019-2026-09-30",
+          "record_version": 1
+        }
+      ]
+    },
+    {
+      "schema_version": "0.1.1",
+      "record_type": "evidence-record",
+      "record_id": "ftc:evidence-record:sba.anchor-rule",
+      "record_version": 1,
+      "created_at": "2026-12-24T15:30:00Z",
+      "prepared_by": {
+        "actor_id": "org-aegis",
+        "actor_type": "organization"
+      },
+      "ai_contribution": {
+        "level": "drafted",
+        "system": "Claude",
+        "description": "Candidate fixture for schema review."
+      },
+      "collected_at": {
+        "state": "not_applicable",
+        "reason": "Read from the committed file at the pinned commit; the pin fixes the content."
+      },
+      "access_channel": {
+        "state": "not_applicable",
+        "reason": "The source is a file in the repository."
+      },
+      "content_sha256": {
+        "state": "present",
+        "value": "5303fc5d74cf0e32c4b28bff46ed9dcf20afeb1cef3435be7858df498820db85",
+        "source": {
+          "repository": {
+            "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+            "path": "benchmarks/aegis_sba_batch.py",
+            "file_sha256": "5303fc5d74cf0e32c4b28bff46ed9dcf20afeb1cef3435be7858df498820db85",
+            "lines": {
+              "start": 61,
+              "end": 64
+            }
+          }
+        }
+      },
+      "exclusions": {
+        "state": "not_applicable",
+        "reason": "The scope names one exact file location."
+      },
+      "currency_when_recorded": "current",
+      "evidence_type": "repository_observation",
+      "observation": "First disbursement sets the score date and the start of the 36-month window.",
+      "sources": [
+        {
+          "repository": {
+            "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+            "path": "benchmarks/aegis_sba_batch.py",
+            "file_sha256": "5303fc5d74cf0e32c4b28bff46ed9dcf20afeb1cef3435be7858df498820db85",
+            "lines": {
+              "start": 61,
+              "end": 64
+            }
+          }
+        }
+      ],
+      "scope": "The sba7a-36m pipeline.",
+      "collection_method": "Direct reading of the pinned repository file.",
+      "basis": "repository_reproducible",
+      "coverage": "full_for_stated_scope",
+      "consistency": "single_source",
+      "limitations": [
+        "Does not show when the date was recorded or whether it was corrected."
+      ]
+    },
+    {
+      "schema_version": "0.1.1",
+      "record_type": "temporal-claim",
+      "record_id": "ftc:temporal-claim:sba-7a.firstdisbursementdate.availability",
+      "record_version": 1,
+      "created_at": "2026-12-24T15:30:00Z",
+      "prepared_by": {
+        "actor_id": "org-aegis",
+        "actor_type": "organization"
+      },
+      "ai_contribution": {
+        "level": "drafted",
+        "system": "Claude",
+        "description": "Candidate fixture for schema review."
+      },
+      "subject": {
+        "record_id": "ftc:source-field:sba-7a.firstdisbursementdate",
+        "record_version": 1
+      },
+      "dimension": "actual_availability",
+      "source_release": {
+        "record_id": "ftc:source-release:sba-7a.fy2010-2019-2026-09-30",
+        "record_version": 1
+      },
+      "scope": "When the recorded date could first be read.",
+      "statement": {
+        "state": "investigated_unknown",
+        "searched": [
+          "benchmarks/aegis_sba_batch.py",
+          "docs/sba-term-availability.md"
+        ],
+        "searched_on": "2026-12-24"
+      },
+      "evidence": [
+        {
+          "record_id": "ftc:evidence-record:sba.anchor-rule",
+          "record_version": 1
+        }
+      ],
+      "access": {
+        "accessing_party": {
+          "state": "not_defined_by_study",
+          "study": {
+            "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+            "path": "benchmarks/aegis_sba_batch.py",
+            "file_sha256": "5303fc5d74cf0e32c4b28bff46ed9dcf20afeb1cef3435be7858df498820db85",
+            "lines": {
+              "start": 60,
+              "end": 72
+            }
+          },
+          "explanation": "The study names no accessing party."
+        },
+        "access_channel": {
+          "state": "not_defined_by_study",
+          "study": {
+            "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+            "path": "benchmarks/aegis_sba_batch.py",
+            "file_sha256": "5303fc5d74cf0e32c4b28bff46ed9dcf20afeb1cef3435be7858df498820db85",
+            "lines": {
+              "start": 60,
+              "end": 72
+            }
+          },
+          "explanation": "The study names no access channel."
+        }
+      }
+    },
+    {
+      "schema_version": "0.1.1",
+      "record_type": "decision-context",
+      "record_id": "ftc:decision-context:sba.first-disbursement",
+      "record_version": 1,
+      "created_at": "2026-12-24T15:30:00Z",
+      "prepared_by": {
+        "actor_id": "org-aegis",
+        "actor_type": "organization"
+      },
+      "ai_contribution": {
+        "level": "drafted",
+        "system": "Claude",
+        "description": "Candidate fixture for schema review."
+      },
+      "question": "Will the loan be charged off within 36 months of first disbursement?",
+      "decision_unit": "Loan",
+      "accessing_party": {
+        "state": "not_defined_by_study",
+        "study": {
+          "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+          "path": "benchmarks/aegis_sba_batch.py",
+          "file_sha256": "5303fc5d74cf0e32c4b28bff46ed9dcf20afeb1cef3435be7858df498820db85",
+          "lines": {
+            "start": 60,
+            "end": 72
+          }
+        },
+        "explanation": "The study names no accessing party."
+      },
+      "access_channel": {
+        "state": "not_defined_by_study",
+        "study": {
+          "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+          "path": "benchmarks/aegis_sba_batch.py",
+          "file_sha256": "5303fc5d74cf0e32c4b28bff46ed9dcf20afeb1cef3435be7858df498820db85",
+          "lines": {
+            "start": 60,
+            "end": 72
+          }
+        },
+        "explanation": "The study names no access channel."
+      },
+      "decision_time": {
+        "state": "present",
+        "value": {
+          "form": "rule_derived",
+          "at": {
+            "granularity": "rule",
+            "base_field": {
+              "record_id": "ftc:source-field:sba-7a.firstdisbursementdate",
+              "record_version": 1
+            },
+            "shift": {
+              "amount": 0,
+              "unit": "calendar_month",
+              "month_end_rule": "not_used"
+            },
+            "result_granularity": "day",
+            "zone": {
+              "kind": "unknown",
+              "detail": {
+                "state": "not_investigated",
+                "open_question": "Which calendar does SBA use for this date?"
+              }
+            },
+            "rule": "The first disbursement day.",
+            "established_at": {
+              "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+              "path": "benchmarks/aegis_sba_batch.py",
+              "file_sha256": "5303fc5d74cf0e32c4b28bff46ed9dcf20afeb1cef3435be7858df498820db85",
+              "lines": {
+                "start": 61,
+                "end": 61
+              }
+            }
+          }
+        },
+        "source": {
+          "repository": {
+            "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+            "path": "benchmarks/aegis_sba_batch.py",
+            "file_sha256": "5303fc5d74cf0e32c4b28bff46ed9dcf20afeb1cef3435be7858df498820db85",
+            "lines": {
+              "start": 61,
+              "end": 61
+            }
+          }
+        }
+      },
+      "score_time": {
+        "state": "present",
+        "value": {
+          "form": "rule_derived",
+          "at": {
+            "granularity": "rule",
+            "base_field": {
+              "record_id": "ftc:source-field:sba-7a.firstdisbursementdate",
+              "record_version": 1
+            },
+            "shift": {
+              "amount": 0,
+              "unit": "calendar_month",
+              "month_end_rule": "not_used"
+            },
+            "result_granularity": "day",
+            "zone": {
+              "kind": "unknown",
+              "detail": {
+                "state": "not_investigated",
+                "open_question": "Which calendar does SBA use for this date?"
+              }
+            },
+            "rule": "The first disbursement day.",
+            "established_at": {
+              "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+              "path": "benchmarks/aegis_sba_batch.py",
+              "file_sha256": "5303fc5d74cf0e32c4b28bff46ed9dcf20afeb1cef3435be7858df498820db85",
+              "lines": {
+                "start": 61,
+                "end": 61
+              }
+            }
+          }
+        },
+        "source": {
+          "repository": {
+            "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+            "path": "benchmarks/aegis_sba_batch.py",
+            "file_sha256": "5303fc5d74cf0e32c4b28bff46ed9dcf20afeb1cef3435be7858df498820db85",
+            "lines": {
+              "start": 61,
+              "end": 61
+            }
+          }
+        }
+      },
+      "outcome_window": {
+        "state": "present",
+        "value": {
+          "form": "interval",
+          "start": {
+            "limit": {
+              "granularity": "rule",
+              "base_field": {
+                "record_id": "ftc:source-field:sba-7a.firstdisbursementdate",
+                "record_version": 1
+              },
+              "shift": {
+                "amount": 0,
+                "unit": "calendar_month",
+                "month_end_rule": "not_used"
+              },
+              "result_granularity": "day",
+              "zone": {
+                "kind": "unknown",
+                "detail": {
+                  "state": "not_investigated",
+                  "open_question": "Which calendar does SBA use for this date?"
+                }
+              },
+              "rule": "The first disbursement day.",
+              "established_at": {
+                "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+                "path": "benchmarks/aegis_sba_batch.py",
+                "file_sha256": "5303fc5d74cf0e32c4b28bff46ed9dcf20afeb1cef3435be7858df498820db85",
+                "lines": {
+                  "start": 61,
+                  "end": 61
+                }
+              }
+            },
+            "inclusive": true
+          },
+          "end": {
+            "limit": {
+              "granularity": "rule",
+              "base_field": {
+                "record_id": "ftc:source-field:sba-7a.firstdisbursementdate",
+                "record_version": 1
+              },
+              "shift": {
+                "amount": 36,
+                "unit": "calendar_month",
+                "month_end_rule": "last_valid_day"
+              },
+              "result_granularity": "day",
+              "zone": {
+                "kind": "unknown",
+                "detail": {
+                  "state": "not_investigated",
+                  "open_question": "Which calendar does SBA use for this date?"
+                }
+              },
+              "rule": "First disbursement plus 36 calendar months.",
+              "established_at": {
+                "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+                "path": "benchmarks/aegis_sba_batch.py",
+                "file_sha256": "5303fc5d74cf0e32c4b28bff46ed9dcf20afeb1cef3435be7858df498820db85",
+                "lines": {
+                  "start": 63,
+                  "end": 63
+                }
+              }
+            },
+            "inclusive": true
+          }
+        },
+        "source": {
+          "repository": {
+            "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+            "path": "benchmarks/aegis_sba_batch.py",
+            "file_sha256": "5303fc5d74cf0e32c4b28bff46ed9dcf20afeb1cef3435be7858df498820db85",
+            "lines": {
+              "start": 61,
+              "end": 69
+            }
+          }
+        }
+      },
+      "label_observation": {
+        "method": {
+          "state": "present",
+          "value": "Charge-off date and status in the pinned snapshot.",
+          "source": {
+            "repository": {
+              "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+              "path": "benchmarks/aegis_sba_batch.py",
+              "file_sha256": "5303fc5d74cf0e32c4b28bff46ed9dcf20afeb1cef3435be7858df498820db85",
+              "lines": {
+                "start": 62,
+                "end": 69
+              }
+            }
+          }
+        },
+        "time": {
+          "state": "investigated_unknown",
+          "searched": [
+            "benchmarks/aegis_sba_batch.py",
+            "reports/sba7a-36m.json"
+          ],
+          "searched_on": "2026-12-24"
+        }
+      },
+      "temporal_anchors": [
+        {
+          "anchors": [
+            "decision_time",
+            "score_time",
+            "outcome_window_start",
+            "outcome_window_end"
+          ],
+          "source_field": {
+            "record_id": "ftc:source-field:sba-7a.firstdisbursementdate",
+            "record_version": 1
+          },
+          "anchor_claims": [
+            {
+              "record_id": "ftc:temporal-claim:sba-7a.firstdisbursementdate.availability",
+              "record_version": 1
+            }
+          ],
+          "established_at": {
+            "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+            "path": "benchmarks/aegis_sba_batch.py",
+            "file_sha256": "5303fc5d74cf0e32c4b28bff46ed9dcf20afeb1cef3435be7858df498820db85",
+            "lines": {
+              "start": 61,
+              "end": 63
+            }
+          }
+        }
+      ],
+      "completeness": "incomplete"
+    },
+    {
+      "schema_version": "0.1.1",
+      "record_type": "derivation",
+      "record_id": "ftc:derivation:sba-7a.window-end",
+      "record_version": 1,
+      "created_at": "2026-12-24T15:30:00Z",
+      "prepared_by": {
+        "actor_id": "org-aegis",
+        "actor_type": "organization"
+      },
+      "ai_contribution": {
+        "level": "drafted",
+        "system": "Claude",
+        "description": "Candidate fixture for schema review."
+      },
+      "pipeline": "sba7a-36m",
+      "kind": "fixed_rule",
+      "inputs": [
+        {
+          "input": {
+            "record_id": "ftc:source-field:sba-7a.firstdisbursementdate",
+            "record_version": 1
+          },
+          "requirement": "required"
+        }
+      ],
+      "rule": "First disbursement plus 36 calendar months.",
+      "established_at": [
+        {
+          "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+          "path": "benchmarks/aegis_sba_batch.py",
+          "file_sha256": "5303fc5d74cf0e32c4b28bff46ed9dcf20afeb1cef3435be7858df498820db85",
+          "lines": {
+            "start": 63,
+            "end": 63
+          }
+        },
+        {
+          "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+          "path": "benchmarks/aegis_sba_batch.py",
+          "file_sha256": "5303fc5d74cf0e32c4b28bff46ed9dcf20afeb1cef3435be7858df498820db85",
+          "lines": {
+            "start": 70,
+            "end": 70
+          }
+        }
+      ],
+      "missing_value_behavior": {
+        "state": "present",
+        "value": "Loans without a first disbursement date are excluded.",
+        "source": {
+          "repository": {
+            "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+            "path": "benchmarks/aegis_sba_batch.py",
+            "file_sha256": "5303fc5d74cf0e32c4b28bff46ed9dcf20afeb1cef3435be7858df498820db85",
+            "lines": {
+              "start": 64,
+              "end": 64
+            }
+          }
+        }
+      },
+      "temporal_effect": {
+        "state": "present",
+        "value": "Moves the date forward by rule. It says nothing about when the label was seen.",
+        "source": {
+          "repository": {
+            "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+            "path": "benchmarks/aegis_sba_batch.py",
+            "file_sha256": "5303fc5d74cf0e32c4b28bff46ed9dcf20afeb1cef3435be7858df498820db85",
+            "lines": {
+              "start": 63,
+              "end": 63
+            }
+          }
+        }
+      }
+    },
+    {
+      "schema_version": "0.1.1",
+      "record_type": "derived-feature",
+      "record_id": "ftc:derived-feature:sba-7a.window-end",
+      "record_version": 1,
+      "created_at": "2026-12-24T15:30:00Z",
+      "prepared_by": {
+        "actor_id": "org-aegis",
+        "actor_type": "organization"
+      },
+      "ai_contribution": {
+        "level": "drafted",
+        "system": "Claude",
+        "description": "Candidate fixture for schema review."
+      },
+      "feature_name": "end",
+      "pipeline": "sba7a-36m",
+      "derivation": {
+        "record_id": "ftc:derivation:sba-7a.window-end",
+        "record_version": 1
+      },
+      "meaning": {
+        "state": "present",
+        "value": "Last day of the outcome window.",
+        "source": {
+          "repository": {
+            "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+            "path": "benchmarks/aegis_sba_batch.py",
+            "file_sha256": "5303fc5d74cf0e32c4b28bff46ed9dcf20afeb1cef3435be7858df498820db85",
+            "lines": {
+              "start": 63,
+              "end": 63
+            }
+          }
+        }
+      }
+    },
+    {
+      "schema_version": "0.1.1",
+      "record_type": "feature-usage",
+      "record_id": "ftc:feature-usage:sba7a-36m.cohort.firstdisbursementdate",
+      "record_version": 1,
+      "created_at": "2026-12-24T15:30:00Z",
+      "prepared_by": {
+        "actor_id": "org-aegis",
+        "actor_type": "organization"
+      },
+      "ai_contribution": {
+        "level": "drafted",
+        "system": "Claude",
+        "description": "Candidate fixture for schema review."
+      },
+      "subject": {
+        "record_id": "ftc:source-field:sba-7a.firstdisbursementdate",
+        "record_version": 1
+      },
+      "role": "cohort_eligibility",
+      "target": {
+        "kind": "cohort",
+        "identity_status": "code_location_only",
+        "description": "Eligible FY2010-FY2019 loans with 36 months of follow-up",
+        "definition": {
+          "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+          "path": "benchmarks/aegis_sba_batch.py",
+          "file_sha256": "5303fc5d74cf0e32c4b28bff46ed9dcf20afeb1cef3435be7858df498820db85",
+          "lines": {
+            "start": 64,
+            "end": 67
+          }
+        }
+      },
+      "rule": "The date must exist, follow approval and leave 36 months before the snapshot.",
+      "established_at": [
+        {
+          "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+          "path": "benchmarks/aegis_sba_batch.py",
+          "file_sha256": "5303fc5d74cf0e32c4b28bff46ed9dcf20afeb1cef3435be7858df498820db85",
+          "lines": {
+            "start": 64,
+            "end": 64
+          }
+        }
+      ],
+      "mapping_method": "manual",
+      "decision_context": {
+        "record_id": "ftc:decision-context:sba.first-disbursement",
+        "record_version": 1
+      },
+      "dependencies": [
+        {
+          "relation": "trains",
+          "source": {
+            "study_target": {
+              "kind": "cohort",
+              "identity_status": "code_location_only",
+              "description": "Eligible FY2010-FY2019 loans with 36 months of follow-up",
+              "definition": {
+                "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+                "path": "benchmarks/aegis_sba_batch.py",
+                "file_sha256": "5303fc5d74cf0e32c4b28bff46ed9dcf20afeb1cef3435be7858df498820db85",
+                "lines": {
+                  "start": 64,
+                  "end": 67
+                }
+              }
+            }
+          },
+          "target": {
+            "study_target": {
+              "kind": "model",
+              "identity_status": "existing_id",
+              "existing_id": "sba7a-36m/origination",
+              "definition": {
+                "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+                "path": "benchmarks/aegis_sba_batch.py",
+                "file_sha256": "5303fc5d74cf0e32c4b28bff46ed9dcf20afeb1cef3435be7858df498820db85",
+                "lines": {
+                  "start": 101,
+                  "end": 106
+                }
+              }
+            }
+          },
+          "effect": "indirect_through_cohort",
+          "established_at": [
+            {
+              "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+              "path": "benchmarks/aegis_sba_batch.py",
+              "file_sha256": "5303fc5d74cf0e32c4b28bff46ed9dcf20afeb1cef3435be7858df498820db85",
+              "lines": {
+                "start": 95,
+                "end": 106
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "schema_version": "0.1.1",
+      "record_type": "feature-usage",
+      "record_id": "ftc:feature-usage:sba7a-36m.test-year.firstdisbursementdate",
+      "record_version": 1,
+      "created_at": "2026-12-24T15:30:00Z",
+      "prepared_by": {
+        "actor_id": "org-aegis",
+        "actor_type": "organization"
+      },
+      "ai_contribution": {
+        "level": "drafted",
+        "system": "Claude",
+        "description": "Candidate fixture for schema review."
+      },
+      "subject": {
+        "record_id": "ftc:source-field:sba-7a.firstdisbursementdate",
+        "record_version": 1
+      },
+      "role": "sample_selection",
+      "target": {
+        "kind": "cohort",
+        "identity_status": "code_location_only",
+        "description": "Loans first disbursed in the test year",
+        "definition": {
+          "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+          "path": "benchmarks/aegis_sba_batch.py",
+          "file_sha256": "5303fc5d74cf0e32c4b28bff46ed9dcf20afeb1cef3435be7858df498820db85",
+          "lines": {
+            "start": 96,
+            "end": 96
+          }
+        }
+      },
+      "rule": "The disbursement year chooses the test cohort.",
+      "established_at": [
+        {
+          "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+          "path": "benchmarks/aegis_sba_batch.py",
+          "file_sha256": "5303fc5d74cf0e32c4b28bff46ed9dcf20afeb1cef3435be7858df498820db85",
+          "lines": {
+            "start": 96,
+            "end": 96
+          }
+        }
+      ],
+      "mapping_method": "manual",
+      "decision_context": {
+        "record_id": "ftc:decision-context:sba.first-disbursement",
+        "record_version": 1
+      }
+    },
+    {
+      "schema_version": "0.1.1",
+      "record_type": "assessment",
+      "record_id": "ftc:assessment:sba.first-disbursement.mutability",
+      "record_version": 1,
+      "created_at": "2026-12-24T15:30:00Z",
+      "prepared_by": {
+        "actor_id": "org-aegis",
+        "actor_type": "organization"
+      },
+      "ai_contribution": {
+        "level": "drafted",
+        "system": "Claude",
+        "description": "Candidate fixture for schema review."
+      },
+      "family": "post_origination_mutability",
+      "subject": {
+        "record_id": "ftc:source-field:sba-7a.firstdisbursementdate",
+        "record_version": 1
+      },
+      "authority": "native",
+      "outcome": "not_determinable",
+      "scope": "The pinned snapshots.",
+      "rationale": "No committed comparison isolates changes of this date for the same loan.",
+      "evidence_coverage": "partial",
+      "evidence": [
+        {
+          "record_id": "ftc:evidence-record:sba.anchor-rule",
+          "record_version": 1
+        }
+      ],
+      "limitations": [
+        "Date mismatches in the audits concern row matching and do not show a cause."
+      ],
+      "reassess_when": [
+        "A comparison that does not match loans on this date becomes available"
+      ]
+    },
+    {
+      "schema_version": "0.1.1",
+      "record_type": "assessment",
+      "record_id": "ftc:assessment:sba.first-disbursement.availability",
+      "record_version": 1,
+      "created_at": "2026-12-24T15:30:00Z",
+      "prepared_by": {
+        "actor_id": "org-aegis",
+        "actor_type": "organization"
+      },
+      "ai_contribution": {
+        "level": "drafted",
+        "system": "Claude",
+        "description": "Candidate fixture for schema review."
+      },
+      "family": "point_in_time_availability",
+      "subject": {
+        "record_id": "ftc:source-field:sba-7a.firstdisbursementdate",
+        "record_version": 1
+      },
+      "authority": "native",
+      "outcome": "not_established",
+      "decision_context": {
+        "record_id": "ftc:decision-context:sba.first-disbursement",
+        "record_version": 1
+      },
+      "scope": "The recorded date at the scoring moment.",
+      "rationale": "Party, channel and publication time are not known.",
+      "evidence_coverage": "partial",
+      "evidence": [
+        {
+          "record_id": "ftc:evidence-record:sba.anchor-rule",
+          "record_version": 1
+        }
+      ],
+      "temporal_claims": [
+        {
+          "record_id": "ftc:temporal-claim:sba-7a.firstdisbursementdate.availability",
+          "record_version": 1
+        }
+      ],
+      "unmet_conditions": [
+        "Accessing party is not defined",
+        "Access channel is not defined",
+        "Publication time is unknown"
+      ],
+      "limitations": [
+        "Draft without independent review."
+      ],
+      "reassess_when": [
+        "Party and channel are chosen",
+        "A dated record of the disbursement appears"
+      ]
+    },
+    {
+      "schema_version": "0.1.1",
+      "record_type": "decision-context",
+      "record_id": "ftc:decision-context:auto.scored-after-2026-08-17.outcome-2026-09",
+      "record_version": 1,
+      "created_at": "2026-12-24T15:30:00Z",
+      "prepared_by": {
+        "actor_id": "org-aegis",
+        "actor_type": "organization"
+      },
+      "ai_contribution": {
+        "level": "drafted",
+        "system": "Claude",
+        "description": "Candidate fixture for schema review."
+      },
+      "question": "Which July 2026 loans will report a charge-off in the outcome month?",
+      "decision_unit": "Loan in one trust and one reporting month",
+      "accessing_party": {
+        "state": "present",
+        "value": {
+          "party_class": "public-data-user",
+          "description": "A person reading public EDGAR filings"
+        },
+        "source": {
+          "assumption": "Inferred from the study design."
+        }
+      },
+      "access_channel": {
+        "state": "present",
+        "value": {
+          "channel_id": "sec-edgar",
+          "description": "SEC EDGAR public filing access"
+        },
+        "source": {
+          "repository": {
+            "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+            "path": "docs/auto-transfer.md",
+            "file_sha256": "a9ec6f3a87d4224f8789d37726f7887566842f2306c894b25c482755144efa1f",
+            "lines": {
+              "start": 7,
+              "end": 7
+            }
+          }
+        }
+      },
+      "decision_time": {
+        "state": "not_defined_by_study",
+        "study": {
+          "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+          "path": "reports/auto-transfer.json",
+          "file_sha256": "9e75abe0f2ac422f8d68e6d053ca5b3b6ef67cb9b1c7342037c7d5e73c2a880c",
+          "json_pointer": "/evaluations/1/scored_after"
+        },
+        "explanation": "The study gives no separate decision time."
+      },
+      "score_time": {
+        "state": "not_defined_by_study",
+        "study": {
+          "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+          "path": "reports/auto-transfer.json",
+          "file_sha256": "9e75abe0f2ac422f8d68e6d053ca5b3b6ef67cb9b1c7342037c7d5e73c2a880c",
+          "json_pointer": "/evaluations/1/scored_after"
+        },
+        "explanation": "scored_after gives the filing day only, not a score time."
+      },
+      "outcome_window": {
+        "state": "present",
+        "value": {
+          "form": "month",
+          "in": {
+            "granularity": "month",
+            "value": "2026-09",
+            "zone": {
+              "kind": "unknown",
+              "detail": {
+                "state": "not_investigated",
+                "open_question": "Which calendar does the servicer use?"
+              }
+            }
+          }
+        },
+        "source": {
+          "repository": {
+            "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+            "path": "reports/auto-transfer.json",
+            "file_sha256": "9e75abe0f2ac422f8d68e6d053ca5b3b6ef67cb9b1c7342037c7d5e73c2a880c",
+            "json_pointer": "/evaluations/1/outcome"
+          }
+        }
+      },
+      "label_observation": {
+        "method": {
+          "state": "present",
+          "value": "Observed positive chargedoffPrincipalAmount during the first complete calendar month after the anchor filing.",
+          "source": {
+            "repository": {
+              "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+              "path": "docs/auto-transfer.md",
+              "file_sha256": "a9ec6f3a87d4224f8789d37726f7887566842f2306c894b25c482755144efa1f",
+              "lines": {
+                "start": 17,
+                "end": 17
+              }
+            }
+          }
+        },
+        "event": "label_published",
+        "time": {
+          "state": "present",
+          "value": {
+            "form": "date_only",
+            "on": {
+              "granularity": "day",
+              "value": "2026-10-15",
+              "zone": {
+                "kind": "unknown",
+                "detail": {
+                  "state": "not_investigated",
+                  "open_question": "Which time zone applies to the recorded filing date?"
+                }
+              }
+            }
+          },
+          "source": {
+            "repository": {
+              "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+              "path": "reports/auto-transfer.json",
+              "file_sha256": "9e75abe0f2ac422f8d68e6d053ca5b3b6ef67cb9b1c7342037c7d5e73c2a880c",
+              "json_pointer": "/evaluations/1/labels_filed"
+            }
+          }
+        }
+      },
+      "completeness": "incomplete",
+      "notes": "The scored_after value does not establish an exact score time.",
+      "monthly_period": {
+        "scored_after_filing_day": "2026-08-17",
+        "input_month": "2026-07",
+        "result_month": "2026-09",
+        "established_at": {
+          "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+          "path": "reports/auto-transfer.json",
+          "file_sha256": "9e75abe0f2ac422f8d68e6d053ca5b3b6ef67cb9b1c7342037c7d5e73c2a880c",
+          "json_pointer": "/evaluations/1"
+        }
+      }
+    },
+    {
+      "schema_version": "0.1.1",
+      "record_type": "decision-context",
+      "record_id": "ftc:decision-context:auto.scored-after-2026-09-15.outcome-2026-10",
+      "record_version": 1,
+      "created_at": "2026-12-24T15:30:00Z",
+      "prepared_by": {
+        "actor_id": "org-aegis",
+        "actor_type": "organization"
+      },
+      "ai_contribution": {
+        "level": "drafted",
+        "system": "Claude",
+        "description": "Candidate fixture for schema review."
+      },
+      "question": "Which August 2026 loans will report a charge-off in the outcome month?",
+      "decision_unit": "Loan in one trust and one reporting month",
+      "accessing_party": {
+        "state": "present",
+        "value": {
+          "party_class": "public-data-user",
+          "description": "A person reading public EDGAR filings"
+        },
+        "source": {
+          "assumption": "Inferred from the study design."
+        }
+      },
+      "access_channel": {
+        "state": "present",
+        "value": {
+          "channel_id": "sec-edgar",
+          "description": "SEC EDGAR public filing access"
+        },
+        "source": {
+          "repository": {
+            "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+            "path": "docs/auto-transfer.md",
+            "file_sha256": "a9ec6f3a87d4224f8789d37726f7887566842f2306c894b25c482755144efa1f",
+            "lines": {
+              "start": 7,
+              "end": 7
+            }
+          }
+        }
+      },
+      "decision_time": {
+        "state": "not_defined_by_study",
+        "study": {
+          "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+          "path": "reports/auto-transfer.json",
+          "file_sha256": "9e75abe0f2ac422f8d68e6d053ca5b3b6ef67cb9b1c7342037c7d5e73c2a880c",
+          "json_pointer": "/evaluations/2/scored_after"
+        },
+        "explanation": "The study gives no separate decision time."
+      },
+      "score_time": {
+        "state": "not_defined_by_study",
+        "study": {
+          "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+          "path": "reports/auto-transfer.json",
+          "file_sha256": "9e75abe0f2ac422f8d68e6d053ca5b3b6ef67cb9b1c7342037c7d5e73c2a880c",
+          "json_pointer": "/evaluations/2/scored_after"
+        },
+        "explanation": "scored_after gives the filing day only, not a score time."
+      },
+      "outcome_window": {
+        "state": "present",
+        "value": {
+          "form": "month",
+          "in": {
+            "granularity": "month",
+            "value": "2026-10",
+            "zone": {
+              "kind": "unknown",
+              "detail": {
+                "state": "not_investigated",
+                "open_question": "Which calendar does the servicer use?"
+              }
+            }
+          }
+        },
+        "source": {
+          "repository": {
+            "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+            "path": "reports/auto-transfer.json",
+            "file_sha256": "9e75abe0f2ac422f8d68e6d053ca5b3b6ef67cb9b1c7342037c7d5e73c2a880c",
+            "json_pointer": "/evaluations/2/outcome"
+          }
+        }
+      },
+      "label_observation": {
+        "method": {
+          "state": "present",
+          "value": "Observed positive chargedoffPrincipalAmount during the first complete calendar month after the anchor filing.",
+          "source": {
+            "repository": {
+              "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+              "path": "docs/auto-transfer.md",
+              "file_sha256": "a9ec6f3a87d4224f8789d37726f7887566842f2306c894b25c482755144efa1f",
+              "lines": {
+                "start": 17,
+                "end": 17
+              }
+            }
+          }
+        },
+        "event": "label_published",
+        "time": {
+          "state": "present",
+          "value": {
+            "form": "date_only",
+            "on": {
+              "granularity": "day",
+              "value": "2026-11-16",
+              "zone": {
+                "kind": "unknown",
+                "detail": {
+                  "state": "not_investigated",
+                  "open_question": "Which time zone applies to the recorded filing date?"
+                }
+              }
+            }
+          },
+          "source": {
+            "repository": {
+              "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+              "path": "reports/auto-transfer.json",
+              "file_sha256": "9e75abe0f2ac422f8d68e6d053ca5b3b6ef67cb9b1c7342037c7d5e73c2a880c",
+              "json_pointer": "/evaluations/2/labels_filed"
+            }
+          }
+        }
+      },
+      "completeness": "incomplete",
+      "notes": "The scored_after value does not establish an exact score time.",
+      "monthly_period": {
+        "scored_after_filing_day": "2026-09-15",
+        "input_month": "2026-08",
+        "result_month": "2026-10",
+        "established_at": {
+          "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+          "path": "reports/auto-transfer.json",
+          "file_sha256": "9e75abe0f2ac422f8d68e6d053ca5b3b6ef67cb9b1c7342037c7d5e73c2a880c",
+          "json_pointer": "/evaluations/2"
+        }
+      }
+    },
+    {
+      "schema_version": "0.1.1",
+      "record_type": "decision-context",
+      "record_id": "ftc:decision-context:auto.scored-after-2026-07-30.outcome-2026-08",
+      "record_version": 1,
+      "created_at": "2026-12-24T15:30:00Z",
+      "prepared_by": {
+        "actor_id": "org-aegis",
+        "actor_type": "organization"
+      },
+      "ai_contribution": {
+        "level": "drafted",
+        "system": "Claude",
+        "description": "Candidate fixture for schema review."
+      },
+      "question": "Which June 2026 loans will report a charge-off in the outcome month?",
+      "decision_unit": "Loan in one trust and one reporting month",
+      "accessing_party": {
+        "state": "present",
+        "value": {
+          "party_class": "public-data-user",
+          "description": "A person reading public EDGAR filings"
+        },
+        "source": {
+          "assumption": "Inferred from the study design."
+        }
+      },
+      "access_channel": {
+        "state": "present",
+        "value": {
+          "channel_id": "sec-edgar",
+          "description": "SEC EDGAR public filing access"
+        },
+        "source": {
+          "repository": {
+            "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+            "path": "docs/auto-exeter.md",
+            "file_sha256": "2e8f0280313a090c545397168f25af6e8672adc9830268b697ea89223b813859",
+            "lines": {
+              "start": 19,
+              "end": 19
+            }
+          }
+        }
+      },
+      "decision_time": {
+        "state": "not_defined_by_study",
+        "study": {
+          "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+          "path": "reports/auto-exeter.json",
+          "file_sha256": "0261432f05a797f5d44cc91c102f345844cfbf7772294e04f2bf2f86ddc1fe87",
+          "json_pointer": "/evaluations/0/scored_after"
+        },
+        "explanation": "The study gives no separate decision time."
+      },
+      "score_time": {
+        "state": "not_defined_by_study",
+        "study": {
+          "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+          "path": "reports/auto-exeter.json",
+          "file_sha256": "0261432f05a797f5d44cc91c102f345844cfbf7772294e04f2bf2f86ddc1fe87",
+          "json_pointer": "/evaluations/0/scored_after"
+        },
+        "explanation": "scored_after gives the filing day only, not a score time."
+      },
+      "outcome_window": {
+        "state": "present",
+        "value": {
+          "form": "month",
+          "in": {
+            "granularity": "month",
+            "value": "2026-08",
+            "zone": {
+              "kind": "unknown",
+              "detail": {
+                "state": "not_investigated",
+                "open_question": "Which calendar does the servicer use?"
+              }
+            }
+          }
+        },
+        "source": {
+          "repository": {
+            "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+            "path": "reports/auto-exeter.json",
+            "file_sha256": "0261432f05a797f5d44cc91c102f345844cfbf7772294e04f2bf2f86ddc1fe87",
+            "json_pointer": "/evaluations/0/outcome"
+          }
+        }
+      },
+      "label_observation": {
+        "method": {
+          "state": "present",
+          "value": "Positive reported principal charged off during the first full calendar month after the anchor filing.",
+          "source": {
+            "repository": {
+              "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+              "path": "docs/auto-exeter.md",
+              "file_sha256": "2e8f0280313a090c545397168f25af6e8672adc9830268b697ea89223b813859",
+              "lines": {
+                "start": 21,
+                "end": 21
+              }
+            }
+          }
+        },
+        "event": "label_published",
+        "time": {
+          "state": "present",
+          "value": {
+            "form": "date_only",
+            "on": {
+              "granularity": "day",
+              "value": "2026-09-29",
+              "zone": {
+                "kind": "unknown",
+                "detail": {
+                  "state": "not_investigated",
+                  "open_question": "Which time zone applies to the recorded filing date?"
+                }
+              }
+            }
+          },
+          "source": {
+            "repository": {
+              "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+              "path": "reports/auto-exeter.json",
+              "file_sha256": "0261432f05a797f5d44cc91c102f345844cfbf7772294e04f2bf2f86ddc1fe87",
+              "json_pointer": "/evaluations/0/labels_filed"
+            }
+          }
+        }
+      },
+      "completeness": "incomplete",
+      "notes": "The scored_after value does not establish an exact score time.",
+      "monthly_period": {
+        "scored_after_filing_day": "2026-07-30",
+        "input_month": "2026-06",
+        "result_month": "2026-08",
+        "established_at": {
+          "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+          "path": "reports/auto-exeter.json",
+          "file_sha256": "0261432f05a797f5d44cc91c102f345844cfbf7772294e04f2bf2f86ddc1fe87",
+          "json_pointer": "/evaluations/0"
+        }
+      }
+    },
+    {
+      "schema_version": "0.1.1",
+      "record_type": "decision-context",
+      "record_id": "ftc:decision-context:auto.scored-after-2026-08-31.outcome-2026-09",
+      "record_version": 1,
+      "created_at": "2026-12-24T15:30:00Z",
+      "prepared_by": {
+        "actor_id": "org-aegis",
+        "actor_type": "organization"
+      },
+      "ai_contribution": {
+        "level": "drafted",
+        "system": "Claude",
+        "description": "Candidate fixture for schema review."
+      },
+      "question": "Which July 2026 loans will report a charge-off in the outcome month?",
+      "decision_unit": "Loan in one trust and one reporting month",
+      "accessing_party": {
+        "state": "present",
+        "value": {
+          "party_class": "public-data-user",
+          "description": "A person reading public EDGAR filings"
+        },
+        "source": {
+          "assumption": "Inferred from the study design."
+        }
+      },
+      "access_channel": {
+        "state": "present",
+        "value": {
+          "channel_id": "sec-edgar",
+          "description": "SEC EDGAR public filing access"
+        },
+        "source": {
+          "repository": {
+            "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+            "path": "benchmarks/auto_exeter_sources.json",
+            "file_sha256": "79ff966c860a2afa5f04462e56d997ed1725ec4fa57fc7dab1847cbf864459b1",
+            "json_pointer": "/1/url"
+          }
+        }
+      },
+      "decision_time": {
+        "state": "not_defined_by_study",
+        "study": {
+          "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+          "path": "reports/auto-exeter.json",
+          "file_sha256": "0261432f05a797f5d44cc91c102f345844cfbf7772294e04f2bf2f86ddc1fe87",
+          "json_pointer": "/evaluations/2/scored_after"
+        },
+        "explanation": "The study gives no separate decision time."
+      },
+      "score_time": {
+        "state": "not_defined_by_study",
+        "study": {
+          "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+          "path": "reports/auto-exeter.json",
+          "file_sha256": "0261432f05a797f5d44cc91c102f345844cfbf7772294e04f2bf2f86ddc1fe87",
+          "json_pointer": "/evaluations/2/scored_after"
+        },
+        "explanation": "scored_after gives the filing day only, not a score time."
+      },
+      "outcome_window": {
+        "state": "present",
+        "value": {
+          "form": "month",
+          "in": {
+            "granularity": "month",
+            "value": "2026-09",
+            "zone": {
+              "kind": "unknown",
+              "detail": {
+                "state": "not_investigated",
+                "open_question": "Which calendar does the servicer use?"
+              }
+            }
+          }
+        },
+        "source": {
+          "repository": {
+            "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+            "path": "reports/auto-exeter.json",
+            "file_sha256": "0261432f05a797f5d44cc91c102f345844cfbf7772294e04f2bf2f86ddc1fe87",
+            "json_pointer": "/evaluations/2/outcome"
+          }
+        }
+      },
+      "label_observation": {
+        "method": {
+          "state": "present",
+          "value": "Positive reported principal charged off during the first full calendar month after the anchor filing.",
+          "source": {
+            "repository": {
+              "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+              "path": "docs/auto-exeter.md",
+              "file_sha256": "2e8f0280313a090c545397168f25af6e8672adc9830268b697ea89223b813859",
+              "lines": {
+                "start": 21,
+                "end": 21
+              }
+            }
+          }
+        },
+        "event": "label_published",
+        "time": {
+          "state": "present",
+          "value": {
+            "form": "date_only",
+            "on": {
+              "granularity": "day",
+              "value": "2026-10-29",
+              "zone": {
+                "kind": "unknown",
+                "detail": {
+                  "state": "not_investigated",
+                  "open_question": "Which time zone applies to the recorded filing date?"
+                }
+              }
+            }
+          },
+          "source": {
+            "repository": {
+              "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+              "path": "reports/auto-exeter.json",
+              "file_sha256": "0261432f05a797f5d44cc91c102f345844cfbf7772294e04f2bf2f86ddc1fe87",
+              "json_pointer": "/evaluations/2/labels_filed"
+            }
+          }
+        }
+      },
+      "completeness": "incomplete",
+      "notes": "The scored_after value does not establish an exact score time.",
+      "monthly_period": {
+        "scored_after_filing_day": "2026-08-31",
+        "input_month": "2026-07",
+        "result_month": "2026-09",
+        "established_at": {
+          "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+          "path": "reports/auto-exeter.json",
+          "file_sha256": "0261432f05a797f5d44cc91c102f345844cfbf7772294e04f2bf2f86ddc1fe87",
+          "json_pointer": "/evaluations/2"
+        }
+      }
+    },
+    {
+      "schema_version": "0.1.1",
+      "record_type": "decision-context",
+      "record_id": "ftc:decision-context:auto.scored-after-2026-09-29.outcome-2026-10",
+      "record_version": 1,
+      "created_at": "2026-12-24T15:30:00Z",
+      "prepared_by": {
+        "actor_id": "org-aegis",
+        "actor_type": "organization"
+      },
+      "ai_contribution": {
+        "level": "drafted",
+        "system": "Claude",
+        "description": "Candidate fixture for schema review."
+      },
+      "question": "Which August 2026 loans will report a charge-off in the outcome month?",
+      "decision_unit": "Loan in one trust and one reporting month",
+      "accessing_party": {
+        "state": "present",
+        "value": {
+          "party_class": "public-data-user",
+          "description": "A person reading public EDGAR filings"
+        },
+        "source": {
+          "assumption": "Inferred from the study design."
+        }
+      },
+      "access_channel": {
+        "state": "present",
+        "value": {
+          "channel_id": "sec-edgar",
+          "description": "SEC EDGAR public filing access"
+        },
+        "source": {
+          "repository": {
+            "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+            "path": "benchmarks/auto_exeter_sources.json",
+            "file_sha256": "79ff966c860a2afa5f04462e56d997ed1725ec4fa57fc7dab1847cbf864459b1",
+            "json_pointer": "/2/url"
+          }
+        }
+      },
+      "decision_time": {
+        "state": "not_defined_by_study",
+        "study": {
+          "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+          "path": "reports/auto-exeter.json",
+          "file_sha256": "0261432f05a797f5d44cc91c102f345844cfbf7772294e04f2bf2f86ddc1fe87",
+          "json_pointer": "/evaluations/4/scored_after"
+        },
+        "explanation": "The study gives no separate decision time."
+      },
+      "score_time": {
+        "state": "not_defined_by_study",
+        "study": {
+          "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+          "path": "reports/auto-exeter.json",
+          "file_sha256": "0261432f05a797f5d44cc91c102f345844cfbf7772294e04f2bf2f86ddc1fe87",
+          "json_pointer": "/evaluations/4/scored_after"
+        },
+        "explanation": "scored_after gives the filing day only, not a score time."
+      },
+      "outcome_window": {
+        "state": "present",
+        "value": {
+          "form": "month",
+          "in": {
+            "granularity": "month",
+            "value": "2026-10",
+            "zone": {
+              "kind": "unknown",
+              "detail": {
+                "state": "not_investigated",
+                "open_question": "Which calendar does the servicer use?"
+              }
+            }
+          }
+        },
+        "source": {
+          "repository": {
+            "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+            "path": "reports/auto-exeter.json",
+            "file_sha256": "0261432f05a797f5d44cc91c102f345844cfbf7772294e04f2bf2f86ddc1fe87",
+            "json_pointer": "/evaluations/4/outcome"
+          }
+        }
+      },
+      "label_observation": {
+        "method": {
+          "state": "present",
+          "value": "Positive reported principal charged off during the first full calendar month after the anchor filing.",
+          "source": {
+            "repository": {
+              "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+              "path": "docs/auto-exeter.md",
+              "file_sha256": "2e8f0280313a090c545397168f25af6e8672adc9830268b697ea89223b813859",
+              "lines": {
+                "start": 21,
+                "end": 21
+              }
+            }
+          }
+        },
+        "event": "label_published",
+        "time": {
+          "state": "present",
+          "value": {
+            "form": "date_only",
+            "on": {
+              "granularity": "day",
+              "value": "2026-12-01",
+              "zone": {
+                "kind": "unknown",
+                "detail": {
+                  "state": "not_investigated",
+                  "open_question": "Which time zone applies to the recorded filing date?"
+                }
+              }
+            }
+          },
+          "source": {
+            "repository": {
+              "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+              "path": "reports/auto-exeter.json",
+              "file_sha256": "0261432f05a797f5d44cc91c102f345844cfbf7772294e04f2bf2f86ddc1fe87",
+              "json_pointer": "/evaluations/4/labels_filed"
+            }
+          }
+        }
+      },
+      "completeness": "incomplete",
+      "notes": "The scored_after value does not establish an exact score time.",
+      "monthly_period": {
+        "scored_after_filing_day": "2026-09-29",
+        "input_month": "2026-08",
+        "result_month": "2026-10",
+        "established_at": {
+          "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+          "path": "reports/auto-exeter.json",
+          "file_sha256": "0261432f05a797f5d44cc91c102f345844cfbf7772294e04f2bf2f86ddc1fe87",
+          "json_pointer": "/evaluations/4"
+        }
+      }
+    }
+  ]
+}

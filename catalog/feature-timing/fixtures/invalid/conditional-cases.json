@@ -1,0 +1,4993 @@
+{
+  "description": "Changes to valid fixtures, one or more for each conditional rule of the schemas. rule lists the JSON Pointers of the rules that refuse the record; without them it would pass. An accepted case is the valid counterpart, or shows what the schemas cannot see. open_semantic_rule names the rule that must refuse such a record later. DA-1 is designed and not implemented. LABEL-1 is only proposed: the day of a label event is the one its cited evidence states.",
+  "cases": [
+    {
+      "name": "reference to an outside assessment without its location",
+      "rule": [
+        "assessment.schema.json#/allOf/1/then"
+      ],
+      "base": "ftc:assessment:sba.term.availability",
+      "changes": [
+        {
+          "op": "remove",
+          "path": "/authoritative_source"
+        }
+      ],
+      "structure": "rejected"
+    },
+    {
+      "name": "copied outside outcome",
+      "base": "ftc:assessment:sba.term.availability",
+      "changes": [
+        {
+          "op": "set",
+          "path": "/outcome",
+          "value": "not_established"
+        }
+      ],
+      "structure": "rejected"
+    },
+    {
+      "name": "own assessment that points to an outside authority",
+      "rule": [
+        "assessment.schema.json#/allOf/1/else"
+      ],
+      "base": "ftc:assessment:auto.zero-filled.availability",
+      "changes": [
+        {
+          "op": "set",
+          "path": "/authoritative_source",
+          "value": {
+            "location": {
+              "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+              "path": "reports/sba-term-assessment.json",
+              "file_sha256": "f65adb00c33b06651d8e3c43f8889daa625b98562740c5bfd2205602fdba0148",
+              "json_pointer": "/audit_finding/point_in_time_availability"
+            },
+            "findings_copied": false
+          }
+        }
+      ],
+      "structure": "rejected"
+    },
+    {
+      "name": "not assessed without an open question",
+      "rule": [
+        "assessment.schema.json#/allOf/2/then"
+      ],
+      "base": "ftc:assessment:auto.zero-filled.leakage",
+      "changes": [
+        {
+          "op": "remove",
+          "path": "/open_question"
+        }
+      ],
+      "structure": "rejected"
+    },
+    {
+      "name": "assessed outcome without evidence",
+      "rule": [
+        "assessment.schema.json#/allOf/3/then"
+      ],
+      "base": "ftc:assessment:auto.zero-filled.availability",
+      "changes": [
+        {
+          "op": "remove",
+          "path": "/evidence"
+        }
+      ],
+      "structure": "rejected"
+    },
+    {
+      "name": "assessed outcome without a rationale",
+      "rule": [
+        "assessment.schema.json#/allOf/3/then"
+      ],
+      "base": "ftc:assessment:auto.zero-filled.availability",
+      "changes": [
+        {
+          "op": "remove",
+          "path": "/rationale"
+        }
+      ],
+      "structure": "rejected"
+    },
+    {
+      "name": "mutability of a derived feature",
+      "rule": [
+        "assessment.schema.json#/allOf/4/then"
+      ],
+      "base": "ftc:assessment:sba.chargeoff.mutability",
+      "changes": [
+        {
+          "op": "set",
+          "path": "/subject",
+          "value": {
+            "record_id": "ftc:derived-feature:auto.zero-filled",
+            "record_version": 1
+          }
+        }
+      ],
+      "structure": "rejected"
+    },
+    {
+      "name": "availability with compared releases",
+      "rule": [
+        "assessment.schema.json#/allOf/4/else"
+      ],
+      "base": "ftc:assessment:auto.zero-filled.availability",
+      "changes": [
+        {
+          "op": "set",
+          "path": "/compared_releases",
+          "value": [
+            {
+              "record_id": "ftc:source-release:sba-7a.fy2020-present-2026-06-30",
+              "record_version": 1
+            },
+            {
+              "record_id": "ftc:source-release:sba-7a.fy2020-present-2026-09-30",
+              "record_version": 1
+            }
+          ]
+        }
+      ],
+      "structure": "rejected"
+    },
+    {
+      "name": "observed change without two compared releases",
+      "rule": [
+        "assessment.schema.json#/allOf/4/then/then"
+      ],
+      "base": "ftc:assessment:sba.chargeoff.mutability",
+      "changes": [
+        {
+          "op": "remove",
+          "path": "/compared_releases"
+        }
+      ],
+      "structure": "rejected"
+    },
+    {
+      "name": "availability with the outcome of another family",
+      "rule": [
+        "assessment.schema.json#/allOf/5/then"
+      ],
+      "base": "ftc:assessment:auto.zero-filled.availability",
+      "changes": [
+        {
+          "op": "set",
+          "path": "/outcome",
+          "value": "observed"
+        }
+      ],
+      "structure": "rejected"
+    },
+    {
+      "name": "outside vocabulary as an availability outcome",
+      "rule": [
+        "assessment.schema.json#/allOf/5/then"
+      ],
+      "base": "ftc:assessment:auto.zero-filled.availability",
+      "changes": [
+        {
+          "op": "set",
+          "path": "/outcome",
+          "value": "unverified"
+        }
+      ],
+      "structure": "rejected"
+    },
+    {
+      "name": "readiness with unmet availability conditions",
+      "rule": [
+        "assessment.schema.json#/allOf/5/else"
+      ],
+      "base": "ftc:assessment:uci.baseline.model-readiness",
+      "changes": [
+        {
+          "op": "set",
+          "path": "/unmet_conditions",
+          "value": [
+            "Score time is unknown"
+          ]
+        }
+      ],
+      "structure": "rejected"
+    },
+    {
+      "name": "supported availability without its support",
+      "rule": [
+        "assessment.schema.json#/allOf/5/then/allOf/0/then"
+      ],
+      "base": "ftc:assessment:example.balance.availability",
+      "changes": [
+        {
+          "op": "remove",
+          "path": "/support"
+        }
+      ],
+      "structure": "rejected"
+    },
+    {
+      "name": "supported availability with unmet conditions",
+      "rule": [
+        "assessment.schema.json#/allOf/5/then/allOf/0/then"
+      ],
+      "base": "ftc:assessment:example.balance.availability",
+      "changes": [
+        {
+          "op": "set",
+          "path": "/unmet_conditions",
+          "value": [
+            "Score time is unknown"
+          ]
+        }
+      ],
+      "structure": "rejected"
+    },
+    {
+      "name": "availability not established but with support",
+      "rule": [
+        "assessment.schema.json#/allOf/5/then/allOf/0/else"
+      ],
+      "base": "ftc:assessment:auto.zero-filled.availability",
+      "changes": [
+        {
+          "op": "set",
+          "path": "/support",
+          "value": {
+            "availability_claims": [
+              {
+                "record_id": "ftc:temporal-claim:example.balance.available",
+                "record_version": 1
+              }
+            ],
+            "ordering_basis": "reliable_instants"
+          }
+        }
+      ],
+      "structure": "rejected"
+    },
+    {
+      "name": "availability not established without the unmet conditions",
+      "rule": [
+        "assessment.schema.json#/allOf/5/then/allOf/1/then"
+      ],
+      "base": "ftc:assessment:auto.zero-filled.availability",
+      "changes": [
+        {
+          "op": "remove",
+          "path": "/unmet_conditions"
+        }
+      ],
+      "structure": "rejected"
+    },
+    {
+      "name": "not available without a temporal claim",
+      "rule": [
+        "assessment.schema.json#/allOf/5/then/allOf/2/then"
+      ],
+      "base": "ftc:assessment:uci.limit-bal.availability",
+      "changes": [
+        {
+          "op": "set",
+          "path": "/outcome",
+          "value": "not_available_through_release_and_channel"
+        }
+      ],
+      "structure": "rejected"
+    },
+    {
+      "name": "not available with a temporal claim",
+      "rule": [
+        "assessment.schema.json#/allOf/5/then/allOf/2/then"
+      ],
+      "base": "ftc:assessment:auto.zero-filled.availability",
+      "changes": [
+        {
+          "op": "set",
+          "path": "/outcome",
+          "value": "not_available_through_release_and_channel"
+        }
+      ],
+      "structure": "accepted"
+    },
+    {
+      "name": "conflicting availability without the conflicting evidence",
+      "rule": [
+        "assessment.schema.json#/allOf/5/then/allOf/3/then"
+      ],
+      "base": "ftc:assessment:auto.zero-filled.availability",
+      "changes": [
+        {
+          "op": "set",
+          "path": "/outcome",
+          "value": "conflicting"
+        }
+      ],
+      "structure": "rejected"
+    },
+    {
+      "name": "conflicting availability with two pieces of evidence",
+      "rule": [
+        "assessment.schema.json#/allOf/5/then/allOf/3/then"
+      ],
+      "base": "ftc:assessment:auto.zero-filled.availability",
+      "changes": [
+        {
+          "op": "set",
+          "path": "/outcome",
+          "value": "conflicting"
+        },
+        {
+          "op": "set",
+          "path": "/conflicting_evidence",
+          "value": [
+            {
+              "record_id": "ftc:evidence-record:example.a",
+              "record_version": 1
+            },
+            {
+              "record_id": "ftc:evidence-record:example.b",
+              "record_version": 1
+            }
+          ]
+        }
+      ],
+      "structure": "accepted"
+    },
+    {
+      "name": "leakage of a feature instead of a feature use",
+      "rule": [
+        "assessment.schema.json#/allOf/6/then"
+      ],
+      "base": "ftc:assessment:auto.zero-filled.leakage",
+      "changes": [
+        {
+          "op": "set",
+          "path": "/subject",
+          "value": {
+            "record_id": "ftc:derived-feature:auto.zero-filled",
+            "record_version": 1
+          }
+        }
+      ],
+      "structure": "rejected"
+    },
+    {
+      "name": "readiness with leakage proof",
+      "rule": [
+        "assessment.schema.json#/allOf/6/else"
+      ],
+      "base": "ftc:assessment:uci.baseline.model-readiness",
+      "changes": [
+        {
+          "op": "set",
+          "path": "/leakage_proof",
+          "value": {
+            "unavailable_at_prediction": [
+              {
+                "record_id": "ftc:evidence-record:example.a",
+                "record_version": 1
+              }
+            ],
+            "entered_model_or_rule": [
+              {
+                "record_id": "ftc:evidence-record:example.b",
+                "record_version": 1
+              }
+            ]
+          }
+        }
+      ],
+      "structure": "rejected"
+    },
+    {
+      "name": "confirmed leakage without proof",
+      "rule": [
+        "assessment.schema.json#/allOf/6/then/then"
+      ],
+      "base": "ftc:assessment:auto.zero-filled.leakage",
+      "changes": [
+        {
+          "op": "remove",
+          "path": "/open_question"
+        },
+        {
+          "op": "set",
+          "path": "/evidence",
+          "value": [
+            {
+              "record_id": "ftc:evidence-record:sba.term-rule",
+              "record_version": 1
+            }
+          ]
+        },
+        {
+          "op": "set",
+          "path": "/evidence_coverage",
+          "value": "full_for_stated_scope"
+        },
+        {
+          "op": "set",
+          "path": "/rationale",
+          "value": "Invented reason."
+        },
+        {
+          "op": "set",
+          "path": "/decision_context",
+          "value": {
+            "record_id": "ftc:decision-context:auto.scored-after-2026-07-15.outcome-2026-08",
+            "record_version": 1
+          }
+        },
+        {
+          "op": "set",
+          "path": "/outcome",
+          "value": "confirmed"
+        }
+      ],
+      "structure": "rejected"
+    },
+    {
+      "name": "confirmed leakage with both parts of the proof",
+      "rule": [
+        "assessment.schema.json#/allOf/6/then/then"
+      ],
+      "base": "ftc:assessment:auto.zero-filled.leakage",
+      "changes": [
+        {
+          "op": "remove",
+          "path": "/open_question"
+        },
+        {
+          "op": "set",
+          "path": "/evidence",
+          "value": [
+            {
+              "record_id": "ftc:evidence-record:sba.term-rule",
+              "record_version": 1
+            }
+          ]
+        },
+        {
+          "op": "set",
+          "path": "/evidence_coverage",
+          "value": "full_for_stated_scope"
+        },
+        {
+          "op": "set",
+          "path": "/rationale",
+          "value": "Invented reason."
+        },
+        {
+          "op": "set",
+          "path": "/decision_context",
+          "value": {
+            "record_id": "ftc:decision-context:auto.scored-after-2026-07-15.outcome-2026-08",
+            "record_version": 1
+          }
+        },
+        {
+          "op": "set",
+          "path": "/outcome",
+          "value": "confirmed"
+        },
+        {
+          "op": "set",
+          "path": "/leakage_proof",
+          "value": {
+            "unavailable_at_prediction": [
+              {
+                "record_id": "ftc:evidence-record:example.a",
+                "record_version": 1
+              }
+            ],
+            "entered_model_or_rule": [
+              {
+                "record_id": "ftc:evidence-record:example.b",
+                "record_version": 1
+              }
+            ]
+          }
+        }
+      ],
+      "structure": "accepted"
+    },
+    {
+      "name": "leakage proof without unavailable_at_prediction",
+      "rule": [
+        "assessment.schema.json#/properties/leakage_proof/required"
+      ],
+      "base": "ftc:assessment:auto.zero-filled.leakage",
+      "changes": [
+        {
+          "op": "remove",
+          "path": "/open_question"
+        },
+        {
+          "op": "set",
+          "path": "/evidence",
+          "value": [
+            {
+              "record_id": "ftc:evidence-record:sba.term-rule",
+              "record_version": 1
+            }
+          ]
+        },
+        {
+          "op": "set",
+          "path": "/evidence_coverage",
+          "value": "full_for_stated_scope"
+        },
+        {
+          "op": "set",
+          "path": "/rationale",
+          "value": "Invented reason."
+        },
+        {
+          "op": "set",
+          "path": "/decision_context",
+          "value": {
+            "record_id": "ftc:decision-context:auto.scored-after-2026-07-15.outcome-2026-08",
+            "record_version": 1
+          }
+        },
+        {
+          "op": "set",
+          "path": "/outcome",
+          "value": "confirmed"
+        },
+        {
+          "op": "set",
+          "path": "/leakage_proof",
+          "value": {
+            "entered_model_or_rule": [
+              {
+                "record_id": "ftc:evidence-record:example.b",
+                "record_version": 1
+              }
+            ]
+          }
+        }
+      ],
+      "structure": "rejected"
+    },
+    {
+      "name": "leakage proof without entered_model_or_rule",
+      "rule": [
+        "assessment.schema.json#/properties/leakage_proof/required"
+      ],
+      "base": "ftc:assessment:auto.zero-filled.leakage",
+      "changes": [
+        {
+          "op": "remove",
+          "path": "/open_question"
+        },
+        {
+          "op": "set",
+          "path": "/evidence",
+          "value": [
+            {
+              "record_id": "ftc:evidence-record:sba.term-rule",
+              "record_version": 1
+            }
+          ]
+        },
+        {
+          "op": "set",
+          "path": "/evidence_coverage",
+          "value": "full_for_stated_scope"
+        },
+        {
+          "op": "set",
+          "path": "/rationale",
+          "value": "Invented reason."
+        },
+        {
+          "op": "set",
+          "path": "/decision_context",
+          "value": {
+            "record_id": "ftc:decision-context:auto.scored-after-2026-07-15.outcome-2026-08",
+            "record_version": 1
+          }
+        },
+        {
+          "op": "set",
+          "path": "/outcome",
+          "value": "confirmed"
+        },
+        {
+          "op": "set",
+          "path": "/leakage_proof",
+          "value": {
+            "unavailable_at_prediction": [
+              {
+                "record_id": "ftc:evidence-record:example.a",
+                "record_version": 1
+              }
+            ]
+          }
+        }
+      ],
+      "structure": "rejected"
+    },
+    {
+      "name": "leakage potential_not_proven but with proof of leakage",
+      "rule": [
+        "assessment.schema.json#/allOf/6/then/else"
+      ],
+      "base": "ftc:assessment:auto.zero-filled.leakage",
+      "changes": [
+        {
+          "op": "remove",
+          "path": "/open_question"
+        },
+        {
+          "op": "set",
+          "path": "/evidence",
+          "value": [
+            {
+              "record_id": "ftc:evidence-record:sba.term-rule",
+              "record_version": 1
+            }
+          ]
+        },
+        {
+          "op": "set",
+          "path": "/evidence_coverage",
+          "value": "full_for_stated_scope"
+        },
+        {
+          "op": "set",
+          "path": "/rationale",
+          "value": "Invented reason."
+        },
+        {
+          "op": "set",
+          "path": "/decision_context",
+          "value": {
+            "record_id": "ftc:decision-context:auto.scored-after-2026-07-15.outcome-2026-08",
+            "record_version": 1
+          }
+        },
+        {
+          "op": "set",
+          "path": "/outcome",
+          "value": "potential_not_proven"
+        },
+        {
+          "op": "set",
+          "path": "/leakage_proof",
+          "value": {
+            "unavailable_at_prediction": [
+              {
+                "record_id": "ftc:evidence-record:example.a",
+                "record_version": 1
+              }
+            ],
+            "entered_model_or_rule": [
+              {
+                "record_id": "ftc:evidence-record:example.b",
+                "record_version": 1
+              }
+            ]
+          }
+        }
+      ],
+      "structure": "rejected"
+    },
+    {
+      "name": "leakage potential_not_proven without proof",
+      "rule": [
+        "assessment.schema.json#/allOf/6/then/else"
+      ],
+      "base": "ftc:assessment:auto.zero-filled.leakage",
+      "changes": [
+        {
+          "op": "remove",
+          "path": "/open_question"
+        },
+        {
+          "op": "set",
+          "path": "/evidence",
+          "value": [
+            {
+              "record_id": "ftc:evidence-record:sba.term-rule",
+              "record_version": 1
+            }
+          ]
+        },
+        {
+          "op": "set",
+          "path": "/evidence_coverage",
+          "value": "full_for_stated_scope"
+        },
+        {
+          "op": "set",
+          "path": "/rationale",
+          "value": "Invented reason."
+        },
+        {
+          "op": "set",
+          "path": "/decision_context",
+          "value": {
+            "record_id": "ftc:decision-context:auto.scored-after-2026-07-15.outcome-2026-08",
+            "record_version": 1
+          }
+        },
+        {
+          "op": "set",
+          "path": "/outcome",
+          "value": "potential_not_proven"
+        }
+      ],
+      "structure": "accepted"
+    },
+    {
+      "name": "leakage excluded but with proof of leakage",
+      "rule": [
+        "assessment.schema.json#/allOf/6/then/else"
+      ],
+      "base": "ftc:assessment:auto.zero-filled.leakage",
+      "changes": [
+        {
+          "op": "remove",
+          "path": "/open_question"
+        },
+        {
+          "op": "set",
+          "path": "/evidence",
+          "value": [
+            {
+              "record_id": "ftc:evidence-record:sba.term-rule",
+              "record_version": 1
+            }
+          ]
+        },
+        {
+          "op": "set",
+          "path": "/evidence_coverage",
+          "value": "full_for_stated_scope"
+        },
+        {
+          "op": "set",
+          "path": "/rationale",
+          "value": "Invented reason."
+        },
+        {
+          "op": "set",
+          "path": "/decision_context",
+          "value": {
+            "record_id": "ftc:decision-context:auto.scored-after-2026-07-15.outcome-2026-08",
+            "record_version": 1
+          }
+        },
+        {
+          "op": "set",
+          "path": "/outcome",
+          "value": "excluded"
+        },
+        {
+          "op": "set",
+          "path": "/leakage_proof",
+          "value": {
+            "unavailable_at_prediction": [
+              {
+                "record_id": "ftc:evidence-record:example.a",
+                "record_version": 1
+              }
+            ],
+            "entered_model_or_rule": [
+              {
+                "record_id": "ftc:evidence-record:example.b",
+                "record_version": 1
+              }
+            ]
+          }
+        }
+      ],
+      "structure": "rejected"
+    },
+    {
+      "name": "leakage excluded without proof",
+      "rule": [
+        "assessment.schema.json#/allOf/6/then/else"
+      ],
+      "base": "ftc:assessment:auto.zero-filled.leakage",
+      "changes": [
+        {
+          "op": "remove",
+          "path": "/open_question"
+        },
+        {
+          "op": "set",
+          "path": "/evidence",
+          "value": [
+            {
+              "record_id": "ftc:evidence-record:sba.term-rule",
+              "record_version": 1
+            }
+          ]
+        },
+        {
+          "op": "set",
+          "path": "/evidence_coverage",
+          "value": "full_for_stated_scope"
+        },
+        {
+          "op": "set",
+          "path": "/rationale",
+          "value": "Invented reason."
+        },
+        {
+          "op": "set",
+          "path": "/decision_context",
+          "value": {
+            "record_id": "ftc:decision-context:auto.scored-after-2026-07-15.outcome-2026-08",
+            "record_version": 1
+          }
+        },
+        {
+          "op": "set",
+          "path": "/outcome",
+          "value": "excluded"
+        }
+      ],
+      "structure": "accepted"
+    },
+    {
+      "name": "confirmed leakage on partial coverage",
+      "rule": [
+        "assessment.schema.json#/allOf/6/then/allOf/0/then"
+      ],
+      "base": "ftc:assessment:auto.zero-filled.leakage",
+      "changes": [
+        {
+          "op": "remove",
+          "path": "/open_question"
+        },
+        {
+          "op": "set",
+          "path": "/evidence",
+          "value": [
+            {
+              "record_id": "ftc:evidence-record:sba.term-rule",
+              "record_version": 1
+            }
+          ]
+        },
+        {
+          "op": "set",
+          "path": "/rationale",
+          "value": "Invented reason."
+        },
+        {
+          "op": "set",
+          "path": "/decision_context",
+          "value": {
+            "record_id": "ftc:decision-context:auto.scored-after-2026-07-15.outcome-2026-08",
+            "record_version": 1
+          }
+        },
+        {
+          "op": "set",
+          "path": "/outcome",
+          "value": "confirmed"
+        },
+        {
+          "op": "set",
+          "path": "/leakage_proof",
+          "value": {
+            "unavailable_at_prediction": [
+              {
+                "record_id": "ftc:evidence-record:example.a",
+                "record_version": 1
+              }
+            ],
+            "entered_model_or_rule": [
+              {
+                "record_id": "ftc:evidence-record:example.b",
+                "record_version": 1
+              }
+            ]
+          }
+        },
+        {
+          "op": "set",
+          "path": "/evidence_coverage",
+          "value": "partial"
+        }
+      ],
+      "structure": "rejected"
+    },
+    {
+      "name": "confirmed leakage on unknown coverage",
+      "rule": [
+        "assessment.schema.json#/allOf/6/then/allOf/0/then"
+      ],
+      "base": "ftc:assessment:auto.zero-filled.leakage",
+      "changes": [
+        {
+          "op": "remove",
+          "path": "/open_question"
+        },
+        {
+          "op": "set",
+          "path": "/evidence",
+          "value": [
+            {
+              "record_id": "ftc:evidence-record:sba.term-rule",
+              "record_version": 1
+            }
+          ]
+        },
+        {
+          "op": "set",
+          "path": "/rationale",
+          "value": "Invented reason."
+        },
+        {
+          "op": "set",
+          "path": "/decision_context",
+          "value": {
+            "record_id": "ftc:decision-context:auto.scored-after-2026-07-15.outcome-2026-08",
+            "record_version": 1
+          }
+        },
+        {
+          "op": "set",
+          "path": "/outcome",
+          "value": "confirmed"
+        },
+        {
+          "op": "set",
+          "path": "/leakage_proof",
+          "value": {
+            "unavailable_at_prediction": [
+              {
+                "record_id": "ftc:evidence-record:example.a",
+                "record_version": 1
+              }
+            ],
+            "entered_model_or_rule": [
+              {
+                "record_id": "ftc:evidence-record:example.b",
+                "record_version": 1
+              }
+            ]
+          }
+        },
+        {
+          "op": "set",
+          "path": "/evidence_coverage",
+          "value": "unknown"
+        }
+      ],
+      "structure": "rejected"
+    },
+    {
+      "name": "excluded leakage on partial coverage",
+      "rule": [
+        "assessment.schema.json#/allOf/6/then/allOf/0/then"
+      ],
+      "base": "ftc:assessment:auto.zero-filled.leakage",
+      "changes": [
+        {
+          "op": "remove",
+          "path": "/open_question"
+        },
+        {
+          "op": "set",
+          "path": "/evidence",
+          "value": [
+            {
+              "record_id": "ftc:evidence-record:sba.term-rule",
+              "record_version": 1
+            }
+          ]
+        },
+        {
+          "op": "set",
+          "path": "/rationale",
+          "value": "Invented reason."
+        },
+        {
+          "op": "set",
+          "path": "/decision_context",
+          "value": {
+            "record_id": "ftc:decision-context:auto.scored-after-2026-07-15.outcome-2026-08",
+            "record_version": 1
+          }
+        },
+        {
+          "op": "set",
+          "path": "/outcome",
+          "value": "excluded"
+        },
+        {
+          "op": "set",
+          "path": "/evidence_coverage",
+          "value": "partial"
+        }
+      ],
+      "structure": "rejected"
+    },
+    {
+      "name": "excluded leakage on unknown coverage",
+      "rule": [
+        "assessment.schema.json#/allOf/6/then/allOf/0/then"
+      ],
+      "base": "ftc:assessment:auto.zero-filled.leakage",
+      "changes": [
+        {
+          "op": "remove",
+          "path": "/open_question"
+        },
+        {
+          "op": "set",
+          "path": "/evidence",
+          "value": [
+            {
+              "record_id": "ftc:evidence-record:sba.term-rule",
+              "record_version": 1
+            }
+          ]
+        },
+        {
+          "op": "set",
+          "path": "/rationale",
+          "value": "Invented reason."
+        },
+        {
+          "op": "set",
+          "path": "/decision_context",
+          "value": {
+            "record_id": "ftc:decision-context:auto.scored-after-2026-07-15.outcome-2026-08",
+            "record_version": 1
+          }
+        },
+        {
+          "op": "set",
+          "path": "/outcome",
+          "value": "excluded"
+        },
+        {
+          "op": "set",
+          "path": "/evidence_coverage",
+          "value": "unknown"
+        }
+      ],
+      "structure": "rejected"
+    },
+    {
+      "name": "performance of a feature instead of a feature use",
+      "rule": [
+        "assessment.schema.json#/allOf/7/then"
+      ],
+      "base": "ftc:assessment:sba.term.performance",
+      "changes": [
+        {
+          "op": "set",
+          "path": "/subject",
+          "value": {
+            "record_id": "ftc:derived-feature:auto.zero-filled",
+            "record_version": 1
+          }
+        }
+      ],
+      "structure": "rejected"
+    },
+    {
+      "name": "readiness with a performance test",
+      "rule": [
+        "assessment.schema.json#/allOf/7/else"
+      ],
+      "base": "ftc:assessment:uci.baseline.model-readiness",
+      "changes": [
+        {
+          "op": "set",
+          "path": "/performance_test",
+          "value": {
+            "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+            "path": "benchmarks/aegis_sba_batch.py",
+            "file_sha256": "5303fc5d74cf0e32c4b28bff46ed9dcf20afeb1cef3435be7858df498820db85",
+            "lines": {
+              "start": 72,
+              "end": 72
+            }
+          }
+        }
+      ],
+      "structure": "rejected"
+    },
+    {
+      "name": "performance demonstrated_in_scope without a test",
+      "rule": [
+        "assessment.schema.json#/allOf/7/then/then"
+      ],
+      "base": "ftc:assessment:uci.baseline.model-readiness",
+      "changes": [
+        {
+          "op": "set",
+          "path": "/family",
+          "value": "model_performance_impact"
+        },
+        {
+          "op": "set",
+          "path": "/subject",
+          "value": {
+            "record_id": "ftc:feature-usage:auto-transfer.logistic.zero-filled",
+            "record_version": 1
+          }
+        },
+        {
+          "op": "set",
+          "path": "/outcome",
+          "value": "demonstrated_in_scope"
+        }
+      ],
+      "structure": "rejected"
+    },
+    {
+      "name": "performance demonstrated_in_scope with a test",
+      "rule": [
+        "assessment.schema.json#/allOf/7/then/then"
+      ],
+      "base": "ftc:assessment:uci.baseline.model-readiness",
+      "changes": [
+        {
+          "op": "set",
+          "path": "/family",
+          "value": "model_performance_impact"
+        },
+        {
+          "op": "set",
+          "path": "/subject",
+          "value": {
+            "record_id": "ftc:feature-usage:auto-transfer.logistic.zero-filled",
+            "record_version": 1
+          }
+        },
+        {
+          "op": "set",
+          "path": "/outcome",
+          "value": "demonstrated_in_scope"
+        },
+        {
+          "op": "set",
+          "path": "/performance_test",
+          "value": {
+            "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+            "path": "benchmarks/aegis_sba_batch.py",
+            "file_sha256": "5303fc5d74cf0e32c4b28bff46ed9dcf20afeb1cef3435be7858df498820db85",
+            "lines": {
+              "start": 72,
+              "end": 72
+            }
+          }
+        }
+      ],
+      "structure": "accepted"
+    },
+    {
+      "name": "performance no_material_effect_in_stated_test without a test",
+      "rule": [
+        "assessment.schema.json#/allOf/7/then/then"
+      ],
+      "base": "ftc:assessment:uci.baseline.model-readiness",
+      "changes": [
+        {
+          "op": "set",
+          "path": "/family",
+          "value": "model_performance_impact"
+        },
+        {
+          "op": "set",
+          "path": "/subject",
+          "value": {
+            "record_id": "ftc:feature-usage:auto-transfer.logistic.zero-filled",
+            "record_version": 1
+          }
+        },
+        {
+          "op": "set",
+          "path": "/outcome",
+          "value": "no_material_effect_in_stated_test"
+        }
+      ],
+      "structure": "rejected"
+    },
+    {
+      "name": "performance no_material_effect_in_stated_test with a test",
+      "rule": [
+        "assessment.schema.json#/allOf/7/then/then"
+      ],
+      "base": "ftc:assessment:uci.baseline.model-readiness",
+      "changes": [
+        {
+          "op": "set",
+          "path": "/family",
+          "value": "model_performance_impact"
+        },
+        {
+          "op": "set",
+          "path": "/subject",
+          "value": {
+            "record_id": "ftc:feature-usage:auto-transfer.logistic.zero-filled",
+            "record_version": 1
+          }
+        },
+        {
+          "op": "set",
+          "path": "/outcome",
+          "value": "no_material_effect_in_stated_test"
+        },
+        {
+          "op": "set",
+          "path": "/performance_test",
+          "value": {
+            "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+            "path": "benchmarks/aegis_sba_batch.py",
+            "file_sha256": "5303fc5d74cf0e32c4b28bff46ed9dcf20afeb1cef3435be7858df498820db85",
+            "lines": {
+              "start": 72,
+              "end": 72
+            }
+          }
+        }
+      ],
+      "structure": "accepted"
+    },
+    {
+      "name": "performance demonstrated_in_scope on partial coverage",
+      "rule": [
+        "assessment.schema.json#/allOf/7/then/then/properties/evidence_coverage"
+      ],
+      "base": "ftc:assessment:uci.baseline.model-readiness",
+      "changes": [
+        {
+          "op": "set",
+          "path": "/family",
+          "value": "model_performance_impact"
+        },
+        {
+          "op": "set",
+          "path": "/subject",
+          "value": {
+            "record_id": "ftc:feature-usage:auto-transfer.logistic.zero-filled",
+            "record_version": 1
+          }
+        },
+        {
+          "op": "set",
+          "path": "/outcome",
+          "value": "demonstrated_in_scope"
+        },
+        {
+          "op": "set",
+          "path": "/performance_test",
+          "value": {
+            "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+            "path": "benchmarks/aegis_sba_batch.py",
+            "file_sha256": "5303fc5d74cf0e32c4b28bff46ed9dcf20afeb1cef3435be7858df498820db85",
+            "lines": {
+              "start": 72,
+              "end": 72
+            }
+          }
+        },
+        {
+          "op": "set",
+          "path": "/evidence_coverage",
+          "value": "partial"
+        }
+      ],
+      "structure": "rejected"
+    },
+    {
+      "name": "performance demonstrated_in_scope on unknown coverage",
+      "rule": [
+        "assessment.schema.json#/allOf/7/then/then/properties/evidence_coverage"
+      ],
+      "base": "ftc:assessment:uci.baseline.model-readiness",
+      "changes": [
+        {
+          "op": "set",
+          "path": "/family",
+          "value": "model_performance_impact"
+        },
+        {
+          "op": "set",
+          "path": "/subject",
+          "value": {
+            "record_id": "ftc:feature-usage:auto-transfer.logistic.zero-filled",
+            "record_version": 1
+          }
+        },
+        {
+          "op": "set",
+          "path": "/outcome",
+          "value": "demonstrated_in_scope"
+        },
+        {
+          "op": "set",
+          "path": "/performance_test",
+          "value": {
+            "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+            "path": "benchmarks/aegis_sba_batch.py",
+            "file_sha256": "5303fc5d74cf0e32c4b28bff46ed9dcf20afeb1cef3435be7858df498820db85",
+            "lines": {
+              "start": 72,
+              "end": 72
+            }
+          }
+        },
+        {
+          "op": "set",
+          "path": "/evidence_coverage",
+          "value": "unknown"
+        }
+      ],
+      "structure": "rejected"
+    },
+    {
+      "name": "performance no_material_effect_in_stated_test on partial coverage",
+      "rule": [
+        "assessment.schema.json#/allOf/7/then/then/properties/evidence_coverage"
+      ],
+      "base": "ftc:assessment:uci.baseline.model-readiness",
+      "changes": [
+        {
+          "op": "set",
+          "path": "/family",
+          "value": "model_performance_impact"
+        },
+        {
+          "op": "set",
+          "path": "/subject",
+          "value": {
+            "record_id": "ftc:feature-usage:auto-transfer.logistic.zero-filled",
+            "record_version": 1
+          }
+        },
+        {
+          "op": "set",
+          "path": "/outcome",
+          "value": "no_material_effect_in_stated_test"
+        },
+        {
+          "op": "set",
+          "path": "/performance_test",
+          "value": {
+            "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+            "path": "benchmarks/aegis_sba_batch.py",
+            "file_sha256": "5303fc5d74cf0e32c4b28bff46ed9dcf20afeb1cef3435be7858df498820db85",
+            "lines": {
+              "start": 72,
+              "end": 72
+            }
+          }
+        },
+        {
+          "op": "set",
+          "path": "/evidence_coverage",
+          "value": "partial"
+        }
+      ],
+      "structure": "rejected"
+    },
+    {
+      "name": "performance no_material_effect_in_stated_test on unknown coverage",
+      "rule": [
+        "assessment.schema.json#/allOf/7/then/then/properties/evidence_coverage"
+      ],
+      "base": "ftc:assessment:uci.baseline.model-readiness",
+      "changes": [
+        {
+          "op": "set",
+          "path": "/family",
+          "value": "model_performance_impact"
+        },
+        {
+          "op": "set",
+          "path": "/subject",
+          "value": {
+            "record_id": "ftc:feature-usage:auto-transfer.logistic.zero-filled",
+            "record_version": 1
+          }
+        },
+        {
+          "op": "set",
+          "path": "/outcome",
+          "value": "no_material_effect_in_stated_test"
+        },
+        {
+          "op": "set",
+          "path": "/performance_test",
+          "value": {
+            "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+            "path": "benchmarks/aegis_sba_batch.py",
+            "file_sha256": "5303fc5d74cf0e32c4b28bff46ed9dcf20afeb1cef3435be7858df498820db85",
+            "lines": {
+              "start": 72,
+              "end": 72
+            }
+          }
+        },
+        {
+          "op": "set",
+          "path": "/evidence_coverage",
+          "value": "unknown"
+        }
+      ],
+      "structure": "rejected"
+    },
+    {
+      "name": "use of later information on unknown coverage",
+      "rule": [
+        "assessment.schema.json#/allOf/8/then/then"
+      ],
+      "base": "ftc:assessment:sba.chargeoff.selection",
+      "changes": [
+        {
+          "op": "set",
+          "path": "/evidence_coverage",
+          "value": "unknown"
+        }
+      ],
+      "structure": "rejected"
+    },
+    {
+      "name": "use of later information shown by one proven case",
+      "rule": [
+        "assessment.schema.json#/allOf/8/then/then"
+      ],
+      "base": "ftc:assessment:sba.chargeoff.selection",
+      "changes": [
+        {
+          "op": "set",
+          "path": "/evidence_coverage",
+          "value": "partial"
+        }
+      ],
+      "structure": "accepted"
+    },
+    {
+      "name": "observed change on unknown coverage",
+      "rule": [
+        "assessment.schema.json#/allOf/4/then/allOf/0/then"
+      ],
+      "base": "ftc:assessment:sba.chargeoff.mutability",
+      "changes": [
+        {
+          "op": "set",
+          "path": "/evidence_coverage",
+          "value": "unknown"
+        }
+      ],
+      "structure": "rejected"
+    },
+    {
+      "name": "observed change with full coverage",
+      "rule": [
+        "assessment.schema.json#/allOf/4/then/allOf/0/then"
+      ],
+      "base": "ftc:assessment:sba.chargeoff.mutability",
+      "changes": [
+        {
+          "op": "set",
+          "path": "/evidence_coverage",
+          "value": "full_for_stated_scope"
+        }
+      ],
+      "structure": "accepted"
+    },
+    {
+      "name": "selection by a feature instead of a feature use",
+      "rule": [
+        "assessment.schema.json#/allOf/8/then"
+      ],
+      "base": "ftc:assessment:sba.chargeoff.selection",
+      "changes": [
+        {
+          "op": "set",
+          "path": "/subject",
+          "value": {
+            "record_id": "ftc:derived-feature:auto.zero-filled",
+            "record_version": 1
+          }
+        }
+      ],
+      "structure": "rejected"
+    },
+    {
+      "name": "readiness of a feature use",
+      "rule": [
+        "assessment.schema.json#/allOf/9/then"
+      ],
+      "base": "ftc:assessment:uci.baseline.model-readiness",
+      "changes": [
+        {
+          "op": "set",
+          "path": "/subject",
+          "value": {
+            "record_id": "ftc:feature-usage:auto-transfer.logistic.zero-filled",
+            "record_version": 1
+          }
+        }
+      ],
+      "structure": "rejected"
+    },
+    {
+      "name": "readiness supported by partial coverage",
+      "rule": [
+        "assessment.schema.json#/allOf/9/then/then"
+      ],
+      "base": "ftc:assessment:uci.baseline.model-readiness",
+      "changes": [
+        {
+          "op": "set",
+          "path": "/outcome",
+          "value": "supported"
+        },
+        {
+          "op": "set",
+          "path": "/evidence_coverage",
+          "value": "partial"
+        }
+      ],
+      "structure": "rejected"
+    },
+    {
+      "name": "readiness supported by full coverage",
+      "rule": [
+        "assessment.schema.json#/allOf/9/then/then"
+      ],
+      "base": "ftc:assessment:uci.baseline.model-readiness",
+      "changes": [
+        {
+          "op": "set",
+          "path": "/outcome",
+          "value": "supported"
+        }
+      ],
+      "structure": "accepted"
+    },
+    {
+      "name": "readiness without a decision context",
+      "rule": [
+        "assessment.schema.json#/allOf/10/then"
+      ],
+      "base": "ftc:assessment:uci.baseline.model-readiness",
+      "changes": [
+        {
+          "op": "remove",
+          "path": "/decision_context"
+        }
+      ],
+      "structure": "rejected"
+    },
+    {
+      "name": "same-day order as support",
+      "rule": [
+        "assessment.schema.json#/properties/support/properties/ordering_basis/enum"
+      ],
+      "base": "ftc:assessment:example.balance.availability",
+      "changes": [
+        {
+          "op": "set",
+          "path": "/support/ordering_basis",
+          "value": "same_day"
+        }
+      ],
+      "structure": "rejected"
+    },
+    {
+      "name": "three-day order whose dates are not compared",
+      "base": "ftc:assessment:example.balance.availability",
+      "changes": [
+        {
+          "op": "set",
+          "path": "/support/ordering_basis",
+          "value": "three_calendar_day_gap_zone_uncertain"
+        }
+      ],
+      "structure": "accepted"
+    },
+    {
+      "name": "person with the id of an organization",
+      "rule": [
+        "common.schema.json#/$defs/actor/then"
+      ],
+      "base": "ftc:data-source:sba-7a",
+      "changes": [
+        {
+          "op": "set",
+          "path": "/prepared_by/actor_type",
+          "value": "person"
+        }
+      ],
+      "structure": "rejected"
+    },
+    {
+      "name": "organization with the id of a person",
+      "rule": [
+        "common.schema.json#/$defs/actor/else"
+      ],
+      "base": "ftc:data-source:sba-7a",
+      "changes": [
+        {
+          "op": "set",
+          "path": "/prepared_by/actor_id",
+          "value": "contributor-001"
+        }
+      ],
+      "structure": "rejected"
+    },
+    {
+      "name": "organization id that is too long",
+      "rule": [
+        "common.schema.json#/$defs/actor/else"
+      ],
+      "base": "ftc:data-source:sba-7a",
+      "changes": [
+        {
+          "op": "set",
+          "path": "/prepared_by/actor_id",
+          "value": "org-aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        }
+      ],
+      "structure": "rejected"
+    },
+    {
+      "name": "study target without its existing id",
+      "rule": [
+        "common.schema.json#/$defs/study_target/then"
+      ],
+      "base": "ftc:feature-usage:sba7a-36m.origination.term-years",
+      "changes": [
+        {
+          "op": "remove",
+          "path": "/target/existing_id"
+        }
+      ],
+      "structure": "rejected"
+    },
+    {
+      "name": "study target known by code only, without a description",
+      "rule": [
+        "common.schema.json#/$defs/study_target/else"
+      ],
+      "base": "ftc:feature-usage:auto-transfer.logistic.zero-filled",
+      "changes": [
+        {
+          "op": "remove",
+          "path": "/target/description"
+        }
+      ],
+      "structure": "rejected"
+    },
+    {
+      "name": "study target known by code only, with an id",
+      "rule": [
+        "common.schema.json#/$defs/study_target/else"
+      ],
+      "base": "ftc:feature-usage:auto-transfer.logistic.zero-filled",
+      "changes": [
+        {
+          "op": "set",
+          "path": "/target/existing_id",
+          "value": "x"
+        }
+      ],
+      "structure": "rejected"
+    },
+    {
+      "name": "second version that supersedes nothing",
+      "rule": [
+        "common.schema.json#/$defs/envelope/then"
+      ],
+      "base": "ftc:data-source:sba-7a",
+      "changes": [
+        {
+          "op": "set",
+          "path": "/record_version",
+          "value": 2
+        }
+      ],
+      "structure": "rejected"
+    },
+    {
+      "name": "second version that names the first",
+      "rule": [
+        "common.schema.json#/$defs/envelope/then"
+      ],
+      "base": "ftc:data-source:sba-7a",
+      "changes": [
+        {
+          "op": "set",
+          "path": "/record_version",
+          "value": 2
+        },
+        {
+          "op": "set",
+          "path": "/supersedes",
+          "value": {
+            "record": {
+              "record_id": "ftc:data-source:sba-7a",
+              "record_version": 1,
+              "record_sha256": "abababababababababababababababababababababababababababababababab"
+            },
+            "relation": "new_version",
+            "reason": "Invented example."
+          }
+        }
+      ],
+      "structure": "accepted"
+    },
+    {
+      "name": "complete context with an unknown party",
+      "rule": [
+        "decision-context.schema.json#/allOf/1/then"
+      ],
+      "base": "ftc:decision-context:uci.september-close",
+      "changes": [
+        {
+          "op": "set",
+          "path": "/completeness",
+          "value": "complete"
+        }
+      ],
+      "structure": "rejected"
+    },
+    {
+      "name": "complete context with an unknown score time",
+      "rule": [
+        "decision-context.schema.json#/allOf/1/then"
+      ],
+      "base": "ftc:decision-context:uci.september-close",
+      "changes": [
+        {
+          "op": "set",
+          "path": "/completeness",
+          "value": "complete"
+        },
+        {
+          "op": "set",
+          "path": "/accessing_party",
+          "value": {
+            "state": "present",
+            "value": {
+              "party_class": "public-data-user",
+              "description": "A person reading public EDGAR filings"
+            },
+            "source": {
+              "assumption": "Inferred from the study design."
+            }
+          }
+        },
+        {
+          "op": "set",
+          "path": "/access_channel",
+          "value": {
+            "state": "present",
+            "value": {
+              "channel_id": "sec-edgar",
+              "description": "SEC EDGAR public filing access"
+            },
+            "source": {
+              "repository": {
+                "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+                "path": "docs/auto-transfer.md",
+                "file_sha256": "a9ec6f3a87d4224f8789d37726f7887566842f2306c894b25c482755144efa1f",
+                "lines": {
+                  "start": 7,
+                  "end": 7
+                }
+              }
+            }
+          }
+        },
+        {
+          "op": "set",
+          "path": "/score_time",
+          "value": {
+            "state": "present",
+            "value": {
+              "form": "month",
+              "in": {
+                "granularity": "month",
+                "value": "2005-09",
+                "zone": {
+                  "kind": "unknown",
+                  "detail": {
+                    "state": "not_investigated",
+                    "open_question": "Which calendar closes the month?"
+                  }
+                }
+              }
+            },
+            "source": {
+              "assumption": "Scoring is assumed at the September 2005 close."
+            }
+          }
+        },
+        {
+          "op": "set",
+          "path": "/label_observation",
+          "value": {
+            "method": {
+              "state": "not_applicable",
+              "reason": "Invented example."
+            },
+            "time": {
+              "state": "not_applicable",
+              "reason": "Invented example."
+            }
+          }
+        },
+        {
+          "op": "set",
+          "path": "/score_time",
+          "value": {
+            "state": "not_investigated",
+            "open_question": "Which one applies?"
+          }
+        }
+      ],
+      "structure": "rejected"
+    },
+    {
+      "name": "complete context",
+      "rule": [
+        "decision-context.schema.json#/allOf/1/then"
+      ],
+      "base": "ftc:decision-context:uci.september-close",
+      "changes": [
+        {
+          "op": "set",
+          "path": "/completeness",
+          "value": "complete"
+        },
+        {
+          "op": "set",
+          "path": "/accessing_party",
+          "value": {
+            "state": "present",
+            "value": {
+              "party_class": "public-data-user",
+              "description": "A person reading public EDGAR filings"
+            },
+            "source": {
+              "assumption": "Inferred from the study design."
+            }
+          }
+        },
+        {
+          "op": "set",
+          "path": "/access_channel",
+          "value": {
+            "state": "present",
+            "value": {
+              "channel_id": "sec-edgar",
+              "description": "SEC EDGAR public filing access"
+            },
+            "source": {
+              "repository": {
+                "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+                "path": "docs/auto-transfer.md",
+                "file_sha256": "a9ec6f3a87d4224f8789d37726f7887566842f2306c894b25c482755144efa1f",
+                "lines": {
+                  "start": 7,
+                  "end": 7
+                }
+              }
+            }
+          }
+        },
+        {
+          "op": "set",
+          "path": "/score_time",
+          "value": {
+            "state": "present",
+            "value": {
+              "form": "month",
+              "in": {
+                "granularity": "month",
+                "value": "2005-09",
+                "zone": {
+                  "kind": "unknown",
+                  "detail": {
+                    "state": "not_investigated",
+                    "open_question": "Which calendar closes the month?"
+                  }
+                }
+              }
+            },
+            "source": {
+              "assumption": "Scoring is assumed at the September 2005 close."
+            }
+          }
+        },
+        {
+          "op": "set",
+          "path": "/label_observation",
+          "value": {
+            "method": {
+              "state": "not_applicable",
+              "reason": "Invented example."
+            },
+            "time": {
+              "state": "not_applicable",
+              "reason": "Invented example."
+            }
+          }
+        }
+      ],
+      "structure": "accepted"
+    },
+    {
+      "name": "monthly period with an unknown outcome window",
+      "rule": [
+        "decision-context.schema.json#/allOf/2/then"
+      ],
+      "base": "ftc:decision-context:auto.scored-after-2026-07-15.outcome-2026-08",
+      "changes": [
+        {
+          "op": "set",
+          "path": "/outcome_window",
+          "value": {
+            "state": "not_investigated",
+            "open_question": "Which one applies?"
+          }
+        }
+      ],
+      "structure": "rejected"
+    },
+    {
+      "name": "monthly period with a window between two boundaries",
+      "rule": [
+        "decision-context.schema.json#/allOf/2/then"
+      ],
+      "base": "ftc:decision-context:auto.scored-after-2026-07-15.outcome-2026-08",
+      "changes": [
+        {
+          "op": "set",
+          "path": "/outcome_window",
+          "value": {
+            "state": "present",
+            "value": {
+              "form": "interval",
+              "start": {
+                "limit": {
+                  "granularity": "rule",
+                  "base_field": {
+                    "record_id": "ftc:source-field:sba-7a.firstdisbursementdate",
+                    "record_version": 1
+                  },
+                  "shift": {
+                    "amount": 0,
+                    "unit": "calendar_month",
+                    "month_end_rule": "not_used"
+                  },
+                  "result_granularity": "day",
+                  "zone": {
+                    "kind": "unknown",
+                    "detail": {
+                      "state": "not_investigated",
+                      "open_question": "Which calendar does SBA use for this date?"
+                    }
+                  },
+                  "rule": "The first disbursement day.",
+                  "established_at": {
+                    "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+                    "path": "benchmarks/aegis_sba_batch.py",
+                    "file_sha256": "5303fc5d74cf0e32c4b28bff46ed9dcf20afeb1cef3435be7858df498820db85",
+                    "lines": {
+                      "start": 61,
+                      "end": 61
+                    }
+                  }
+                },
+                "inclusive": true
+              },
+              "end": {
+                "limit": {
+                  "granularity": "rule",
+                  "base_field": {
+                    "record_id": "ftc:source-field:sba-7a.firstdisbursementdate",
+                    "record_version": 1
+                  },
+                  "shift": {
+                    "amount": 36,
+                    "unit": "calendar_month",
+                    "month_end_rule": "last_valid_day"
+                  },
+                  "result_granularity": "day",
+                  "zone": {
+                    "kind": "unknown",
+                    "detail": {
+                      "state": "not_investigated",
+                      "open_question": "Which calendar does SBA use for this date?"
+                    }
+                  },
+                  "rule": "First disbursement plus 36 calendar months.",
+                  "established_at": {
+                    "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+                    "path": "benchmarks/aegis_sba_batch.py",
+                    "file_sha256": "5303fc5d74cf0e32c4b28bff46ed9dcf20afeb1cef3435be7858df498820db85",
+                    "lines": {
+                      "start": 63,
+                      "end": 63
+                    }
+                  }
+                },
+                "inclusive": true
+              }
+            },
+            "source": {
+              "repository": {
+                "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+                "path": "benchmarks/aegis_sba_batch.py",
+                "file_sha256": "5303fc5d74cf0e32c4b28bff46ed9dcf20afeb1cef3435be7858df498820db85",
+                "lines": {
+                  "start": 61,
+                  "end": 69
+                }
+              }
+            }
+          }
+        }
+      ],
+      "structure": "rejected"
+    },
+    {
+      "name": "context label time without its event",
+      "rule": [
+        "decision-context.schema.json#/properties/label_observation/then"
+      ],
+      "base": "ftc:decision-context:auto.scored-after-2026-07-15.outcome-2026-08",
+      "changes": [
+        {
+          "op": "remove",
+          "path": "/label_observation/event"
+        }
+      ],
+      "structure": "rejected"
+    },
+    {
+      "name": "context event for an unknown label time",
+      "rule": [
+        "decision-context.schema.json#/properties/label_observation/else"
+      ],
+      "base": "ftc:decision-context:sba.first-disbursement",
+      "changes": [
+        {
+          "op": "set",
+          "path": "/label_observation/event",
+          "value": "label_observed"
+        }
+      ],
+      "structure": "rejected"
+    },
+    {
+      "name": "monthly period without its source",
+      "rule": [
+        "decision-context.schema.json#/properties/monthly_period/required"
+      ],
+      "base": "ftc:decision-context:auto.scored-after-2026-07-15.outcome-2026-08",
+      "changes": [
+        {
+          "op": "remove",
+          "path": "/monthly_period/established_at"
+        }
+      ],
+      "structure": "rejected"
+    },
+    {
+      "name": "learned derivation without its learned step",
+      "rule": [
+        "derivation.schema.json#/then"
+      ],
+      "base": "ftc:derivation:sba-7a.term-years",
+      "changes": [
+        {
+          "op": "set",
+          "path": "/kind",
+          "value": "learned"
+        }
+      ],
+      "structure": "rejected"
+    },
+    {
+      "name": "fixed rule with a learned step",
+      "rule": [
+        "derivation.schema.json#/else"
+      ],
+      "base": "ftc:derivation:sba-7a.term-years",
+      "changes": [
+        {
+          "op": "set",
+          "path": "/learned_transformation",
+          "value": {
+            "record_id": "ftc:learned-transformation:uci.baseline.scaler",
+            "record_version": 1
+          }
+        }
+      ],
+      "structure": "rejected"
+    },
+    {
+      "name": "optional input without its fallback",
+      "rule": [
+        "derivation.schema.json#/properties/inputs/items/then"
+      ],
+      "base": "ftc:derivation:auto.zero-filled",
+      "changes": [
+        {
+          "op": "remove",
+          "path": "/inputs/0/fallback"
+        }
+      ],
+      "structure": "rejected"
+    },
+    {
+      "name": "required input with a fallback",
+      "rule": [
+        "derivation.schema.json#/properties/inputs/items/else"
+      ],
+      "base": "ftc:derivation:sba-7a.term-years",
+      "changes": [
+        {
+          "op": "set",
+          "path": "/inputs/0/fallback",
+          "value": "Missing becomes zero."
+        }
+      ],
+      "structure": "rejected"
+    },
+    {
+      "name": "outside check called a declaration",
+      "rule": [
+        "evidence-record.schema.json#/allOf/1/then"
+      ],
+      "base": "ftc:evidence-record:auto.edgar-check",
+      "changes": [
+        {
+          "op": "remove",
+          "path": "/verification"
+        },
+        {
+          "op": "set",
+          "path": "/basis",
+          "value": "declared"
+        }
+      ],
+      "structure": "rejected"
+    },
+    {
+      "name": "repository observation called a declaration",
+      "rule": [
+        "evidence-record.schema.json#/allOf/2/then"
+      ],
+      "base": "ftc:evidence-record:sba.term-rule",
+      "changes": [
+        {
+          "op": "set",
+          "path": "/basis",
+          "value": "declared"
+        }
+      ],
+      "structure": "rejected"
+    },
+    {
+      "name": "source declaration called reproducible",
+      "rule": [
+        "evidence-record.schema.json#/allOf/3/then"
+      ],
+      "base": "ftc:evidence-record:auto.declared-filing",
+      "changes": [
+        {
+          "op": "set",
+          "path": "/basis",
+          "value": "repository_reproducible"
+        }
+      ],
+      "structure": "rejected"
+    },
+    {
+      "name": "independent check by an organization",
+      "rule": [
+        "evidence-record.schema.json#/allOf/4/then"
+      ],
+      "base": "ftc:evidence-record:example.access-1",
+      "changes": [
+        {
+          "op": "set",
+          "path": "/verification/verifier/value",
+          "value": {
+            "actor_id": "org-example",
+            "actor_type": "organization"
+          }
+        }
+      ],
+      "structure": "rejected"
+    },
+    {
+      "name": "undocumented outside check called verified",
+      "base": "ftc:evidence-record:auto.edgar-check",
+      "changes": [
+        {
+          "op": "set",
+          "path": "/basis",
+          "value": "independently_verified"
+        }
+      ],
+      "structure": "rejected"
+    },
+    {
+      "name": "inconclusive check called verified",
+      "rule": [
+        "evidence-record.schema.json#/allOf/5/then"
+      ],
+      "base": "ftc:evidence-record:example.access-1",
+      "changes": [
+        {
+          "op": "set",
+          "path": "/verification/result",
+          "value": "inconclusive"
+        }
+      ],
+      "structure": "rejected"
+    },
+    {
+      "name": "difference confirmed by a check that matched",
+      "rule": [
+        "evidence-record.schema.json#/allOf/6/else"
+      ],
+      "base": "ftc:evidence-record:example.access-1",
+      "changes": [
+        {
+          "op": "set",
+          "path": "/confirmed_discrepancy",
+          "value": {
+            "statement": "Invented difference.",
+            "scope": "One entry."
+          }
+        }
+      ],
+      "structure": "rejected"
+    },
+    {
+      "name": "conflicting evidence without its counterpart",
+      "rule": [
+        "evidence-record.schema.json#/allOf/7/then"
+      ],
+      "base": "ftc:evidence-record:sba.term-rule",
+      "changes": [
+        {
+          "op": "set",
+          "path": "/consistency",
+          "value": "conflicting"
+        }
+      ],
+      "structure": "rejected"
+    },
+    {
+      "name": "conflicting evidence that names its counterpart",
+      "rule": [
+        "evidence-record.schema.json#/allOf/7/then"
+      ],
+      "base": "ftc:evidence-record:sba.term-rule",
+      "changes": [
+        {
+          "op": "set",
+          "path": "/consistency",
+          "value": "conflicting"
+        },
+        {
+          "op": "set",
+          "path": "/conflicts_with",
+          "value": [
+            {
+              "record_id": "ftc:evidence-record:example.a",
+              "record_version": 1
+            }
+          ]
+        }
+      ],
+      "structure": "accepted"
+    },
+    {
+      "name": "direct access evidence without the observed access",
+      "rule": [
+        "evidence-record.schema.json#/allOf/8/then"
+      ],
+      "base": "ftc:evidence-record:example.access-1",
+      "changes": [
+        {
+          "op": "remove",
+          "path": "/access_observation"
+        }
+      ],
+      "structure": "rejected"
+    },
+    {
+      "name": "observed access on a repository observation",
+      "rule": [
+        "evidence-record.schema.json#/allOf/8/else"
+      ],
+      "base": "ftc:evidence-record:sba.term-rule",
+      "changes": [
+        {
+          "op": "set",
+          "path": "/access_observation",
+          "value": {
+            "source_field": {
+              "record_id": "ftc:source-field:example.balance",
+              "record_version": 1
+            },
+            "observed_object": {
+              "release": {
+                "record_id": "ftc:source-release:example.release-1",
+                "record_version": 1
+              }
+            },
+            "value_coverage": "values_in_stated_scope",
+            "accessing_party": {
+              "party_class": "example-analyst",
+              "description": "Synthetic accessing party"
+            },
+            "party_coverage": {
+              "extent": "whole_class",
+              "basis": "The portal gives every member of the class the same access."
+            },
+            "access_channel": {
+              "channel_id": "example-portal",
+              "description": "Synthetic access channel"
+            },
+            "accessed_at": {
+              "form": "exact",
+              "at": {
+                "granularity": "instant",
+                "value": "2030-03-04T14:05:00Z",
+                "precision": "second",
+                "original_zone": {
+                  "kind": "iana",
+                  "name": "UTC"
+                }
+              }
+            },
+            "access_result": "value_retrieved",
+            "corroboration": {
+              "kind": "system_access_log",
+              "sources": [
+                {
+                  "external_url": "https://example.invalid/access-log"
+                }
+              ]
+            },
+            "proves_first_knowledge": false
+          }
+        }
+      ],
+      "structure": "rejected"
+    },
+    {
+      "name": "repository observation with an outside verification",
+      "rule": [
+        "evidence-record.schema.json#/allOf/9/then",
+        "evidence-record.schema.json#/allOf/10/else"
+      ],
+      "base": "ftc:evidence-record:sba.term-rule",
+      "changes": [
+        {
+          "op": "set",
+          "path": "/verification",
+          "value": {
+            "verifier": {
+              "state": "present",
+              "value": {
+                "actor_id": "external-verifier-001",
+                "actor_type": "person"
+              },
+              "source": {
+                "evidence": {
+                  "record_id": "ftc:evidence-record:example.study-protocol",
+                  "record_version": 1
+                }
+              }
+            },
+            "verified_at": {
+              "state": "present",
+              "value": {
+                "form": "exact",
+                "at": {
+                  "granularity": "instant",
+                  "value": "2030-03-20T10:00:00Z",
+                  "precision": "second",
+                  "original_zone": {
+                    "kind": "iana",
+                    "name": "UTC"
+                  }
+                }
+              },
+              "source": {
+                "evidence": {
+                  "record_id": "ftc:evidence-record:example.study-protocol",
+                  "record_version": 1
+                }
+              }
+            },
+            "steps": {
+              "state": "present",
+              "value": "Open the log, find the retrieval, compare its file hash with the release.",
+              "source": {
+                "evidence": {
+                  "record_id": "ftc:evidence-record:example.study-protocol",
+                  "record_version": 1
+                }
+              }
+            },
+            "external_sources": [
+              "https://example.invalid/access-log"
+            ],
+            "comparison_scope": "One release and one field.",
+            "result": "all_compared_items_match",
+            "exceptions": {
+              "state": "not_applicable",
+              "reason": "No exception was found."
+            },
+            "material_exceptions": "none",
+            "stored_response_sha256": {
+              "state": "present",
+              "value": "abababababababababababababababababababababababababababababababab",
+              "source": {
+                "evidence": {
+                  "record_id": "ftc:evidence-record:example.study-protocol",
+                  "record_version": 1
+                }
+              }
+            },
+            "independent_review": "not_requested"
+          }
+        }
+      ],
+      "structure": "rejected"
+    },
+    {
+      "name": "verified access without the verification",
+      "rule": [
+        "evidence-record.schema.json#/allOf/10/then"
+      ],
+      "base": "ftc:evidence-record:example.access-1",
+      "changes": [
+        {
+          "op": "remove",
+          "path": "/verification"
+        }
+      ],
+      "structure": "rejected"
+    },
+    {
+      "name": "declared access with a verification",
+      "rule": [
+        "evidence-record.schema.json#/allOf/10/else"
+      ],
+      "base": "ftc:evidence-record:example.access-1",
+      "changes": [
+        {
+          "op": "set",
+          "path": "/basis",
+          "value": "declared"
+        }
+      ],
+      "structure": "rejected"
+    },
+    {
+      "name": "reproducible access without a second source",
+      "rule": [
+        "evidence-record.schema.json#/allOf/11/then"
+      ],
+      "base": "ftc:evidence-record:example.access-1",
+      "changes": [
+        {
+          "op": "remove",
+          "path": "/verification"
+        },
+        {
+          "op": "set",
+          "path": "/access_observation/corroboration",
+          "value": {
+            "kind": "none"
+          }
+        },
+        {
+          "op": "set",
+          "path": "/basis",
+          "value": "repository_reproducible"
+        }
+      ],
+      "structure": "rejected"
+    },
+    {
+      "name": "borrower key in the observed object",
+      "base": "ftc:evidence-record:example.access-1",
+      "changes": [
+        {
+          "op": "set",
+          "path": "/access_observation/observed_object/loan_number",
+          "value": "x"
+        }
+      ],
+      "structure": "rejected"
+    },
+    {
+      "name": "derived feature as a direct input",
+      "rule": [
+        "feature-usage.schema.json#/allOf/1/then"
+      ],
+      "base": "ftc:feature-usage:uci.catboost.limit-bal-raw",
+      "changes": [
+        {
+          "op": "set",
+          "path": "/subject",
+          "value": {
+            "record_id": "ftc:derived-feature:auto.zero-filled",
+            "record_version": 1
+          }
+        }
+      ],
+      "structure": "rejected"
+    },
+    {
+      "name": "direct input of a report",
+      "rule": [
+        "feature-usage.schema.json#/allOf/1/then"
+      ],
+      "base": "ftc:feature-usage:uci.catboost.limit-bal-raw",
+      "changes": [
+        {
+          "op": "set",
+          "path": "/target/kind",
+          "value": "report"
+        }
+      ],
+      "structure": "rejected"
+    },
+    {
+      "name": "source field as a derived input",
+      "rule": [
+        "feature-usage.schema.json#/allOf/2/then"
+      ],
+      "base": "ftc:feature-usage:auto-transfer.logistic.zero-filled",
+      "changes": [
+        {
+          "op": "set",
+          "path": "/subject",
+          "value": {
+            "record_id": "ftc:source-field:bridgecrest.currentdelinquencystatus",
+            "record_version": 1
+          }
+        }
+      ],
+      "structure": "rejected"
+    },
+    {
+      "name": "cohort rule that targets a model",
+      "rule": [
+        "feature-usage.schema.json#/allOf/3/then"
+      ],
+      "base": "ftc:feature-usage:sba7a-36m.cohort.terminmonths",
+      "changes": [
+        {
+          "op": "set",
+          "path": "/target/kind",
+          "value": "model"
+        }
+      ],
+      "structure": "rejected"
+    },
+    {
+      "name": "time anchor as the role of a feature",
+      "rule": [
+        "feature-usage.schema.json#/properties/role/enum"
+      ],
+      "base": "ftc:feature-usage:sba7a-36m.target",
+      "changes": [
+        {
+          "op": "set",
+          "path": "/role",
+          "value": "temporal_anchor"
+        }
+      ],
+      "structure": "rejected"
+    },
+    {
+      "name": "opened trigger that affects nothing",
+      "rule": [
+        "reassessment-trigger.schema.json#/then/required"
+      ],
+      "base": "ftc:reassessment-trigger:sba.chargeoff.example-new-release",
+      "changes": [
+        {
+          "op": "remove",
+          "path": "/affected"
+        }
+      ],
+      "structure": "rejected"
+    },
+    {
+      "name": "closed trigger without a decision",
+      "rule": [
+        "reassessment-trigger.schema.json#/else/required"
+      ],
+      "base": "ftc:reassessment-trigger:sba.chargeoff.example-new-release",
+      "changes": [
+        {
+          "op": "remove",
+          "path": "/event"
+        },
+        {
+          "op": "remove",
+          "path": "/description"
+        },
+        {
+          "op": "remove",
+          "path": "/detected_at"
+        },
+        {
+          "op": "remove",
+          "path": "/evidence"
+        },
+        {
+          "op": "remove",
+          "path": "/affected"
+        },
+        {
+          "op": "set",
+          "path": "/action",
+          "value": "closed"
+        },
+        {
+          "op": "set",
+          "path": "/closes",
+          "value": {
+            "record_id": "ftc:reassessment-trigger:sba.chargeoff.example-new-release",
+            "record_version": 1
+          }
+        }
+      ],
+      "structure": "rejected"
+    },
+    {
+      "name": "closed trigger with a decision",
+      "rule": [
+        "reassessment-trigger.schema.json#/else"
+      ],
+      "base": "ftc:reassessment-trigger:sba.chargeoff.example-new-release",
+      "changes": [
+        {
+          "op": "remove",
+          "path": "/event"
+        },
+        {
+          "op": "remove",
+          "path": "/description"
+        },
+        {
+          "op": "remove",
+          "path": "/detected_at"
+        },
+        {
+          "op": "remove",
+          "path": "/evidence"
+        },
+        {
+          "op": "remove",
+          "path": "/affected"
+        },
+        {
+          "op": "set",
+          "path": "/action",
+          "value": "closed"
+        },
+        {
+          "op": "set",
+          "path": "/closes",
+          "value": {
+            "record_id": "ftc:reassessment-trigger:sba.chargeoff.example-new-release",
+            "record_version": 1
+          }
+        },
+        {
+          "op": "set",
+          "path": "/closure",
+          "value": {
+            "decision": "not_needed",
+            "reason": "Invented example."
+          }
+        }
+      ],
+      "structure": "accepted"
+    },
+    {
+      "name": "deferred review without the deferral",
+      "rule": [
+        "review-record.schema.json#/allOf/1/then"
+      ],
+      "base": "ftc:review-record:auto.zero-filled.availability.deferred",
+      "changes": [
+        {
+          "op": "remove",
+          "path": "/deferral"
+        }
+      ],
+      "structure": "rejected"
+    },
+    {
+      "name": "deferred review without a visible notice",
+      "rule": [
+        "review-record.schema.json#/allOf/1/then"
+      ],
+      "base": "ftc:review-record:auto.zero-filled.availability.deferred",
+      "changes": [
+        {
+          "op": "remove",
+          "path": "/visible_notice"
+        }
+      ],
+      "structure": "rejected"
+    },
+    {
+      "name": "finished review with a deferral",
+      "rule": [
+        "review-record.schema.json#/allOf/1/else"
+      ],
+      "base": "ftc:review-record:example.review-1",
+      "changes": [
+        {
+          "op": "set",
+          "path": "/deferral",
+          "value": {
+            "reason": "No independent human reviewer has been named.",
+            "open_items": [
+              "Independent consistency review by two people"
+            ],
+            "reviewers": {
+              "state": "not_investigated",
+              "open_question": "Who will review this record?"
+            }
+          }
+        }
+      ],
+      "structure": "rejected"
+    },
+    {
+      "name": "finished review without its reviewer",
+      "rule": [
+        "review-record.schema.json#/allOf/1/else"
+      ],
+      "base": "ftc:review-record:example.review-1",
+      "changes": [
+        {
+          "op": "remove",
+          "path": "/actor"
+        }
+      ],
+      "structure": "rejected"
+    },
+    {
+      "name": "prepared by someone in the role of a reviewer",
+      "rule": [
+        "review-record.schema.json#/allOf/2/then"
+      ],
+      "base": "ftc:review-record:example.review-1",
+      "changes": [
+        {
+          "op": "set",
+          "path": "/status",
+          "value": "prepared"
+        }
+      ],
+      "structure": "rejected"
+    },
+    {
+      "name": "prepared by the preparer",
+      "rule": [
+        "review-record.schema.json#/allOf/2/then"
+      ],
+      "base": "ftc:review-record:example.review-1",
+      "changes": [
+        {
+          "op": "set",
+          "path": "/status",
+          "value": "prepared"
+        },
+        {
+          "op": "set",
+          "path": "/actor_role",
+          "value": "preparer"
+        },
+        {
+          "op": "remove",
+          "path": "/independence"
+        },
+        {
+          "op": "remove",
+          "path": "/own_check"
+        },
+        {
+          "op": "remove",
+          "path": "/review_process"
+        }
+      ],
+      "structure": "accepted"
+    },
+    {
+      "name": "independent review by the project owner",
+      "rule": [
+        "review-record.schema.json#/allOf/3/then"
+      ],
+      "base": "ftc:review-record:example.review-1",
+      "changes": [
+        {
+          "op": "set",
+          "path": "/actor_role",
+          "value": "project_owner"
+        },
+        {
+          "op": "remove",
+          "path": "/independence"
+        },
+        {
+          "op": "remove",
+          "path": "/own_check"
+        },
+        {
+          "op": "remove",
+          "path": "/review_process"
+        }
+      ],
+      "structure": "rejected"
+    },
+    {
+      "name": "independent review without an own check",
+      "rule": [
+        "review-record.schema.json#/allOf/4/then"
+      ],
+      "base": "ftc:review-record:example.review-1",
+      "changes": [
+        {
+          "op": "remove",
+          "path": "/own_check"
+        }
+      ],
+      "structure": "rejected"
+    },
+    {
+      "name": "independent review prepared by an organization",
+      "rule": [
+        "review-record.schema.json#/allOf/4/then"
+      ],
+      "base": "ftc:review-record:example.review-1",
+      "changes": [
+        {
+          "op": "set",
+          "path": "/prepared_by",
+          "value": {
+            "actor_id": "org-example",
+            "actor_type": "organization"
+          }
+        }
+      ],
+      "structure": "rejected"
+    },
+    {
+      "name": "independent review without AI help",
+      "base": "ftc:review-record:example.review-1",
+      "changes": [
+        {
+          "op": "set",
+          "path": "/ai_contribution",
+          "value": {
+            "level": "none"
+          }
+        }
+      ],
+      "structure": "accepted"
+    },
+    {
+      "name": "project owner with an independence statement",
+      "rule": [
+        "review-record.schema.json#/allOf/4/else"
+      ],
+      "base": "ftc:review-record:example.approval",
+      "changes": [
+        {
+          "op": "set",
+          "path": "/independence",
+          "value": {
+            "preparer_id": "contributor-001",
+            "relationship": "different_person",
+            "statement": "The reviewer did not prepare the record or its evidence."
+          }
+        }
+      ],
+      "structure": "rejected"
+    },
+    {
+      "name": "changes requested without saying which",
+      "rule": [
+        "review-record.schema.json#/allOf/5/then"
+      ],
+      "base": "ftc:review-record:example.review-1",
+      "changes": [
+        {
+          "op": "set",
+          "path": "/status",
+          "value": "changes_requested"
+        }
+      ],
+      "structure": "rejected"
+    },
+    {
+      "name": "changes requested by the preparer",
+      "rule": [
+        "review-record.schema.json#/allOf/5/then"
+      ],
+      "base": "ftc:review-record:example.review-1",
+      "changes": [
+        {
+          "op": "set",
+          "path": "/status",
+          "value": "changes_requested"
+        },
+        {
+          "op": "set",
+          "path": "/requested_changes",
+          "value": [
+            "Add a source."
+          ]
+        },
+        {
+          "op": "set",
+          "path": "/actor_role",
+          "value": "preparer"
+        },
+        {
+          "op": "remove",
+          "path": "/independence"
+        },
+        {
+          "op": "remove",
+          "path": "/own_check"
+        },
+        {
+          "op": "remove",
+          "path": "/review_process"
+        }
+      ],
+      "structure": "rejected"
+    },
+    {
+      "name": "changes requested by the reviewer",
+      "rule": [
+        "review-record.schema.json#/allOf/5/then"
+      ],
+      "base": "ftc:review-record:example.review-1",
+      "changes": [
+        {
+          "op": "set",
+          "path": "/status",
+          "value": "changes_requested"
+        },
+        {
+          "op": "set",
+          "path": "/requested_changes",
+          "value": [
+            "Add a source."
+          ]
+        }
+      ],
+      "structure": "accepted"
+    },
+    {
+      "name": "finished review with requested changes",
+      "rule": [
+        "review-record.schema.json#/allOf/5/else"
+      ],
+      "base": "ftc:review-record:example.review-1",
+      "changes": [
+        {
+          "op": "set",
+          "path": "/requested_changes",
+          "value": [
+            "Add a source."
+          ]
+        }
+      ],
+      "structure": "rejected"
+    },
+    {
+      "name": "unresolved disagreement without its content",
+      "rule": [
+        "review-record.schema.json#/allOf/6/then"
+      ],
+      "base": "ftc:review-record:example.review-1",
+      "changes": [
+        {
+          "op": "set",
+          "path": "/status",
+          "value": "reviewed_with_unresolved_disagreement"
+        }
+      ],
+      "structure": "rejected"
+    },
+    {
+      "name": "unresolved disagreement with its content",
+      "rule": [
+        "review-record.schema.json#/allOf/6/then"
+      ],
+      "base": "ftc:review-record:example.review-1",
+      "changes": [
+        {
+          "op": "set",
+          "path": "/status",
+          "value": "reviewed_with_unresolved_disagreement"
+        },
+        {
+          "op": "set",
+          "path": "/disagreement",
+          "value": "Invented disagreement."
+        }
+      ],
+      "structure": "accepted"
+    },
+    {
+      "name": "finished review with a disagreement",
+      "rule": [
+        "review-record.schema.json#/allOf/6/else"
+      ],
+      "base": "ftc:review-record:example.review-1",
+      "changes": [
+        {
+          "op": "set",
+          "path": "/disagreement",
+          "value": "Invented disagreement."
+        }
+      ],
+      "structure": "rejected"
+    },
+    {
+      "name": "approval without its content",
+      "rule": [
+        "review-record.schema.json#/allOf/7/then"
+      ],
+      "base": "ftc:review-record:example.approval",
+      "changes": [
+        {
+          "op": "remove",
+          "path": "/approval"
+        }
+      ],
+      "structure": "rejected"
+    },
+    {
+      "name": "approval without the approved use",
+      "rule": [
+        "review-record.schema.json#/properties/approval/required"
+      ],
+      "base": "ftc:review-record:example.approval",
+      "changes": [
+        {
+          "op": "remove",
+          "path": "/approval/approved_use"
+        }
+      ],
+      "structure": "rejected"
+    },
+    {
+      "name": "approval silent about the external review",
+      "rule": [
+        "review-record.schema.json#/properties/approval/required"
+      ],
+      "base": "ftc:review-record:example.approval",
+      "changes": [
+        {
+          "op": "set",
+          "path": "/visible_notice",
+          "value": "Invented notice."
+        },
+        {
+          "op": "remove",
+          "path": "/approval/external_review"
+        }
+      ],
+      "structure": "rejected"
+    },
+    {
+      "name": "approval by an independent reviewer",
+      "rule": [
+        "review-record.schema.json#/allOf/7/then"
+      ],
+      "base": "ftc:review-record:example.approval",
+      "changes": [
+        {
+          "op": "set",
+          "path": "/actor_role",
+          "value": "independent_reviewer"
+        },
+        {
+          "op": "set",
+          "path": "/independence",
+          "value": {
+            "preparer_id": "contributor-001",
+            "relationship": "different_person",
+            "statement": "The reviewer did not prepare the record or its evidence."
+          }
+        },
+        {
+          "op": "set",
+          "path": "/own_check",
+          "value": {
+            "method": "Read the cited sources again.",
+            "sources": [
+              {
+                "evidence": {
+                  "record_id": "ftc:evidence-record:example.study-protocol",
+                  "record_version": 1
+                }
+              }
+            ]
+          }
+        },
+        {
+          "op": "set",
+          "path": "/review_process",
+          "value": {
+            "process_id": "example.consistency-1",
+            "kind": "two_person_consistency"
+          }
+        }
+      ],
+      "structure": "rejected"
+    },
+    {
+      "name": "independent review with an approval",
+      "rule": [
+        "review-record.schema.json#/allOf/7/else"
+      ],
+      "base": "ftc:review-record:example.review-1",
+      "changes": [
+        {
+          "op": "set",
+          "path": "/approval",
+          "value": {
+            "approved_use": "Example only.",
+            "external_review": {
+              "process": {
+                "process_id": "example.consistency-1",
+                "kind": "two_person_consistency"
+              },
+              "state": "completed",
+              "independent_reviews": [
+                {
+                  "record_id": "ftc:review-record:example.review-1",
+                  "record_version": 1,
+                  "record_sha256": "54d142f23978a66f092d4483c98e006154d851eef251527ac981f84f51e16490"
+                },
+                {
+                  "record_id": "ftc:review-record:example.review-2",
+                  "record_version": 1,
+                  "record_sha256": "e5c2ec205daa5fc545a88ce28c876525527bd18250ee143b260634536ceaa7aa"
+                }
+              ]
+            },
+            "counts_as_independent_verification": false
+          }
+        }
+      ],
+      "structure": "rejected"
+    },
+    {
+      "name": "pending approval without a visible notice",
+      "rule": [
+        "review-record.schema.json#/allOf/7/then/else"
+      ],
+      "base": "ftc:review-record:example.approval",
+      "changes": [
+        {
+          "op": "set",
+          "path": "/approval/external_review/state",
+          "value": "pending"
+        }
+      ],
+      "structure": "rejected"
+    },
+    {
+      "name": "approval with a review process of its own",
+      "rule": [
+        "review-record.schema.json#/allOf/8/else"
+      ],
+      "base": "ftc:review-record:example.approval",
+      "changes": [
+        {
+          "op": "set",
+          "path": "/review_process",
+          "value": {
+            "process_id": "example.consistency-1",
+            "kind": "two_person_consistency"
+          }
+        }
+      ],
+      "structure": "rejected"
+    },
+    {
+      "name": "completed external review without the reviews",
+      "rule": [
+        "review-record.schema.json#/properties/approval/properties/external_review/allOf/0/then"
+      ],
+      "base": "ftc:review-record:example.approval",
+      "changes": [
+        {
+          "op": "remove",
+          "path": "/approval/external_review/independent_reviews"
+        }
+      ],
+      "structure": "rejected"
+    },
+    {
+      "name": "two-person review completed by one person",
+      "rule": [
+        "review-record.schema.json#/properties/approval/properties/external_review/allOf/0/then/then"
+      ],
+      "base": "ftc:review-record:example.approval",
+      "changes": [
+        {
+          "op": "remove",
+          "path": "/approval/external_review/independent_reviews/1"
+        }
+      ],
+      "structure": "rejected"
+    },
+    {
+      "name": "unknown time without the evidence that was searched",
+      "rule": [
+        "temporal-claim.schema.json#/allOf/1/else"
+      ],
+      "base": "ftc:temporal-claim:sba-7a.terminmonths.availability",
+      "changes": [
+        {
+          "op": "remove",
+          "path": "/evidence"
+        }
+      ],
+      "structure": "rejected"
+    },
+    {
+      "name": "time that nobody investigated",
+      "rule": [
+        "temporal-claim.schema.json#/allOf/1/else"
+      ],
+      "base": "ftc:temporal-claim:sba-7a.terminmonths.availability",
+      "changes": [
+        {
+          "op": "set",
+          "path": "/statement",
+          "value": {
+            "state": "not_investigated",
+            "open_question": "Which one applies?"
+          }
+        },
+        {
+          "op": "remove",
+          "path": "/evidence"
+        }
+      ],
+      "structure": "accepted"
+    },
+    {
+      "name": "publication without its channel",
+      "rule": [
+        "temporal-claim.schema.json#/allOf/2/then"
+      ],
+      "base": "ftc:temporal-claim:bridgecrest-2024-1.2026-06.publication",
+      "changes": [
+        {
+          "op": "remove",
+          "path": "/publication_channel"
+        }
+      ],
+      "structure": "rejected"
+    },
+    {
+      "name": "publication of a field",
+      "rule": [
+        "temporal-claim.schema.json#/allOf/2/then"
+      ],
+      "base": "ftc:temporal-claim:bridgecrest-2024-1.2026-06.publication",
+      "changes": [
+        {
+          "op": "set",
+          "path": "/subject",
+          "value": {
+            "record_id": "ftc:source-field:bridgecrest.currentdelinquencystatus",
+            "record_version": 1
+          }
+        }
+      ],
+      "structure": "rejected"
+    },
+    {
+      "name": "observation with a publication channel",
+      "rule": [
+        "temporal-claim.schema.json#/allOf/2/else"
+      ],
+      "base": "ftc:temporal-claim:bridgecrest.delinquency.observation",
+      "changes": [
+        {
+          "op": "set",
+          "path": "/publication_channel",
+          "value": {
+            "channel_id": "sec-edgar",
+            "description": "SEC EDGAR public filing access"
+          }
+        }
+      ],
+      "structure": "rejected"
+    },
+    {
+      "name": "availability without party and channel",
+      "rule": [
+        "temporal-claim.schema.json#/allOf/3/then"
+      ],
+      "base": "ftc:temporal-claim:sba-7a.terminmonths.availability",
+      "changes": [
+        {
+          "op": "remove",
+          "path": "/access"
+        }
+      ],
+      "structure": "rejected"
+    },
+    {
+      "name": "observation with party and channel",
+      "rule": [
+        "temporal-claim.schema.json#/allOf/3/else"
+      ],
+      "base": "ftc:temporal-claim:bridgecrest.delinquency.observation",
+      "changes": [
+        {
+          "op": "set",
+          "path": "/access",
+          "value": {
+            "accessing_party": {
+              "state": "not_defined_by_study",
+              "study": {
+                "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+                "path": "benchmarks/aegis_sba_batch.py",
+                "file_sha256": "5303fc5d74cf0e32c4b28bff46ed9dcf20afeb1cef3435be7858df498820db85",
+                "lines": {
+                  "start": 60,
+                  "end": 72
+                }
+              },
+              "explanation": "The study names no accessing party."
+            },
+            "access_channel": {
+              "state": "not_defined_by_study",
+              "study": {
+                "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+                "path": "benchmarks/aegis_sba_batch.py",
+                "file_sha256": "5303fc5d74cf0e32c4b28bff46ed9dcf20afeb1cef3435be7858df498820db85",
+                "lines": {
+                  "start": 60,
+                  "end": 72
+                }
+              },
+              "explanation": "The study names no access channel."
+            }
+          }
+        }
+      ],
+      "structure": "rejected"
+    },
+    {
+      "name": "known availability to an unknown party",
+      "rule": [
+        "temporal-claim.schema.json#/allOf/3/then/then"
+      ],
+      "base": "ftc:temporal-claim:example.balance.available",
+      "changes": [
+        {
+          "op": "set",
+          "path": "/access/accessing_party",
+          "value": {
+            "state": "not_investigated",
+            "open_question": "Which one applies?"
+          }
+        }
+      ],
+      "structure": "rejected"
+    },
+    {
+      "name": "unknown availability with a basis",
+      "rule": [
+        "temporal-claim.schema.json#/allOf/3/then/else"
+      ],
+      "base": "ftc:temporal-claim:sba-7a.terminmonths.availability",
+      "changes": [
+        {
+          "op": "set",
+          "path": "/availability_basis",
+          "value": "direct_access_evidence"
+        },
+        {
+          "op": "set",
+          "path": "/direct_access_support",
+          "value": {
+            "evidence": {
+              "record_id": "ftc:evidence-record:example.access-1",
+              "record_version": 1
+            }
+          }
+        }
+      ],
+      "structure": "rejected"
+    },
+    {
+      "name": "availability by publication without its support",
+      "rule": [
+        "temporal-claim.schema.json#/allOf/4/then"
+      ],
+      "base": "ftc:temporal-claim:example.balance.available",
+      "changes": [
+        {
+          "op": "remove",
+          "path": "/direct_access_support"
+        },
+        {
+          "op": "set",
+          "path": "/availability_basis",
+          "value": "verified_publication"
+        }
+      ],
+      "structure": "rejected"
+    },
+    {
+      "name": "exact availability by publication",
+      "rule": [
+        "temporal-claim.schema.json#/allOf/4/then"
+      ],
+      "base": "ftc:temporal-claim:example.balance.available",
+      "changes": [
+        {
+          "op": "remove",
+          "path": "/direct_access_support"
+        },
+        {
+          "op": "set",
+          "path": "/availability_basis",
+          "value": "verified_publication"
+        },
+        {
+          "op": "set",
+          "path": "/publication_support",
+          "value": {
+            "source_release": {
+              "record_id": "ftc:source-release:sba-7a.fy2010-2019-2026-09-30",
+              "record_version": 1
+            },
+            "publication_claim": {
+              "record_id": "ftc:temporal-claim:bridgecrest-2024-1.2026-06.publication",
+              "record_version": 1
+            },
+            "publication_verification": {
+              "record_id": "ftc:evidence-record:example.a",
+              "record_version": 1
+            },
+            "field_presence": {
+              "record_id": "ftc:evidence-record:example.b",
+              "record_version": 1
+            }
+          }
+        },
+        {
+          "op": "set",
+          "path": "/statement/value",
+          "value": {
+            "form": "date_only",
+            "on": {
+              "granularity": "day",
+              "value": "2026-09-15",
+              "zone": {
+                "kind": "unknown",
+                "detail": {
+                  "state": "not_investigated",
+                  "open_question": "Which time zone applies to the recorded filing date?"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "structure": "rejected"
+    },
+    {
+      "name": "latest availability by publication with its support",
+      "rule": [
+        "temporal-claim.schema.json#/allOf/4/then"
+      ],
+      "base": "ftc:temporal-claim:example.balance.available",
+      "changes": [
+        {
+          "op": "remove",
+          "path": "/direct_access_support"
+        },
+        {
+          "op": "set",
+          "path": "/availability_basis",
+          "value": "verified_publication"
+        },
+        {
+          "op": "set",
+          "path": "/publication_support",
+          "value": {
+            "source_release": {
+              "record_id": "ftc:source-release:sba-7a.fy2010-2019-2026-09-30",
+              "record_version": 1
+            },
+            "publication_claim": {
+              "record_id": "ftc:temporal-claim:bridgecrest-2024-1.2026-06.publication",
+              "record_version": 1
+            },
+            "publication_verification": {
+              "record_id": "ftc:evidence-record:example.a",
+              "record_version": 1
+            },
+            "field_presence": {
+              "record_id": "ftc:evidence-record:example.b",
+              "record_version": 1
+            }
+          }
+        }
+      ],
+      "structure": "accepted"
+    },
+    {
+      "name": "direct access with publication support",
+      "rule": [
+        "temporal-claim.schema.json#/allOf/4/else"
+      ],
+      "base": "ftc:temporal-claim:example.balance.available",
+      "changes": [
+        {
+          "op": "set",
+          "path": "/publication_support",
+          "value": {
+            "source_release": {
+              "record_id": "ftc:source-release:sba-7a.fy2010-2019-2026-09-30",
+              "record_version": 1
+            },
+            "publication_claim": {
+              "record_id": "ftc:temporal-claim:bridgecrest-2024-1.2026-06.publication",
+              "record_version": 1
+            },
+            "publication_verification": {
+              "record_id": "ftc:evidence-record:example.a",
+              "record_version": 1
+            },
+            "field_presence": {
+              "record_id": "ftc:evidence-record:example.b",
+              "record_version": 1
+            }
+          }
+        }
+      ],
+      "structure": "rejected"
+    },
+    {
+      "name": "availability of a derived feature without its inputs",
+      "rule": [
+        "temporal-claim.schema.json#/allOf/5/then"
+      ],
+      "base": "ftc:temporal-claim:example.balance.available",
+      "changes": [
+        {
+          "op": "remove",
+          "path": "/direct_access_support"
+        },
+        {
+          "op": "set",
+          "path": "/subject",
+          "value": {
+            "record_id": "ftc:derived-feature:auto.zero-filled",
+            "record_version": 1
+          }
+        },
+        {
+          "op": "set",
+          "path": "/availability_basis",
+          "value": "latest_required_input"
+        }
+      ],
+      "structure": "rejected"
+    },
+    {
+      "name": "availability of a derived feature with an input claim",
+      "rule": [
+        "temporal-claim.schema.json#/allOf/5/then"
+      ],
+      "base": "ftc:temporal-claim:example.balance.available",
+      "changes": [
+        {
+          "op": "remove",
+          "path": "/direct_access_support"
+        },
+        {
+          "op": "set",
+          "path": "/subject",
+          "value": {
+            "record_id": "ftc:derived-feature:auto.zero-filled",
+            "record_version": 1
+          }
+        },
+        {
+          "op": "set",
+          "path": "/availability_basis",
+          "value": "latest_required_input"
+        },
+        {
+          "op": "set",
+          "path": "/input_claims",
+          "value": [
+            {
+              "record_id": "ftc:temporal-claim:sba-7a.terminmonths.availability",
+              "record_version": 1
+            }
+          ]
+        }
+      ],
+      "structure": "accepted"
+    },
+    {
+      "name": "availability of a source field with input claims",
+      "rule": [
+        "temporal-claim.schema.json#/allOf/5/else"
+      ],
+      "base": "ftc:temporal-claim:example.balance.available",
+      "changes": [
+        {
+          "op": "set",
+          "path": "/input_claims",
+          "value": [
+            {
+              "record_id": "ftc:temporal-claim:sba-7a.terminmonths.availability",
+              "record_version": 1
+            }
+          ]
+        }
+      ],
+      "structure": "rejected"
+    },
+    {
+      "name": "observation without its kind of event",
+      "rule": [
+        "temporal-claim.schema.json#/allOf/6/then"
+      ],
+      "base": "ftc:temporal-claim:bridgecrest.delinquency.observation",
+      "changes": [
+        {
+          "op": "remove",
+          "path": "/observation_event"
+        }
+      ],
+      "structure": "rejected"
+    },
+    {
+      "name": "availability with an observation event",
+      "rule": [
+        "temporal-claim.schema.json#/allOf/6/else"
+      ],
+      "base": "ftc:temporal-claim:example.balance.available",
+      "changes": [
+        {
+          "op": "set",
+          "path": "/observation_event",
+          "value": "not_determined"
+        }
+      ],
+      "structure": "rejected"
+    },
+    {
+      "name": "revision without the earlier claim",
+      "rule": [
+        "temporal-claim.schema.json#/allOf/7/then"
+      ],
+      "base": "ftc:temporal-claim:bridgecrest.delinquency.observation",
+      "changes": [
+        {
+          "op": "set",
+          "path": "/observation_event",
+          "value": "same_period_revision"
+        }
+      ],
+      "structure": "rejected"
+    },
+    {
+      "name": "revision that names the earlier claim",
+      "rule": [
+        "temporal-claim.schema.json#/allOf/7/then"
+      ],
+      "base": "ftc:temporal-claim:bridgecrest.delinquency.observation",
+      "changes": [
+        {
+          "op": "set",
+          "path": "/observation_event",
+          "value": "same_period_revision"
+        },
+        {
+          "op": "set",
+          "path": "/revises",
+          "value": {
+            "record_id": "ftc:temporal-claim:example.earlier",
+            "record_version": 1
+          }
+        }
+      ],
+      "structure": "accepted"
+    },
+    {
+      "name": "new period that revises a claim",
+      "rule": [
+        "temporal-claim.schema.json#/allOf/7/else"
+      ],
+      "base": "ftc:temporal-claim:bridgecrest.delinquency.observation",
+      "changes": [
+        {
+          "op": "set",
+          "path": "/revises",
+          "value": {
+            "record_id": "ftc:temporal-claim:example.earlier",
+            "record_version": 1
+          }
+        }
+      ],
+      "structure": "rejected"
+    },
+    {
+      "name": "label time computed from the window end",
+      "rule": [
+        "temporal-claim.schema.json#/allOf/8/then"
+      ],
+      "base": "ftc:temporal-claim:sba-7a.target.label-observation",
+      "changes": [
+        {
+          "op": "set",
+          "path": "/evidence",
+          "value": [
+            {
+              "record_id": "ftc:evidence-record:example.a",
+              "record_version": 1
+            }
+          ]
+        },
+        {
+          "op": "set",
+          "path": "/label_event",
+          "value": {
+            "kind": "label_published",
+            "evidence": {
+              "record_id": "ftc:evidence-record:example.a",
+              "record_version": 1
+            }
+          }
+        },
+        {
+          "op": "set",
+          "path": "/statement",
+          "value": {
+            "state": "present",
+            "value": {
+              "form": "rule_derived",
+              "at": {
+                "granularity": "rule",
+                "base_field": {
+                  "record_id": "ftc:source-field:sba-7a.firstdisbursementdate",
+                  "record_version": 1
+                },
+                "shift": {
+                  "amount": 0,
+                  "unit": "calendar_month",
+                  "month_end_rule": "not_used"
+                },
+                "result_granularity": "day",
+                "zone": {
+                  "kind": "unknown",
+                  "detail": {
+                    "state": "not_investigated",
+                    "open_question": "Which calendar does SBA use for this date?"
+                  }
+                },
+                "rule": "The first disbursement day.",
+                "established_at": {
+                  "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+                  "path": "benchmarks/aegis_sba_batch.py",
+                  "file_sha256": "5303fc5d74cf0e32c4b28bff46ed9dcf20afeb1cef3435be7858df498820db85",
+                  "lines": {
+                    "start": 61,
+                    "end": 61
+                  }
+                }
+              }
+            }
+          }
+        }
+      ],
+      "structure": "rejected"
+    },
+    {
+      "name": "label time after a computed window end",
+      "rule": [
+        "temporal-claim.schema.json#/allOf/8/then"
+      ],
+      "base": "ftc:temporal-claim:sba-7a.target.label-observation",
+      "changes": [
+        {
+          "op": "set",
+          "path": "/evidence",
+          "value": [
+            {
+              "record_id": "ftc:evidence-record:example.a",
+              "record_version": 1
+            }
+          ]
+        },
+        {
+          "op": "set",
+          "path": "/label_event",
+          "value": {
+            "kind": "label_published",
+            "evidence": {
+              "record_id": "ftc:evidence-record:example.a",
+              "record_version": 1
+            }
+          }
+        },
+        {
+          "op": "set",
+          "path": "/statement",
+          "value": {
+            "state": "present",
+            "value": {
+              "form": "not_before",
+              "boundary": {
+                "limit": {
+                  "granularity": "rule",
+                  "base_field": {
+                    "record_id": "ftc:source-field:sba-7a.firstdisbursementdate",
+                    "record_version": 1
+                  },
+                  "shift": {
+                    "amount": 0,
+                    "unit": "calendar_month",
+                    "month_end_rule": "not_used"
+                  },
+                  "result_granularity": "day",
+                  "zone": {
+                    "kind": "unknown",
+                    "detail": {
+                      "state": "not_investigated",
+                      "open_question": "Which calendar does SBA use for this date?"
+                    }
+                  },
+                  "rule": "The first disbursement day.",
+                  "established_at": {
+                    "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+                    "path": "benchmarks/aegis_sba_batch.py",
+                    "file_sha256": "5303fc5d74cf0e32c4b28bff46ed9dcf20afeb1cef3435be7858df498820db85",
+                    "lines": {
+                      "start": 61,
+                      "end": 61
+                    }
+                  }
+                },
+                "inclusive": true
+              }
+            }
+          }
+        }
+      ],
+      "structure": "rejected"
+    },
+    {
+      "name": "label time without its event",
+      "rule": [
+        "temporal-claim.schema.json#/allOf/9/then"
+      ],
+      "base": "ftc:temporal-claim:sba-7a.target.label-observation",
+      "changes": [
+        {
+          "op": "set",
+          "path": "/evidence",
+          "value": [
+            {
+              "record_id": "ftc:evidence-record:example.a",
+              "record_version": 1
+            }
+          ]
+        },
+        {
+          "op": "set",
+          "path": "/statement",
+          "value": {
+            "state": "present",
+            "value": {
+              "form": "date_only",
+              "on": {
+                "granularity": "day",
+                "value": "2026-09-15",
+                "zone": {
+                  "kind": "unknown",
+                  "detail": {
+                    "state": "not_investigated",
+                    "open_question": "Which time zone applies to the recorded filing date?"
+                  }
+                }
+              }
+            }
+          }
+        }
+      ],
+      "structure": "rejected"
+    },
+    {
+      "name": "label time with its event",
+      "rule": [
+        "temporal-claim.schema.json#/allOf/9/then"
+      ],
+      "base": "ftc:temporal-claim:sba-7a.target.label-observation",
+      "changes": [
+        {
+          "op": "set",
+          "path": "/evidence",
+          "value": [
+            {
+              "record_id": "ftc:evidence-record:example.a",
+              "record_version": 1
+            }
+          ]
+        },
+        {
+          "op": "set",
+          "path": "/label_event",
+          "value": {
+            "kind": "label_published",
+            "evidence": {
+              "record_id": "ftc:evidence-record:example.a",
+              "record_version": 1
+            }
+          }
+        },
+        {
+          "op": "set",
+          "path": "/statement",
+          "value": {
+            "state": "present",
+            "value": {
+              "form": "date_only",
+              "on": {
+                "granularity": "day",
+                "value": "2026-09-15",
+                "zone": {
+                  "kind": "unknown",
+                  "detail": {
+                    "state": "not_investigated",
+                    "open_question": "Which time zone applies to the recorded filing date?"
+                  }
+                }
+              }
+            }
+          }
+        }
+      ],
+      "structure": "accepted"
+    },
+    {
+      "name": "observation with a label event",
+      "rule": [
+        "temporal-claim.schema.json#/allOf/9/else"
+      ],
+      "base": "ftc:temporal-claim:bridgecrest.delinquency.observation",
+      "changes": [
+        {
+          "op": "set",
+          "path": "/label_event",
+          "value": {
+            "kind": "label_published",
+            "evidence": {
+              "record_id": "ftc:evidence-record:example.a",
+              "record_version": 1
+            }
+          }
+        }
+      ],
+      "structure": "rejected"
+    },
+    {
+      "name": "direct access known only to the month",
+      "rule": [
+        "temporal-claim.schema.json#/allOf/10/then"
+      ],
+      "base": "ftc:temporal-claim:example.balance.available",
+      "changes": [
+        {
+          "op": "set",
+          "path": "/statement/value/boundary/limit",
+          "value": {
+            "granularity": "month",
+            "value": "2026-06",
+            "zone": {
+              "kind": "unknown",
+              "detail": {
+                "state": "not_investigated",
+                "open_question": "Which calendar does the servicer use?"
+              }
+            }
+          }
+        }
+      ],
+      "structure": "rejected"
+    },
+    {
+      "name": "direct access with a computed boundary",
+      "rule": [
+        "temporal-claim.schema.json#/allOf/8/then",
+        "temporal-claim.schema.json#/allOf/10/then"
+      ],
+      "base": "ftc:temporal-claim:example.balance.available",
+      "changes": [
+        {
+          "op": "set",
+          "path": "/statement/value/boundary/limit",
+          "value": {
+            "granularity": "rule",
+            "base_field": {
+              "record_id": "ftc:source-field:sba-7a.firstdisbursementdate",
+              "record_version": 1
+            },
+            "shift": {
+              "amount": 0,
+              "unit": "calendar_month",
+              "month_end_rule": "not_used"
+            },
+            "result_granularity": "day",
+            "zone": {
+              "kind": "unknown",
+              "detail": {
+                "state": "not_investigated",
+                "open_question": "Which calendar does SBA use for this date?"
+              }
+            },
+            "rule": "The first disbursement day.",
+            "established_at": {
+              "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+              "path": "benchmarks/aegis_sba_batch.py",
+              "file_sha256": "5303fc5d74cf0e32c4b28bff46ed9dcf20afeb1cef3435be7858df498820db85",
+              "lines": {
+                "start": 61,
+                "end": 61
+              }
+            }
+          }
+        }
+      ],
+      "structure": "rejected"
+    },
+    {
+      "name": "direct access support without that basis",
+      "rule": [
+        "temporal-claim.schema.json#/allOf/10/else"
+      ],
+      "base": "ftc:temporal-claim:sba-7a.terminmonths.availability",
+      "changes": [
+        {
+          "op": "set",
+          "path": "/direct_access_support",
+          "value": {
+            "evidence": {
+              "record_id": "ftc:evidence-record:example.access-1",
+              "record_version": 1
+            }
+          }
+        }
+      ],
+      "structure": "rejected"
+    },
+    {
+      "name": "direct access supported by another claim",
+      "rule": [
+        "temporal-claim.schema.json#/properties/direct_access_support/properties/evidence"
+      ],
+      "base": "ftc:temporal-claim:example.balance.available",
+      "changes": [
+        {
+          "op": "set",
+          "path": "/direct_access_support/evidence",
+          "value": {
+            "record_id": "ftc:temporal-claim:bridgecrest-2024-1.2026-06.publication",
+            "record_version": 1
+          }
+        }
+      ],
+      "structure": "rejected"
+    },
+    {
+      "name": "data-source without publisher",
+      "rule": [
+        "record.schema.json#/allOf/0/then"
+      ],
+      "base": "ftc:data-source:sba-7a",
+      "changes": [
+        {
+          "op": "remove",
+          "path": "/publisher"
+        }
+      ],
+      "structure": "rejected"
+    },
+    {
+      "name": "source-release without data_source",
+      "rule": [
+        "record.schema.json#/allOf/1/then"
+      ],
+      "base": "ftc:source-release:sba-7a.fy2010-2019-2026-09-30",
+      "changes": [
+        {
+          "op": "remove",
+          "path": "/data_source"
+        }
+      ],
+      "structure": "rejected"
+    },
+    {
+      "name": "source-field without data_source",
+      "rule": [
+        "record.schema.json#/allOf/2/then"
+      ],
+      "base": "ftc:source-field:sba-7a.terminmonths",
+      "changes": [
+        {
+          "op": "remove",
+          "path": "/data_source"
+        }
+      ],
+      "structure": "rejected"
+    },
+    {
+      "name": "semantic-claim without source_field",
+      "rule": [
+        "record.schema.json#/allOf/3/then"
+      ],
+      "base": "ftc:semantic-claim:bridgecrest.delinquency.missing",
+      "changes": [
+        {
+          "op": "remove",
+          "path": "/source_field"
+        }
+      ],
+      "structure": "rejected"
+    },
+    {
+      "name": "derivation without pipeline",
+      "rule": [
+        "record.schema.json#/allOf/5/then"
+      ],
+      "base": "ftc:derivation:sba-7a.term-years",
+      "changes": [
+        {
+          "op": "remove",
+          "path": "/pipeline"
+        }
+      ],
+      "structure": "rejected"
+    },
+    {
+      "name": "derived-feature without feature_name",
+      "rule": [
+        "record.schema.json#/allOf/6/then"
+      ],
+      "base": "ftc:derived-feature:sba-7a.term-years",
+      "changes": [
+        {
+          "op": "remove",
+          "path": "/feature_name"
+        }
+      ],
+      "structure": "rejected"
+    },
+    {
+      "name": "feature-usage without subject",
+      "rule": [
+        "record.schema.json#/allOf/7/then"
+      ],
+      "base": "ftc:feature-usage:sba7a-36m.origination.term-years",
+      "changes": [
+        {
+          "op": "remove",
+          "path": "/subject"
+        }
+      ],
+      "structure": "rejected"
+    },
+    {
+      "name": "decision-context without question",
+      "rule": [
+        "record.schema.json#/allOf/8/then"
+      ],
+      "base": "ftc:decision-context:auto.scored-after-2026-07-15.outcome-2026-08",
+      "changes": [
+        {
+          "op": "remove",
+          "path": "/question"
+        }
+      ],
+      "structure": "rejected"
+    },
+    {
+      "name": "temporal-claim without subject",
+      "rule": [
+        "record.schema.json#/allOf/9/then"
+      ],
+      "base": "ftc:temporal-claim:sba-7a.terminmonths.availability",
+      "changes": [
+        {
+          "op": "remove",
+          "path": "/subject"
+        }
+      ],
+      "structure": "rejected"
+    },
+    {
+      "name": "evidence-record without evidence_type",
+      "rule": [
+        "record.schema.json#/allOf/10/then"
+      ],
+      "base": "ftc:evidence-record:sba.term-rule",
+      "changes": [
+        {
+          "op": "remove",
+          "path": "/evidence_type"
+        }
+      ],
+      "structure": "rejected"
+    },
+    {
+      "name": "assessment without family",
+      "rule": [
+        "record.schema.json#/allOf/11/then"
+      ],
+      "base": "ftc:assessment:sba.term.mutability",
+      "changes": [
+        {
+          "op": "remove",
+          "path": "/family"
+        }
+      ],
+      "structure": "rejected"
+    },
+    {
+      "name": "reassessment-trigger without action",
+      "rule": [
+        "record.schema.json#/allOf/12/then"
+      ],
+      "base": "ftc:reassessment-trigger:sba.chargeoff.example-new-release",
+      "changes": [
+        {
+          "op": "remove",
+          "path": "/action"
+        }
+      ],
+      "structure": "rejected"
+    },
+    {
+      "name": "learned-transformation without target",
+      "rule": [
+        "record.schema.json#/allOf/13/then"
+      ],
+      "base": "ftc:learned-transformation:sba7a-36m.origination.scaler",
+      "changes": [
+        {
+          "op": "remove",
+          "path": "/target"
+        }
+      ],
+      "structure": "rejected"
+    },
+    {
+      "name": "review-record without reviewed_record",
+      "rule": [
+        "record.schema.json#/allOf/14/then"
+      ],
+      "base": "ftc:review-record:auto.zero-filled.availability.deferred",
+      "changes": [
+        {
+          "op": "remove",
+          "path": "/reviewed_record"
+        }
+      ],
+      "structure": "rejected"
+    },
+    {
+      "name": "canonical concept",
+      "rule": [
+        "record.schema.json#/allOf/4/then"
+      ],
+      "base": "ftc:data-source:sba-7a",
+      "changes": [
+        {
+          "op": "remove",
+          "path": "/publisher"
+        },
+        {
+          "op": "remove",
+          "path": "/dataset_name"
+        },
+        {
+          "op": "set",
+          "path": "/record_type",
+          "value": "canonical-concept"
+        },
+        {
+          "op": "set",
+          "path": "/record_id",
+          "value": "ftc:canonical-concept:example"
+        },
+        {
+          "op": "set",
+          "path": "/name",
+          "value": "Example concept"
+        },
+        {
+          "op": "set",
+          "path": "/definition",
+          "value": "Invented definition."
+        },
+        {
+          "op": "set",
+          "path": "/exclusions",
+          "value": [
+            "Invented exclusion."
+          ]
+        }
+      ],
+      "structure": "accepted"
+    },
+    {
+      "name": "canonical-concept without exclusions",
+      "rule": [
+        "record.schema.json#/allOf/4/then"
+      ],
+      "base": "ftc:data-source:sba-7a",
+      "changes": [
+        {
+          "op": "remove",
+          "path": "/publisher"
+        },
+        {
+          "op": "remove",
+          "path": "/dataset_name"
+        },
+        {
+          "op": "set",
+          "path": "/record_type",
+          "value": "canonical-concept"
+        },
+        {
+          "op": "set",
+          "path": "/record_id",
+          "value": "ftc:canonical-concept:example"
+        },
+        {
+          "op": "set",
+          "path": "/name",
+          "value": "Example concept"
+        },
+        {
+          "op": "set",
+          "path": "/definition",
+          "value": "Invented definition."
+        }
+      ],
+      "structure": "rejected"
+    },
+    {
+      "name": "context without the accessing party",
+      "rule": [
+        "decision-context.schema.json#/required"
+      ],
+      "base": "ftc:decision-context:uci.september-close",
+      "changes": [
+        {
+          "op": "remove",
+          "path": "/accessing_party"
+        }
+      ],
+      "structure": "rejected"
+    },
+    {
+      "name": "context without the access channel",
+      "rule": [
+        "decision-context.schema.json#/required"
+      ],
+      "base": "ftc:decision-context:uci.september-close",
+      "changes": [
+        {
+          "op": "remove",
+          "path": "/access_channel"
+        }
+      ],
+      "structure": "rejected"
+    },
+    {
+      "name": "release without its file hash",
+      "rule": [
+        "source-release.schema.json#/required"
+      ],
+      "base": "ftc:source-release:sba-7a.fy2010-2019-2026-09-30",
+      "changes": [
+        {
+          "op": "remove",
+          "path": "/sha256"
+        }
+      ],
+      "structure": "rejected"
+    },
+    {
+      "name": "second version of an assessment",
+      "rule": [
+        "assessment.schema.json#/properties/record_version"
+      ],
+      "base": "ftc:assessment:auto.zero-filled.availability",
+      "changes": [
+        {
+          "op": "set",
+          "path": "/record_version",
+          "value": 2
+        },
+        {
+          "op": "set",
+          "path": "/supersedes",
+          "value": {
+            "record": {
+              "record_id": "ftc:assessment:auto.zero-filled.availability",
+              "record_version": 1,
+              "record_sha256": "abababababababababababababababababababababababababababababababab"
+            },
+            "relation": "correction",
+            "reason": "Invented example."
+          }
+        }
+      ],
+      "structure": "rejected"
+    },
+    {
+      "name": "review without the hash of the reviewed record",
+      "rule": [
+        "common.schema.json#/$defs/pinned_ref/required"
+      ],
+      "base": "ftc:review-record:example.review-1",
+      "changes": [
+        {
+          "op": "remove",
+          "path": "/reviewed_record/record_sha256"
+        }
+      ],
+      "structure": "rejected"
+    },
+    {
+      "name": "pending external review with an empty list",
+      "rule": [
+        "review-record.schema.json#/properties/approval/properties/external_review/properties/independent_reviews/minItems"
+      ],
+      "base": "ftc:review-record:example.approval-pending",
+      "changes": [
+        {
+          "op": "set",
+          "path": "/approval/external_review/independent_reviews",
+          "value": []
+        }
+      ],
+      "structure": "rejected"
+    },
+    {
+      "name": "address followed by a newline",
+      "rule": [
+        "common.schema.json#/$defs/url/pattern",
+        "common.schema.json#/$defs/url/format"
+      ],
+      "base": "ftc:evidence-record:auto.edgar-check",
+      "changes": [
+        {
+          "op": "set",
+          "path": "/verification/external_sources",
+          "value": [
+            "https://example.org/\n"
+          ]
+        }
+      ],
+      "structure": "rejected"
+    },
+    {
+      "name": "file hash that is too short",
+      "rule": [
+        "common.schema.json#/$defs/sha256/pattern"
+      ],
+      "base": "ftc:source-release:sba-7a.fy2010-2019-2026-09-30",
+      "changes": [
+        {
+          "op": "set",
+          "path": "/sha256",
+          "value": "abc123"
+        }
+      ],
+      "structure": "rejected"
+    },
+    {
+      "name": "file hash in capital letters",
+      "rule": [
+        "common.schema.json#/$defs/sha256/pattern"
+      ],
+      "base": "ftc:source-release:sba-7a.fy2010-2019-2026-09-30",
+      "changes": [
+        {
+          "op": "set",
+          "path": "/sha256",
+          "value": "39AA32B71FB5DBB4BFB178C9B3D597C92BB6903622027C2F8360D13E57D0ABB2"
+        }
+      ],
+      "structure": "rejected"
+    },
+    {
+      "name": "file hash of zeros",
+      "rule": [
+        "common.schema.json#/$defs/sha256/not"
+      ],
+      "base": "ftc:source-release:sba-7a.fy2010-2019-2026-09-30",
+      "changes": [
+        {
+          "op": "set",
+          "path": "/sha256",
+          "value": "0000000000000000000000000000000000000000000000000000000000000000"
+        }
+      ],
+      "structure": "rejected"
+    },
+    {
+      "name": "publication time on a release",
+      "rule": [
+        "source-release.schema.json#/unevaluatedProperties"
+      ],
+      "base": "ftc:source-release:sba-7a.fy2010-2019-2026-09-30",
+      "changes": [
+        {
+          "op": "set",
+          "path": "/published_at",
+          "value": "2026-09-30"
+        }
+      ],
+      "structure": "rejected"
+    },
+    {
+      "name": "borrower name on a data source",
+      "rule": [
+        "data-source.schema.json#/unevaluatedProperties"
+      ],
+      "base": "ftc:data-source:sba-7a",
+      "changes": [
+        {
+          "op": "set",
+          "path": "/borrower_name",
+          "value": "Invented name"
+        }
+      ],
+      "structure": "rejected"
+    },
+    {
+      "name": "count of affected loans",
+      "rule": [
+        "assessment.schema.json#/unevaluatedProperties"
+      ],
+      "base": "ftc:assessment:auto.zero-filled.availability",
+      "changes": [
+        {
+          "op": "set",
+          "path": "/affected_count",
+          "value": 3
+        }
+      ],
+      "structure": "rejected"
+    },
+    {
+      "name": "general valid flag",
+      "rule": [
+        "assessment.schema.json#/unevaluatedProperties"
+      ],
+      "base": "ftc:assessment:auto.zero-filled.availability",
+      "changes": [
+        {
+          "op": "set",
+          "path": "/valid",
+          "value": true
+        }
+      ],
+      "structure": "rejected"
+    },
+    {
+      "name": "empty text",
+      "base": "ftc:data-source:sba-7a",
+      "changes": [
+        {
+          "op": "set",
+          "path": "/publisher",
+          "value": ""
+        }
+      ],
+      "structure": "rejected"
+    },
+    {
+      "name": "null instead of text",
+      "rule": [
+        "common.schema.json#/$defs/text/type",
+        "common.schema.json#/$defs/text/not"
+      ],
+      "base": "ftc:data-source:sba-7a",
+      "changes": [
+        {
+          "op": "set",
+          "path": "/publisher",
+          "value": null
+        }
+      ],
+      "structure": "rejected"
+    },
+    {
+      "name": "placeholder instead of text",
+      "rule": [
+        "common.schema.json#/$defs/text/not"
+      ],
+      "base": "ftc:data-source:sba-7a",
+      "changes": [
+        {
+          "op": "set",
+          "path": "/publisher",
+          "value": "N/A"
+        }
+      ],
+      "structure": "rejected"
+    },
+    {
+      "name": "text followed by a newline",
+      "rule": [
+        "common.schema.json#/$defs/text/pattern"
+      ],
+      "base": "ftc:data-source:sba-7a",
+      "changes": [
+        {
+          "op": "set",
+          "path": "/publisher",
+          "value": "Publisher\n"
+        }
+      ],
+      "structure": "rejected"
+    },
+    {
+      "name": "commit followed by a newline",
+      "rule": [
+        "common.schema.json#/$defs/commit/pattern"
+      ],
+      "base": "ftc:evidence-record:sba.term-rule",
+      "changes": [
+        {
+          "op": "set",
+          "path": "/sources/0/repository/commit",
+          "value": "3548e062930bf0a5432386a03136ee3b4e8703bf\n"
+        }
+      ],
+      "structure": "rejected"
+    },
+    {
+      "name": "month followed by a newline",
+      "rule": [
+        "common.schema.json#/$defs/month/pattern"
+      ],
+      "base": "ftc:decision-context:auto.scored-after-2026-07-15.outcome-2026-08",
+      "changes": [
+        {
+          "op": "set",
+          "path": "/monthly_period/input_month",
+          "value": "2026-06\n"
+        }
+      ],
+      "structure": "rejected"
+    },
+    {
+      "name": "record id followed by a newline",
+      "base": "ftc:data-source:sba-7a",
+      "changes": [
+        {
+          "op": "set",
+          "path": "/record_id",
+          "value": "ftc:data-source:sba-7a\n"
+        }
+      ],
+      "structure": "rejected"
+    },
+    {
+      "name": "missing state without a reason",
+      "base": "ftc:evidence-record:sba.term-rule",
+      "changes": [
+        {
+          "op": "set",
+          "path": "/exclusions",
+          "value": {
+            "state": "not_applicable"
+          }
+        }
+      ],
+      "structure": "rejected"
+    },
+    {
+      "name": "day without a time zone entry",
+      "rule": [
+        "time.schema.json#/$defs/day_point/required"
+      ],
+      "base": "ftc:temporal-claim:bridgecrest-2024-1.2026-06.publication",
+      "changes": [
+        {
+          "op": "remove",
+          "path": "/statement/value/on/zone"
+        }
+      ],
+      "structure": "rejected"
+    },
+    {
+      "name": "time anchor without its claims",
+      "rule": [
+        "common.schema.json#/$defs/temporal_anchor/required"
+      ],
+      "base": "ftc:decision-context:sba.first-disbursement",
+      "changes": [
+        {
+          "op": "remove",
+          "path": "/temporal_anchors/0/anchor_claims"
+        }
+      ],
+      "structure": "rejected"
+    },
+    {
+      "name": "latest instead of a record version",
+      "base": "ftc:source-field:sba-7a.terminmonths",
+      "changes": [
+        {
+          "op": "set",
+          "path": "/observed_in/0/record_version",
+          "value": "latest"
+        }
+      ],
+      "structure": "rejected"
+    },
+    {
+      "name": "release that does not exist",
+      "base": "ftc:source-field:sba-7a.terminmonths",
+      "changes": [
+        {
+          "op": "set",
+          "path": "/observed_in/0",
+          "value": {
+            "record_id": "ftc:source-release:does-not-exist",
+            "record_version": 1
+          }
+        }
+      ],
+      "structure": "accepted"
+    },
+    {
+      "name": "derivation that reads its own output",
+      "base": "ftc:derivation:sba-7a.term-years",
+      "changes": [
+        {
+          "op": "set",
+          "path": "/inputs/0/input",
+          "value": {
+            "record_id": "ftc:derived-feature:sba-7a.term-years",
+            "record_version": 1
+          }
+        }
+      ],
+      "structure": "accepted"
+    },
+    {
+      "name": "count written in a sentence",
+      "base": "ftc:assessment:auto.zero-filled.availability",
+      "changes": [
+        {
+          "op": "set",
+          "path": "/rationale",
+          "value": "An invented count of 3 appears in this sentence."
+        }
+      ],
+      "structure": "accepted"
+    },
+    {
+      "name": "denied access behind a supported availability",
+      "base": "ftc:evidence-record:example.access-1",
+      "changes": [
+        {
+          "op": "set",
+          "path": "/access_observation/access_result",
+          "value": "access_denied"
+        }
+      ],
+      "structure": "accepted",
+      "open_semantic_rule": "DA-1"
+    },
+    {
+      "name": "mere assertion behind a supported availability",
+      "base": "ftc:evidence-record:example.access-1",
+      "changes": [
+        {
+          "op": "set",
+          "path": "/access_observation/access_result",
+          "value": "asserted_only"
+        }
+      ],
+      "structure": "accepted",
+      "open_semantic_rule": "DA-1"
+    },
+    {
+      "name": "confirmed discrepancy behind a supported availability",
+      "base": "ftc:evidence-record:example.access-1",
+      "changes": [
+        {
+          "op": "set",
+          "path": "/basis",
+          "value": "independently_checked"
+        },
+        {
+          "op": "set",
+          "path": "/verification/result",
+          "value": "differences_found"
+        },
+        {
+          "op": "set",
+          "path": "/confirmed_discrepancy",
+          "value": {
+            "statement": "One invented access time differs.",
+            "scope": "One access log entry."
+          }
+        }
+      ],
+      "structure": "accepted",
+      "open_semantic_rule": "DA-1"
+    },
+    {
+      "name": "typed end of the outcome window as the label day of a context",
+      "base": "ftc:decision-context:auto.scored-after-2026-07-15.outcome-2026-08",
+      "changes": [
+        {
+          "op": "set",
+          "path": "/label_observation/time/value/on/value",
+          "value": "2026-08-31"
+        }
+      ],
+      "structure": "accepted",
+      "open_semantic_rule": "LABEL-1"
+    },
+    {
+      "name": "typed day of a label claim that its evidence does not state",
+      "base": "ftc:temporal-claim:sba-7a.target.label-observation",
+      "changes": [
+        {
+          "op": "set",
+          "path": "/evidence",
+          "value": [
+            {
+              "record_id": "ftc:evidence-record:example.a",
+              "record_version": 1
+            }
+          ]
+        },
+        {
+          "op": "set",
+          "path": "/label_event",
+          "value": {
+            "kind": "label_published",
+            "evidence": {
+              "record_id": "ftc:evidence-record:example.a",
+              "record_version": 1
+            }
+          }
+        },
+        {
+          "op": "set",
+          "path": "/statement",
+          "value": {
+            "state": "present",
+            "value": {
+              "form": "date_only",
+              "on": {
+                "granularity": "day",
+                "value": "2026-08-31",
+                "zone": {
+                  "kind": "unknown",
+                  "detail": {
+                    "state": "not_investigated",
+                    "open_question": "Which time zone applies to the recorded filing date?"
+                  }
+                }
+              }
+            }
+          }
+        }
+      ],
+      "structure": "accepted",
+      "open_semantic_rule": "LABEL-1"
+    },
+    {
+      "name": "calendar rule as the effective time of a label feature, which is not a label time",
+      "base": "ftc:temporal-claim:sba-7a.target.label-observation",
+      "changes": [
+        {
+          "op": "set",
+          "path": "/dimension",
+          "value": "effective"
+        },
+        {
+          "op": "set",
+          "path": "/statement",
+          "value": {
+            "state": "present",
+            "value": {
+              "form": "rule_derived",
+              "at": {
+                "granularity": "rule",
+                "base_field": {
+                  "record_id": "ftc:source-field:sba-7a.firstdisbursementdate",
+                  "record_version": 1
+                },
+                "shift": {
+                  "amount": 36,
+                  "unit": "calendar_month",
+                  "month_end_rule": "last_valid_day"
+                },
+                "result_granularity": "day",
+                "zone": {
+                  "kind": "unknown",
+                  "detail": {
+                    "state": "not_investigated",
+                    "open_question": "Which calendar does SBA use for this date?"
+                  }
+                },
+                "rule": "First disbursement plus 36 calendar months.",
+                "established_at": {
+                  "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+                  "path": "benchmarks/aegis_sba_batch.py",
+                  "file_sha256": "5303fc5d74cf0e32c4b28bff46ed9dcf20afeb1cef3435be7858df498820db85",
+                  "lines": {
+                    "start": 63,
+                    "end": 63
+                  }
+                }
+              }
+            }
+          }
+        }
+      ],
+      "structure": "accepted"
+    }
+  ]
+}

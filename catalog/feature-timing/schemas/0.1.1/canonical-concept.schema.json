@@ -1,0 +1,39 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://aegis.invalid/ftc/0.1.1/canonical-concept.schema.json",
+  "allOf": [
+    {
+      "$ref": "common.schema.json#/$defs/envelope"
+    }
+  ],
+  "unevaluatedProperties": false,
+  "required": [
+    "name",
+    "definition",
+    "exclusions"
+  ],
+  "properties": {
+    "record_type": {
+      "const": "canonical-concept"
+    },
+    "record_id": {
+      "pattern": "^ftc:canonical-concept:"
+    },
+    "supersedes": {
+      "properties": {
+        "record": {
+          "$ref": "common.schema.json#/$defs/ref_canonical_concept"
+        }
+      }
+    },
+    "name": {
+      "$ref": "common.schema.json#/$defs/text"
+    },
+    "definition": {
+      "$ref": "common.schema.json#/$defs/text"
+    },
+    "exclusions": {
+      "$ref": "common.schema.json#/$defs/text_list"
+    }
+  }
+}

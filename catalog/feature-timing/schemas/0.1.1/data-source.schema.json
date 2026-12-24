@@ -1,0 +1,41 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://aegis.invalid/ftc/0.1.1/data-source.schema.json",
+  "allOf": [
+    {
+      "$ref": "common.schema.json#/$defs/envelope"
+    }
+  ],
+  "unevaluatedProperties": false,
+  "required": [
+    "publisher",
+    "dataset_name"
+  ],
+  "properties": {
+    "record_type": {
+      "const": "data-source"
+    },
+    "record_id": {
+      "pattern": "^ftc:data-source:"
+    },
+    "supersedes": {
+      "properties": {
+        "record": {
+          "$ref": "common.schema.json#/$defs/ref_data_source"
+        }
+      }
+    },
+    "publisher": {
+      "$ref": "common.schema.json#/$defs/text"
+    },
+    "dataset_name": {
+      "$ref": "common.schema.json#/$defs/text"
+    },
+    "official_url": {
+      "$ref": "common.schema.json#/$defs/maybe_url"
+    },
+    "terms_of_use": {
+      "$ref": "common.schema.json#/$defs/maybe_text"
+    }
+  }
+}

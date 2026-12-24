@@ -1,0 +1,104 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://aegis.invalid/ftc/0.1.1/learned-transformation.schema.json",
+  "allOf": [
+    {
+      "$ref": "common.schema.json#/$defs/envelope"
+    }
+  ],
+  "unevaluatedProperties": false,
+  "required": [
+    "target",
+    "step",
+    "step_scope",
+    "parameter_kinds",
+    "inputs",
+    "training_cohort",
+    "training_releases",
+    "label_use",
+    "training_data_ready",
+    "parameters_ready",
+    "established_at"
+  ],
+  "properties": {
+    "record_type": {
+      "const": "learned-transformation"
+    },
+    "record_id": {
+      "pattern": "^ftc:learned-transformation:"
+    },
+    "record_version": {
+      "const": 1
+    },
+    "supersedes": {
+      "properties": {
+        "record": {
+          "$ref": "common.schema.json#/$defs/ref_learned_transformation"
+        }
+      }
+    },
+    "target": {
+      "$ref": "common.schema.json#/$defs/study_target"
+    },
+    "step": {
+      "$ref": "common.schema.json#/$defs/text"
+    },
+    "step_scope": {
+      "enum": [
+        "preprocessing",
+        "fitted_model"
+      ]
+    },
+    "parameter_kinds": {
+      "$ref": "common.schema.json#/$defs/text_list"
+    },
+    "inputs": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "$ref": "common.schema.json#/$defs/ref_field_or_feature"
+      }
+    },
+    "training_cohort": {
+      "$ref": "common.schema.json#/$defs/study_target",
+      "properties": {
+        "kind": {
+          "const": "cohort"
+        }
+      }
+    },
+    "training_releases": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "$ref": "common.schema.json#/$defs/ref_source_release"
+      }
+    },
+    "label_use": {
+      "enum": [
+        "uses_labels",
+        "no_labels",
+        "unknown_after_investigation",
+        "not_investigated"
+      ]
+    },
+    "training_data_ready": {
+      "$ref": "common.schema.json#/$defs/maybe_time"
+    },
+    "parameters_ready": {
+      "$ref": "common.schema.json#/$defs/maybe_time"
+    },
+    "fitted_artifact_sha256": {
+      "$ref": "common.schema.json#/$defs/maybe_sha256"
+    },
+    "established_at": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "common.schema.json#/$defs/repo_location"
+      }
+    }
+  }
+}

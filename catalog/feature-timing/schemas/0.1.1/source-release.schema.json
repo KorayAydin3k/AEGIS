@@ -1,0 +1,135 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://aegis.invalid/ftc/0.1.1/source-release.schema.json",
+  "allOf": [
+    {
+      "$ref": "common.schema.json#/$defs/envelope"
+    }
+  ],
+  "unevaluatedProperties": false,
+  "required": [
+    "data_source",
+    "sha256",
+    "sha256_scope",
+    "file_name",
+    "source_url",
+    "pinned_at",
+    "declared_marker"
+  ],
+  "properties": {
+    "record_type": {
+      "const": "source-release"
+    },
+    "record_id": {
+      "pattern": "^ftc:source-release:"
+    },
+    "supersedes": {
+      "properties": {
+        "record": {
+          "$ref": "common.schema.json#/$defs/ref_source_release"
+        }
+      }
+    },
+    "data_source": {
+      "$ref": "common.schema.json#/$defs/ref_data_source"
+    },
+    "sha256": {
+      "$ref": "common.schema.json#/$defs/sha256"
+    },
+    "sha256_scope": {
+      "const": "complete_file_bytes"
+    },
+    "file_name": {
+      "$ref": "common.schema.json#/$defs/text"
+    },
+    "source_url": {
+      "$ref": "common.schema.json#/$defs/maybe_url"
+    },
+    "pinned_at": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "common.schema.json#/$defs/repo_location"
+      }
+    },
+    "existing_release_id": {
+      "$ref": "common.schema.json#/$defs/text"
+    },
+    "declared_marker": {
+      "oneOf": [
+        {
+          "$ref": "common.schema.json#/$defs/missing"
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "state",
+            "kind",
+            "value",
+            "source"
+          ],
+          "properties": {
+            "state": {
+              "const": "present"
+            },
+            "kind": {
+              "enum": [
+                "snapshot_date",
+                "reporting_period_end",
+                "dataset_version"
+              ]
+            },
+            "value": {
+              "$ref": "common.schema.json#/$defs/text"
+            },
+            "source": {
+              "$ref": "common.schema.json#/$defs/source_basis"
+            }
+          }
+        }
+      ]
+    },
+    "registry_entry": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "registry",
+        "accession"
+      ],
+      "properties": {
+        "registry": {
+          "const": "SEC EDGAR"
+        },
+        "accession": {
+          "type": "string",
+          "pattern": "^[0-9]{10}-[0-9]{2}-[0-9]{6}(?![\\s\\S])"
+        }
+      }
+    },
+    "republishes": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "release",
+        "kind",
+        "source"
+      ],
+      "properties": {
+        "release": {
+          "$ref": "common.schema.json#/$defs/ref_source_release"
+        },
+        "kind": {
+          "enum": [
+            "later_snapshot",
+            "restatement",
+            "amendment"
+          ]
+        },
+        "source": {
+          "$ref": "common.schema.json#/$defs/source_basis"
+        }
+      }
+    }
+  }
+}

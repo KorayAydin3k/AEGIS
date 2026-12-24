@@ -1,0 +1,736 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://aegis.invalid/ftc/0.1.1/evidence-record.schema.json",
+  "allOf": [
+    {
+      "$ref": "common.schema.json#/$defs/envelope"
+    },
+    {
+      "if": {
+        "properties": {
+          "evidence_type": {
+            "const": "external_verification"
+          }
+        },
+        "required": [
+          "evidence_type"
+        ]
+      },
+      "then": {
+        "required": [
+          "verification"
+        ],
+        "properties": {
+          "basis": {
+            "enum": [
+              "reported_external_check",
+              "independently_checked",
+              "independently_verified"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "evidence_type": {
+            "const": "repository_observation"
+          }
+        },
+        "required": [
+          "evidence_type"
+        ]
+      },
+      "then": {
+        "properties": {
+          "basis": {
+            "const": "repository_reproducible"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "evidence_type": {
+            "const": "source_declaration"
+          }
+        },
+        "required": [
+          "evidence_type"
+        ]
+      },
+      "then": {
+        "properties": {
+          "basis": {
+            "const": "declared"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "basis": {
+            "enum": [
+              "independently_checked",
+              "independently_verified"
+            ]
+          }
+        },
+        "required": [
+          "basis"
+        ]
+      },
+      "then": {
+        "properties": {
+          "verification": {
+            "properties": {
+              "verifier": {
+                "properties": {
+                  "state": {
+                    "const": "present"
+                  },
+                  "value": {
+                    "properties": {
+                      "actor_type": {
+                        "const": "person"
+                      }
+                    }
+                  }
+                }
+              },
+              "verified_at": {
+                "properties": {
+                  "state": {
+                    "const": "present"
+                  },
+                  "value": {
+                    "properties": {
+                      "form": {
+                        "const": "exact"
+                      }
+                    }
+                  }
+                }
+              },
+              "steps": {
+                "$ref": "#/$defs/has_value"
+              },
+              "stored_response_sha256": {
+                "$ref": "#/$defs/has_value"
+              },
+              "exceptions": {
+                "properties": {
+                  "state": {
+                    "enum": [
+                      "present",
+                      "not_applicable"
+                    ]
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "$comment": "An independent check documents who made it, when and how, whatever its result."
+    },
+    {
+      "$comment": "Only a complete check that matched, with no open material exception or conflict, counts as verified. Any other independent check is independently_checked.",
+      "if": {
+        "properties": {
+          "basis": {
+            "const": "independently_verified"
+          }
+        },
+        "required": [
+          "basis"
+        ]
+      },
+      "then": {
+        "properties": {
+          "coverage": {
+            "const": "full_for_stated_scope"
+          },
+          "consistency": {
+            "not": {
+              "const": "conflicting"
+            }
+          },
+          "conflicts_with": false,
+          "verification": {
+            "required": [
+              "material_exceptions"
+            ],
+            "properties": {
+              "result": {
+                "const": "all_compared_items_match"
+              },
+              "material_exceptions": {
+                "enum": [
+                  "none",
+                  "resolved"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "$comment": "An independent check that found a difference may state that one difference. It does not verify the compared claim.",
+      "if": {
+        "properties": {
+          "basis": {
+            "const": "independently_checked"
+          },
+          "verification": {
+            "properties": {
+              "result": {
+                "const": "differences_found"
+              }
+            },
+            "required": [
+              "result"
+            ]
+          }
+        },
+        "required": [
+          "basis",
+          "verification"
+        ]
+      },
+      "else": {
+        "properties": {
+          "confirmed_discrepancy": false
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "consistency": {
+            "const": "conflicting"
+          }
+        },
+        "required": [
+          "consistency"
+        ]
+      },
+      "then": {
+        "required": [
+          "conflicts_with"
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "evidence_type": {
+            "const": "direct_access_observation"
+          }
+        },
+        "required": [
+          "evidence_type"
+        ]
+      },
+      "then": {
+        "required": [
+          "access_observation"
+        ]
+      },
+      "else": {
+        "properties": {
+          "access_observation": false
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "evidence_type": {
+            "enum": [
+              "source_declaration",
+              "repository_observation"
+            ]
+          }
+        },
+        "required": [
+          "evidence_type"
+        ]
+      },
+      "then": {
+        "properties": {
+          "verification": false
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "basis": {
+            "enum": [
+              "reported_external_check",
+              "independently_checked",
+              "independently_verified"
+            ]
+          }
+        },
+        "required": [
+          "basis"
+        ]
+      },
+      "then": {
+        "required": [
+          "verification"
+        ]
+      },
+      "else": {
+        "properties": {
+          "verification": false
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "evidence_type": {
+            "const": "direct_access_observation"
+          },
+          "basis": {
+            "enum": [
+              "repository_reproducible",
+              "independently_checked",
+              "independently_verified"
+            ]
+          }
+        },
+        "required": [
+          "evidence_type",
+          "basis"
+        ]
+      },
+      "then": {
+        "properties": {
+          "access_observation": {
+            "properties": {
+              "corroboration": {
+                "properties": {
+                  "kind": {
+                    "not": {
+                      "const": "none"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  ],
+  "unevaluatedProperties": false,
+  "required": [
+    "evidence_type",
+    "observation",
+    "sources",
+    "scope",
+    "exclusions",
+    "collection_method",
+    "collected_at",
+    "access_channel",
+    "content_sha256",
+    "basis",
+    "coverage",
+    "consistency",
+    "currency_when_recorded",
+    "limitations"
+  ],
+  "properties": {
+    "record_type": {
+      "const": "evidence-record"
+    },
+    "record_id": {
+      "pattern": "^ftc:evidence-record:"
+    },
+    "record_version": {
+      "const": 1
+    },
+    "supersedes": {
+      "properties": {
+        "record": {
+          "$ref": "common.schema.json#/$defs/ref_evidence"
+        }
+      }
+    },
+    "evidence_type": {
+      "enum": [
+        "source_declaration",
+        "repository_observation",
+        "external_verification",
+        "direct_access_observation"
+      ]
+    },
+    "observation": {
+      "$ref": "common.schema.json#/$defs/text"
+    },
+    "sources": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "$ref": "#/$defs/evidence_source"
+      }
+    },
+    "about_claims": {
+      "$ref": "common.schema.json#/$defs/claim_refs"
+    },
+    "scope": {
+      "$ref": "common.schema.json#/$defs/text"
+    },
+    "exclusions": {
+      "$ref": "common.schema.json#/$defs/maybe_text"
+    },
+    "collection_method": {
+      "$ref": "common.schema.json#/$defs/text"
+    },
+    "collected_at": {
+      "$ref": "common.schema.json#/$defs/maybe_time"
+    },
+    "access_channel": {
+      "$ref": "common.schema.json#/$defs/maybe_channel"
+    },
+    "content_sha256": {
+      "$ref": "common.schema.json#/$defs/maybe_sha256"
+    },
+    "basis": {
+      "enum": [
+        "declared",
+        "repository_reproducible",
+        "reported_external_check",
+        "independently_checked",
+        "independently_verified"
+      ]
+    },
+    "coverage": {
+      "enum": [
+        "full_for_stated_scope",
+        "partial",
+        "unknown"
+      ]
+    },
+    "consistency": {
+      "enum": [
+        "single_source",
+        "consistent",
+        "conflicting"
+      ]
+    },
+    "conflicts_with": {
+      "$ref": "common.schema.json#/$defs/evidence_refs"
+    },
+    "currency_when_recorded": {
+      "enum": [
+        "current",
+        "historical"
+      ]
+    },
+    "limitations": {
+      "$ref": "common.schema.json#/$defs/text_list"
+    },
+    "verification": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "verifier",
+        "verified_at",
+        "steps",
+        "external_sources",
+        "comparison_scope",
+        "result",
+        "exceptions",
+        "stored_response_sha256",
+        "independent_review"
+      ],
+      "properties": {
+        "verifier": {
+          "$ref": "common.schema.json#/$defs/maybe_actor"
+        },
+        "verified_at": {
+          "$ref": "common.schema.json#/$defs/maybe_time"
+        },
+        "steps": {
+          "$ref": "common.schema.json#/$defs/maybe_text"
+        },
+        "external_sources": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "$ref": "common.schema.json#/$defs/url"
+          }
+        },
+        "comparison_scope": {
+          "$ref": "common.schema.json#/$defs/text"
+        },
+        "result": {
+          "enum": [
+            "all_compared_items_match",
+            "differences_found",
+            "inconclusive"
+          ]
+        },
+        "exceptions": {
+          "$ref": "common.schema.json#/$defs/maybe_text"
+        },
+        "material_exceptions": {
+          "enum": [
+            "none",
+            "resolved",
+            "unresolved",
+            "not_determined"
+          ]
+        },
+        "stored_response_sha256": {
+          "$ref": "common.schema.json#/$defs/maybe_sha256"
+        },
+        "independent_review": {
+          "enum": [
+            "not_requested",
+            "pending",
+            "deferred",
+            "see_review_records"
+          ]
+        }
+      }
+    },
+    "confirmed_discrepancy": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "statement",
+        "scope"
+      ],
+      "properties": {
+        "statement": {
+          "$ref": "common.schema.json#/$defs/text"
+        },
+        "scope": {
+          "$ref": "common.schema.json#/$defs/text"
+        }
+      }
+    },
+    "access_observation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "source_field",
+        "observed_object",
+        "value_coverage",
+        "accessing_party",
+        "party_coverage",
+        "access_channel",
+        "accessed_at",
+        "access_result",
+        "corroboration",
+        "proves_first_knowledge"
+      ],
+      "properties": {
+        "source_field": {
+          "$ref": "common.schema.json#/$defs/ref_source_field"
+        },
+        "observed_object": {
+          "oneOf": [
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "release"
+              ],
+              "properties": {
+                "release": {
+                  "$ref": "common.schema.json#/$defs/ref_source_release"
+                }
+              }
+            },
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "system_extract"
+              ],
+              "properties": {
+                "system_extract": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "system_id",
+                    "extract_id",
+                    "content_sha256"
+                  ],
+                  "properties": {
+                    "system_id": {
+                      "$ref": "common.schema.json#/$defs/slug"
+                    },
+                    "extract_id": {
+                      "$ref": "common.schema.json#/$defs/slug"
+                    },
+                    "content_sha256": {
+                      "$ref": "common.schema.json#/$defs/sha256"
+                    }
+                  }
+                }
+              }
+            }
+          ]
+        },
+        "value_coverage": {
+          "enum": [
+            "values_in_stated_scope",
+            "field_present_only"
+          ]
+        },
+        "accessing_party": {
+          "$ref": "common.schema.json#/$defs/party"
+        },
+        "party_coverage": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "extent",
+            "basis"
+          ],
+          "properties": {
+            "extent": {
+              "enum": [
+                "whole_class",
+                "part_of_class"
+              ]
+            },
+            "basis": {
+              "$ref": "common.schema.json#/$defs/text"
+            }
+          }
+        },
+        "access_channel": {
+          "$ref": "common.schema.json#/$defs/channel"
+        },
+        "accessed_at": {
+          "$ref": "time.schema.json#/$defs/temporal_value",
+          "properties": {
+            "form": {
+              "enum": [
+                "exact",
+                "date_only"
+              ]
+            }
+          }
+        },
+        "access_result": {
+          "enum": [
+            "value_retrieved",
+            "value_viewable",
+            "access_denied",
+            "stored_only",
+            "asserted_only"
+          ]
+        },
+        "corroboration": {
+          "oneOf": [
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "kind"
+              ],
+              "properties": {
+                "kind": {
+                  "const": "none"
+                }
+              }
+            },
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "kind",
+                "sources"
+              ],
+              "properties": {
+                "kind": {
+                  "enum": [
+                    "system_access_log",
+                    "archived_retrieval_response",
+                    "third_party_confirmation"
+                  ]
+                },
+                "sources": {
+                  "type": "array",
+                  "minItems": 1,
+                  "uniqueItems": true,
+                  "items": {
+                    "$ref": "#/$defs/evidence_source"
+                  }
+                }
+              }
+            }
+          ]
+        },
+        "proves_first_knowledge": {
+          "const": false
+        }
+      }
+    }
+  },
+  "$defs": {
+    "has_value": {
+      "properties": {
+        "state": {
+          "const": "present"
+        }
+      }
+    },
+    "evidence_source": {
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "release"
+          ],
+          "properties": {
+            "release": {
+              "$ref": "common.schema.json#/$defs/ref_source_release"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "repository"
+          ],
+          "properties": {
+            "repository": {
+              "$ref": "common.schema.json#/$defs/repo_location"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "external_url"
+          ],
+          "properties": {
+            "external_url": {
+              "$ref": "common.schema.json#/$defs/url"
+            }
+          }
+        }
+      ]
+    }
+  }
+}

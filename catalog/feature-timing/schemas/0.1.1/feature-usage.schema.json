@@ -1,0 +1,157 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://aegis.invalid/ftc/0.1.1/feature-usage.schema.json",
+  "allOf": [
+    {
+      "$ref": "common.schema.json#/$defs/envelope"
+    },
+    {
+      "if": {
+        "properties": {
+          "role": {
+            "const": "direct_input"
+          }
+        },
+        "required": [
+          "role"
+        ]
+      },
+      "then": {
+        "properties": {
+          "subject": {
+            "$ref": "common.schema.json#/$defs/ref_source_field"
+          },
+          "target": {
+            "properties": {
+              "kind": {
+                "const": "model"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "role": {
+            "const": "derived_input"
+          }
+        },
+        "required": [
+          "role"
+        ]
+      },
+      "then": {
+        "properties": {
+          "subject": {
+            "$ref": "common.schema.json#/$defs/ref_derived_feature"
+          },
+          "target": {
+            "properties": {
+              "kind": {
+                "const": "model"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "role": {
+            "enum": [
+              "cohort_eligibility",
+              "sample_selection"
+            ]
+          }
+        },
+        "required": [
+          "role"
+        ]
+      },
+      "then": {
+        "properties": {
+          "target": {
+            "properties": {
+              "kind": {
+                "const": "cohort"
+              }
+            }
+          }
+        }
+      }
+    }
+  ],
+  "unevaluatedProperties": false,
+  "required": [
+    "subject",
+    "role",
+    "target",
+    "rule",
+    "established_at",
+    "mapping_method"
+  ],
+  "properties": {
+    "record_type": {
+      "const": "feature-usage"
+    },
+    "record_id": {
+      "pattern": "^ftc:feature-usage:"
+    },
+    "record_version": {
+      "const": 1
+    },
+    "supersedes": {
+      "properties": {
+        "record": {
+          "$ref": "common.schema.json#/$defs/ref_feature_usage"
+        }
+      }
+    },
+    "subject": {
+      "$ref": "common.schema.json#/$defs/ref_field_or_feature"
+    },
+    "role": {
+      "enum": [
+        "direct_input",
+        "derived_input",
+        "cohort_eligibility",
+        "sample_selection",
+        "label",
+        "report_only"
+      ]
+    },
+    "target": {
+      "$ref": "common.schema.json#/$defs/study_target"
+    },
+    "rule": {
+      "$ref": "common.schema.json#/$defs/text"
+    },
+    "established_at": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "common.schema.json#/$defs/repo_location"
+      }
+    },
+    "mapping_method": {
+      "enum": [
+        "manual",
+        "automated_candidate"
+      ]
+    },
+    "decision_context": {
+      "$ref": "common.schema.json#/$defs/ref_decision_context"
+    },
+    "dependencies": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "$ref": "common.schema.json#/$defs/dependency"
+      }
+    }
+  }
+}

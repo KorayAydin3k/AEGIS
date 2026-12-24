@@ -1,0 +1,388 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://aegis.invalid/ftc/0.1.1/time.schema.json",
+  "title": "Feature Timing Catalog: temporal values",
+  "$defs": {
+    "zone": {
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "kind",
+            "name"
+          ],
+          "properties": {
+            "kind": {
+              "const": "iana"
+            },
+            "name": {
+              "type": "string",
+              "pattern": "^(UTC|[A-Za-z_]+(/[A-Za-z0-9_+-]+)+)(?![\\s\\S])"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "kind",
+            "offset"
+          ],
+          "properties": {
+            "kind": {
+              "const": "utc_offset"
+            },
+            "offset": {
+              "type": "string",
+              "pattern": "^[+-]([01][0-9]|2[0-3]):[0-5][0-9](?![\\s\\S])"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "kind",
+            "detail"
+          ],
+          "properties": {
+            "kind": {
+              "const": "unknown"
+            },
+            "detail": {
+              "$ref": "common.schema.json#/$defs/missing"
+            }
+          }
+        }
+      ]
+    },
+    "instant_point": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "granularity",
+        "value",
+        "precision",
+        "original_zone"
+      ],
+      "properties": {
+        "granularity": {
+          "const": "instant"
+        },
+        "value": {
+          "$ref": "common.schema.json#/$defs/instant"
+        },
+        "precision": {
+          "enum": [
+            "minute",
+            "second",
+            "subsecond"
+          ]
+        },
+        "original_zone": {
+          "$ref": "#/$defs/zone"
+        }
+      }
+    },
+    "day_point": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "granularity",
+        "value",
+        "zone"
+      ],
+      "properties": {
+        "granularity": {
+          "const": "day"
+        },
+        "value": {
+          "$ref": "common.schema.json#/$defs/date"
+        },
+        "zone": {
+          "$ref": "#/$defs/zone"
+        }
+      }
+    },
+    "month_point": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "granularity",
+        "value",
+        "zone"
+      ],
+      "properties": {
+        "granularity": {
+          "const": "month"
+        },
+        "value": {
+          "$ref": "common.schema.json#/$defs/month"
+        },
+        "zone": {
+          "$ref": "#/$defs/zone"
+        }
+      }
+    },
+    "rule_point": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "granularity",
+        "base_field",
+        "shift",
+        "result_granularity",
+        "zone",
+        "rule",
+        "established_at"
+      ],
+      "properties": {
+        "granularity": {
+          "const": "rule"
+        },
+        "base_field": {
+          "$ref": "common.schema.json#/$defs/ref_source_field"
+        },
+        "shift": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "amount",
+            "unit",
+            "month_end_rule"
+          ],
+          "properties": {
+            "amount": {
+              "type": "integer",
+              "minimum": -1200,
+              "maximum": 1200
+            },
+            "unit": {
+              "enum": [
+                "calendar_day",
+                "calendar_month"
+              ]
+            },
+            "month_end_rule": {
+              "enum": [
+                "last_valid_day",
+                "not_used"
+              ]
+            }
+          }
+        },
+        "result_granularity": {
+          "enum": [
+            "day",
+            "month",
+            "instant"
+          ]
+        },
+        "zone": {
+          "$ref": "#/$defs/zone"
+        },
+        "rule": {
+          "$ref": "common.schema.json#/$defs/text"
+        },
+        "established_at": {
+          "$ref": "common.schema.json#/$defs/repo_location"
+        }
+      }
+    },
+    "limit": {
+      "oneOf": [
+        {
+          "$ref": "#/$defs/instant_point"
+        },
+        {
+          "$ref": "#/$defs/day_point"
+        },
+        {
+          "$ref": "#/$defs/month_point"
+        },
+        {
+          "$ref": "#/$defs/rule_point"
+        }
+      ]
+    },
+    "boundary": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "limit",
+        "inclusive"
+      ],
+      "properties": {
+        "limit": {
+          "$ref": "#/$defs/limit"
+        },
+        "inclusive": {
+          "type": "boolean"
+        }
+      }
+    },
+    "interval": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "form",
+        "start",
+        "end"
+      ],
+      "properties": {
+        "form": {
+          "const": "interval"
+        },
+        "start": {
+          "$ref": "#/$defs/boundary"
+        },
+        "end": {
+          "$ref": "#/$defs/boundary"
+        }
+      }
+    },
+    "temporal_value": {
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "form",
+            "at"
+          ],
+          "properties": {
+            "form": {
+              "const": "exact"
+            },
+            "at": {
+              "$ref": "#/$defs/instant_point"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "form",
+            "on"
+          ],
+          "properties": {
+            "form": {
+              "const": "date_only"
+            },
+            "on": {
+              "$ref": "#/$defs/day_point"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "form",
+            "in"
+          ],
+          "properties": {
+            "form": {
+              "const": "month"
+            },
+            "in": {
+              "$ref": "#/$defs/month_point"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "form",
+            "first_day",
+            "last_day"
+          ],
+          "properties": {
+            "form": {
+              "const": "reporting_period"
+            },
+            "first_day": {
+              "$ref": "#/$defs/day_point"
+            },
+            "last_day": {
+              "$ref": "#/$defs/day_point"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "form",
+            "boundary"
+          ],
+          "properties": {
+            "form": {
+              "enum": [
+                "not_before",
+                "not_after"
+              ]
+            },
+            "boundary": {
+              "$ref": "#/$defs/boundary"
+            }
+          }
+        },
+        {
+          "$ref": "#/$defs/interval"
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "form",
+            "at"
+          ],
+          "properties": {
+            "form": {
+              "const": "rule_derived"
+            },
+            "at": {
+              "$ref": "#/$defs/rule_point"
+            }
+          }
+        }
+      ]
+    },
+    "not_computed_boundary": {
+      "properties": {
+        "limit": {
+          "properties": {
+            "granularity": {
+              "not": {
+                "const": "rule"
+              }
+            }
+          }
+        }
+      }
+    },
+    "not_computed": {
+      "$comment": "Narrows temporal_value: neither the time nor any of its boundaries comes from a calendar rule.",
+      "properties": {
+        "form": {
+          "not": {
+            "const": "rule_derived"
+          }
+        },
+        "boundary": {
+          "$ref": "#/$defs/not_computed_boundary"
+        },
+        "start": {
+          "$ref": "#/$defs/not_computed_boundary"
+        },
+        "end": {
+          "$ref": "#/$defs/not_computed_boundary"
+        }
+      }
+    }
+  }
+}
