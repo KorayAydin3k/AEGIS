@@ -1,0 +1,354 @@
+{
+  "schema_version": 1,
+  "study": "sba-term-availability",
+  "amendments": [
+    {
+      "id": 1,
+      "replaces_sha256": "d825eb48558ea3d0ae81443bf3008e61c7fc8648932f79aecf2fbade025f6fb3",
+      "made": "Before any June snapshot was downloaded or any comparison was run",
+      "scope": "Disclosure control of the report. No matching, change, coverage or classification rule changed.",
+      "reason": "Synthetic tests recovered withheld cells from other published numbers."
+    },
+    {
+      "id": 2,
+      "replaces_sha256": "69f7adeb7b060f16c7695120ae4cdabed2a9f6ca89ef14ff03718c1f88a312cc",
+      "made": "Before any June snapshot was downloaded or any comparison was run",
+      "scope": "Final check of the serialized report, the Star Rule, one search budget for each count, one public status per omitted block, published relations, one more constraint, a publication status apart from the class and a record of every attempt. No matching, change, coverage or classification rule changed.",
+      "reason": "On synthetic data, counts in omitted breakdowns could still be computed from what stayed in the report, and rerunning the algorithm recovered a withheld count from the pattern of suppression."
+    },
+    {
+      "id": 3,
+      "replaces_sha256": "bf26eb79ea754fc25f3a034b66ba452504bc4bcd50a93f49ad30f1824a2067b3",
+      "made": "After the files were downloaded and each was checked for quality on its own, before any loan was matched, any term compared or any attempt started",
+      "scope": "The spelling of three source labels, applied before Tier 2 grouping. No key, matching, change, coverage, classification or disclosure rule, threshold or source file changed.",
+      "reason": "The files write some status labels differently from the data dictionary. Loans marked P I F, N or Y would have been counted as other."
+    }
+  ],
+  "question": "Does the published SBA 7(a) TermInMonths value change after a loan has been disbursed?",
+  "timestamps": {
+    "credit_decision": "ApprovalDate",
+    "pipeline_score_date": "FirstDisbursementDate"
+  },
+  "source_base": "https://data.sba.gov/sites/default/files/uploaded_resources/",
+  "comparisons": [
+    {
+      "id": "P1",
+      "earlier": {
+        "file": "FOIA_7a_FY2010_FY2019_asof_260630.csv",
+        "as_of": "2026-06-30",
+        "sha256": null
+      },
+      "later": {
+        "file": "FOIA_7a_FY2010_FY2019_asof_260930.csv",
+        "as_of": "2026-09-30",
+        "sha256": "39aa32b71fb5dbb4bfb178c9b3d597c92bb6903622027c2f8360d13e57d0abb2"
+      }
+    },
+    {
+      "id": "P2",
+      "earlier": {
+        "file": "FOIA_7a_FY2020_Present_asof_260630.csv",
+        "as_of": "2026-06-30",
+        "sha256": "6c1e9132b5141a19f82bdc8ccafb86c9a01662461cad41ddb36a3cf409d8a4fe"
+      },
+      "later": {
+        "file": "FOIA_7a_FY2020_Present_asof_260930.csv",
+        "as_of": "2026-09-30",
+        "sha256": "b56194df6da2c22c318fcfc9f8f087152bc54e2be391c4cc70316514c37ef8e6"
+      }
+    }
+  ],
+  "pooling": "None. Classify P1 and P2 separately.",
+  "missing_hash_rule": "Record the P1 earlier digest in a separate committed source file after download and before any analysis.",
+  "key": ["BorrName", "BorrStreet", "BorrZip", "LocationID", "ApprovalDate"],
+  "key_rule": "Strip surrounding whitespace. Every part must be present and the full key unique within each complete file. Drop every copy of a repeated key.",
+  "at_risk": "Rows in the earlier file with ApprovalDate <= FirstDisbursementDate <= the earlier as_of date.",
+  "concordance": ["FirstDisbursementDate", "GrossApproval"],
+  "numeric_equality": {
+    "fields": ["GrossApproval", "InitialInterestRate"],
+    "type": "Python decimal.Decimal built directly from the stripped text. Never convert through binary floating point and never round.",
+    "accepted_text": "^[+-]?([0-9]+(\\.[0-9]*)?|\\.[0-9]+)([Ee][+-]?[0-9]+)?$",
+    "equal": "Equal numeric values, so 6.5 equals 6.50",
+    "missing": "Empty after stripping whitespace",
+    "invalid": "Any other text, including NaN, infinities, currency symbols and digit grouping",
+    "handling": "Count missing and invalid values separately for each field and file. Neither equals anything, including another missing or invalid value.",
+    "effect": "Without two valid, equal GrossApproval values a row does not qualify. Without two valid, equal InitialInterestRate values a term difference is ambiguous."
+  },
+  "qualifying": "At-risk rows with a usable key that match one row in the later file and agree on every concordance field.",
+  "term_states": {
+    "informative": "Whole number of months above zero",
+    "uninformative": ["missing", "zero", "invalid"]
+  },
+  "linkage_control": "InitialInterestRate",
+  "clean_change": "A qualifying row with informative, different terms and valid, equal InitialInterestRate values.",
+  "ambiguous_change": "Any other term difference in a qualifying row, including moves to or from an uninformative state.",
+  "coverage": {
+    "minimum": 0.8,
+    "overall": "Qualifying rows divided by at-risk rows",
+    "charged_off": "The same ratio among at-risk rows with LoanStatus CHGOFF in the earlier file. Skip only when that denominator is zero."
+  },
+  "classification_order": [
+    {
+      "when": "Digest, schema or as_of check fails, or no row qualifies",
+      "class": "not_determinable"
+    },
+    {
+      "when": "At least one clean change",
+      "class": "evidence_of_post_origination_change"
+    },
+    {
+      "when": "At least one ambiguous change",
+      "class": "not_determinable"
+    },
+    {
+      "when": "Either coverage ratio is below the minimum",
+      "class": "not_determinable"
+    },
+    {
+      "when": "Otherwise",
+      "class": "no_change_observed_in_available_window"
+    }
+  ],
+  "primary_contrast": "Clean-change counts and shares for rows that move to CHGOFF between files versus all other qualifying rows. Descriptive only.",
+  "interval": "Two-sided 95% Clopper-Pearson interval for each clean-change share",
+  "tier_2": {
+    "effect_on_class": "None",
+    "term_shares": ["missing", "zero", "invalid", "not a multiple of 12"],
+    "term_share_groups": ["LoanStatus", "RevolverStatus"],
+    "source_labels": {
+      "map": {
+        "LoanStatus": {"P I F": "PIF"},
+        "RevolverStatus": {"N": "0", "Y": "1"}
+      },
+      "canonical": "The labels under privacy.disclosure_control.order. They are the codes of the SBA data dictionary, and every rule that names a label means the canonical one.",
+      "rule": "Strip surrounding whitespace. Empty text is missing. A listed text or a canonical label of the same field counts as that label. Everything else is other. Letter case, inner whitespace and characters must match exactly.",
+      "applied": "In memory, once for each row, before Tier 2 grouping and so before every disclosure step. The report prints canonical labels only. The CSV files are never changed.",
+      "unrecognized": "Counted as other, never dropped, guessed or printed. It does not stop the run and does not change eligibility, coverage or the class.",
+      "tier_1": "Unaffected. Coverage and the contrast read CHGOFF after stripping, and no other text maps to it.",
+      "basis": {
+        "dictionary": "PIF is paid in full. RevolverStatus 0 is a term loan and 1 a revolving line of credit.",
+        "interpretation": "The dictionary lists neither P I F nor N and Y. P I F is read as PIF with spaces between the letters. N and Y are read as no and yes to the question whether the loan is a revolver. Both are interpretations of the source format, not dictionary text.",
+        "evidence": [
+          "SBA permits revolving lines in standard 7(a) lending only under SBA Express, Export Express or CAPLines: https://www.sba.gov/partners/lenders/7a-loan-program/types-7a-loans",
+          "In all four files Y is rare in the standard, Preferred Lenders and International Trade programs and is the usual value in Working Capital CAPLines",
+          "A codebook for older SBA loan data defines its revolving credit flag as Y = Yes: https://www.stats.uwo.ca/faculty/aim/2017/sdm/notebooks/01-sba/DataDescription-2017.pdf"
+        ],
+        "uncertainty": "No SBA document found defines N and Y for this field. Single loans may be flagged wrongly."
+      }
+    },
+    "completed_months": {
+      "forward": "For A <= B: 12 * (B.year - A.year) + B.month - A.month, minus 1 when B.day < A.day",
+      "backward": "For A > B: the negative of months(B, A)",
+      "month_end": "No adjustment. January 31 to February 28 is 0 and January 31 to March 1 is 1.",
+      "examples": [
+        ["2026-01-15", "2026-02-14", 0],
+        ["2026-01-15", "2026-02-15", 1],
+        ["2026-02-14", "2026-01-15", 0],
+        ["2026-02-15", "2026-01-15", -1],
+        ["2026-01-31", "2026-02-28", 0],
+        ["2026-01-31", "2026-03-01", 1]
+      ]
+    },
+    "exit_gap": "Completed months from FirstDisbursementDate to the exit date, minus TermInMonths",
+    "exit_dates": ["ChargeOffDate", "PaidInFullDate"],
+    "exit_gap_bins": ["<=-13", "-12..-2", "-1..1", "2..12", ">=13"]
+  },
+  "privacy": {
+    "output": "Aggregates only. No key part, borrower field, row digest or row number.",
+    "errors": "File name and line number only",
+    "disclosure_control": {
+      "separation": "Classify on exact counts. Disclosure control is the last step and never changes the class.",
+      "unit": "The whole report is one system. P1 and P2 share no loan and no equation, so each is solved with its own published values. No pooled value is published.",
+      "mandatory_exact_exceptions": {
+        "counts": {
+          "exclusion counts": "Each reason in the earlier file, and incomplete, repeated and unmatched keys in the later file",
+          "clean term-change count": "One total per comparison",
+          "ambiguous term-change count": "One total per comparison",
+          "missing-value counts": "GrossApproval and InitialInterestRate, one total per field and file",
+          "invalid-value counts": "GrossApproval and InitialInterestRate, one total per field and file"
+        },
+        "rule": "Deliberate reporting exceptions to primary suppression. Published exactly even from 1 through 9.",
+        "protection": "None. Small-cell suppression does not protect these counts.",
+        "limit": "Only the totals named here. No subgroup, cross-tabulation or overlapping breakdown of them is an exception. Missing, zero and invalid terms by group stay protected."
+      },
+      "published_totals": {
+        "values": ["file rows", "at-risk rows", "qualifying rows", "matched later rows", "overall coverage"],
+        "rule": "Report denominators, not breakdown cells. Published exactly and intentionally unprotected."
+      },
+      "guarantee_scope": "The small-cell suppression guarantee covers neither the mandatory exact exceptions nor the published totals.",
+      "protected_blocks": ["term_shares.LoanStatus", "term_shares.RevolverStatus", "exit_gap.ChargeOffDate", "exit_gap.PaidInFullDate", "primary_contrast", "charged_off_coverage"],
+      "tier_2_snapshot": "earlier",
+      "order": {
+        "LoanStatus": ["CANCLD", "CHGOFF", "COMMIT", "EXEMPT", "PIF", "missing", "other"],
+        "RevolverStatus": ["0", "1", "missing", "other"],
+        "term": ["rows", "missing", "zero", "invalid", "not a multiple of 12", "multiple of 12"],
+        "exit_gap": ["<=-13", "-12..-2", "-1..1", "2..12", ">=13", "not_computable"],
+        "primary_contrast": ["moved_to_charge_off.qualifying", "all_other.qualifying", "moved_to_charge_off.clean", "all_other.clean"],
+        "charged_off_coverage": ["denominator", "numerator"],
+        "canonical": "Comparison, then block, then label, then column, each in the order listed"
+      },
+      "implicit_cells": "Multiple of 12 is never printed but follows from the printed row, so it is protected like any other cell.",
+      "equations": [
+        "Group rows sum to file rows in each term table",
+        "The five term counts of a group sum to its rows",
+        "Each term count has the same total in both term tables",
+        "Exit cells sum to the CHGOFF rows for ChargeOffDate and to the PIF rows for PaidInFullDate, whenever the exact data satisfy it",
+        "For CHGOFF and PIF, not_computable equals the group's missing, zero and invalid terms, whenever the exact data satisfy it",
+        "The two contrast loan counts sum to qualifying rows and the two clean counts sum to clean changes"
+      ],
+      "published_relations": "For ChargeOffDate and PaidInFullDate the report says whether the exit cells sum to the status rows and whether not_computable equals the unusable terms. A second table must have the same answers. When every block is omitted, the relations are omitted too.",
+      "constraints": [
+        "Every count is a whole number of zero or more",
+        "numerator <= denominator <= CHGOFF rows",
+        "CHGOFF rows - denominator <= file rows - at-risk rows",
+        "denominator - numerator <= at-risk rows - qualifying rows",
+        "Loans moved to charge-off <= qualifying rows - numerator",
+        "Clean changes on each side <= loans on that side",
+        "Clean changes <= file rows with a usable term",
+        "The cells of one exit table total at most the file rows",
+        "Every mandatory exact exception and published total stays as published",
+        "The coverage indicator (meets, below or skipped), the class and the reason stay as published"
+      ],
+      "algorithm": [
+        "1. Primary: withhold every protected count from 1 through 9.",
+        "2. Dependents: a withheld group row count withholds its term counts. A withheld contrast loan count withholds the whole contrast. A withheld CHGOFF row count, numerator or denominator withholds both coverage counts. Every share and interval that uses a withheld count is withheld.",
+        "3. Lines: visit group rows of each term table, each term column, each group's term counts, each exit table, contrast loans and contrast clean counts, in canonical order. While a line holds a withheld positive count, and fewer than two withheld cells or a withheld total below 10, withhold its smallest printed cell, zero included.",
+        "4. Links: in each equation, if exactly one member is withheld and another member is printed, withhold the smallest printed member, row totals last.",
+        "5. Repeat steps 2 to 4 until nothing changes. Ties go to the earlier cell in canonical order.",
+        "6. Proof: search for a witness for every withheld positive count. Only witness_found passes.",
+        "7. If a count does not pass, take the first such count in canonical order, withhold the smallest printed cell sharing a line or equation with it, row totals last, and return to step 2.",
+        "8. If no such cell is left, omit its whole block and everything that depends on it, and return to step 2. An omitted coverage block also omits its indicator. An omitted block is never restored. Its counts are checked in step 10.",
+        "9. Label the omitted block by the outcome of the count that caused it: not_protectable for exhaustive_no_witness, search_incomplete for search_incomplete, unless step 11 changes it.",
+        "10. Final check: once step 6 passes, serialize the report and read it back as a reader would. From that text alone, take what is hidden, and search again for every withheld positive count, suppressed or in an omitted block, in canonical order. For the first that does not pass, withhold the nearest printed cell and return to step 2. If none can be reached, omit the count's own block if it is still published, otherwise the coverage block with its indicator, and return to step 2.",
+        "11. If nothing is left to withhold or omit, list the omitted block under unprotected and check the next count. A block reads search_incomplete if any search for it was incomplete, and not_protectable only if every search completed and at least one count is proven fixed. Steps 1 to 11 end when step 10 changes nothing.",
+        "12. If steps 1 to 11 omitted every protected block, go to step 13. Otherwise apply the Star Rule: publish the text of steps 1 to 11 only if the table is a good centre or lies in the star of one, as defined under star_rule.",
+        "13. Otherwise omit every protected block, the indicator and the published relations, all labelled search_incomplete, and list every block under unprotected. Nothing is claimed for this report."
+      ],
+      "final_check": {
+        "view": "The serialized report itself. Every printed value must match the exact analysis, and hidden cells and omitted blocks are those a reader sees. This includes the disclosure metadata. Any mismatch, missing metadata or unknown field withholds that comparison, as defined under publication.",
+        "nearest": "Printed cells reached from the count through the fewest lines, equations and constraints, passing hidden cells only. Among them the smallest, row totals last, then canonical order.",
+        "constraints": "All equations and constraints listed here. If the indicator is omitted, the published reason still limits coverage: no_change means it met the minimum or was skipped, and coverage_below_minimum with sufficient overall coverage means it fell below.",
+        "method": "First the listed exchanges, for at most half of the budget. Then branch and bound from the exact table, first with no cell moving by more than one, then over the whole domain.",
+        "proof": "Only the search of the whole domain can give exhaustive_no_witness, and only when its branches cover every range and all are ruled out within the budget.",
+        "public_status": "The report names the omitted block and one generic status. Which count, how many counts, their values, second tables, equations and search details are never published. No protection is claimed for a block listed under unprotected."
+      },
+      "publication": {
+        "status": "published or withheld, reported apart from class and reason",
+        "withheld": "No checked text exists. Class and reason are null and no count is published. publication_reason is publication_check_failed when the serialized report failed its check, internal_error after an unexpected error and time_limit_reached when the clock ran out. An attempt that never ended reads interrupted. The other comparison is not affected.",
+        "meaning": "A fault or limit of the run and not a finding about the data. The interpretation of a class does not apply.",
+        "repeat": "Only a withheld comparison may be repeated, as defined under attempts. Every earlier attempt is kept and reported with the new result."
+      },
+      "star_rule": {
+        "view": "text(T) is the canonical serialization of everything steps 1 to 11 publish for the exact counts T: printed cells, shares, intervals, published relations, omitted blocks with reasons, indicator, class, reason, totals and unprotected. Values outside the protected blocks are constant for one comparison. The published relations are always in it, because a table whose blocks are all omitted never reaches this rule. Source digests identify the public files, and the list of attempts tells how long a run took. Both lie outside the guarantee.",
+        "count_box": "The range of each cell that the text itself leaves open: the printed value for a printed cell, 0 up to the published total that caps it for a cell that is not printed.",
+        "states": "Every table of whole numbers inside the count box that satisfies all equations, published relations and constraints listed here.",
+        "moves": {
+          "source": "Computed from the set of cells the text does not print and from nothing else. No count, flag or internal decision is read.",
+          "list": "For each such cell in canonical order: take the listed exchanges that touch it and change only such cells, in listed and canonical order with their linked variants. Use the first 6, then every s-th from the first, at most 12, where s is the number of these exchanges divided by 12, rounded down and at least 1. Add each exchange and then its inverse, unless already in the list.",
+          "exchange_order": "Exchange types as listed under witnesses. Type 1: table, giving group, receiving group, term type. Type 2: table, pair of groups, old and new term type of the first. Type 3: LoanStatus group, RevolverStatus group, old and new term type. Type 4: exit table, giving cell, receiving cell. Type 5: denominator +1, -1, numerator +1, -1, both +1, both -1. Type 6: giving side in the order moved_to_charge_off, all_other, then loan, clean change, both. All in canonical order.",
+          "variant_order": "A change in CHGOFF or PIF rows is tried with each cell of its exit table in canonical order and then with none. A change between usable and unusable terms without a change in rows is tried with not_computable against each gap bin and then with none. ChargeOffDate varies slowest, then PaidInFullDate, then, for a change in CHGOFF rows, coverage: none first and then as type 5.",
+          "first": 6,
+          "spread": 12
+        },
+        "adjacent": "Tables T and V are adjacent when both are states, V is T after one listed move, and text(V) equals text(T).",
+        "need": "need(C): the cells of C that are not printed and hold a positive count. A cell that is never printed counts only from 1 through 9.",
+        "good_centre": "C is a good centre when every cell of need(C) has another value in at least one table adjacent to C. This depends on C alone.",
+        "closed_star": "C together with every table adjacent to C",
+        "accept": "accept(T) holds when T is a good centre or is adjacent to one.",
+        "publish": "text(T) if accept(T) holds, otherwise the report of step 13",
+        "guarantee": "Every table of the closed star of a good centre is accepted and gets the same bytes. For each cell of need(T) one of them holds another value.",
+        "not_claimed": "Other tables with the same text may fall back. They are not used as witnesses. Neighbourhoods of adjacent tables differ, and an adjacent table need not be a good centre.",
+        "order": "Centres: T, then its adjacent tables in the order of the moves. Within a centre: cells in canonical order, then moves in list order. The order decides what is found first and never the result.",
+        "bound": "At most 1 + m centres and m tables for each, where m is the length of the move list. m is at most 36 for each cell that is not printed. Both follow from the text.",
+        "failure": "A table whose evaluation fails does not have the same text."
+      },
+      "attempts": {
+        "first_seconds": 600,
+        "timeout_retry_seconds": 3600,
+        "maximum": 3,
+        "clock": "The clock is outside the algorithm. When it runs out, the comparison is withheld with reason time_limit_reached and no text is produced. It never changes what a text says.",
+        "timeout_retry": "One for each comparison, with the same code commit and modules, plan, sources, Python version and parameters except the time limit. It can turn withheld into published. It cannot change the publication.",
+        "software_retry": "After publication_check_failed or internal_error, only once the defect is fixed in a new commit, with the same plan and sources. The modules must differ from those of every earlier attempt at the comparison. The publication may differ. Both attempts and both commits are named.",
+        "no_other_retry": "A published comparison is never repeated, and neither is an attempt that was interrupted. More attempts need an amendment.",
+        "immutable": "Each attempt writes a start record before it runs and an end record after it. Both are new files. An existing file is never opened for writing, replaced or deleted. A record that cannot be read counts as interrupted.",
+        "code_commit": "The last commit that changed a module of the audit, so that committing records does not count as a change of code",
+        "folder": "benchmarks/sba_term_attempt_records",
+        "anchor": "The records lie in the folder named here, counted from the root of the repository that holds the audit, and any other folder is refused. Links are resolved first. Before anything runs, the records in every commit that a local or remote-tracking ref of this repository reaches are read, not only those of the current branch. Each must be in the folder with the same bytes, two versions of one record are refused, and equal copies count once. A retry needs every earlier record of its comparison in a commit. Start and end record, the link to the previous record and the digest of the publication are checked whenever records are read.",
+        "refused_history": "A shallow repository, a remote without any fetched branch, a git error, and a file in the folder that is no record of the plan stop the run",
+        "boundary": "Git shows only what this repository holds. Attempts in another clone, on a branch that was not fetched, on a branch that was deleted here and in no other ref, or never committed stay unseen. Fetch before each run, and commit and push the records after it. Enforcement across machines would need an external register, which this audit does not have.",
+        "record": ["attempt id", "comparison id", "previous attempt id and digest of its record", "kind", "code commit and module digests", "plan digest", "source digests", "Python version and platform", "parameters and limits", "start and end time", "outcome", "publication status and reason", "digest of the canonical publication, if there is one"]
+      },
+      "witnesses": {
+        "definition": "A second complete table of whole numbers of zero or more that satisfies every equation and constraint and differs at the withheld count",
+        "preserves": ["every printed cell", "every mandatory exact exception", "every published total", "every published share and interval", "coverage indicator", "class", "reason"],
+        "check": "Recompute the class and reason from the witness with the locked classification order",
+        "proves": "The published values, under the equations and constraints listed here, do not determine the withheld count.",
+        "does_not_prove": "Immunity from arbitrary external auxiliary information, or from relations not listed here",
+        "method": "Move one loan. Try the exchanges in listed and canonical order and accept the first valid one. Step 10 may search further, as defined under final_check.",
+        "exchanges": [
+          "One loan of the same term type between two groups whose row counts are withheld",
+          "Two groups of one term table trade one loan between two term types",
+          "One loan changes term type in both term tables at once",
+          "One loan moves between two cells of one exit table",
+          "The numerator, the denominator or both change by one",
+          "One qualifying loan, one clean change or both move between the contrast sides"
+        ],
+        "linked": "An exchange that changes CHGOFF or PIF rows also changes one exit cell by one, and may change the CHGOFF coverage counts by one. A change between usable and unusable terms also moves not_computable.",
+        "burden": "Bounds or a failed attack never prove protection.",
+        "publication": "Never publish a witness or say which withheld count failed."
+      },
+      "search_outcomes": {
+        "witness_found": {
+          "when": "A second feasible table was constructed, and an independent validation confirmed that it preserves every published output and differs at the withheld positive count",
+          "meaning": "The count is not unique under the modeled constraints",
+          "action": "Keep the count withheld"
+        },
+        "exhaustive_no_witness": {
+          "when": "Only with an exhaustive proof that no other feasible table differs at that count: a complete enumeration of the feasible tables, or valid lower and upper bounds that both equal the count",
+          "meaning": "The published values determine the count under the modeled constraints",
+          "action": "Continue with step 7. If the block is omitted, label it not_protectable"
+        },
+        "search_incomplete": {
+          "when": "Exhausted search limit, solver failure, failed validation, or no witness found without an exhaustive proof. Trying every listed exchange is a bounded search, not an exhaustive proof",
+          "meaning": "Unknown. This is not proof of uniqueness",
+          "action": "Continue with step 7. If the block is omitted, label it search_incomplete. Never label it not_protectable"
+        },
+        "fail_closed": "Every outcome other than witness_found counts as unprotected. The affected breakdown is never published in that state.",
+        "budget": {
+          "candidates": 2000,
+          "scope": "One withheld positive count in one evaluation of steps 1 to 11. Steps 6 and 10, all their rounds and all methods share it, and it never starts anew within the evaluation. Each further table that the Star Rule evaluates is a separate evaluation with its own budgets, because its text must not depend on who asked for it. This is not a budget for the whole comparison: the total is bounded by the number of evaluations.",
+          "candidate": "One complete table proposed by an exchange or an enumeration, or one partial table: a set of cell ranges examined by branch and bound",
+          "exhausted": "search_incomplete. A proof counts only if it is complete within the budget."
+        },
+        "limits": "The budget is fixed before the first run and reported."
+      },
+      "labels": {"withheld": "suppressed", "omitted": "omitted", "omission_reasons": ["not_protectable", "search_incomplete"]},
+      "test_strategy": [
+        "Seeded synthetic tallies, at least 1,000, half of them small, with every label, zeros and single loans represented",
+        "Recheck every witness with code that does not share the search, including every exception, total, indicator, class and reason",
+        "Set each mandatory exact exception to 1 through 9 and confirm that it is published exactly while its subgroup counts stay protected",
+        "Attacks by coverage counts, exit totals, status margins, overlapping groups, snapshot differences, shares, intervals and the coverage indicator, each on a report built to be vulnerable",
+        "Negative control: with steps 3 to 9 disabled, the proof must fail",
+        "Boundaries 0, 1, 9 and 10, and a case that forces steps 7, 8 and 9",
+        "Force each search outcome: a valid witness, a count proven unique, and a search stopped by its limit, by a solver failure and by a rejected witness",
+        "Keep the four counts that could be computed after omission as regression cases, and confirm that they no longer can",
+        "Remove each block in turn and recheck every hidden positive count against the serialized report alone",
+        "Compare the branch and bound search with brute force on small systems",
+        "A block with both a fixed count and an incomplete search reads search_incomplete",
+        "Keep the report in which rerunning the algorithm recovered a count, and confirm that it now falls back",
+        "Judge the Star Rule on small state spaces with an oracle that enumerates every table and builds moves and acceptance from this plan, not from the program",
+        "Rerun every table of used stars from nothing and compare the bytes, including tables that are not good centres",
+        "Refuse a move that only one side allows, and tables with other published relations",
+        "Count candidates across all rounds of one evaluation, and confirm that another evaluation starts with full budgets",
+        "A clock that runs out at any moment withholds the comparison and never changes a text",
+        "An error in one comparison leaves the bytes of the other unchanged",
+        "Attempt records are never replaced, and a retry outside the rules is refused",
+        "Changed or missing disclosure metadata must withhold the comparison, with class and reason null",
+        "A stopped search must omit the breakdown and its dependents and must never read not_protectable",
+        "Same bytes after shuffling rows, and the same class with disclosure control on or off"
+      ],
+      "not_claimed": "This is statistical disclosure control of a report. It is not anonymization and not differential privacy, and it does not protect against outside data. A reader who reruns the complete algorithm is covered by the Star Rule. It leaves at least two values possible for each withheld count and says nothing about how many there are or how likely they are. A report that falls back makes no such claim."
+    }
+  },
+  "failure": "Report every outcome, including a failed or undeterminable comparison. No substitute snapshot, key, threshold or bin after the first run."
+}
