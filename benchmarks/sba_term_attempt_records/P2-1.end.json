@@ -1,0 +1,464 @@
+{
+  "attempt": "P2-1",
+  "code": {
+    "commit": "04a2ec2cb52512898d2c8babce324f3a96acf3eb",
+    "committed": true,
+    "modules": {
+      "sba_term_attempts.py": "014e2ef1ec251c9e3af8615fea53eaad5f179614227a0ac653caf7957d41d88f",
+      "sba_term_availability.py": "498e83ce10d7e1b26224888a8e7d59226a2e2e9f1d507d92de5f10e1b56e63cf",
+      "sba_term_disclosure.py": "10ae9771126638fdb9f50fd0b6f0af660e7aa89be96ceabccc23ed4a6df47f4c"
+    }
+  },
+  "comparison": "P2",
+  "ended": "2026-12-24T08:34:35Z",
+  "error": null,
+  "kind": "first",
+  "outcome": "finished",
+  "parameters": {
+    "candidates_per_count": 2000,
+    "first_moves": 6,
+    "seconds": 600,
+    "spread_moves": 12,
+    "withheld_below": 10
+  },
+  "plan_sha256": "291dd6c1d0cdaf5234919d102752fdfdd78be877bada75933627edde56c294fc",
+  "previous": null,
+  "publication": {
+    "at_risk": 317152,
+    "changes": {
+      "ambiguous": 4,
+      "ambiguous_share": "0.00001422",
+      "clean": {
+        "count": 3210,
+        "denominator": 281355,
+        "interval_95": [
+          "0.01101991",
+          "0.01180835"
+        ],
+        "share": "0.01140907"
+      }
+    },
+    "classification": "evidence_of_post_origination_change",
+    "contrast": {
+      "all_other": {
+        "clean": 2790,
+        "interval_95": [
+          "0.00958869",
+          "0.01032724"
+        ],
+        "qualifying": 280321,
+        "share": "0.00995288"
+      },
+      "moved_to_charge_off": {
+        "clean": 420,
+        "interval_95": [
+          "0.37607469",
+          "0.43684001"
+        ],
+        "qualifying": 1034,
+        "share": "0.40618956"
+      }
+    },
+    "coverage": {
+      "charged_off": {
+        "denominator": 6893,
+        "indicator": "meets",
+        "numerator": 6306,
+        "share": "0.91484114"
+      },
+      "overall": {
+        "denominator": 317152,
+        "numerator": 281355,
+        "share": "0.88712983"
+      }
+    },
+    "disclosure_control": {
+      "unprotected": {}
+    },
+    "earlier": {
+      "as_of": "2026-06-30",
+      "expected_sha256": "6c1e9132b5141a19f82bdc8ccafb86c9a01662461cad41ddb36a3cf409d8a4fe",
+      "file": "FOIA_7a_FY2020_Present_asof_260630.csv",
+      "rows": 388338,
+      "sha256": "6c1e9132b5141a19f82bdc8ccafb86c9a01662461cad41ddb36a3cf409d8a4fe"
+    },
+    "earlier_rows": {
+      "exclusions": {
+        "amount_missing_or_invalid": 0,
+        "amount_unequal": 0,
+        "approval_date_invalid": 0,
+        "approval_date_missing": 0,
+        "disbursed_after_snapshot": 0,
+        "disbursed_before_approval": 0,
+        "disbursement_date_invalid": 0,
+        "disbursement_date_mismatch": 1212,
+        "disbursement_date_missing": 71186,
+        "key_duplicated_earlier": 32243,
+        "key_duplicated_later": 2,
+        "key_incomplete": 0,
+        "unmatched_earlier_only": 2340
+      },
+      "qualifying": 281355,
+      "total": 388338
+    },
+    "failed_checks": [],
+    "id": "P2",
+    "later": {
+      "as_of": "2026-09-30",
+      "expected_sha256": "b56194df6da2c22c318fcfc9f8f087152bc54e2be391c4cc70316514c37ef8e6",
+      "file": "FOIA_7a_FY2020_Present_asof_260930.csv",
+      "rows": 403644,
+      "sha256": "b56194df6da2c22c318fcfc9f8f087152bc54e2be391c4cc70316514c37ef8e6"
+    },
+    "later_rows": {
+      "key_duplicated": 43846,
+      "key_incomplete": 0,
+      "matched_to_earlier": 343103,
+      "total": 403644,
+      "unmatched_later_only": 16695
+    },
+    "numeric_values": {
+      "earlier": {
+        "GrossApproval": {
+          "invalid": 0,
+          "missing": 0
+        },
+        "InitialInterestRate": {
+          "invalid": 0,
+          "missing": 8
+        }
+      },
+      "later": {
+        "GrossApproval": {
+          "invalid": 0,
+          "missing": 0
+        },
+        "InitialInterestRate": {
+          "invalid": 0,
+          "missing": 8
+        }
+      }
+    },
+    "publication_reason": null,
+    "publication_status": "published",
+    "reason": "clean_change",
+    "rules": {
+      "coverage_minimum": "0.8",
+      "disclosure_control": {
+        "does_not_prove": "Immunity from arbitrary external auxiliary information, or from relations not listed here",
+        "guarantee_scope": "The small-cell suppression guarantee covers neither the mandatory exact exceptions nor the published totals.",
+        "labels": {
+          "omission_reasons": [
+            "not_protectable",
+            "search_incomplete"
+          ],
+          "omitted": "omitted",
+          "withheld": "suppressed"
+        },
+        "mandatory_exact_exceptions": {
+          "counts": {
+            "ambiguous term-change count": "One total per comparison",
+            "clean term-change count": "One total per comparison",
+            "exclusion counts": "Each reason in the earlier file, and incomplete, repeated and unmatched keys in the later file",
+            "invalid-value counts": "GrossApproval and InitialInterestRate, one total per field and file",
+            "missing-value counts": "GrossApproval and InitialInterestRate, one total per field and file"
+          },
+          "limit": "Only the totals named here. No subgroup, cross-tabulation or overlapping breakdown of them is an exception. Missing, zero and invalid terms by group stay protected.",
+          "protection": "None. Small-cell suppression does not protect these counts.",
+          "rule": "Deliberate reporting exceptions to primary suppression. Published exactly even from 1 through 9."
+        },
+        "not_claimed": "This is statistical disclosure control of a report. It is not anonymization and not differential privacy, and it does not protect against outside data. A reader who reruns the complete algorithm is covered by the Star Rule. It leaves at least two values possible for each withheld count and says nothing about how many there are or how likely they are. A report that falls back makes no such claim.",
+        "omitted_breakdowns": "The reason says why a breakdown was removed, or that a search for it was incomplete. Its counts are checked against the finished report. Where one has no second table, the breakdown is listed under unprotected and no claim is made for it.",
+        "protected_blocks": [
+          "term_shares.LoanStatus",
+          "term_shares.RevolverStatus",
+          "exit_gap.ChargeOffDate",
+          "exit_gap.PaidInFullDate",
+          "primary_contrast",
+          "charged_off_coverage"
+        ],
+        "proves": "The published values, under the equations and constraints listed here, do not determine the withheld count.",
+        "published_totals": {
+          "rule": "Report denominators, not breakdown cells. Published exactly and intentionally unprotected.",
+          "values": [
+            "file rows",
+            "at-risk rows",
+            "qualifying rows",
+            "matched later rows",
+            "overall coverage"
+          ]
+        },
+        "search_limits": {
+          "budget_scope": "One withheld positive count in one evaluation of steps 1 to 11. Steps 6 and 10, all their rounds and all methods share it, and it never starts anew within the evaluation. Each further table that the Star Rule evaluates is a separate evaluation with its own budgets, because its text must not depend on who asked for it. This is not a budget for the whole comparison: the total is bounded by the number of evaluations.",
+          "candidate": "One complete table proposed by an exchange or an enumeration, or one partial table: a set of cell ranges examined by branch and bound",
+          "candidates_per_count": 2000
+        },
+        "withheld_positive_counts_below": 10
+      }
+    },
+    "tier_2": {
+      "earlier": {
+        "exit_gap": {
+          "ChargeOffDate": {
+            "bins": {
+              "-1..1": "suppressed",
+              "-12..-2": 362,
+              "2..12": 276,
+              "<=-13": 5749,
+              ">=13": 414
+            },
+            "not_computable": "suppressed"
+          },
+          "PaidInFullDate": {
+            "bins": {
+              "-1..1": 2728,
+              "-12..-2": 2825,
+              "2..12": 468,
+              "<=-13": 62103,
+              ">=13": "suppressed"
+            },
+            "not_computable": "suppressed"
+          }
+        },
+        "relations": {
+          "ChargeOffDate": {
+            "exits_equal_status_rows": false,
+            "not_computable_equals_unusable_terms": true
+          },
+          "PaidInFullDate": {
+            "exits_equal_status_rows": false,
+            "not_computable_equals_unusable_terms": false
+          }
+        },
+        "term_shares": {
+          "LoanStatus": {
+            "CANCLD": {
+              "invalid": {
+                "count": 0,
+                "share": "0E-8"
+              },
+              "missing": {
+                "count": 0,
+                "share": "0E-8"
+              },
+              "not a multiple of 12": {
+                "count": 3354,
+                "share": "0.06694076"
+              },
+              "rows": 50104,
+              "zero": {
+                "count": 0,
+                "share": "0E-8"
+              }
+            },
+            "CHGOFF": {
+              "invalid": {
+                "count": "suppressed",
+                "share": null
+              },
+              "missing": {
+                "count": "suppressed",
+                "share": null
+              },
+              "not a multiple of 12": {
+                "count": 4758,
+                "share": "0.69026549"
+              },
+              "rows": 6893,
+              "zero": {
+                "count": "suppressed",
+                "share": null
+              }
+            },
+            "COMMIT": {
+              "invalid": {
+                "count": 0,
+                "share": "0E-8"
+              },
+              "missing": {
+                "count": 0,
+                "share": "0E-8"
+              },
+              "not a multiple of 12": {
+                "count": 1079,
+                "share": "0.05118839"
+              },
+              "rows": 21079,
+              "zero": {
+                "count": 0,
+                "share": "0E-8"
+              }
+            },
+            "EXEMPT": {
+              "invalid": {
+                "count": "suppressed",
+                "share": null
+              },
+              "missing": {
+                "count": "suppressed",
+                "share": null
+              },
+              "not a multiple of 12": {
+                "count": "suppressed",
+                "share": null
+              },
+              "rows": 242061,
+              "zero": {
+                "count": "suppressed",
+                "share": null
+              }
+            },
+            "PIF": {
+              "invalid": {
+                "count": "suppressed",
+                "share": null
+              },
+              "missing": {
+                "count": "suppressed",
+                "share": null
+              },
+              "not a multiple of 12": {
+                "count": "suppressed",
+                "share": null
+              },
+              "rows": 68201,
+              "zero": {
+                "count": "suppressed",
+                "share": null
+              }
+            },
+            "missing": {
+              "invalid": {
+                "count": 0,
+                "share": null
+              },
+              "missing": {
+                "count": "suppressed",
+                "share": null
+              },
+              "not a multiple of 12": {
+                "count": 0,
+                "share": null
+              },
+              "rows": 0,
+              "zero": {
+                "count": 0,
+                "share": null
+              }
+            },
+            "other": {
+              "invalid": {
+                "count": 0,
+                "share": null
+              },
+              "missing": {
+                "count": 0,
+                "share": null
+              },
+              "not a multiple of 12": {
+                "count": 0,
+                "share": null
+              },
+              "rows": 0,
+              "zero": {
+                "count": 0,
+                "share": null
+              }
+            }
+          },
+          "RevolverStatus": {
+            "0": {
+              "invalid": {
+                "count": "suppressed",
+                "share": null
+              },
+              "missing": {
+                "count": "suppressed",
+                "share": null
+              },
+              "not a multiple of 12": {
+                "count": "suppressed",
+                "share": null
+              },
+              "rows": 284931,
+              "zero": {
+                "count": "suppressed",
+                "share": null
+              }
+            },
+            "1": {
+              "invalid": {
+                "count": "suppressed",
+                "share": null
+              },
+              "missing": {
+                "count": "suppressed",
+                "share": null
+              },
+              "not a multiple of 12": {
+                "count": "suppressed",
+                "share": null
+              },
+              "rows": 103407,
+              "zero": {
+                "count": "suppressed",
+                "share": null
+              }
+            },
+            "missing": {
+              "invalid": {
+                "count": 0,
+                "share": null
+              },
+              "missing": {
+                "count": 0,
+                "share": null
+              },
+              "not a multiple of 12": {
+                "count": 0,
+                "share": null
+              },
+              "rows": 0,
+              "zero": {
+                "count": 0,
+                "share": null
+              }
+            },
+            "other": {
+              "invalid": {
+                "count": 0,
+                "share": null
+              },
+              "missing": {
+                "count": 0,
+                "share": null
+              },
+              "not a multiple of 12": {
+                "count": 0,
+                "share": null
+              },
+              "rows": 0,
+              "zero": {
+                "count": 0,
+                "share": null
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "publication_reason": null,
+  "publication_sha256": "b52b4faf7a9c9d87d8fd8a84a4c6394debd8b4ffd22a6dc7a0f6e492bb9e6fa2",
+  "publication_status": "published",
+  "runtime": {
+    "platform": "Windows-11-10.0.26200-SP0",
+    "python": "3.12.10"
+  },
+  "sources": {
+    "FOIA_7a_FY2020_Present_asof_260630.csv": "6c1e9132b5141a19f82bdc8ccafb86c9a01662461cad41ddb36a3cf409d8a4fe",
+    "FOIA_7a_FY2020_Present_asof_260930.csv": "b56194df6da2c22c318fcfc9f8f087152bc54e2be391c4cc70316514c37ef8e6"
+  },
+  "started": "2026-12-24T08:34:04Z",
+  "withheld": null
+}

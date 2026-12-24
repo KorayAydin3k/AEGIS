@@ -1,0 +1,32 @@
+{
+  "attempt": "P2-1",
+  "code": {
+    "commit": "04a2ec2cb52512898d2c8babce324f3a96acf3eb",
+    "committed": true,
+    "modules": {
+      "sba_term_attempts.py": "014e2ef1ec251c9e3af8615fea53eaad5f179614227a0ac653caf7957d41d88f",
+      "sba_term_availability.py": "498e83ce10d7e1b26224888a8e7d59226a2e2e9f1d507d92de5f10e1b56e63cf",
+      "sba_term_disclosure.py": "10ae9771126638fdb9f50fd0b6f0af660e7aa89be96ceabccc23ed4a6df47f4c"
+    }
+  },
+  "comparison": "P2",
+  "kind": "first",
+  "parameters": {
+    "candidates_per_count": 2000,
+    "first_moves": 6,
+    "seconds": 600,
+    "spread_moves": 12,
+    "withheld_below": 10
+  },
+  "plan_sha256": "291dd6c1d0cdaf5234919d102752fdfdd78be877bada75933627edde56c294fc",
+  "previous": null,
+  "runtime": {
+    "platform": "Windows-11-10.0.26200-SP0",
+    "python": "3.12.10"
+  },
+  "sources": {
+    "FOIA_7a_FY2020_Present_asof_260630.csv": "6c1e9132b5141a19f82bdc8ccafb86c9a01662461cad41ddb36a3cf409d8a4fe",
+    "FOIA_7a_FY2020_Present_asof_260930.csv": "b56194df6da2c22c318fcfc9f8f087152bc54e2be391c4cc70316514c37ef8e6"
+  },
+  "started": "2026-12-24T08:34:04Z"
+}
