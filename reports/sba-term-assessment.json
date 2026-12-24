@@ -1,0 +1,797 @@
+{
+  "schema_version": 1,
+  "assessment_id": "sba-term-assessment",
+  "assessment_date": "2026-12-24",
+  "document_status": "final",
+  "purpose": "Methodological annotation of published SBA 7(a) results after the term availability audit. It references historical reports and changes none of them.",
+  "vocabulary": {
+    "post_origination_mutability": [
+      "observed",
+      "not_observed_in_window",
+      "not_determinable"
+    ],
+    "point_in_time_availability": [
+      "verified",
+      "unverified"
+    ],
+    "leakage_status": [
+      "potential_not_proven",
+      "confirmed",
+      "excluded"
+    ],
+    "model_input_status": [
+      "direct_model_input",
+      "not_a_model_input"
+    ],
+    "reassessment_status": [
+      "required",
+      "not_required",
+      "pending_quantification",
+      "follows_parent"
+    ]
+  },
+  "provenance": {
+    "repository_commit": "15a9da94ffbece408cef3a6e61a0fd8d911fdeb0",
+    "audit_code_commit": "04a2ec2cb52512898d2c8babce324f3a96acf3eb",
+    "attempt_records_commit": "15a9da94ffbece408cef3a6e61a0fd8d911fdeb0",
+    "protocol": {
+      "path": "docs/sba-term-availability.md",
+      "sha256": "79407df74d3c9904de6931ac411115bf14adb7a8782c07e3722b08b23e79c2ad"
+    },
+    "plan": {
+      "path": "benchmarks/sba_term_availability_plan.json",
+      "sha256": "291dd6c1d0cdaf5234919d102752fdfdd78be877bada75933627edde56c294fc"
+    },
+    "source_pins": {
+      "path": "benchmarks/sba_term_availability_sources.json",
+      "sha256": "3fb3acb6a5977841be2008723e1c7ba82f26b31da29caa06abdcde3456280967"
+    },
+    "source_snapshots": {
+      "fy2010-2019-2026-06-30": {
+        "file": "FOIA_7a_FY2010_FY2019_asof_260630.csv",
+        "sha256": "01a3e2c7988a6f4052e53f218a309feb2ec2fe42887bebdc0fa94ac8b1024ade",
+        "pinned_by": "benchmarks/sba_term_availability_sources.json",
+        "use": "hash_verified_only"
+      },
+      "fy2010-2019-2026-09-30": {
+        "file": "FOIA_7a_FY2010_FY2019_asof_260930.csv",
+        "sha256": "39aa32b71fb5dbb4bfb178c9b3d597c92bb6903622027c2f8360d13e57d0abb2",
+        "pinned_by": "benchmarks/sba_term_availability_plan.json",
+        "use": "hash_verified_and_counted"
+      },
+      "fy2020-present-2026-06-30": {
+        "file": "FOIA_7a_FY2020_Present_asof_260630.csv",
+        "sha256": "6c1e9132b5141a19f82bdc8ccafb86c9a01662461cad41ddb36a3cf409d8a4fe",
+        "pinned_by": "benchmarks/sba_term_availability_plan.json",
+        "use": "hash_verified_and_counted"
+      },
+      "fy2020-present-2026-09-30": {
+        "file": "FOIA_7a_FY2020_Present_asof_260930.csv",
+        "sha256": "b56194df6da2c22c318fcfc9f8f087152bc54e2be391c4cc70316514c37ef8e6",
+        "pinned_by": "benchmarks/sba_term_availability_plan.json",
+        "use": "hash_verified_and_counted"
+      }
+    },
+    "historical_reports": [
+      {
+        "report_id": "sba7a-36m",
+        "path": "reports/sba7a-36m.json",
+        "sha256": "65bb1979ba9e07829f65832dea2920f3bc5091d3e61e35ef68c600711741f07d"
+      },
+      {
+        "report_id": "sba-challengers",
+        "path": "reports/sba-challengers.json",
+        "sha256": "ecb2c75c6045debd1c8f2a799cd95186921d9c08a79872bdaa851b1da8a56cc8"
+      },
+      {
+        "report_id": "sba-temporal-sensitivity",
+        "path": "reports/sba-temporal-sensitivity.json",
+        "sha256": "3fdebec6660dc51bc0311fa56fbbed22e9e0722c4ae7279594b6e661846904cf"
+      },
+      {
+        "report_id": "sba-holdout-2022",
+        "path": "reports/sba-holdout-2022.json",
+        "sha256": "bff74a91e2180edf9c48f08e9890002359a8cad2d278b121490db2d3c3c1a1c4"
+      },
+      {
+        "report_id": "sba-calibration-2023",
+        "path": "reports/sba-calibration-2023.json",
+        "sha256": "612c45e9e587e294a3f21d9edb93cf77cca65a5aa6704e1000f10e7f78007dd6"
+      },
+      {
+        "report_id": "sba-capacity-2022",
+        "path": "reports/sba-capacity-2022.json",
+        "sha256": "6f19cd6efe86f4d8d304ea2224946f49d880816d8184e439b778fa3ea6696caf"
+      },
+      {
+        "report_id": "sba-intervention-2022",
+        "path": "reports/sba-intervention-2022.json",
+        "sha256": "aadade9bdff8577e57282f56355da2014dd343306318be811c9707e9f5abd119"
+      },
+      {
+        "report_id": "sba-snapshot-queues",
+        "path": "reports/sba-snapshot-queues.json",
+        "sha256": "67663994f81710d153ac2f7a387954ffd139c668676337f99456efed446d636a"
+      },
+      {
+        "report_id": "sba-snapshot-revisions",
+        "path": "reports/sba-snapshot-revisions.json",
+        "sha256": "905b90f9cb18ca5c01af7a846e72c8aa2995158b9459f3dd736866aa6059c5f6"
+      }
+    ],
+    "model_code": [
+      {
+        "path": "benchmarks/aegis_sba_batch.py",
+        "sha256": "5303fc5d74cf0e32c4b28bff46ed9dcf20afeb1cef3435be7858df498820db85"
+      },
+      {
+        "path": "benchmarks/sba_challengers.py",
+        "sha256": "f63a420475d1643d53d32cc2d4c752e3e75fda067b55ab0f7d101f9add3d0d28"
+      },
+      {
+        "path": "benchmarks/sba_temporal_sensitivity.py",
+        "sha256": "2d87255d9f2ecc74c80cd9ce81f0ed30086698aa77f329f2a5fec8b71a54d529"
+      },
+      {
+        "path": "benchmarks/sba_holdout_2022.py",
+        "sha256": "b08f8ffe9d4bb768f2dad130fe6526d8cc63ee5577bd4787be078353c9b3d5bf"
+      },
+      {
+        "path": "benchmarks/sba_calibration_2023.py",
+        "sha256": "3dd4bcd6e60c3ab1f19ddd293ce8396c0d0b106bf08af06d3f79c1e9607e57ea"
+      },
+      {
+        "path": "benchmarks/sba_capacity_2022.py",
+        "sha256": "b4e0bd5a46690ac9e66005f02fa543ff9a3376b06508093b9b94c9425dca4ce5"
+      },
+      {
+        "path": "benchmarks/sba_snapshot_queues.py",
+        "sha256": "0c91e35865807406cd7f5e0dd2e360f9e6c9a6dfefef95b573593bcc496478bb"
+      },
+      {
+        "path": "benchmarks/sba_snapshot_revisions.py",
+        "sha256": "013dfdb33f2ef18ea42ca73df2d0c959e293f6727883f70d9b9befb2381da086"
+      },
+      {
+        "path": "src/aegis/intervention.py",
+        "sha256": "20289a00357b89029cce86c770bae31af5f013d343d7c71c66844caaab1fb752"
+      }
+    ]
+  },
+  "audit_finding": {
+    "field": "TermInMonths",
+    "post_origination_mutability": "observed",
+    "point_in_time_availability": "unverified",
+    "leakage_status": "potential_not_proven",
+    "leakage_status_scope": "Applies only to the models listed in direct_feature_dependencies.",
+    "observation_window": {
+      "from": "2026-06-30",
+      "to": "2026-09-30"
+    },
+    "comparisons": [
+      {
+        "comparison_id": "P1",
+        "attempt_id": "P1-1",
+        "classification": "evidence_of_post_origination_change",
+        "classification_reason": "clean_change",
+        "publication_status": "published",
+        "publication_sha256": "6d188103ad08d3b9e6508ab70957d685057ccc910f91da43c2be3fe0e2c26daa",
+        "source_snapshot_ids": [
+          "fy2010-2019-2026-06-30",
+          "fy2010-2019-2026-09-30"
+        ],
+        "start_record": {
+          "path": "benchmarks/sba_term_attempt_records/P1-1.start.json",
+          "sha256": "883c1357222ce182c8955540e54bbcf49f4586af289c2ca3f54753b09be8117d"
+        },
+        "end_record": {
+          "path": "benchmarks/sba_term_attempt_records/P1-1.end.json",
+          "sha256": "8c565a177e9924f22a5ff9e39273f6922da8abcfe8fe06c6a41107a20340900a"
+        }
+      },
+      {
+        "comparison_id": "P2",
+        "attempt_id": "P2-1",
+        "classification": "evidence_of_post_origination_change",
+        "classification_reason": "clean_change",
+        "publication_status": "published",
+        "publication_sha256": "b52b4faf7a9c9d87d8fd8a84a4c6394debd8b4ffd22a6dc7a0f6e492bb9e6fa2",
+        "source_snapshot_ids": [
+          "fy2020-present-2026-06-30",
+          "fy2020-present-2026-09-30"
+        ],
+        "start_record": {
+          "path": "benchmarks/sba_term_attempt_records/P2-1.start.json",
+          "sha256": "a5b0f3e81f840332d8c4bbfcd513b23642dbc74da8900193de9b2b25c650a478"
+        },
+        "end_record": {
+          "path": "benchmarks/sba_term_attempt_records/P2-1.end.json",
+          "sha256": "c56a0a337069c1a3bd788cd5789880c04bc32a84f5baf26faeee6676b02fb34c"
+        }
+      }
+    ],
+    "counts": "Not repeated here. The committed end records hold the complete sanitized publications.",
+    "combined_report": {
+      "sha256": "4238678cf8b4bc386b317964ef4e4874e08418ef86e49b64959fb75c70a10177",
+      "in_repository": false,
+      "note": "Local output of the run. sba_term_attempts.assemble() rebuilds the same bytes from the committed records."
+    }
+  },
+  "direct_feature_dependencies": [
+    {
+      "id": "sba7a-36m/origination",
+      "report_id": "sba7a-36m",
+      "model_key": "origination",
+      "specification": "benchmarks/aegis_sba_batch.py:102",
+      "estimator": "logistic regression",
+      "model_input_status": "direct_model_input",
+      "input_feature": "term_years",
+      "source_field": "TermInMonths",
+      "derivation": "benchmarks/aegis_sba_batch.py:72",
+      "also_sample_filtered": true,
+      "result_pointers": [
+        "/annual/0/origination",
+        "/annual/1/origination"
+      ],
+      "temporal_availability_concern": "Training and evaluation read the term published in the 2026-09-30 snapshot. The value held at the prediction date, first disbursement, is unknown.",
+      "leakage_status": "potential_not_proven",
+      "reassessment_status": "required",
+      "why_not_proof_of_inflation": "The audit compares two later snapshots. It does not show the value at first disbursement and does not break changes down by the loans this model trained on or was evaluated on. Part of its gain over the amount-only model remains without term. See claim_corrections."
+    },
+    {
+      "id": "sba-challengers/logistic",
+      "report_id": "sba-challengers",
+      "model_key": "logistic",
+      "specification": "benchmarks/sba_challengers.py:18",
+      "estimator": "logistic regression",
+      "model_input_status": "direct_model_input",
+      "input_feature": "term_years",
+      "source_field": "TermInMonths",
+      "derivation": "benchmarks/aegis_sba_batch.py:72",
+      "also_sample_filtered": true,
+      "result_pointers": [
+        "/periods/0/models/logistic",
+        "/periods/1/models/logistic",
+        "/periods/2/models/logistic"
+      ],
+      "temporal_availability_concern": "Training and evaluation read the term published in the 2026-09-30 snapshot. The value held at the prediction date, first disbursement, is unknown.",
+      "leakage_status": "potential_not_proven",
+      "reassessment_status": "required",
+      "why_not_proof_of_inflation": "The audit compares two later snapshots. It does not show the value at first disbursement and does not break changes down by the loans this model trained on or was evaluated on. The published difference from logistic_without_term measures sensitivity to the field, not its cause.",
+      "term_free_counterpart": "sba-challengers/logistic_without_term",
+      "same_published_results_as": {
+        "id": "sba7a-36m/origination",
+        "periods": [
+          "2017",
+          "2018"
+        ]
+      }
+    },
+    {
+      "id": "sba-challengers/spline_logistic",
+      "report_id": "sba-challengers",
+      "model_key": "spline_logistic",
+      "specification": "benchmarks/sba_challengers.py:20",
+      "estimator": "spline logistic regression",
+      "model_input_status": "direct_model_input",
+      "input_feature": "term_years",
+      "source_field": "TermInMonths",
+      "derivation": "benchmarks/aegis_sba_batch.py:72",
+      "also_sample_filtered": true,
+      "result_pointers": [
+        "/periods/0/models/spline_logistic",
+        "/periods/1/models/spline_logistic",
+        "/periods/2/models/spline_logistic"
+      ],
+      "temporal_availability_concern": "Training and evaluation read the term published in the 2026-09-30 snapshot. The value held at the prediction date, first disbursement, is unknown.",
+      "leakage_status": "potential_not_proven",
+      "reassessment_status": "required",
+      "why_not_proof_of_inflation": "The audit compares two later snapshots. It does not show the value at first disbursement and does not break changes down by the loans this model trained on or was evaluated on. No term-free counterpart was published for this model, so its sensitivity to the field is not known.",
+      "term_free_counterpart": null
+    },
+    {
+      "id": "sba-challengers/hist_boost",
+      "report_id": "sba-challengers",
+      "model_key": "hist_boost",
+      "specification": "benchmarks/sba_challengers.py:24",
+      "estimator": "histogram gradient boosting",
+      "model_input_status": "direct_model_input",
+      "input_feature": "term_years",
+      "source_field": "TermInMonths",
+      "derivation": "benchmarks/aegis_sba_batch.py:72",
+      "also_sample_filtered": true,
+      "result_pointers": [
+        "/periods/0/models/hist_boost",
+        "/periods/1/models/hist_boost",
+        "/periods/2/models/hist_boost"
+      ],
+      "temporal_availability_concern": "Training and evaluation read the term published in the 2026-09-30 snapshot. The value held at the prediction date, first disbursement, is unknown.",
+      "leakage_status": "potential_not_proven",
+      "reassessment_status": "required",
+      "why_not_proof_of_inflation": "The audit compares two later snapshots. It does not show the value at first disbursement and does not break changes down by the loans this model trained on or was evaluated on. Its large published gain over hist_boost_without_term is consistent with leakage and also with a term that is informative at origination. The published evidence cannot separate the two.",
+      "term_free_counterpart": "sba-challengers/hist_boost_without_term"
+    }
+  ],
+  "sample_selection_dependencies": {
+    "filters": [
+      {
+        "filter_id": "positive-term",
+        "rule": "TermInMonths > 0",
+        "location": "benchmarks/aegis_sba_batch.py:65",
+        "applied_by": "prepare()",
+        "scope": "Every SBA study that calls prepare(), whether or not term is a model input."
+      }
+    ],
+    "disclosure": {
+      "form": "limits_from_published_values",
+      "note": "<10 includes zero. Every rate label is an upper limit that follows from the count limits and totals published here and in the referenced reports, so it is the same for every count they allow. It is null where the file supplies fewer than 10,000 positive-term loans to the cohort or no such limit exists. The count of the training cohort is given as >=10 only, because an upper end combined with other published totals would narrow it. No change of a charge-off rate is reported, because it would narrow the unpublished number of excluded charge-offs. The audit plan protects counts from 1 through 9 in the audit report. This file follows that rule by analogy."
+    },
+    "cohorts": [
+      {
+        "cohort_id": "training-closed-before-2022",
+        "definition": "36-month outcome window closed before 2022-01-01",
+        "defined_at": [
+          "benchmarks/sba_holdout_2022.py:63",
+          "benchmarks/sba_calibration_2023.py:22"
+        ],
+        "shared_by_reports": [
+          "sba-holdout-2022",
+          "sba-calibration-2023"
+        ]
+      },
+      {
+        "cohort_id": "calibration-2019",
+        "definition": "First disbursed in 2019, outcome window closed before 2023-01-01",
+        "defined_at": [
+          "benchmarks/sba_calibration_2023.py:23"
+        ],
+        "shared_by_reports": [
+          "sba-calibration-2023"
+        ]
+      },
+      {
+        "cohort_id": "test-2022",
+        "definition": "First disbursed in calendar 2022",
+        "defined_at": [
+          "benchmarks/sba_holdout_2022.py:64"
+        ],
+        "shared_by_reports": [
+          "sba-holdout-2022"
+        ]
+      },
+      {
+        "cohort_id": "test-2023-jan-sep",
+        "definition": "First disbursed from January through September 2023",
+        "defined_at": [
+          "benchmarks/sba_calibration_2023.py:24"
+        ],
+        "shared_by_reports": [
+          "sba-calibration-2023"
+        ]
+      }
+    ],
+    "snapshot_use": "The published models read the 2026-09-30 files. The FY2020-present June file is counted for comparison only. The FY2010-FY2019 June file belongs to the audit evidence. Its digest is verified and its loans are not counted. test-2023-jan-jun is measured for the June comparison, because only disbursements through June 2023 are mature in both FY2020-present files. The FY2020-present files cannot reach the training cohort, because their loans were approved too late.",
+    "measurements": {
+      "cohorts": {
+        "calibration-2019": {
+          "excluded_only_by_filter": [
+            {
+              "excluded_loans": "<10",
+              "filter_exclusion_rate": "<0.1%",
+              "positive_term_loans": ">=10000",
+              "snapshot_id": "fy2010-2019-2026-09-30"
+            },
+            {
+              "excluded_loans": "<10",
+              "filter_exclusion_rate": null,
+              "positive_term_loans": "<10000",
+              "snapshot_id": "fy2020-present-2026-06-30"
+            },
+            {
+              "excluded_loans": "<10",
+              "filter_exclusion_rate": null,
+              "positive_term_loans": "<10000",
+              "snapshot_id": "fy2020-present-2026-09-30"
+            }
+          ],
+          "filter_exclusion_rate": "<0.1%",
+          "june_to_september_filter_exclusion_rate_change": null,
+          "published_loans": 46512
+        },
+        "test-2022": {
+          "excluded_only_by_filter": [
+            {
+              "excluded_loans": "<10",
+              "filter_exclusion_rate": null,
+              "positive_term_loans": "<10000",
+              "snapshot_id": "fy2010-2019-2026-09-30"
+            },
+            {
+              "excluded_loans": "<10",
+              "filter_exclusion_rate": "<0.1%",
+              "positive_term_loans": ">=10000",
+              "snapshot_id": "fy2020-present-2026-06-30"
+            },
+            {
+              "excluded_loans": "<10",
+              "filter_exclusion_rate": "<0.1%",
+              "positive_term_loans": ">=10000",
+              "snapshot_id": "fy2020-present-2026-09-30"
+            }
+          ],
+          "filter_exclusion_rate": "<0.1%",
+          "june_to_september_filter_exclusion_rate_change": "<0.1 pp",
+          "published_loans": 45285
+        },
+        "test-2023-jan-jun": {
+          "excluded_only_by_filter": [
+            {
+              "excluded_loans": "<10",
+              "filter_exclusion_rate": "<0.1%",
+              "positive_term_loans": ">=10000",
+              "snapshot_id": "fy2020-present-2026-06-30"
+            },
+            {
+              "excluded_loans": "<10",
+              "filter_exclusion_rate": "<0.1%",
+              "positive_term_loans": ">=10000",
+              "snapshot_id": "fy2020-present-2026-09-30"
+            }
+          ],
+          "filter_exclusion_rate": null,
+          "june_to_september_filter_exclusion_rate_change": "<0.1 pp",
+          "published_loans": null
+        },
+        "test-2023-jan-sep": {
+          "excluded_only_by_filter": [
+            {
+              "excluded_loans": "<10",
+              "filter_exclusion_rate": null,
+              "positive_term_loans": "<10000",
+              "snapshot_id": "fy2010-2019-2026-09-30"
+            },
+            {
+              "excluded_loans": "<10",
+              "filter_exclusion_rate": "<0.1%",
+              "positive_term_loans": ">=10000",
+              "snapshot_id": "fy2020-present-2026-09-30"
+            }
+          ],
+          "filter_exclusion_rate": "<0.1%",
+          "published_loans": 36655
+        },
+        "training-closed-before-2022": {
+          "excluded_only_by_filter": [
+            {
+              "excluded_loans": ">=10",
+              "filter_exclusion_rate": "<1%",
+              "positive_term_loans": ">=10000",
+              "snapshot_id": "fy2010-2019-2026-09-30"
+            }
+          ],
+          "filter_exclusion_rate": "<1%",
+          "published_loans": 436404
+        }
+      },
+      "definitions": {
+        "eligible_loans": "Loans of one cohort in one snapshot that pass every rule of prepare() except TermInMonths > 0",
+        "excluded_loans": "Eligible loans whose term is missing, zero or negative, removed by the filter alone",
+        "filter_exclusion_rate": {
+          "denominator": "positive_term_loans + excluded_loans",
+          "label": "Upper limit that follows from the published values alone. It is the same for every count they allow.",
+          "numerator": "excluded_loans",
+          "scope": "Per snapshot and cohort. The rate of a whole cohort pools the 2026-09-30 snapshots."
+        },
+        "june_to_september_filter_exclusion_rate_change": "Size of the difference between the filter exclusion rates of one cohort in the 2026-06-30 and 2026-09-30 snapshots, in percentage points",
+        "positive_term_loans": "Eligible loans with TermInMonths > 0, the loans the studies used"
+      },
+      "robustness": {
+        "capture_lead_2022_keeps_its_sign": true,
+        "log_loss_rise_2023_keeps_its_sign": true,
+        "restored_test_loans_at_most": {
+          "test-2022": 18,
+          "test-2023-jan-sep": 18
+        }
+      },
+      "script_version": "2.0.0"
+    },
+    "upper_bounds": {
+      "basis": "Every loan of these cohorts also belongs to a measured cohort of the same FY2010-FY2019 September file under the same filter. These are limits from containment, not separate counts.",
+      "cohorts": [
+        {
+          "cohorts": [
+            "2017 evaluation",
+            "2018 evaluation",
+            "training for 2017",
+            "training for 2018",
+            "training for January to September 2019"
+          ],
+          "report_ids": [
+            "sba7a-36m",
+            "sba-challengers"
+          ],
+          "contained_in": "training-closed-before-2022",
+          "excluded_loans_at_most": 688,
+          "limit_source": {
+            "report_id": "sba7a-36m",
+            "pointer": "/counts/other_exclusions_after_disbursement"
+          },
+          "note": "The limit is the published number of loans in this file left out after disbursement for any reason. It covers the union of these cohorts. sba7a-36m has no 2019 period."
+        },
+        {
+          "cohorts": [
+            "January to September 2019 evaluation"
+          ],
+          "report_ids": [
+            "sba-challengers"
+          ],
+          "contained_in": "calibration-2019",
+          "excluded_loans": "<10"
+        }
+      ]
+    },
+    "models": [
+      {
+        "id": "sba-holdout-2022/logistic_without_term",
+        "report_id": "sba-holdout-2022",
+        "model_key": "logistic_without_term",
+        "model_input_status": "not_a_model_input",
+        "filter_id": "positive-term",
+        "cohort_ids": [
+          "training-closed-before-2022",
+          "test-2022"
+        ],
+        "result_pointers": [
+          "/periods/year/models/logistic_without_term",
+          "/periods/Q1/models/logistic_without_term",
+          "/periods/Q2/models/logistic_without_term",
+          "/periods/Q3/models/logistic_without_term",
+          "/periods/Q4/models/logistic_without_term"
+        ],
+        "reassessment_status": "not_required"
+      },
+      {
+        "id": "sba-holdout-2022/hist_boost_without_term",
+        "report_id": "sba-holdout-2022",
+        "model_key": "hist_boost_without_term",
+        "model_input_status": "not_a_model_input",
+        "filter_id": "positive-term",
+        "cohort_ids": [
+          "training-closed-before-2022",
+          "test-2022"
+        ],
+        "result_pointers": [
+          "/periods/year/models/hist_boost_without_term",
+          "/periods/Q1/models/hist_boost_without_term",
+          "/periods/Q2/models/hist_boost_without_term",
+          "/periods/Q3/models/hist_boost_without_term",
+          "/periods/Q4/models/hist_boost_without_term"
+        ],
+        "reassessment_status": "not_required"
+      },
+      {
+        "id": "sba-calibration-2023/hist_boost_without_term",
+        "report_id": "sba-calibration-2023",
+        "model_key": "hist_boost_without_term",
+        "model_input_status": "not_a_model_input",
+        "filter_id": "positive-term",
+        "cohort_ids": [
+          "training-closed-before-2022",
+          "calibration-2019",
+          "test-2023-jan-sep"
+        ],
+        "result_pointers": [
+          "/periods/all/raw",
+          "/periods/all/calibrated",
+          "/periods/Q1/raw",
+          "/periods/Q1/calibrated",
+          "/periods/Q2/raw",
+          "/periods/Q2/calibrated",
+          "/periods/Q3/raw",
+          "/periods/Q3/calibrated"
+        ],
+        "reassessment_status": "not_required"
+      }
+    ],
+    "conclusion": {
+      "statement": "The measured filter effects do not currently justify reassessing the 2022 and 2023 results.",
+      "robustness": "With fitted models, scores and tie order held fixed, restoring every excluded test loan cannot reverse the sign of the 2022 capture difference or of the 2023 log loss change.",
+      "not_established": [
+        "The 2022 bootstrap interval was not recomputed. Its published lower bound is close to zero.",
+        "The effect of the excluded training and calibration loans on fitted scores was not measured, because no model was refitted."
+      ],
+      "interval_pointer": {
+        "report_id": "sba-holdout-2022",
+        "pointer": "/annual_extra_caught_paired_loan_bootstrap_95"
+      }
+    },
+    "evidence": {
+      "method": "The script counts loans that pass every rule of prepare() except the term filter, compares the positive-term counts with the published ones and stops on a difference. --check hashes all four source files, rebuilds this document from committed evidence and compares every field. Free text is compared with a reviewed digest held in the script. These are aggregate calculations on the real source files. No model was fitted and no score recomputed.",
+      "command": "python benchmarks/sba_term_filter_effect.py --data-dir data/raw/sba7a --check reports/sba-term-assessment.json",
+      "code": [
+        {
+          "path": "benchmarks/sba_term_filter_effect.py",
+          "sha256": "50207c3cd0df11bc712d8247b73a94f6a106678da3c4c1cdee41335d001fc044"
+        },
+        {
+          "path": "tests/test_sba_term_filter_effect.py",
+          "sha256": "a70afbf7ccad26842481067caca66550464064985f314188f5a647edd7b9b413"
+        },
+        {
+          "path": "benchmarks/sba_term_attempts.py",
+          "sha256": "014e2ef1ec251c9e3af8615fea53eaad5f179614227a0ac653caf7957d41d88f"
+        },
+        {
+          "path": "benchmarks/sba_term_availability.py",
+          "sha256": "498e83ce10d7e1b26224888a8e7d59226a2e2e9f1d507d92de5f10e1b56e63cf"
+        },
+        {
+          "path": "benchmarks/sba_term_disclosure.py",
+          "sha256": "10ae9771126638fdb9f50fd0b6f0af660e7aa89be96ceabccc23ed4a6df47f4c"
+        }
+      ],
+      "code_note": "The script and its tests were added together with this file. They are not part of repository_commit. The three audit modules are unchanged since that commit.",
+      "independent_check": "The tests hold a second implementation in SQL that shares no counting code with the script. Both agree on synthetic loans and, when AEGIS_SBA_DATA names the folder of the source files, on the three counted snapshots.",
+      "production_function": "prepare() has not been run on the SBA files for this assessment. Its rules are rebuilt with the standard library. A test compares it with the script on synthetic loans only, and is skipped where pandas is missing. That is no validation of prepare() on real data.",
+      "requirements": "Python 3.12 with its standard library, git with the history of repository_commit, and the four pinned SBA files. The files are not in the repository."
+    }
+  },
+  "derived_results": [
+    {
+      "report_id": "sba-temporal-sensitivity",
+      "parent_report_id": "sba-challengers",
+      "reassessment_status": "follows_parent",
+      "note": "Its term gains compare direct-feature models with term-free models. The term gains inherit required. The four-input gaps use term-free models only and inherit pending_quantification."
+    },
+    {
+      "report_id": "sba-capacity-2022",
+      "parent_report_id": "sba-holdout-2022",
+      "reassessment_status": "follows_parent",
+      "note": "Same training and 2022 cohorts and the same two term-free models at other review budgets."
+    },
+    {
+      "report_id": "sba-intervention-2022",
+      "parent_report_id": "sba-capacity-2022",
+      "reassessment_status": "follows_parent",
+      "note": "Arithmetic on the published capacity counts."
+    },
+    {
+      "report_id": "sba-snapshot-queues",
+      "parent_report_id": "sba-holdout-2022",
+      "reassessment_status": "follows_parent",
+      "note": "Same training cohort and models. It scores the matched part of the 2022 cohort."
+    },
+    {
+      "report_id": "sba-snapshot-revisions",
+      "parent_report_id": null,
+      "reassessment_status": null,
+      "note": "No model, so no label is assigned. It compares four inputs, not term, so its count of changed model inputs says nothing about term."
+    }
+  ],
+  "pending_quantification": [
+    {
+      "id": "sba7a-36m/amount_only",
+      "report_id": "sba7a-36m",
+      "model_key": "amount_only",
+      "model_input_status": "not_a_model_input",
+      "filter_id": "positive-term",
+      "reassessment_status": "pending_quantification",
+      "result_pointers": [
+        "/annual/0/amount_only",
+        "/annual/1/amount_only"
+      ],
+      "reason": "Filter exclusions in its own training and evaluation cohorts were not counted separately. upper_bounds limits them by containment."
+    },
+    {
+      "id": "sba-challengers/hist_boost_without_term",
+      "report_id": "sba-challengers",
+      "model_key": "hist_boost_without_term",
+      "model_input_status": "not_a_model_input",
+      "filter_id": "positive-term",
+      "reassessment_status": "pending_quantification",
+      "result_pointers": [
+        "/periods/0/models/hist_boost_without_term",
+        "/periods/1/models/hist_boost_without_term",
+        "/periods/2/models/hist_boost_without_term"
+      ],
+      "reason": "Filter exclusions in its own training and evaluation cohorts were not counted separately. upper_bounds limits them by containment."
+    },
+    {
+      "id": "sba-challengers/logistic_without_term",
+      "report_id": "sba-challengers",
+      "model_key": "logistic_without_term",
+      "model_input_status": "not_a_model_input",
+      "filter_id": "positive-term",
+      "reassessment_status": "pending_quantification",
+      "result_pointers": [
+        "/periods/0/models/logistic_without_term",
+        "/periods/1/models/logistic_without_term",
+        "/periods/2/models/logistic_without_term"
+      ],
+      "reason": "Filter exclusions in its own training and evaluation cohorts were not counted separately. upper_bounds limits them by containment."
+    }
+  ],
+  "claim_corrections": [
+    {
+      "claim_id": "sba-2017-2018-additional-captures",
+      "periods": [
+        "2017",
+        "2018"
+      ],
+      "published_claim": "The five-field model captured 195 more charge-offs than the amount-only model at a 10% review budget.",
+      "published_total": 195,
+      "decomposition": {
+        "already_present_without_term": 67,
+        "additional_when_term_is_added": 128
+      },
+      "captured": {
+        "amount_only": 384,
+        "four_fields_without_term": 451,
+        "five_fields_with_term": 579
+      },
+      "method": "Nested comparison of published counts on the same two cohorts. No model was refitted.",
+      "causal_estimate": false,
+      "interpretation": "This is a decomposition of published results, not a causal estimate. The split depends on the order in which fields are added.",
+      "sources": [
+        {
+          "report_id": "sba7a-36m",
+          "pointers": [
+            "/annual/0/amount_only/caught",
+            "/annual/0/origination/caught",
+            "/annual/1/amount_only/caught",
+            "/annual/1/origination/caught"
+          ]
+        },
+        {
+          "report_id": "sba-challengers",
+          "pointers": [
+            "/periods/0/models/logistic_without_term/caught",
+            "/periods/1/models/logistic_without_term/caught"
+          ]
+        }
+      ],
+      "historical_report_changed": false,
+      "claim_locations": [
+        "README.md:106",
+        "RESEARCH.md:36",
+        "RESEARCH.md:41",
+        "docs/research-platform-review.md:40"
+      ]
+    }
+  ],
+  "unresolved_questions": [
+    {
+      "id": "approval-time-availability",
+      "question": "Which term was on record at approval and at first disbursement?",
+      "status": "unverified"
+    },
+    {
+      "id": "nature-of-changes",
+      "question": "Are the observed changes corrections or other post-origination updates?",
+      "status": "unresolved"
+    },
+    {
+      "id": "performance-inflation",
+      "question": "Did later term values inflate the results of the four direct-feature models?",
+      "status": "not_demonstrated"
+    },
+    {
+      "id": "cohorts-2017-2018",
+      "question": "How many loans does the filter exclude from the 2017 and 2018 evaluation cohorts and their training sets?",
+      "status": "bounded_not_quantified"
+    },
+    {
+      "id": "cohort-2019-jan-sep",
+      "question": "How many loans does the filter exclude from the January to September 2019 challenger cohort and its training set?",
+      "status": "bounded_not_quantified"
+    }
+  ],
+  "limitations": [
+    "The audit covers changes between 2026-06-30 and 2026-09-30. Earlier edits are invisible.",
+    "Results are not broken down by disbursement year, so the share of changed loans in any model cohort is unknown.",
+    "Reproducing the measurements needs the four pinned SBA files, which are not in the repository. If SBA replaces a file, only a stored copy with the same SHA-256 works. Files with exact counts must stay out of the repository.",
+    "The SBA files are public. Limiting what this file publishes does not stop a reader who has them from counting.",
+    "The protocol document still opens with 'Planned only'. It is locked and was left unchanged. The committed attempt records show the completed runs.",
+    "This file does not replace the replay registry. It is not a new experiment and adds no evaluation cohort."
+  ]
+}
