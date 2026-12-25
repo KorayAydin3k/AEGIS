@@ -1,0 +1,565 @@
+{
+  "records": [
+    {
+      "schema_version": "0.1.1",
+      "record_type": "evidence-record",
+      "record_id": "ftc:evidence-record:example.reviewed-access",
+      "record_version": 1,
+      "created_at": "2030-04-01T08:00:00Z",
+      "prepared_by": {
+        "actor_id": "contributor-001",
+        "actor_type": "person"
+      },
+      "ai_contribution": {
+        "level": "none"
+      },
+      "evidence_type": "direct_access_observation",
+      "observation": "The stated party class retrieved the field through the stated channel.",
+      "sources": [
+        {
+          "release": {
+            "record_id": "ftc:source-release:example.release-1",
+            "record_version": 1
+          }
+        }
+      ],
+      "scope": "Every value of the example field in one synthetic release.",
+      "exclusions": {
+        "state": "not_applicable",
+        "reason": "Nothing was excluded."
+      },
+      "collection_method": "Comparison of an archived access log with the release file.",
+      "collected_at": {
+        "state": "present",
+        "value": {
+          "form": "exact",
+          "at": {
+            "granularity": "instant",
+            "value": "2030-03-20T10:00:00Z",
+            "precision": "second",
+            "original_zone": {
+              "kind": "iana",
+              "name": "UTC"
+            }
+          }
+        },
+        "source": {
+          "evidence": {
+            "record_id": "ftc:evidence-record:example.study-protocol",
+            "record_version": 1
+          }
+        }
+      },
+      "access_channel": {
+        "state": "present",
+        "value": {
+          "channel_id": "example-portal",
+          "description": "Synthetic access channel"
+        },
+        "source": {
+          "evidence": {
+            "record_id": "ftc:evidence-record:example.study-protocol",
+            "record_version": 1
+          }
+        }
+      },
+      "content_sha256": {
+        "state": "present",
+        "value": "abababababababababababababababababababababababababababababababab",
+        "source": {
+          "evidence": {
+            "record_id": "ftc:evidence-record:example.study-protocol",
+            "record_version": 1
+          }
+        }
+      },
+      "basis": "independently_verified",
+      "coverage": "full_for_stated_scope",
+      "consistency": "single_source",
+      "currency_when_recorded": "current",
+      "limitations": [
+        "Shows possible access, not when a person first knew the value."
+      ],
+      "access_observation": {
+        "source_field": {
+          "record_id": "ftc:source-field:example.balance",
+          "record_version": 1
+        },
+        "observed_object": {
+          "release": {
+            "record_id": "ftc:source-release:example.release-1",
+            "record_version": 1
+          }
+        },
+        "value_coverage": "values_in_stated_scope",
+        "accessing_party": {
+          "party_class": "example-analyst",
+          "description": "Synthetic accessing party"
+        },
+        "party_coverage": {
+          "extent": "whole_class",
+          "basis": "The portal gives every member of the class the same access."
+        },
+        "access_channel": {
+          "channel_id": "example-portal",
+          "description": "Synthetic access channel"
+        },
+        "accessed_at": {
+          "form": "exact",
+          "at": {
+            "granularity": "instant",
+            "value": "2030-03-04T14:05:00Z",
+            "precision": "second",
+            "original_zone": {
+              "kind": "iana",
+              "name": "UTC"
+            }
+          }
+        },
+        "access_result": "value_retrieved",
+        "corroboration": {
+          "kind": "system_access_log",
+          "sources": [
+            {
+              "external_url": "https://example.invalid/access-log"
+            }
+          ]
+        },
+        "proves_first_knowledge": false
+      },
+      "verification": {
+        "verifier": {
+          "state": "present",
+          "value": {
+            "actor_id": "external-verifier-001",
+            "actor_type": "person"
+          },
+          "source": {
+            "evidence": {
+              "record_id": "ftc:evidence-record:example.study-protocol",
+              "record_version": 1
+            }
+          }
+        },
+        "verified_at": {
+          "state": "present",
+          "value": {
+            "form": "exact",
+            "at": {
+              "granularity": "instant",
+              "value": "2030-03-20T10:00:00Z",
+              "precision": "second",
+              "original_zone": {
+                "kind": "iana",
+                "name": "UTC"
+              }
+            }
+          },
+          "source": {
+            "evidence": {
+              "record_id": "ftc:evidence-record:example.study-protocol",
+              "record_version": 1
+            }
+          }
+        },
+        "steps": {
+          "state": "present",
+          "value": "Open the log, find the retrieval, compare its file hash with the release.",
+          "source": {
+            "evidence": {
+              "record_id": "ftc:evidence-record:example.study-protocol",
+              "record_version": 1
+            }
+          }
+        },
+        "external_sources": [
+          "https://example.invalid/access-log"
+        ],
+        "comparison_scope": "One release and one field.",
+        "result": "all_compared_items_match",
+        "exceptions": {
+          "state": "not_applicable",
+          "reason": "No exception was found."
+        },
+        "material_exceptions": "none",
+        "stored_response_sha256": {
+          "state": "present",
+          "value": "abababababababababababababababababababababababababababababababab",
+          "source": {
+            "evidence": {
+              "record_id": "ftc:evidence-record:example.study-protocol",
+              "record_version": 1
+            }
+          }
+        },
+        "independent_review": "see_review_records"
+      },
+      "notes": "Synthetic. Invented for tests, not a finding about any real data. No real person reviewed anything."
+    },
+    {
+      "schema_version": "0.1.1",
+      "record_type": "review-record",
+      "record_id": "ftc:review-record:example.reviewed-access.review",
+      "record_version": 1,
+      "created_at": "2030-04-02T08:00:00Z",
+      "prepared_by": {
+        "actor_id": "independent-reviewer-001",
+        "actor_type": "person"
+      },
+      "ai_contribution": {
+        "level": "none"
+      },
+      "reviewed_record": {
+        "record_id": "ftc:evidence-record:example.reviewed-access",
+        "record_version": 1,
+        "record_sha256": "67398e00ac307999a6c39d82c1ceeb15e5f73c218d876474549e6adbce06de8e"
+      },
+      "review_process": {
+        "process_id": "example.reviewed-access-1",
+        "kind": "single_independent_review"
+      },
+      "status": "independently_reviewed",
+      "actor": {
+        "actor_id": "independent-reviewer-001",
+        "actor_type": "person"
+      },
+      "actor_role": "independent_reviewer",
+      "independence": {
+        "preparer_id": "contributor-001",
+        "relationship": "different_person",
+        "statement": "The reviewer did not prepare the record or its evidence."
+      },
+      "own_check": {
+        "method": "Read the cited sources again.",
+        "sources": [
+          {
+            "evidence": {
+              "record_id": "ftc:evidence-record:example.study-protocol",
+              "record_version": 1
+            }
+          }
+        ]
+      },
+      "notes": "Synthetic. Invented for tests, not a finding about any real data. No real person reviewed anything."
+    },
+    {
+      "schema_version": "0.1.1",
+      "record_type": "assessment",
+      "record_id": "ftc:assessment:example.corrected-balance.first",
+      "record_version": 1,
+      "created_at": "2030-04-01T08:00:00Z",
+      "prepared_by": {
+        "actor_id": "contributor-001",
+        "actor_type": "person"
+      },
+      "ai_contribution": {
+        "level": "none"
+      },
+      "family": "point_in_time_availability",
+      "subject": {
+        "record_id": "ftc:source-field:example.balance",
+        "record_version": 1
+      },
+      "authority": "native",
+      "outcome": "supported_in_scope",
+      "decision_context": {
+        "record_id": "ftc:decision-context:example.decision",
+        "record_version": 1
+      },
+      "scope": "One party class, channel, release and decision time.",
+      "rationale": "A corroborated retrieval precedes the decision.",
+      "evidence_coverage": "full_for_stated_scope",
+      "evidence": [
+        {
+          "record_id": "ftc:evidence-record:example.access-1",
+          "record_version": 1
+        }
+      ],
+      "temporal_claims": [
+        {
+          "record_id": "ftc:temporal-claim:example.balance.available",
+          "record_version": 1
+        }
+      ],
+      "support": {
+        "availability_claims": [
+          {
+            "record_id": "ftc:temporal-claim:example.balance.available",
+            "record_version": 1
+          }
+        ],
+        "ordering_basis": "reliable_instants"
+      },
+      "limitations": [
+        "Does not show first knowledge."
+      ],
+      "reassess_when": [
+        "The access log is corrected"
+      ],
+      "notes": "Synthetic. Invented for tests, not a finding about any real data. No real person reviewed anything."
+    },
+    {
+      "schema_version": "0.1.1",
+      "record_type": "review-record",
+      "record_id": "ftc:review-record:example.corrected-balance.objection",
+      "record_version": 1,
+      "created_at": "2030-04-02T08:00:00Z",
+      "prepared_by": {
+        "actor_id": "independent-reviewer-003",
+        "actor_type": "person"
+      },
+      "ai_contribution": {
+        "level": "none"
+      },
+      "reviewed_record": {
+        "record_id": "ftc:assessment:example.corrected-balance.first",
+        "record_version": 1,
+        "record_sha256": "fb1d881f8a604c47ee417cef80ba7d16603351948d92a110ddd859a1b9322e45"
+      },
+      "review_process": {
+        "process_id": "example.corrected-balance-1",
+        "kind": "two_person_consistency"
+      },
+      "status": "reviewed_with_unresolved_disagreement",
+      "actor": {
+        "actor_id": "independent-reviewer-003",
+        "actor_type": "person"
+      },
+      "actor_role": "independent_reviewer",
+      "independence": {
+        "preparer_id": "contributor-001",
+        "relationship": "different_person",
+        "statement": "The reviewer did not prepare the record or its evidence."
+      },
+      "own_check": {
+        "method": "Read the cited sources again.",
+        "sources": [
+          {
+            "evidence": {
+              "record_id": "ftc:evidence-record:example.study-protocol",
+              "record_version": 1
+            }
+          }
+        ]
+      },
+      "disagreement": "Invented: the limitations leave out who kept the access log.",
+      "notes": "Synthetic. Invented for tests, not a finding about any real data. No real person reviewed anything."
+    },
+    {
+      "schema_version": "0.1.1",
+      "record_type": "assessment",
+      "record_id": "ftc:assessment:example.corrected-balance",
+      "record_version": 1,
+      "created_at": "2030-04-03T08:00:00Z",
+      "prepared_by": {
+        "actor_id": "contributor-001",
+        "actor_type": "person"
+      },
+      "ai_contribution": {
+        "level": "none"
+      },
+      "family": "point_in_time_availability",
+      "subject": {
+        "record_id": "ftc:source-field:example.balance",
+        "record_version": 1
+      },
+      "authority": "native",
+      "outcome": "supported_in_scope",
+      "decision_context": {
+        "record_id": "ftc:decision-context:example.decision",
+        "record_version": 1
+      },
+      "scope": "One party class, channel, release and decision time.",
+      "rationale": "A corroborated retrieval precedes the decision.",
+      "evidence_coverage": "full_for_stated_scope",
+      "evidence": [
+        {
+          "record_id": "ftc:evidence-record:example.access-1",
+          "record_version": 1
+        }
+      ],
+      "temporal_claims": [
+        {
+          "record_id": "ftc:temporal-claim:example.balance.available",
+          "record_version": 1
+        }
+      ],
+      "support": {
+        "availability_claims": [
+          {
+            "record_id": "ftc:temporal-claim:example.balance.available",
+            "record_version": 1
+          }
+        ],
+        "ordering_basis": "reliable_instants"
+      },
+      "limitations": [
+        "Does not show first knowledge.",
+        "Invented: the log was kept by the portal itself."
+      ],
+      "reassess_when": [
+        "The access log is corrected"
+      ],
+      "notes": "Synthetic. Invented for tests, not a finding about any real data. No real person reviewed anything.",
+      "supersedes": {
+        "record": {
+          "record_id": "ftc:assessment:example.corrected-balance.first",
+          "record_version": 1,
+          "record_sha256": "fb1d881f8a604c47ee417cef80ba7d16603351948d92a110ddd859a1b9322e45"
+        },
+        "relation": "correction",
+        "reason": "Invented: names who kept the access log, as the objection asked."
+      }
+    },
+    {
+      "schema_version": "0.1.1",
+      "record_type": "review-record",
+      "record_id": "ftc:review-record:example.corrected-balance.review-1",
+      "record_version": 1,
+      "created_at": "2030-04-04T08:00:00Z",
+      "prepared_by": {
+        "actor_id": "independent-reviewer-003",
+        "actor_type": "person"
+      },
+      "ai_contribution": {
+        "level": "none"
+      },
+      "reviewed_record": {
+        "record_id": "ftc:assessment:example.corrected-balance",
+        "record_version": 1,
+        "record_sha256": "5cf1647dc8b59670d0e16f1109e57d31269710ef1158dff7022dec8c9d006dc9"
+      },
+      "review_process": {
+        "process_id": "example.corrected-balance-1",
+        "kind": "two_person_consistency"
+      },
+      "status": "independently_reviewed",
+      "actor": {
+        "actor_id": "independent-reviewer-003",
+        "actor_type": "person"
+      },
+      "actor_role": "independent_reviewer",
+      "independence": {
+        "preparer_id": "contributor-001",
+        "relationship": "different_person",
+        "statement": "The reviewer did not prepare the record or its evidence."
+      },
+      "own_check": {
+        "method": "Read the cited sources again.",
+        "sources": [
+          {
+            "evidence": {
+              "record_id": "ftc:evidence-record:example.study-protocol",
+              "record_version": 1
+            }
+          }
+        ]
+      },
+      "supersedes": {
+        "record": {
+          "record_id": "ftc:review-record:example.corrected-balance.objection",
+          "record_version": 1,
+          "record_sha256": "cc2cf8957538e3b6dc931173e099bca52c455a565076c1f2914aab89e5f95b49"
+        },
+        "relation": "replacement",
+        "reason": "Invented: the corrected assessment answers the objection."
+      },
+      "notes": "Synthetic. Invented for tests, not a finding about any real data. No real person reviewed anything."
+    },
+    {
+      "schema_version": "0.1.1",
+      "record_type": "review-record",
+      "record_id": "ftc:review-record:example.corrected-balance.review-2",
+      "record_version": 1,
+      "created_at": "2030-04-04T09:00:00Z",
+      "prepared_by": {
+        "actor_id": "independent-reviewer-001",
+        "actor_type": "person"
+      },
+      "ai_contribution": {
+        "level": "none"
+      },
+      "reviewed_record": {
+        "record_id": "ftc:assessment:example.corrected-balance",
+        "record_version": 1,
+        "record_sha256": "5cf1647dc8b59670d0e16f1109e57d31269710ef1158dff7022dec8c9d006dc9"
+      },
+      "review_process": {
+        "process_id": "example.corrected-balance-1",
+        "kind": "two_person_consistency"
+      },
+      "status": "independently_reviewed",
+      "actor": {
+        "actor_id": "independent-reviewer-001",
+        "actor_type": "person"
+      },
+      "actor_role": "independent_reviewer",
+      "independence": {
+        "preparer_id": "contributor-001",
+        "relationship": "different_person",
+        "statement": "The reviewer did not prepare the record or its evidence."
+      },
+      "own_check": {
+        "method": "Read the cited sources again.",
+        "sources": [
+          {
+            "evidence": {
+              "record_id": "ftc:evidence-record:example.study-protocol",
+              "record_version": 1
+            }
+          }
+        ]
+      },
+      "notes": "Synthetic. Invented for tests, not a finding about any real data. No real person reviewed anything."
+    },
+    {
+      "schema_version": "0.1.1",
+      "record_type": "review-record",
+      "record_id": "ftc:review-record:example.corrected-balance.approval",
+      "record_version": 1,
+      "created_at": "2030-04-05T08:00:00Z",
+      "prepared_by": {
+        "actor_id": "project-owner-001",
+        "actor_type": "person"
+      },
+      "ai_contribution": {
+        "level": "none"
+      },
+      "reviewed_record": {
+        "record_id": "ftc:assessment:example.corrected-balance",
+        "record_version": 1,
+        "record_sha256": "5cf1647dc8b59670d0e16f1109e57d31269710ef1158dff7022dec8c9d006dc9"
+      },
+      "status": "project_approved",
+      "actor": {
+        "actor_id": "project-owner-001",
+        "actor_type": "person"
+      },
+      "actor_role": "project_owner",
+      "approval": {
+        "approved_use": "Example only.",
+        "external_review": {
+          "process": {
+            "process_id": "example.corrected-balance-1",
+            "kind": "two_person_consistency"
+          },
+          "state": "completed",
+          "independent_reviews": [
+            {
+              "record_id": "ftc:review-record:example.corrected-balance.review-1",
+              "record_version": 1,
+              "record_sha256": "daa702cee41021cada1d9f6d304f602e4acd631bbc8b75e793d0a679922088f5"
+            },
+            {
+              "record_id": "ftc:review-record:example.corrected-balance.review-2",
+              "record_version": 1,
+              "record_sha256": "eccbe43b6917505f20cbd1154afba9c554c7b44c8ec53709b753d552acd0fd63"
+            }
+          ]
+        },
+        "counts_as_independent_verification": false
+      },
+      "notes": "Synthetic. Invented for tests, not a finding about any real data. No real person reviewed anything."
+    }
+  ]
+}
