@@ -1,0 +1,256 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://aegis.invalid/ftc/0.1.1/record.schema.json",
+  "type": "object",
+  "required": [
+    "record_type"
+  ],
+  "properties": {
+    "record_type": {
+      "enum": [
+        "data-source",
+        "source-release",
+        "source-field",
+        "semantic-claim",
+        "canonical-concept",
+        "derivation",
+        "derived-feature",
+        "feature-usage",
+        "decision-context",
+        "temporal-claim",
+        "evidence-record",
+        "assessment",
+        "reassessment-trigger",
+        "learned-transformation",
+        "review-record"
+      ]
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "required": [
+          "record_type"
+        ],
+        "properties": {
+          "record_type": {
+            "const": "data-source"
+          }
+        }
+      },
+      "then": {
+        "$ref": "data-source.schema.json"
+      }
+    },
+    {
+      "if": {
+        "required": [
+          "record_type"
+        ],
+        "properties": {
+          "record_type": {
+            "const": "source-release"
+          }
+        }
+      },
+      "then": {
+        "$ref": "source-release.schema.json"
+      }
+    },
+    {
+      "if": {
+        "required": [
+          "record_type"
+        ],
+        "properties": {
+          "record_type": {
+            "const": "source-field"
+          }
+        }
+      },
+      "then": {
+        "$ref": "source-field.schema.json"
+      }
+    },
+    {
+      "if": {
+        "required": [
+          "record_type"
+        ],
+        "properties": {
+          "record_type": {
+            "const": "semantic-claim"
+          }
+        }
+      },
+      "then": {
+        "$ref": "semantic-claim.schema.json"
+      }
+    },
+    {
+      "if": {
+        "required": [
+          "record_type"
+        ],
+        "properties": {
+          "record_type": {
+            "const": "canonical-concept"
+          }
+        }
+      },
+      "then": {
+        "$ref": "canonical-concept.schema.json"
+      }
+    },
+    {
+      "if": {
+        "required": [
+          "record_type"
+        ],
+        "properties": {
+          "record_type": {
+            "const": "derivation"
+          }
+        }
+      },
+      "then": {
+        "$ref": "derivation.schema.json"
+      }
+    },
+    {
+      "if": {
+        "required": [
+          "record_type"
+        ],
+        "properties": {
+          "record_type": {
+            "const": "derived-feature"
+          }
+        }
+      },
+      "then": {
+        "$ref": "derived-feature.schema.json"
+      }
+    },
+    {
+      "if": {
+        "required": [
+          "record_type"
+        ],
+        "properties": {
+          "record_type": {
+            "const": "feature-usage"
+          }
+        }
+      },
+      "then": {
+        "$ref": "feature-usage.schema.json"
+      }
+    },
+    {
+      "if": {
+        "required": [
+          "record_type"
+        ],
+        "properties": {
+          "record_type": {
+            "const": "decision-context"
+          }
+        }
+      },
+      "then": {
+        "$ref": "decision-context.schema.json"
+      }
+    },
+    {
+      "if": {
+        "required": [
+          "record_type"
+        ],
+        "properties": {
+          "record_type": {
+            "const": "temporal-claim"
+          }
+        }
+      },
+      "then": {
+        "$ref": "temporal-claim.schema.json"
+      }
+    },
+    {
+      "if": {
+        "required": [
+          "record_type"
+        ],
+        "properties": {
+          "record_type": {
+            "const": "evidence-record"
+          }
+        }
+      },
+      "then": {
+        "$ref": "evidence-record.schema.json"
+      }
+    },
+    {
+      "if": {
+        "required": [
+          "record_type"
+        ],
+        "properties": {
+          "record_type": {
+            "const": "assessment"
+          }
+        }
+      },
+      "then": {
+        "$ref": "assessment.schema.json"
+      }
+    },
+    {
+      "if": {
+        "required": [
+          "record_type"
+        ],
+        "properties": {
+          "record_type": {
+            "const": "reassessment-trigger"
+          }
+        }
+      },
+      "then": {
+        "$ref": "reassessment-trigger.schema.json"
+      }
+    },
+    {
+      "if": {
+        "required": [
+          "record_type"
+        ],
+        "properties": {
+          "record_type": {
+            "const": "learned-transformation"
+          }
+        }
+      },
+      "then": {
+        "$ref": "learned-transformation.schema.json"
+      }
+    },
+    {
+      "if": {
+        "required": [
+          "record_type"
+        ],
+        "properties": {
+          "record_type": {
+            "const": "review-record"
+          }
+        }
+      },
+      "then": {
+        "$ref": "review-record.schema.json"
+      }
+    }
+  ]
+}

@@ -1,0 +1,536 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://aegis.invalid/ftc/0.1.1/temporal-claim.schema.json",
+  "allOf": [
+    {
+      "$ref": "common.schema.json#/$defs/envelope"
+    },
+    {
+      "$comment": "Every state except not_investigated needs evidence.",
+      "if": {
+        "properties": {
+          "statement": {
+            "properties": {
+              "state": {
+                "const": "not_investigated"
+              }
+            }
+          }
+        }
+      },
+      "else": {
+        "required": [
+          "evidence"
+        ]
+      }
+    },
+    {
+      "$comment": "Publication belongs to one exact file and one channel.",
+      "if": {
+        "properties": {
+          "dimension": {
+            "const": "publication"
+          }
+        },
+        "required": [
+          "dimension"
+        ]
+      },
+      "then": {
+        "required": [
+          "publication_channel"
+        ],
+        "properties": {
+          "subject": {
+            "$ref": "common.schema.json#/$defs/ref_source_release"
+          }
+        }
+      },
+      "else": {
+        "properties": {
+          "publication_channel": false,
+          "subject": {
+            "properties": {
+              "record_id": {
+                "pattern": "^ftc:(source-field|derived-feature|learned-transformation):"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "$comment": "Actual availability always names party and channel.",
+      "if": {
+        "properties": {
+          "dimension": {
+            "const": "actual_availability"
+          }
+        },
+        "required": [
+          "dimension"
+        ]
+      },
+      "then": {
+        "required": [
+          "access"
+        ],
+        "if": {
+          "properties": {
+            "statement": {
+              "properties": {
+                "state": {
+                  "const": "present"
+                }
+              }
+            }
+          }
+        },
+        "then": {
+          "required": [
+            "availability_basis"
+          ],
+          "properties": {
+            "access": {
+              "properties": {
+                "accessing_party": {
+                  "properties": {
+                    "state": {
+                      "const": "present"
+                    }
+                  }
+                },
+                "access_channel": {
+                  "properties": {
+                    "state": {
+                      "const": "present"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "else": {
+          "properties": {
+            "availability_basis": false
+          }
+        }
+      },
+      "else": {
+        "properties": {
+          "access": false,
+          "availability_basis": false
+        }
+      }
+    },
+    {
+      "$comment": "A verified publication supports only a latest-known boundary.",
+      "if": {
+        "properties": {
+          "availability_basis": {
+            "const": "verified_publication"
+          }
+        },
+        "required": [
+          "availability_basis"
+        ]
+      },
+      "then": {
+        "required": [
+          "publication_support"
+        ],
+        "properties": {
+          "statement": {
+            "properties": {
+              "value": {
+                "properties": {
+                  "form": {
+                    "const": "not_after"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "else": {
+        "properties": {
+          "publication_support": false
+        }
+      }
+    },
+    {
+      "$comment": "A dated availability of a derived feature names the claims of its inputs.",
+      "if": {
+        "properties": {
+          "dimension": {
+            "const": "actual_availability"
+          },
+          "subject": {
+            "properties": {
+              "record_id": {
+                "pattern": "^ftc:derived-feature:"
+              }
+            }
+          },
+          "statement": {
+            "properties": {
+              "state": {
+                "const": "present"
+              }
+            }
+          }
+        },
+        "required": [
+          "dimension",
+          "subject",
+          "statement"
+        ]
+      },
+      "then": {
+        "required": [
+          "input_claims"
+        ],
+        "properties": {
+          "availability_basis": {
+            "const": "latest_required_input"
+          }
+        }
+      },
+      "else": {
+        "properties": {
+          "input_claims": false,
+          "availability_basis": {
+            "not": {
+              "const": "latest_required_input"
+            }
+          }
+        }
+      }
+    },
+    {
+      "$comment": "A new period and a revision of the same period are different events.",
+      "if": {
+        "properties": {
+          "dimension": {
+            "const": "observation"
+          }
+        },
+        "required": [
+          "dimension"
+        ]
+      },
+      "then": {
+        "required": [
+          "observation_event"
+        ]
+      },
+      "else": {
+        "properties": {
+          "observation_event": false
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "observation_event": {
+            "const": "same_period_revision"
+          }
+        },
+        "required": [
+          "observation_event"
+        ]
+      },
+      "then": {
+        "required": [
+          "revises"
+        ]
+      },
+      "else": {
+        "properties": {
+          "revises": false
+        }
+      }
+    },
+    {
+      "$comment": "Only observation and effective time may follow a calendar rule, in any form, and neither is a label time. This refuses a label time declared as a rule. It cannot see that a day typed as date_only was computed: only the cited evidence shows that.",
+      "if": {
+        "properties": {
+          "dimension": {
+            "enum": [
+              "publication",
+              "actual_availability",
+              "label_observation"
+            ]
+          }
+        },
+        "required": [
+          "dimension"
+        ]
+      },
+      "then": {
+        "properties": {
+          "statement": {
+            "properties": {
+              "value": {
+                "$ref": "time.schema.json#/$defs/not_computed"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "$comment": "A label time names the observation or publication that made the label visible. The end of a window or a study lag is neither.",
+      "if": {
+        "properties": {
+          "dimension": {
+            "const": "label_observation"
+          },
+          "statement": {
+            "properties": {
+              "state": {
+                "const": "present"
+              }
+            },
+            "required": [
+              "state"
+            ]
+          }
+        },
+        "required": [
+          "dimension",
+          "statement"
+        ]
+      },
+      "then": {
+        "required": [
+          "label_event"
+        ]
+      },
+      "else": {
+        "properties": {
+          "label_event": false
+        }
+      }
+    },
+    {
+      "$comment": "Observed access supports only a latest-known boundary at the time of that access, never a first-known time.",
+      "if": {
+        "properties": {
+          "availability_basis": {
+            "const": "direct_access_evidence"
+          }
+        },
+        "required": [
+          "availability_basis"
+        ]
+      },
+      "then": {
+        "required": [
+          "direct_access_support"
+        ],
+        "properties": {
+          "subject": {
+            "$ref": "common.schema.json#/$defs/ref_source_field"
+          },
+          "statement": {
+            "properties": {
+              "value": {
+                "properties": {
+                  "form": {
+                    "const": "not_after"
+                  },
+                  "boundary": {
+                    "properties": {
+                      "limit": {
+                        "properties": {
+                          "granularity": {
+                            "enum": [
+                              "instant",
+                              "day"
+                            ]
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "else": {
+        "properties": {
+          "direct_access_support": false
+        }
+      }
+    }
+  ],
+  "unevaluatedProperties": false,
+  "required": [
+    "subject",
+    "dimension",
+    "scope",
+    "statement"
+  ],
+  "properties": {
+    "record_type": {
+      "const": "temporal-claim"
+    },
+    "record_id": {
+      "pattern": "^ftc:temporal-claim:"
+    },
+    "record_version": {
+      "const": 1
+    },
+    "supersedes": {
+      "properties": {
+        "record": {
+          "$ref": "common.schema.json#/$defs/ref_temporal_claim"
+        }
+      }
+    },
+    "subject": {
+      "$ref": "common.schema.json#/$defs/ref"
+    },
+    "dimension": {
+      "enum": [
+        "observation",
+        "publication",
+        "actual_availability",
+        "effective",
+        "label_observation"
+      ]
+    },
+    "source_release": {
+      "$ref": "common.schema.json#/$defs/ref_source_release"
+    },
+    "scope": {
+      "$ref": "common.schema.json#/$defs/text"
+    },
+    "statement": {
+      "oneOf": [
+        {
+          "$ref": "common.schema.json#/$defs/missing"
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "state",
+            "value"
+          ],
+          "properties": {
+            "state": {
+              "const": "present"
+            },
+            "value": {
+              "$ref": "time.schema.json#/$defs/temporal_value"
+            }
+          }
+        }
+      ]
+    },
+    "evidence": {
+      "$ref": "common.schema.json#/$defs/evidence_refs"
+    },
+    "publication_channel": {
+      "$ref": "common.schema.json#/$defs/channel"
+    },
+    "access": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "accessing_party",
+        "access_channel"
+      ],
+      "properties": {
+        "accessing_party": {
+          "$ref": "common.schema.json#/$defs/maybe_party"
+        },
+        "access_channel": {
+          "$ref": "common.schema.json#/$defs/maybe_channel"
+        }
+      }
+    },
+    "availability_basis": {
+      "enum": [
+        "verified_publication",
+        "direct_access_evidence",
+        "latest_required_input"
+      ]
+    },
+    "publication_support": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "source_release",
+        "publication_claim",
+        "publication_verification",
+        "field_presence"
+      ],
+      "properties": {
+        "source_release": {
+          "$ref": "common.schema.json#/$defs/ref_source_release"
+        },
+        "publication_claim": {
+          "$ref": "common.schema.json#/$defs/ref_temporal_claim"
+        },
+        "publication_verification": {
+          "$ref": "common.schema.json#/$defs/ref_evidence"
+        },
+        "field_presence": {
+          "$ref": "common.schema.json#/$defs/ref_evidence"
+        }
+      }
+    },
+    "input_claims": {
+      "$ref": "common.schema.json#/$defs/claim_refs"
+    },
+    "observation_event": {
+      "enum": [
+        "new_period_observation",
+        "same_period_revision",
+        "not_determined"
+      ]
+    },
+    "revises": {
+      "$ref": "common.schema.json#/$defs/ref_temporal_claim"
+    },
+    "label_event": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kind",
+        "evidence"
+      ],
+      "properties": {
+        "kind": {
+          "$ref": "common.schema.json#/$defs/label_event_kind"
+        },
+        "evidence": {
+          "$ref": "common.schema.json#/$defs/ref_evidence"
+        }
+      }
+    },
+    "conflicts_with": {
+      "$ref": "common.schema.json#/$defs/claim_refs"
+    },
+    "direct_access_support": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "evidence"
+      ],
+      "properties": {
+        "evidence": {
+          "$ref": "common.schema.json#/$defs/ref_evidence"
+        }
+      }
+    }
+  }
+}

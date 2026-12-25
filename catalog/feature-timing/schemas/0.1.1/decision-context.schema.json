@@ -1,0 +1,272 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://aegis.invalid/ftc/0.1.1/decision-context.schema.json",
+  "allOf": [
+    {
+      "$ref": "common.schema.json#/$defs/envelope"
+    },
+    {
+      "if": {
+        "properties": {
+          "completeness": {
+            "const": "complete"
+          }
+        },
+        "required": [
+          "completeness"
+        ]
+      },
+      "then": {
+        "properties": {
+          "accessing_party": {
+            "$ref": "#/$defs/has_value"
+          },
+          "access_channel": {
+            "$ref": "#/$defs/has_value"
+          },
+          "decision_time": {
+            "$ref": "#/$defs/has_value"
+          },
+          "score_time": {
+            "$ref": "#/$defs/has_value"
+          },
+          "outcome_window": {
+            "$ref": "#/$defs/has_value_or_na"
+          },
+          "label_observation": {
+            "properties": {
+              "method": {
+                "$ref": "#/$defs/has_value_or_na"
+              },
+              "time": {
+                "$ref": "#/$defs/has_value_or_na"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "required": [
+          "monthly_period"
+        ]
+      },
+      "then": {
+        "properties": {
+          "outcome_window": {
+            "properties": {
+              "state": {
+                "const": "present"
+              },
+              "value": {
+                "properties": {
+                  "form": {
+                    "const": "month"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  ],
+  "unevaluatedProperties": false,
+  "required": [
+    "question",
+    "decision_unit",
+    "accessing_party",
+    "access_channel",
+    "decision_time",
+    "score_time",
+    "outcome_window",
+    "label_observation",
+    "completeness"
+  ],
+  "properties": {
+    "record_type": {
+      "const": "decision-context"
+    },
+    "record_id": {
+      "pattern": "^ftc:decision-context:"
+    },
+    "supersedes": {
+      "properties": {
+        "record": {
+          "$ref": "common.schema.json#/$defs/ref_decision_context"
+        }
+      }
+    },
+    "question": {
+      "$ref": "common.schema.json#/$defs/text"
+    },
+    "decision_unit": {
+      "$ref": "common.schema.json#/$defs/text"
+    },
+    "accessing_party": {
+      "$ref": "common.schema.json#/$defs/maybe_party"
+    },
+    "access_channel": {
+      "$ref": "common.schema.json#/$defs/maybe_channel"
+    },
+    "decision_time": {
+      "$ref": "common.schema.json#/$defs/maybe_time"
+    },
+    "score_time": {
+      "$ref": "common.schema.json#/$defs/maybe_time"
+    },
+    "outcome_window": {
+      "oneOf": [
+        {
+          "$ref": "common.schema.json#/$defs/missing"
+        },
+        {
+          "$ref": "common.schema.json#/$defs/present_shape",
+          "properties": {
+            "value": {
+              "$ref": "#/$defs/window"
+            }
+          }
+        }
+      ]
+    },
+    "label_observation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "method",
+        "time"
+      ],
+      "properties": {
+        "method": {
+          "$ref": "common.schema.json#/$defs/maybe_text"
+        },
+        "time": {
+          "$ref": "common.schema.json#/$defs/maybe_time",
+          "properties": {
+            "value": {
+              "$ref": "time.schema.json#/$defs/not_computed"
+            },
+            "source": {
+              "properties": {
+                "assumption": false
+              }
+            }
+          }
+        },
+        "event": {
+          "$ref": "common.schema.json#/$defs/label_event_kind"
+        }
+      },
+      "$comment": "A label time names the observation or publication that made the label visible and a source for it, not an assumption.",
+      "if": {
+        "properties": {
+          "time": {
+            "properties": {
+              "state": {
+                "const": "present"
+              }
+            },
+            "required": [
+              "state"
+            ]
+          }
+        },
+        "required": [
+          "time"
+        ]
+      },
+      "then": {
+        "required": [
+          "event"
+        ]
+      },
+      "else": {
+        "properties": {
+          "event": false
+        }
+      }
+    },
+    "temporal_anchors": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "$ref": "common.schema.json#/$defs/temporal_anchor"
+      }
+    },
+    "completeness": {
+      "enum": [
+        "complete",
+        "incomplete"
+      ]
+    },
+    "monthly_period": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "scored_after_filing_day",
+        "input_month",
+        "result_month",
+        "established_at"
+      ],
+      "properties": {
+        "scored_after_filing_day": {
+          "$ref": "common.schema.json#/$defs/date"
+        },
+        "input_month": {
+          "$ref": "common.schema.json#/$defs/month"
+        },
+        "result_month": {
+          "$ref": "common.schema.json#/$defs/month"
+        },
+        "established_at": {
+          "$ref": "common.schema.json#/$defs/repo_location"
+        }
+      }
+    }
+  },
+  "$defs": {
+    "window": {
+      "oneOf": [
+        {
+          "$ref": "time.schema.json#/$defs/interval"
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "form",
+            "in"
+          ],
+          "properties": {
+            "form": {
+              "const": "month"
+            },
+            "in": {
+              "$ref": "time.schema.json#/$defs/month_point"
+            }
+          }
+        }
+      ]
+    },
+    "has_value": {
+      "properties": {
+        "state": {
+          "const": "present"
+        }
+      }
+    },
+    "has_value_or_na": {
+      "properties": {
+        "state": {
+          "enum": [
+            "present",
+            "not_applicable"
+          ]
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,162 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://aegis.invalid/ftc/0.1.1/reassessment-trigger.schema.json",
+  "allOf": [
+    {
+      "$ref": "common.schema.json#/$defs/envelope"
+    }
+  ],
+  "unevaluatedProperties": false,
+  "required": [
+    "action"
+  ],
+  "properties": {
+    "record_type": {
+      "const": "reassessment-trigger"
+    },
+    "record_id": {
+      "pattern": "^ftc:reassessment-trigger:"
+    },
+    "record_version": {
+      "const": 1
+    },
+    "supersedes": {
+      "properties": {
+        "record": {
+          "$ref": "common.schema.json#/$defs/ref_trigger"
+        }
+      }
+    },
+    "action": {
+      "enum": [
+        "opened",
+        "closed"
+      ]
+    }
+  },
+  "if": {
+    "properties": {
+      "action": {
+        "const": "opened"
+      }
+    },
+    "required": [
+      "action"
+    ]
+  },
+  "then": {
+    "required": [
+      "event",
+      "description",
+      "detected_at",
+      "evidence",
+      "affected"
+    ],
+    "properties": {
+      "event": {
+        "enum": [
+          "new_release",
+          "republication",
+          "schema_change",
+          "meaning_change",
+          "derivation_change",
+          "learned_step_change",
+          "anchor_change",
+          "cohort_change",
+          "label_change",
+          "new_evidence",
+          "conflicting_evidence",
+          "external_verification"
+        ]
+      },
+      "description": {
+        "$ref": "common.schema.json#/$defs/text"
+      },
+      "detected_at": {
+        "$ref": "common.schema.json#/$defs/maybe_time"
+      },
+      "evidence": {
+        "$ref": "common.schema.json#/$defs/evidence_refs"
+      },
+      "affected": {
+        "type": "array",
+        "minItems": 1,
+        "uniqueItems": true,
+        "items": {
+          "$ref": "common.schema.json#/$defs/ref"
+        }
+      },
+      "excluded": {
+        "type": "array",
+        "minItems": 1,
+        "items": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "record",
+            "reason"
+          ],
+          "properties": {
+            "record": {
+              "$ref": "common.schema.json#/$defs/ref"
+            },
+            "reason": {
+              "$ref": "common.schema.json#/$defs/text"
+            }
+          }
+        }
+      }
+    }
+  },
+  "else": {
+    "required": [
+      "closes",
+      "closure"
+    ],
+    "properties": {
+      "closes": {
+        "$ref": "common.schema.json#/$defs/ref_trigger"
+      },
+      "closure": {
+        "oneOf": [
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "decision",
+              "assessments"
+            ],
+            "properties": {
+              "decision": {
+                "const": "reassessed"
+              },
+              "assessments": {
+                "type": "array",
+                "minItems": 1,
+                "items": {
+                  "$ref": "common.schema.json#/$defs/ref_assessment"
+                }
+              }
+            }
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "decision",
+              "reason"
+            ],
+            "properties": {
+              "decision": {
+                "const": "not_needed"
+              },
+              "reason": {
+                "$ref": "common.schema.json#/$defs/text"
+              }
+            }
+          }
+        ]
+      }
+    }
+  }
+}

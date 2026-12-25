@@ -1,0 +1,562 @@
+{
+  "records": [
+    {
+      "schema_version": "0.1.1",
+      "record_type": "evidence-record",
+      "record_id": "ftc:evidence-record:example.access-1",
+      "record_version": 1,
+      "created_at": "2030-04-01T08:00:00Z",
+      "prepared_by": {
+        "actor_id": "contributor-001",
+        "actor_type": "person"
+      },
+      "ai_contribution": {
+        "level": "none"
+      },
+      "evidence_type": "direct_access_observation",
+      "observation": "The stated party class retrieved the field through the stated channel.",
+      "sources": [
+        {
+          "release": {
+            "record_id": "ftc:source-release:example.release-1",
+            "record_version": 1
+          }
+        }
+      ],
+      "scope": "Every value of the example field in one synthetic release.",
+      "exclusions": {
+        "state": "not_applicable",
+        "reason": "Nothing was excluded."
+      },
+      "collection_method": "Comparison of an archived access log with the release file.",
+      "collected_at": {
+        "state": "present",
+        "value": {
+          "form": "exact",
+          "at": {
+            "granularity": "instant",
+            "value": "2030-03-20T10:00:00Z",
+            "precision": "second",
+            "original_zone": {
+              "kind": "iana",
+              "name": "UTC"
+            }
+          }
+        },
+        "source": {
+          "evidence": {
+            "record_id": "ftc:evidence-record:example.study-protocol",
+            "record_version": 1
+          }
+        }
+      },
+      "access_channel": {
+        "state": "present",
+        "value": {
+          "channel_id": "example-portal",
+          "description": "Synthetic access channel"
+        },
+        "source": {
+          "evidence": {
+            "record_id": "ftc:evidence-record:example.study-protocol",
+            "record_version": 1
+          }
+        }
+      },
+      "content_sha256": {
+        "state": "present",
+        "value": "abababababababababababababababababababababababababababababababab",
+        "source": {
+          "evidence": {
+            "record_id": "ftc:evidence-record:example.study-protocol",
+            "record_version": 1
+          }
+        }
+      },
+      "basis": "independently_verified",
+      "coverage": "full_for_stated_scope",
+      "consistency": "single_source",
+      "currency_when_recorded": "current",
+      "limitations": [
+        "Shows possible access, not when a person first knew the value."
+      ],
+      "access_observation": {
+        "source_field": {
+          "record_id": "ftc:source-field:example.balance",
+          "record_version": 1
+        },
+        "observed_object": {
+          "release": {
+            "record_id": "ftc:source-release:example.release-1",
+            "record_version": 1
+          }
+        },
+        "value_coverage": "values_in_stated_scope",
+        "accessing_party": {
+          "party_class": "example-analyst",
+          "description": "Synthetic accessing party"
+        },
+        "party_coverage": {
+          "extent": "whole_class",
+          "basis": "The portal gives every member of the class the same access."
+        },
+        "access_channel": {
+          "channel_id": "example-portal",
+          "description": "Synthetic access channel"
+        },
+        "accessed_at": {
+          "form": "exact",
+          "at": {
+            "granularity": "instant",
+            "value": "2030-03-04T14:05:00Z",
+            "precision": "second",
+            "original_zone": {
+              "kind": "iana",
+              "name": "UTC"
+            }
+          }
+        },
+        "access_result": "value_retrieved",
+        "corroboration": {
+          "kind": "system_access_log",
+          "sources": [
+            {
+              "external_url": "https://example.invalid/access-log"
+            }
+          ]
+        },
+        "proves_first_knowledge": false
+      },
+      "verification": {
+        "verifier": {
+          "state": "present",
+          "value": {
+            "actor_id": "external-verifier-001",
+            "actor_type": "person"
+          },
+          "source": {
+            "evidence": {
+              "record_id": "ftc:evidence-record:example.study-protocol",
+              "record_version": 1
+            }
+          }
+        },
+        "verified_at": {
+          "state": "present",
+          "value": {
+            "form": "exact",
+            "at": {
+              "granularity": "instant",
+              "value": "2030-03-20T10:00:00Z",
+              "precision": "second",
+              "original_zone": {
+                "kind": "iana",
+                "name": "UTC"
+              }
+            }
+          },
+          "source": {
+            "evidence": {
+              "record_id": "ftc:evidence-record:example.study-protocol",
+              "record_version": 1
+            }
+          }
+        },
+        "steps": {
+          "state": "present",
+          "value": "Open the log, find the retrieval, compare its file hash with the release.",
+          "source": {
+            "evidence": {
+              "record_id": "ftc:evidence-record:example.study-protocol",
+              "record_version": 1
+            }
+          }
+        },
+        "external_sources": [
+          "https://example.invalid/access-log"
+        ],
+        "comparison_scope": "One release and one field.",
+        "result": "all_compared_items_match",
+        "exceptions": {
+          "state": "not_applicable",
+          "reason": "No exception was found."
+        },
+        "material_exceptions": "none",
+        "stored_response_sha256": {
+          "state": "present",
+          "value": "abababababababababababababababababababababababababababababababab",
+          "source": {
+            "evidence": {
+              "record_id": "ftc:evidence-record:example.study-protocol",
+              "record_version": 1
+            }
+          }
+        },
+        "independent_review": "not_requested"
+      }
+    },
+    {
+      "schema_version": "0.1.1",
+      "record_type": "temporal-claim",
+      "record_id": "ftc:temporal-claim:example.balance.available",
+      "record_version": 1,
+      "created_at": "2030-04-01T08:00:00Z",
+      "prepared_by": {
+        "actor_id": "contributor-001",
+        "actor_type": "person"
+      },
+      "ai_contribution": {
+        "level": "none"
+      },
+      "subject": {
+        "record_id": "ftc:source-field:example.balance",
+        "record_version": 1
+      },
+      "dimension": "actual_availability",
+      "source_release": {
+        "record_id": "ftc:source-release:example.release-1",
+        "record_version": 1
+      },
+      "scope": "Every value of the example field in one synthetic release.",
+      "statement": {
+        "state": "present",
+        "value": {
+          "form": "not_after",
+          "boundary": {
+            "limit": {
+              "granularity": "instant",
+              "value": "2030-03-04T14:05:00Z",
+              "precision": "second",
+              "original_zone": {
+                "kind": "iana",
+                "name": "UTC"
+              }
+            },
+            "inclusive": true
+          }
+        }
+      },
+      "evidence": [
+        {
+          "record_id": "ftc:evidence-record:example.access-1",
+          "record_version": 1
+        }
+      ],
+      "access": {
+        "accessing_party": {
+          "state": "present",
+          "value": {
+            "party_class": "example-analyst",
+            "description": "Synthetic accessing party"
+          },
+          "source": {
+            "evidence": {
+              "record_id": "ftc:evidence-record:example.study-protocol",
+              "record_version": 1
+            }
+          }
+        },
+        "access_channel": {
+          "state": "present",
+          "value": {
+            "channel_id": "example-portal",
+            "description": "Synthetic access channel"
+          },
+          "source": {
+            "evidence": {
+              "record_id": "ftc:evidence-record:example.study-protocol",
+              "record_version": 1
+            }
+          }
+        }
+      },
+      "availability_basis": "direct_access_evidence",
+      "direct_access_support": {
+        "evidence": {
+          "record_id": "ftc:evidence-record:example.access-1",
+          "record_version": 1
+        }
+      }
+    },
+    {
+      "schema_version": "0.1.1",
+      "record_type": "assessment",
+      "record_id": "ftc:assessment:example.balance.availability",
+      "record_version": 1,
+      "created_at": "2030-04-01T08:00:00Z",
+      "prepared_by": {
+        "actor_id": "contributor-001",
+        "actor_type": "person"
+      },
+      "ai_contribution": {
+        "level": "none"
+      },
+      "family": "point_in_time_availability",
+      "subject": {
+        "record_id": "ftc:source-field:example.balance",
+        "record_version": 1
+      },
+      "authority": "native",
+      "outcome": "supported_in_scope",
+      "decision_context": {
+        "record_id": "ftc:decision-context:example.decision",
+        "record_version": 1
+      },
+      "scope": "One party class, channel, release and decision time.",
+      "rationale": "A corroborated retrieval precedes the decision.",
+      "evidence_coverage": "full_for_stated_scope",
+      "evidence": [
+        {
+          "record_id": "ftc:evidence-record:example.access-1",
+          "record_version": 1
+        }
+      ],
+      "temporal_claims": [
+        {
+          "record_id": "ftc:temporal-claim:example.balance.available",
+          "record_version": 1
+        }
+      ],
+      "support": {
+        "availability_claims": [
+          {
+            "record_id": "ftc:temporal-claim:example.balance.available",
+            "record_version": 1
+          }
+        ],
+        "ordering_basis": "reliable_instants"
+      },
+      "limitations": [
+        "Does not show first knowledge."
+      ],
+      "reassess_when": [
+        "The access log is corrected"
+      ]
+    },
+    {
+      "schema_version": "0.1.1",
+      "record_type": "review-record",
+      "record_id": "ftc:review-record:example.review-1",
+      "record_version": 1,
+      "created_at": "2030-04-02T08:00:00Z",
+      "prepared_by": {
+        "actor_id": "independent-reviewer-001",
+        "actor_type": "person"
+      },
+      "ai_contribution": {
+        "level": "none"
+      },
+      "reviewed_record": {
+        "record_id": "ftc:assessment:example.balance.availability",
+        "record_version": 1,
+        "record_sha256": "bcdfde597124458257af8465bdcc2dc642ee0e589c7689ea5e9c2f4b466ae97c"
+      },
+      "review_process": {
+        "process_id": "example.consistency-1",
+        "kind": "two_person_consistency"
+      },
+      "status": "independently_reviewed",
+      "actor": {
+        "actor_id": "independent-reviewer-001",
+        "actor_type": "person"
+      },
+      "actor_role": "independent_reviewer",
+      "independence": {
+        "preparer_id": "contributor-001",
+        "relationship": "different_person",
+        "statement": "The reviewer did not prepare the record or its evidence."
+      },
+      "own_check": {
+        "method": "Read the cited sources again.",
+        "sources": [
+          {
+            "evidence": {
+              "record_id": "ftc:evidence-record:example.study-protocol",
+              "record_version": 1
+            }
+          }
+        ]
+      }
+    },
+    {
+      "schema_version": "0.1.1",
+      "record_type": "review-record",
+      "record_id": "ftc:review-record:example.review-2",
+      "record_version": 1,
+      "created_at": "2030-04-03T08:00:00Z",
+      "prepared_by": {
+        "actor_id": "independent-reviewer-002",
+        "actor_type": "person"
+      },
+      "ai_contribution": {
+        "level": "none"
+      },
+      "reviewed_record": {
+        "record_id": "ftc:assessment:example.balance.availability",
+        "record_version": 1,
+        "record_sha256": "bcdfde597124458257af8465bdcc2dc642ee0e589c7689ea5e9c2f4b466ae97c"
+      },
+      "review_process": {
+        "process_id": "example.consistency-1",
+        "kind": "two_person_consistency"
+      },
+      "status": "independently_reviewed",
+      "actor": {
+        "actor_id": "independent-reviewer-002",
+        "actor_type": "person"
+      },
+      "actor_role": "independent_reviewer",
+      "independence": {
+        "preparer_id": "contributor-001",
+        "relationship": "different_person",
+        "statement": "The reviewer did not prepare the record or its evidence."
+      },
+      "own_check": {
+        "method": "Read the cited sources again.",
+        "sources": [
+          {
+            "evidence": {
+              "record_id": "ftc:evidence-record:example.study-protocol",
+              "record_version": 1
+            }
+          }
+        ]
+      }
+    },
+    {
+      "schema_version": "0.1.1",
+      "record_type": "review-record",
+      "record_id": "ftc:review-record:example.approval",
+      "record_version": 1,
+      "created_at": "2030-04-05T08:00:00Z",
+      "prepared_by": {
+        "actor_id": "project-owner-001",
+        "actor_type": "person"
+      },
+      "ai_contribution": {
+        "level": "none"
+      },
+      "reviewed_record": {
+        "record_id": "ftc:assessment:example.balance.availability",
+        "record_version": 1,
+        "record_sha256": "bcdfde597124458257af8465bdcc2dc642ee0e589c7689ea5e9c2f4b466ae97c"
+      },
+      "status": "project_approved",
+      "actor": {
+        "actor_id": "project-owner-001",
+        "actor_type": "person"
+      },
+      "actor_role": "project_owner",
+      "approval": {
+        "approved_use": "Example only.",
+        "external_review": {
+          "process": {
+            "process_id": "example.consistency-1",
+            "kind": "two_person_consistency"
+          },
+          "state": "completed",
+          "independent_reviews": [
+            {
+              "record_id": "ftc:review-record:example.review-1",
+              "record_version": 1,
+              "record_sha256": "54d142f23978a66f092d4483c98e006154d851eef251527ac981f84f51e16490"
+            },
+            {
+              "record_id": "ftc:review-record:example.review-2",
+              "record_version": 1,
+              "record_sha256": "e5c2ec205daa5fc545a88ce28c876525527bd18250ee143b260634536ceaa7aa"
+            }
+          ]
+        },
+        "counts_as_independent_verification": false
+      }
+    },
+    {
+      "schema_version": "0.1.1",
+      "record_type": "review-record",
+      "record_id": "ftc:review-record:example.approval-pending",
+      "record_version": 1,
+      "created_at": "2030-04-05T08:00:00Z",
+      "prepared_by": {
+        "actor_id": "project-owner-001",
+        "actor_type": "person"
+      },
+      "ai_contribution": {
+        "level": "none"
+      },
+      "reviewed_record": {
+        "record_id": "ftc:assessment:example.balance.availability",
+        "record_version": 1,
+        "record_sha256": "bcdfde597124458257af8465bdcc2dc642ee0e589c7689ea5e9c2f4b466ae97c"
+      },
+      "status": "project_approved",
+      "actor": {
+        "actor_id": "project-owner-001",
+        "actor_type": "person"
+      },
+      "actor_role": "project_owner",
+      "approval": {
+        "approved_use": "Example only.",
+        "external_review": {
+          "process": {
+            "process_id": "example.consistency-1",
+            "kind": "two_person_consistency"
+          },
+          "state": "pending",
+          "independent_reviews": [
+            {
+              "record_id": "ftc:review-record:example.review-1",
+              "record_version": 1,
+              "record_sha256": "54d142f23978a66f092d4483c98e006154d851eef251527ac981f84f51e16490"
+            }
+          ]
+        },
+        "counts_as_independent_verification": false
+      },
+      "visible_notice": "One of two independent reviews is still pending."
+    },
+    {
+      "schema_version": "0.1.1",
+      "record_type": "review-record",
+      "record_id": "ftc:review-record:example.approval-single",
+      "record_version": 1,
+      "created_at": "2030-04-05T08:00:00Z",
+      "prepared_by": {
+        "actor_id": "project-owner-001",
+        "actor_type": "person"
+      },
+      "ai_contribution": {
+        "level": "none"
+      },
+      "reviewed_record": {
+        "record_id": "ftc:assessment:example.balance.availability",
+        "record_version": 1,
+        "record_sha256": "bcdfde597124458257af8465bdcc2dc642ee0e589c7689ea5e9c2f4b466ae97c"
+      },
+      "status": "project_approved",
+      "actor": {
+        "actor_id": "project-owner-001",
+        "actor_type": "person"
+      },
+      "actor_role": "project_owner",
+      "approval": {
+        "approved_use": "Example only.",
+        "external_review": {
+          "process": {
+            "process_id": "example.single-1",
+            "kind": "single_independent_review"
+          },
+          "state": "completed",
+          "independent_reviews": [
+            {
+              "record_id": "ftc:review-record:example.review-1",
+              "record_version": 1,
+              "record_sha256": "54d142f23978a66f092d4483c98e006154d851eef251527ac981f84f51e16490"
+            }
+          ]
+        },
+        "counts_as_independent_verification": false
+      }
+    }
+  ]
+}

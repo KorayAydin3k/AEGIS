@@ -1,0 +1,46 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://aegis.invalid/ftc/0.1.1/derived-feature.schema.json",
+  "allOf": [
+    {
+      "$ref": "common.schema.json#/$defs/envelope"
+    }
+  ],
+  "unevaluatedProperties": false,
+  "required": [
+    "feature_name",
+    "pipeline",
+    "derivation",
+    "meaning"
+  ],
+  "properties": {
+    "record_type": {
+      "const": "derived-feature"
+    },
+    "record_id": {
+      "pattern": "^ftc:derived-feature:"
+    },
+    "supersedes": {
+      "properties": {
+        "record": {
+          "$ref": "common.schema.json#/$defs/ref_derived_feature"
+        }
+      }
+    },
+    "feature_name": {
+      "$ref": "common.schema.json#/$defs/text"
+    },
+    "pipeline": {
+      "$ref": "common.schema.json#/$defs/text"
+    },
+    "derivation": {
+      "$ref": "common.schema.json#/$defs/ref_derivation"
+    },
+    "meaning": {
+      "$ref": "common.schema.json#/$defs/maybe_text"
+    },
+    "unit": {
+      "$ref": "common.schema.json#/$defs/maybe_text"
+    }
+  }
+}

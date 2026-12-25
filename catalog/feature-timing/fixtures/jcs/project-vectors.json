@@ -1,0 +1,71 @@
+{
+  "description": "Vectors approved with schema design 0.1.1. The rfc-numbers row tests the package only. Catalog records reject its numbers.",
+  "vectors": [
+    {
+      "id": "key-order",
+      "input": "{ \"b\": 2, \"a\": 1 }",
+      "canonical": "{\"a\":1,\"b\":2}",
+      "sha256": "43258cff783fe7036d8a43033f830adfc60ec037382473548ac742b888292777"
+    },
+    {
+      "id": "nested",
+      "input": "{\"z\":{\"d\":4,\"c\":3},\"a\":[{\"y\":1,\"x\":2}]}",
+      "canonical": "{\"a\":[{\"x\":2,\"y\":1}],\"z\":{\"c\":3,\"d\":4}}",
+      "sha256": "91b82b23cd5372950339981dd9fd228a2e501c1b4095c590091d61a4c794761a"
+    },
+    {
+      "id": "array-order-1",
+      "input": "[3,1,2]",
+      "canonical": "[3,1,2]",
+      "sha256": "51bda7ab4e44726cde71fcb6e4b515357059bb6b6dd5146d1fc50f73f11678c6"
+    },
+    {
+      "id": "array-order-2",
+      "input": "[1,2,3]",
+      "canonical": "[1,2,3]",
+      "sha256": "a615eeaee21de5179de080de8c3052c8da901138406ba71c38c032845f7d54f4"
+    },
+    {
+      "id": "integers",
+      "input": "{\"n\":[0,1,9007199254740991]}",
+      "canonical": "{\"n\":[0,1,9007199254740991]}",
+      "sha256": "d0fb8e229634abecc0836a357657c84073fe860818590e59e291c224501e3e5a"
+    },
+    {
+      "id": "rfc-numbers",
+      "input": "[333333333.33333329,1E30,4.50,2e-3,1e-27,-0,1.0]",
+      "canonical": "[333333333.3333333,1e+30,4.5,0.002,1e-27,0,1]",
+      "sha256": "5fde32b491e8d0091efa296c9c0bbcd770e8d0ae58223456b1650cf3b819d779"
+    },
+    {
+      "id": "composed",
+      "input": "{\"s\":\"\\u00f6\"}",
+      "canonical": "{\"s\":\"\u00f6\"}",
+      "sha256": "2c5ec4b0243d98bef910b2c107802a8feafe3fc23e8c2f911f77f2a6b469a1ef"
+    },
+    {
+      "id": "decomposed",
+      "input": "{\"s\":\"o\\u0308\"}",
+      "canonical": "{\"s\":\"o\u0308\"}",
+      "sha256": "a3627880ec7a27cf95031579fa3cfdf56eed1e6536a39e44d5caee79a9d67ba7"
+    },
+    {
+      "id": "turkish",
+      "input": "{\"s\":\"\\u0130\\u0131\\u015f\\u011f\"}",
+      "canonical": "{\"s\":\"\u0130\u0131\u015f\u011f\"}",
+      "sha256": "090ed6ae5a8ee2e5d624e4531348b317eb7aebc3f31607461ea016693dd70171"
+    },
+    {
+      "id": "escapes",
+      "input": "{\"s\":\"\\u20ac$\\u000f\\n\\\"\\\\\\/\"}",
+      "canonical": "{\"s\":\"\u20ac$\\u000f\\n\\\"\\\\/\"}",
+      "sha256": "a1f2bca546440990784496d19d03d2a7b7d8841a5bd0a549f2f1fecbf49dd382"
+    },
+    {
+      "id": "utf16-key-order",
+      "input": "{\"\\ufb33\":4,\"\\ud83d\\ude00\":3,\"\\u20ac\":2,\"1\":1}",
+      "canonical": "{\"1\":1,\"\u20ac\":2,\"\ud83d\ude00\":3,\"\ufb33\":4}",
+      "sha256": "2b5d33e3db31614ab636880cbb1fefcc8ba6698f8b6873b51895ad037b78046d"
+    }
+  ]
+}

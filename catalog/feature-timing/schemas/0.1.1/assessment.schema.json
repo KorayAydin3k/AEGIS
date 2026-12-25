@@ -1,0 +1,853 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://aegis.invalid/ftc/0.1.1/assessment.schema.json",
+  "allOf": [
+    {
+      "$ref": "common.schema.json#/$defs/envelope"
+    },
+    {
+      "if": {
+        "properties": {
+          "authority": {
+            "const": "external_reference"
+          }
+        },
+        "required": [
+          "authority"
+        ]
+      },
+      "then": {
+        "required": [
+          "authoritative_source"
+        ],
+        "properties": {
+          "outcome": false,
+          "rationale": false,
+          "evidence_coverage": {
+            "const": "held_by_authoritative_source"
+          }
+        }
+      },
+      "else": {
+        "required": [
+          "outcome"
+        ],
+        "properties": {
+          "authoritative_source": false,
+          "evidence_coverage": {
+            "not": {
+              "const": "held_by_authoritative_source"
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "outcome": {
+            "const": "not_assessed"
+          }
+        },
+        "required": [
+          "outcome"
+        ]
+      },
+      "then": {
+        "required": [
+          "open_question"
+        ],
+        "properties": {
+          "evidence_coverage": {
+            "const": "none"
+          },
+          "evidence": false,
+          "rationale": false
+        }
+      }
+    },
+    {
+      "if": {
+        "required": [
+          "outcome"
+        ],
+        "properties": {
+          "outcome": {
+            "not": {
+              "const": "not_assessed"
+            }
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "rationale",
+          "evidence"
+        ],
+        "properties": {
+          "evidence_coverage": {
+            "not": {
+              "const": "none"
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "family": {
+            "const": "post_origination_mutability"
+          }
+        },
+        "required": [
+          "family"
+        ]
+      },
+      "then": {
+        "properties": {
+          "subject": {
+            "$ref": "common.schema.json#/$defs/ref_source_field"
+          },
+          "outcome": {
+            "enum": [
+              "observed",
+              "not_observed_in_window",
+              "not_determinable",
+              "not_assessed"
+            ]
+          }
+        },
+        "if": {
+          "properties": {
+            "outcome": {
+              "enum": [
+                "observed",
+                "not_observed_in_window"
+              ]
+            }
+          },
+          "required": [
+            "outcome"
+          ]
+        },
+        "then": {
+          "required": [
+            "compared_releases"
+          ]
+        },
+        "allOf": [
+          {
+            "$comment": "One observed change proves that the value can change, so partial coverage is enough. Unknown coverage is not.",
+            "if": {
+              "properties": {
+                "outcome": {
+                  "const": "observed"
+                }
+              },
+              "required": [
+                "outcome"
+              ]
+            },
+            "then": {
+              "properties": {
+                "evidence_coverage": {
+                  "enum": [
+                    "full_for_stated_scope",
+                    "partial"
+                  ]
+                }
+              }
+            }
+          }
+        ]
+      },
+      "else": {
+        "properties": {
+          "compared_releases": false
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "family": {
+            "const": "point_in_time_availability"
+          }
+        },
+        "required": [
+          "family"
+        ]
+      },
+      "then": {
+        "properties": {
+          "subject": {
+            "$ref": "common.schema.json#/$defs/ref_field_or_feature"
+          },
+          "outcome": {
+            "enum": [
+              "supported_in_scope",
+              "indeterminate",
+              "not_available_through_release_and_channel",
+              "not_established",
+              "conflicting",
+              "not_assessed"
+            ]
+          }
+        },
+        "allOf": [
+          {
+            "if": {
+              "properties": {
+                "outcome": {
+                  "const": "supported_in_scope"
+                }
+              },
+              "required": [
+                "outcome"
+              ]
+            },
+            "then": {
+              "required": [
+                "support"
+              ],
+              "properties": {
+                "unmet_conditions": false,
+                "evidence_coverage": {
+                  "const": "full_for_stated_scope"
+                },
+                "conflicting_evidence": false
+              }
+            },
+            "else": {
+              "properties": {
+                "support": false
+              }
+            },
+            "$comment": "Partial or unknown coverage and conflicting evidence cannot support availability."
+          },
+          {
+            "if": {
+              "properties": {
+                "outcome": {
+                  "enum": [
+                    "indeterminate",
+                    "not_available_through_release_and_channel",
+                    "not_established",
+                    "conflicting"
+                  ]
+                }
+              },
+              "required": [
+                "outcome"
+              ]
+            },
+            "then": {
+              "required": [
+                "unmet_conditions"
+              ]
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "outcome": {
+                  "const": "not_available_through_release_and_channel"
+                }
+              },
+              "required": [
+                "outcome"
+              ]
+            },
+            "then": {
+              "required": [
+                "temporal_claims"
+              ]
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "outcome": {
+                  "const": "conflicting"
+                }
+              },
+              "required": [
+                "outcome"
+              ]
+            },
+            "then": {
+              "required": [
+                "conflicting_evidence"
+              ]
+            }
+          }
+        ]
+      },
+      "else": {
+        "properties": {
+          "support": false,
+          "unmet_conditions": false
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "family": {
+            "const": "feature_leakage"
+          }
+        },
+        "required": [
+          "family"
+        ]
+      },
+      "then": {
+        "properties": {
+          "subject": {
+            "$ref": "common.schema.json#/$defs/ref_feature_usage"
+          },
+          "outcome": {
+            "enum": [
+              "potential_not_proven",
+              "confirmed",
+              "excluded",
+              "not_assessed"
+            ]
+          }
+        },
+        "if": {
+          "properties": {
+            "outcome": {
+              "const": "confirmed"
+            }
+          },
+          "required": [
+            "outcome"
+          ]
+        },
+        "then": {
+          "required": [
+            "leakage_proof"
+          ]
+        },
+        "else": {
+          "properties": {
+            "leakage_proof": false
+          }
+        },
+        "allOf": [
+          {
+            "$comment": "Leakage is neither confirmed nor excluded on partial or unknown coverage.",
+            "if": {
+              "properties": {
+                "outcome": {
+                  "enum": [
+                    "confirmed",
+                    "excluded"
+                  ]
+                }
+              },
+              "required": [
+                "outcome"
+              ]
+            },
+            "then": {
+              "properties": {
+                "evidence_coverage": {
+                  "const": "full_for_stated_scope"
+                }
+              }
+            }
+          }
+        ]
+      },
+      "else": {
+        "properties": {
+          "leakage_proof": false
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "family": {
+            "const": "model_performance_impact"
+          }
+        },
+        "required": [
+          "family"
+        ]
+      },
+      "then": {
+        "properties": {
+          "subject": {
+            "$ref": "common.schema.json#/$defs/ref_feature_usage"
+          },
+          "outcome": {
+            "enum": [
+              "demonstrated_in_scope",
+              "not_demonstrated",
+              "no_material_effect_in_stated_test",
+              "not_assessed"
+            ]
+          }
+        },
+        "if": {
+          "properties": {
+            "outcome": {
+              "enum": [
+                "demonstrated_in_scope",
+                "no_material_effect_in_stated_test"
+              ]
+            }
+          },
+          "required": [
+            "outcome"
+          ]
+        },
+        "then": {
+          "required": [
+            "performance_test"
+          ],
+          "properties": {
+            "evidence_coverage": {
+              "const": "full_for_stated_scope"
+            }
+          }
+        }
+      },
+      "else": {
+        "properties": {
+          "performance_test": false
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "family": {
+            "const": "post_decision_selection"
+          }
+        },
+        "required": [
+          "family"
+        ]
+      },
+      "then": {
+        "properties": {
+          "subject": {
+            "$ref": "common.schema.json#/$defs/ref_feature_usage"
+          },
+          "outcome": {
+            "enum": [
+              "uses_post_decision_information",
+              "no_such_use_found",
+              "indeterminate",
+              "not_assessed"
+            ]
+          }
+        },
+        "$comment": "One proven use is enough, so coverage may be partial. Unknown coverage is not.",
+        "if": {
+          "properties": {
+            "outcome": {
+              "const": "uses_post_decision_information"
+            }
+          },
+          "required": [
+            "outcome"
+          ]
+        },
+        "then": {
+          "properties": {
+            "evidence_coverage": {
+              "enum": [
+                "full_for_stated_scope",
+                "partial"
+              ]
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "family": {
+            "const": "learned_transformation_readiness"
+          }
+        },
+        "required": [
+          "family"
+        ]
+      },
+      "then": {
+        "properties": {
+          "subject": {
+            "$ref": "common.schema.json#/$defs/ref_learned_transformation"
+          },
+          "outcome": {
+            "enum": [
+              "supported",
+              "not_ready",
+              "indeterminate",
+              "not_established",
+              "not_applicable",
+              "not_assessed"
+            ]
+          }
+        },
+        "if": {
+          "properties": {
+            "outcome": {
+              "const": "supported"
+            }
+          },
+          "required": [
+            "outcome"
+          ]
+        },
+        "then": {
+          "properties": {
+            "evidence_coverage": {
+              "const": "full_for_stated_scope"
+            }
+          }
+        }
+      }
+    },
+    {
+      "$comment": "Four families need a decision context once assessed.",
+      "if": {
+        "properties": {
+          "family": {
+            "enum": [
+              "point_in_time_availability",
+              "feature_leakage",
+              "post_decision_selection",
+              "learned_transformation_readiness"
+            ]
+          },
+          "outcome": {
+            "not": {
+              "const": "not_assessed"
+            }
+          }
+        },
+        "required": [
+          "family",
+          "outcome"
+        ]
+      },
+      "then": {
+        "required": [
+          "decision_context"
+        ]
+      }
+    }
+  ],
+  "unevaluatedProperties": false,
+  "required": [
+    "family",
+    "subject",
+    "authority",
+    "scope",
+    "evidence_coverage",
+    "limitations",
+    "reassess_when"
+  ],
+  "properties": {
+    "record_type": {
+      "const": "assessment"
+    },
+    "record_id": {
+      "pattern": "^ftc:assessment:"
+    },
+    "record_version": {
+      "const": 1
+    },
+    "supersedes": {
+      "properties": {
+        "record": {
+          "$ref": "common.schema.json#/$defs/ref_assessment"
+        }
+      }
+    },
+    "family": {
+      "enum": [
+        "post_origination_mutability",
+        "point_in_time_availability",
+        "feature_leakage",
+        "model_performance_impact",
+        "post_decision_selection",
+        "learned_transformation_readiness"
+      ]
+    },
+    "subject": {
+      "$ref": "common.schema.json#/$defs/ref"
+    },
+    "authority": {
+      "enum": [
+        "native",
+        "external_reference"
+      ]
+    },
+    "outcome": {
+      "type": "string"
+    },
+    "decision_context": {
+      "$ref": "common.schema.json#/$defs/ref_decision_context"
+    },
+    "scope": {
+      "$ref": "common.schema.json#/$defs/text"
+    },
+    "rationale": {
+      "$ref": "common.schema.json#/$defs/text"
+    },
+    "open_question": {
+      "$ref": "common.schema.json#/$defs/text"
+    },
+    "evidence_coverage": {
+      "enum": [
+        "full_for_stated_scope",
+        "partial",
+        "unknown",
+        "none",
+        "held_by_authoritative_source"
+      ]
+    },
+    "evidence": {
+      "$ref": "common.schema.json#/$defs/evidence_refs"
+    },
+    "temporal_claims": {
+      "$ref": "common.schema.json#/$defs/claim_refs"
+    },
+    "conflicting_evidence": {
+      "allOf": [
+        {
+          "$ref": "common.schema.json#/$defs/evidence_refs"
+        },
+        {
+          "minItems": 2
+        }
+      ]
+    },
+    "compared_releases": {
+      "type": "array",
+      "minItems": 2,
+      "uniqueItems": true,
+      "items": {
+        "$ref": "common.schema.json#/$defs/ref_source_release"
+      }
+    },
+    "unmet_conditions": {
+      "$ref": "common.schema.json#/$defs/text_list"
+    },
+    "support": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "availability_claims",
+        "ordering_basis"
+      ],
+      "properties": {
+        "availability_claims": {
+          "$ref": "common.schema.json#/$defs/claim_refs"
+        },
+        "ordering_basis": {
+          "enum": [
+            "reliable_instants",
+            "different_days_same_known_zone",
+            "three_calendar_day_gap_zone_uncertain"
+          ]
+        }
+      }
+    },
+    "leakage_proof": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "unavailable_at_prediction",
+        "entered_model_or_rule"
+      ],
+      "properties": {
+        "unavailable_at_prediction": {
+          "$ref": "common.schema.json#/$defs/evidence_refs"
+        },
+        "entered_model_or_rule": {
+          "$ref": "common.schema.json#/$defs/evidence_refs"
+        }
+      }
+    },
+    "performance_test": {
+      "$ref": "common.schema.json#/$defs/repo_location"
+    },
+    "authoritative_source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "location",
+        "findings_copied"
+      ],
+      "properties": {
+        "location": {
+          "$ref": "common.schema.json#/$defs/repo_location",
+          "required": [
+            "json_pointer"
+          ]
+        },
+        "findings_copied": {
+          "const": false
+        }
+      }
+    },
+    "source_terms": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/source_term"
+      }
+    },
+    "limitations": {
+      "$ref": "common.schema.json#/$defs/text_list"
+    },
+    "reassess_when": {
+      "$ref": "common.schema.json#/$defs/text_list"
+    }
+  },
+  "$defs": {
+    "source_term": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "vocabulary",
+        "term",
+        "location",
+        "mapping",
+        "mapping_note"
+      ],
+      "properties": {
+        "vocabulary": {
+          "enum": [
+            "sba.post_origination_mutability",
+            "sba.point_in_time_availability",
+            "sba.leakage_status",
+            "sba.model_input_status",
+            "sba.reassessment_status",
+            "sba.plan_classification",
+            "other"
+          ]
+        },
+        "term": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9_]*(?![\\s\\S])"
+        },
+        "location": {
+          "$ref": "common.schema.json#/$defs/repo_location"
+        },
+        "mapping": {
+          "enum": [
+            "not_mapped",
+            "manually_related"
+          ]
+        },
+        "mapping_note": {
+          "$ref": "common.schema.json#/$defs/text"
+        }
+      },
+      "oneOf": [
+        {
+          "properties": {
+            "vocabulary": {
+              "const": "sba.post_origination_mutability"
+            },
+            "term": {
+              "enum": [
+                "observed",
+                "not_observed_in_window",
+                "not_determinable"
+              ]
+            }
+          }
+        },
+        {
+          "properties": {
+            "vocabulary": {
+              "const": "sba.point_in_time_availability"
+            },
+            "term": {
+              "enum": [
+                "verified",
+                "unverified"
+              ]
+            }
+          }
+        },
+        {
+          "properties": {
+            "vocabulary": {
+              "const": "sba.leakage_status"
+            },
+            "term": {
+              "enum": [
+                "potential_not_proven",
+                "confirmed",
+                "excluded"
+              ]
+            }
+          }
+        },
+        {
+          "properties": {
+            "vocabulary": {
+              "const": "sba.model_input_status"
+            },
+            "term": {
+              "enum": [
+                "direct_model_input",
+                "not_a_model_input"
+              ]
+            }
+          }
+        },
+        {
+          "properties": {
+            "vocabulary": {
+              "const": "sba.reassessment_status"
+            },
+            "term": {
+              "enum": [
+                "required",
+                "not_required",
+                "pending_quantification",
+                "follows_parent"
+              ]
+            }
+          }
+        },
+        {
+          "properties": {
+            "vocabulary": {
+              "const": "sba.plan_classification"
+            },
+            "term": {
+              "enum": [
+                "evidence_of_post_origination_change",
+                "no_change_observed_in_available_window",
+                "not_determinable"
+              ]
+            }
+          }
+        },
+        {
+          "properties": {
+            "vocabulary": {
+              "const": "other"
+            }
+          }
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,1126 @@
+{
+  "description": "Changes to valid fixtures. rejected: the schemas must refuse the record at issue_at. accepted: the schemas cannot see the problem. open_semantic_rule names the designed rule that must refuse it later and is not implemented yet.",
+  "cases": [
+    {
+      "name": "two-person review completed with one review",
+      "base": "ftc:review-record:example.approval",
+      "changes": [
+        {
+          "op": "set",
+          "path": "/approval/external_review/independent_reviews",
+          "value": [
+            {
+              "record_id": "ftc:review-record:example.review-1",
+              "record_version": 1,
+              "record_sha256": "54d142f23978a66f092d4483c98e006154d851eef251527ac981f84f51e16490"
+            }
+          ]
+        }
+      ],
+      "structure": "rejected",
+      "issue_at": "$.approval.external_review.independent_reviews"
+    },
+    {
+      "name": "two-person review completed with no reviews",
+      "base": "ftc:review-record:example.approval",
+      "changes": [
+        {
+          "op": "remove",
+          "path": "/approval/external_review/independent_reviews"
+        }
+      ],
+      "structure": "rejected",
+      "issue_at": "$.approval.external_review"
+    },
+    {
+      "name": "same review listed twice",
+      "base": "ftc:review-record:example.approval",
+      "changes": [
+        {
+          "op": "set",
+          "path": "/approval/external_review/independent_reviews/1",
+          "value": {
+            "record_id": "ftc:review-record:example.review-1",
+            "record_version": 1,
+            "record_sha256": "54d142f23978a66f092d4483c98e006154d851eef251527ac981f84f51e16490"
+          }
+        }
+      ],
+      "structure": "rejected",
+      "issue_at": "$.approval.external_review.independent_reviews"
+    },
+    {
+      "name": "review reference without a record hash",
+      "base": "ftc:review-record:example.approval",
+      "changes": [
+        {
+          "op": "remove",
+          "path": "/approval/external_review/independent_reviews/0/record_sha256"
+        }
+      ],
+      "structure": "rejected",
+      "issue_at": "$.approval.external_review.independent_reviews[0]"
+    },
+    {
+      "name": "completed review points at an assessment",
+      "base": "ftc:review-record:example.approval",
+      "changes": [
+        {
+          "op": "set",
+          "path": "/approval/external_review/independent_reviews/0/record_id",
+          "value": "ftc:assessment:x"
+        }
+      ],
+      "structure": "rejected",
+      "issue_at": "$.approval.external_review.independent_reviews[0].record_id"
+    },
+    {
+      "name": "pending review without a visible notice",
+      "base": "ftc:review-record:example.approval-pending",
+      "changes": [
+        {
+          "op": "remove",
+          "path": "/visible_notice"
+        }
+      ],
+      "structure": "rejected",
+      "issue_at": "$"
+    },
+    {
+      "name": "review without a review process",
+      "base": "ftc:review-record:example.review-1",
+      "changes": [
+        {
+          "op": "remove",
+          "path": "/review_process"
+        }
+      ],
+      "structure": "rejected",
+      "issue_at": "$"
+    },
+    {
+      "name": "organization as independent reviewer",
+      "base": "ftc:review-record:example.review-1",
+      "changes": [
+        {
+          "op": "set",
+          "path": "/actor",
+          "value": {
+            "actor_id": "org-example",
+            "actor_type": "organization"
+          }
+        }
+      ],
+      "structure": "rejected",
+      "issue_at": "$.actor.actor_type"
+    },
+    {
+      "name": "AI system as actor type",
+      "base": "ftc:review-record:example.review-1",
+      "changes": [
+        {
+          "op": "set",
+          "path": "/actor/actor_type",
+          "value": "ai_system"
+        }
+      ],
+      "structure": "rejected",
+      "issue_at": "$.actor.actor_type"
+    },
+    {
+      "name": "AI name as person id",
+      "base": "ftc:review-record:example.review-1",
+      "changes": [
+        {
+          "op": "set",
+          "path": "/actor/actor_id",
+          "value": "claude"
+        }
+      ],
+      "structure": "rejected",
+      "issue_at": "$.actor.actor_id"
+    },
+    {
+      "name": "personal name as person id",
+      "base": "ftc:review-record:example.review-1",
+      "changes": [
+        {
+          "op": "set",
+          "path": "/actor/actor_id",
+          "value": "jane-doe"
+        }
+      ],
+      "structure": "rejected",
+      "issue_at": "$.actor.actor_id"
+    },
+    {
+      "name": "email address as person id",
+      "base": "ftc:review-record:example.review-1",
+      "changes": [
+        {
+          "op": "set",
+          "path": "/actor/actor_id",
+          "value": "jane@example.invalid"
+        }
+      ],
+      "structure": "rejected",
+      "issue_at": "$.actor.actor_id"
+    },
+    {
+      "name": "display name on an actor",
+      "base": "ftc:review-record:example.review-1",
+      "changes": [
+        {
+          "op": "set",
+          "path": "/actor/display_name",
+          "value": {
+            "state": "present"
+          }
+        }
+      ],
+      "structure": "rejected",
+      "issue_at": "$.actor"
+    },
+    {
+      "name": "independent review drafted by AI",
+      "base": "ftc:review-record:example.review-1",
+      "changes": [
+        {
+          "op": "set",
+          "path": "/ai_contribution",
+          "value": {
+            "level": "drafted",
+            "system": "x",
+            "description": "y"
+          }
+        }
+      ],
+      "structure": "rejected",
+      "issue_at": "$.ai_contribution.level"
+    },
+    {
+      "name": "organization as preparer in the independence statement",
+      "base": "ftc:review-record:example.review-1",
+      "changes": [
+        {
+          "op": "set",
+          "path": "/independence/preparer_id",
+          "value": "org-aegis"
+        }
+      ],
+      "structure": "rejected",
+      "issue_at": "$.independence.preparer_id"
+    },
+    {
+      "name": "two review records by the same reviewer",
+      "base": "ftc:review-record:example.approval",
+      "changes": [],
+      "structure": "accepted",
+      "open_semantic_rule": "REV-3"
+    },
+    {
+      "name": "reviewer is the preparer",
+      "base": "ftc:review-record:example.review-1",
+      "changes": [
+        {
+          "op": "set",
+          "path": "/actor/actor_id",
+          "value": "contributor-001"
+        },
+        {
+          "op": "set",
+          "path": "/prepared_by/actor_id",
+          "value": "contributor-001"
+        }
+      ],
+      "structure": "accepted",
+      "open_semantic_rule": "REV-4"
+    },
+    {
+      "name": "reviewer is the project owner",
+      "base": "ftc:review-record:example.review-1",
+      "changes": [
+        {
+          "op": "set",
+          "path": "/actor/actor_id",
+          "value": "project-owner-001"
+        },
+        {
+          "op": "set",
+          "path": "/prepared_by/actor_id",
+          "value": "project-owner-001"
+        }
+      ],
+      "structure": "accepted",
+      "open_semantic_rule": "REV-5"
+    },
+    {
+      "name": "reviews belong to another record hash",
+      "base": "ftc:review-record:example.approval",
+      "changes": [
+        {
+          "op": "set",
+          "path": "/reviewed_record/record_sha256",
+          "value": "cdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcd"
+        }
+      ],
+      "structure": "accepted",
+      "open_semantic_rule": "REV-2"
+    },
+    {
+      "name": "deferred review names its reviewers",
+      "base": "ftc:review-record:auto.zero-filled.availability.deferred",
+      "changes": [
+        {
+          "op": "set",
+          "path": "/deferral/reviewers",
+          "value": {
+            "state": "present",
+            "value": "x y",
+            "source": {
+              "assumption": "a"
+            }
+          }
+        }
+      ],
+      "structure": "rejected",
+      "issue_at": "$.deferral.reviewers"
+    },
+    {
+      "name": "deferred review without a review process",
+      "base": "ftc:review-record:auto.zero-filled.availability.deferred",
+      "changes": [
+        {
+          "op": "remove",
+          "path": "/review_process"
+        }
+      ],
+      "structure": "rejected",
+      "issue_at": "$"
+    },
+    {
+      "name": "day 2030-02-30",
+      "base": "ftc:temporal-claim:example.balance.available",
+      "changes": [
+        {
+          "op": "set",
+          "path": "/statement/value/boundary/limit",
+          "value": {
+            "granularity": "day",
+            "value": "2030-02-30",
+            "zone": {
+              "kind": "iana",
+              "name": "UTC"
+            }
+          }
+        }
+      ],
+      "structure": "rejected",
+      "issue_at": "$.statement.value.boundary.limit.value"
+    },
+    {
+      "name": "day 2027-02-29, not a leap year",
+      "base": "ftc:temporal-claim:example.balance.available",
+      "changes": [
+        {
+          "op": "set",
+          "path": "/statement/value/boundary/limit",
+          "value": {
+            "granularity": "day",
+            "value": "2027-02-29",
+            "zone": {
+              "kind": "iana",
+              "name": "UTC"
+            }
+          }
+        }
+      ],
+      "structure": "rejected",
+      "issue_at": "$.statement.value.boundary.limit.value"
+    },
+    {
+      "name": "day 2100-02-29, not a leap year",
+      "base": "ftc:temporal-claim:example.balance.available",
+      "changes": [
+        {
+          "op": "set",
+          "path": "/statement/value/boundary/limit",
+          "value": {
+            "granularity": "day",
+            "value": "2100-02-29",
+            "zone": {
+              "kind": "iana",
+              "name": "UTC"
+            }
+          }
+        }
+      ],
+      "structure": "rejected",
+      "issue_at": "$.statement.value.boundary.limit.value"
+    },
+    {
+      "name": "day 2030-04-31",
+      "base": "ftc:temporal-claim:example.balance.available",
+      "changes": [
+        {
+          "op": "set",
+          "path": "/statement/value/boundary/limit",
+          "value": {
+            "granularity": "day",
+            "value": "2030-04-31",
+            "zone": {
+              "kind": "iana",
+              "name": "UTC"
+            }
+          }
+        }
+      ],
+      "structure": "rejected",
+      "issue_at": "$.statement.value.boundary.limit.value"
+    },
+    {
+      "name": "day 2028-02-29, a leap year",
+      "base": "ftc:temporal-claim:example.balance.available",
+      "changes": [
+        {
+          "op": "set",
+          "path": "/statement/value/boundary/limit",
+          "value": {
+            "granularity": "day",
+            "value": "2028-02-29",
+            "zone": {
+              "kind": "iana",
+              "name": "UTC"
+            }
+          }
+        }
+      ],
+      "structure": "accepted"
+    },
+    {
+      "name": "day 2000-02-29, a leap year",
+      "base": "ftc:temporal-claim:example.balance.available",
+      "changes": [
+        {
+          "op": "set",
+          "path": "/statement/value/boundary/limit",
+          "value": {
+            "granularity": "day",
+            "value": "2000-02-29",
+            "zone": {
+              "kind": "iana",
+              "name": "UTC"
+            }
+          }
+        }
+      ],
+      "structure": "accepted"
+    },
+    {
+      "name": "day in year 0000",
+      "base": "ftc:temporal-claim:example.balance.available",
+      "changes": [
+        {
+          "op": "set",
+          "path": "/statement/value/boundary/limit",
+          "value": {
+            "granularity": "day",
+            "value": "0000-01-01",
+            "zone": {
+              "kind": "iana",
+              "name": "UTC"
+            }
+          }
+        }
+      ],
+      "structure": "rejected",
+      "issue_at": "$.statement.value.boundary.limit.value"
+    },
+    {
+      "name": "day without leading zeros",
+      "base": "ftc:temporal-claim:example.balance.available",
+      "changes": [
+        {
+          "op": "set",
+          "path": "/statement/value/boundary/limit",
+          "value": {
+            "granularity": "day",
+            "value": "2030-3-4",
+            "zone": {
+              "kind": "iana",
+              "name": "UTC"
+            }
+          }
+        }
+      ],
+      "structure": "rejected",
+      "issue_at": "$.statement.value.boundary.limit.value"
+    },
+    {
+      "name": "day followed by a newline",
+      "base": "ftc:temporal-claim:example.balance.available",
+      "changes": [
+        {
+          "op": "set",
+          "path": "/statement/value/boundary/limit",
+          "value": {
+            "granularity": "day",
+            "value": "2030-03-04\n",
+            "zone": {
+              "kind": "iana",
+              "name": "UTC"
+            }
+          }
+        }
+      ],
+      "structure": "rejected",
+      "issue_at": "$.statement.value.boundary.limit.value"
+    },
+    {
+      "name": "instant on 2030-02-30",
+      "base": "ftc:temporal-claim:example.balance.available",
+      "changes": [
+        {
+          "op": "set",
+          "path": "/statement/value/boundary/limit/value",
+          "value": "2030-02-30T10:00:00Z"
+        }
+      ],
+      "structure": "rejected",
+      "issue_at": "$.statement.value.boundary.limit.value"
+    },
+    {
+      "name": "instant on 2027-02-29",
+      "base": "ftc:temporal-claim:example.balance.available",
+      "changes": [
+        {
+          "op": "set",
+          "path": "/statement/value/boundary/limit/value",
+          "value": "2027-02-29T10:00:00Z"
+        }
+      ],
+      "structure": "rejected",
+      "issue_at": "$.statement.value.boundary.limit.value"
+    },
+    {
+      "name": "instant on 2028-02-29, a leap year",
+      "base": "ftc:temporal-claim:example.balance.available",
+      "changes": [
+        {
+          "op": "set",
+          "path": "/statement/value/boundary/limit/value",
+          "value": "2028-02-29T10:00:00Z"
+        }
+      ],
+      "structure": "accepted"
+    },
+    {
+      "name": "instant without a UTC offset",
+      "base": "ftc:temporal-claim:example.balance.available",
+      "changes": [
+        {
+          "op": "set",
+          "path": "/statement/value/boundary/limit/value",
+          "value": "2030-03-04T14:05:00"
+        }
+      ],
+      "structure": "rejected",
+      "issue_at": "$.statement.value.boundary.limit.value"
+    },
+    {
+      "name": "instant at 24:00:00",
+      "base": "ftc:temporal-claim:example.balance.available",
+      "changes": [
+        {
+          "op": "set",
+          "path": "/statement/value/boundary/limit/value",
+          "value": "2030-03-04T24:00:00Z"
+        }
+      ],
+      "structure": "rejected",
+      "issue_at": "$.statement.value.boundary.limit.value"
+    },
+    {
+      "name": "storage alone behind a verified access",
+      "base": "ftc:evidence-record:example.access-1",
+      "changes": [
+        {
+          "op": "set",
+          "path": "/access_observation/access_result",
+          "value": "stored_only"
+        }
+      ],
+      "structure": "accepted",
+      "open_semantic_rule": "DA-1"
+    },
+    {
+      "name": "verified access without corroboration",
+      "base": "ftc:evidence-record:example.access-1",
+      "changes": [
+        {
+          "op": "set",
+          "path": "/access_observation/corroboration",
+          "value": {
+            "kind": "none"
+          }
+        }
+      ],
+      "structure": "rejected",
+      "issue_at": "$.access_observation.corroboration.kind"
+    },
+    {
+      "name": "uncorroborated assertion recorded as declared",
+      "base": "ftc:evidence-record:example.access-1",
+      "changes": [
+        {
+          "op": "set",
+          "path": "/access_observation/access_result",
+          "value": "asserted_only"
+        },
+        {
+          "op": "set",
+          "path": "/access_observation/corroboration",
+          "value": {
+            "kind": "none"
+          }
+        },
+        {
+          "op": "set",
+          "path": "/basis",
+          "value": "declared"
+        },
+        {
+          "op": "remove",
+          "path": "/verification"
+        }
+      ],
+      "structure": "accepted"
+    },
+    {
+      "name": "access observation claims first knowledge",
+      "base": "ftc:evidence-record:example.access-1",
+      "changes": [
+        {
+          "op": "set",
+          "path": "/access_observation/proves_first_knowledge",
+          "value": true
+        }
+      ],
+      "structure": "rejected",
+      "issue_at": "$.access_observation.proves_first_knowledge"
+    },
+    {
+      "name": "access observation without a party",
+      "base": "ftc:evidence-record:example.access-1",
+      "changes": [
+        {
+          "op": "remove",
+          "path": "/access_observation/accessing_party"
+        }
+      ],
+      "structure": "rejected",
+      "issue_at": "$.access_observation"
+    },
+    {
+      "name": "access observation without a channel",
+      "base": "ftc:evidence-record:example.access-1",
+      "changes": [
+        {
+          "op": "remove",
+          "path": "/access_observation/access_channel"
+        }
+      ],
+      "structure": "rejected",
+      "issue_at": "$.access_observation"
+    },
+    {
+      "name": "access time known only to the month",
+      "base": "ftc:evidence-record:example.access-1",
+      "changes": [
+        {
+          "op": "set",
+          "path": "/access_observation/accessed_at",
+          "value": {
+            "form": "month",
+            "in": {
+              "granularity": "month",
+              "value": "2030-03",
+              "zone": {
+                "kind": "iana",
+                "name": "UTC"
+              }
+            }
+          }
+        }
+      ],
+      "structure": "rejected",
+      "issue_at": "$.access_observation.accessed_at.form"
+    },
+    {
+      "name": "loan key in an access observation",
+      "base": "ftc:evidence-record:example.access-1",
+      "changes": [
+        {
+          "op": "set",
+          "path": "/access_observation/loan_id",
+          "value": "x"
+        }
+      ],
+      "structure": "rejected",
+      "issue_at": "$.access_observation"
+    },
+    {
+      "name": "organization as verifier",
+      "base": "ftc:evidence-record:example.access-1",
+      "changes": [
+        {
+          "op": "set",
+          "path": "/verification/verifier/value",
+          "value": {
+            "actor_id": "org-example",
+            "actor_type": "organization"
+          }
+        }
+      ],
+      "structure": "rejected",
+      "issue_at": "$.verification.verifier.value.actor_type"
+    },
+    {
+      "name": "verified evidence with exceptions not investigated",
+      "base": "ftc:evidence-record:example.access-1",
+      "changes": [
+        {
+          "op": "set",
+          "path": "/verification/exceptions",
+          "value": {
+            "state": "not_investigated",
+            "open_question": "q"
+          }
+        }
+      ],
+      "structure": "rejected",
+      "issue_at": "$.verification.exceptions.state"
+    },
+    {
+      "name": "direct access claim without its support",
+      "base": "ftc:temporal-claim:example.balance.available",
+      "changes": [
+        {
+          "op": "remove",
+          "path": "/direct_access_support"
+        }
+      ],
+      "structure": "rejected",
+      "issue_at": "$"
+    },
+    {
+      "name": "direct access claim gives an exact first time",
+      "base": "ftc:temporal-claim:example.balance.available",
+      "changes": [
+        {
+          "op": "set",
+          "path": "/statement/value",
+          "value": {
+            "form": "exact",
+            "at": {
+              "granularity": "instant",
+              "value": "2030-03-04T14:05:00Z",
+              "precision": "second",
+              "original_zone": {
+                "kind": "iana",
+                "name": "UTC"
+              }
+            }
+          }
+        }
+      ],
+      "structure": "rejected",
+      "issue_at": "$.statement.value.form"
+    },
+    {
+      "name": "direct access claim about a derived feature",
+      "base": "ftc:temporal-claim:example.balance.available",
+      "changes": [
+        {
+          "op": "set",
+          "path": "/subject/record_id",
+          "value": "ftc:derived-feature:example.x"
+        }
+      ],
+      "structure": "rejected",
+      "issue_at": "$.subject.record_id"
+    },
+    {
+      "name": "claim party differs from the evidence",
+      "base": "ftc:temporal-claim:example.balance.available",
+      "changes": [
+        {
+          "op": "set",
+          "path": "/access/accessing_party/value/party_class",
+          "value": "other-party"
+        }
+      ],
+      "structure": "accepted",
+      "open_semantic_rule": "DA-3"
+    },
+    {
+      "name": "claim channel differs from the evidence",
+      "base": "ftc:temporal-claim:example.balance.available",
+      "changes": [
+        {
+          "op": "set",
+          "path": "/access/access_channel/value/channel_id",
+          "value": "other-portal"
+        }
+      ],
+      "structure": "accepted",
+      "open_semantic_rule": "DA-4"
+    },
+    {
+      "name": "claim boundary earlier than the observed access",
+      "base": "ftc:temporal-claim:example.balance.available",
+      "changes": [
+        {
+          "op": "set",
+          "path": "/statement/value/boundary/limit/value",
+          "value": "2030-03-03T14:05:00Z"
+        }
+      ],
+      "structure": "accepted",
+      "open_semantic_rule": "DA-5"
+    },
+    {
+      "name": "claim about another release",
+      "base": "ftc:temporal-claim:example.balance.available",
+      "changes": [
+        {
+          "op": "set",
+          "path": "/source_release/record_id",
+          "value": "ftc:source-release:example.release-2"
+        }
+      ],
+      "structure": "accepted",
+      "open_semantic_rule": "DA-2"
+    },
+    {
+      "name": "positive claim with an unknown party",
+      "base": "ftc:temporal-claim:example.balance.available",
+      "changes": [
+        {
+          "op": "set",
+          "path": "/access/accessing_party",
+          "value": {
+            "state": "not_investigated",
+            "open_question": "q"
+          }
+        }
+      ],
+      "structure": "rejected",
+      "issue_at": "$.access.accessing_party.state"
+    },
+    {
+      "name": "positive claim with an unknown channel",
+      "base": "ftc:temporal-claim:example.balance.available",
+      "changes": [
+        {
+          "op": "set",
+          "path": "/access/access_channel",
+          "value": {
+            "state": "not_investigated",
+            "open_question": "q"
+          }
+        }
+      ],
+      "structure": "rejected",
+      "issue_at": "$.access.access_channel.state"
+    },
+    {
+      "name": "file hash followed by a newline",
+      "base": "ftc:source-release:uci-350.archive",
+      "changes": [
+        {
+          "op": "set",
+          "path": "/sha256",
+          "value": "56c885f84457f6680f8438f02bfcdac9579323d8a94465ee5f26e32baa727602\n"
+        }
+      ],
+      "structure": "rejected",
+      "issue_at": "$.sha256"
+    },
+    {
+      "name": "monthly period with an interval outcome window",
+      "base": "ftc:decision-context:auto.scored-after-2026-07-15.outcome-2026-08",
+      "changes": [
+        {
+          "op": "set",
+          "path": "/outcome_window/value/form",
+          "value": "interval"
+        }
+      ],
+      "structure": "rejected",
+      "issue_at": "$.outcome_window.value.form"
+    },
+    {
+      "name": "outcome window not defined by the study",
+      "base": "ftc:decision-context:auto.scored-after-2026-07-15.outcome-2026-08",
+      "changes": [
+        {
+          "op": "remove",
+          "path": "/monthly_period"
+        },
+        {
+          "op": "set",
+          "path": "/outcome_window",
+          "value": {
+            "state": "not_defined_by_study",
+            "study": {
+              "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+              "path": "reports/auto-transfer.json",
+              "file_sha256": "9e75abe0f2ac422f8d68e6d053ca5b3b6ef67cb9b1c7342037c7d5e73c2a880c",
+              "json_pointer": "/evaluations/0/scored_after"
+            },
+            "explanation": "The study gives no separate decision time."
+          }
+        }
+      ],
+      "structure": "accepted"
+    },
+    {
+      "name": "result month differs from the outcome window",
+      "base": "ftc:decision-context:auto.scored-after-2026-07-15.outcome-2026-08",
+      "changes": [
+        {
+          "op": "set",
+          "path": "/monthly_period/result_month",
+          "value": "2026-09"
+        }
+      ],
+      "structure": "accepted",
+      "open_semantic_rule": "CTX-1"
+    },
+    {
+      "name": "schema version 0.1.0",
+      "base": "ftc:decision-context:auto.scored-after-2026-07-15.outcome-2026-08",
+      "changes": [
+        {
+          "op": "set",
+          "path": "/schema_version",
+          "value": "0.1.0"
+        }
+      ],
+      "structure": "rejected",
+      "issue_at": "$.schema_version"
+    },
+    {
+      "name": "field observed in a release of another source",
+      "base": "ftc:source-field:uci-350.limit-bal",
+      "changes": [
+        {
+          "op": "set",
+          "path": "/observed_in/0/record_id",
+          "value": "ftc:source-release:bridgecrest-2024-1.2026-06"
+        }
+      ],
+      "structure": "accepted",
+      "open_semantic_rule": "SRC-1"
+    },
+    {
+      "name": "data source where a release is expected",
+      "base": "ftc:source-field:uci-350.limit-bal",
+      "changes": [
+        {
+          "op": "set",
+          "path": "/observed_in/0/record_id",
+          "value": "ftc:data-source:uci-350"
+        }
+      ],
+      "structure": "rejected",
+      "issue_at": "$.observed_in[0].record_id"
+    },
+    {
+      "name": "record type differs from the type in the id",
+      "base": "ftc:source-field:uci-350.limit-bal",
+      "changes": [
+        {
+          "op": "set",
+          "path": "/record_type",
+          "value": "source-release"
+        }
+      ],
+      "structure": "rejected",
+      "issue_at": "$.record_id"
+    },
+    {
+      "name": "approval while the external review is deferred",
+      "base": "ftc:review-record:example.approval",
+      "changes": [
+        {
+          "op": "set",
+          "path": "/approval/external_review",
+          "value": {
+            "process": {
+              "process_id": "example.consistency-1",
+              "kind": "two_person_consistency"
+            },
+            "state": "deferred"
+          }
+        },
+        {
+          "op": "set",
+          "path": "/visible_notice",
+          "value": "External review is deferred."
+        }
+      ],
+      "structure": "accepted"
+    },
+    {
+      "name": "approval hides that the external review is deferred",
+      "base": "ftc:review-record:example.approval",
+      "changes": [
+        {
+          "op": "set",
+          "path": "/approval/external_review",
+          "value": {
+            "process": {
+              "process_id": "example.consistency-1",
+              "kind": "two_person_consistency"
+            },
+            "state": "deferred"
+          }
+        },
+        {
+          "op": "set",
+          "path": "/visible_notice",
+          "value": "External review is deferred."
+        },
+        {
+          "op": "remove",
+          "path": "/visible_notice"
+        }
+      ],
+      "structure": "rejected",
+      "issue_at": "$"
+    },
+    {
+      "name": "approval counted as independent verification",
+      "base": "ftc:review-record:example.approval",
+      "changes": [
+        {
+          "op": "set",
+          "path": "/approval/external_review",
+          "value": {
+            "process": {
+              "process_id": "example.consistency-1",
+              "kind": "two_person_consistency"
+            },
+            "state": "deferred"
+          }
+        },
+        {
+          "op": "set",
+          "path": "/visible_notice",
+          "value": "External review is deferred."
+        },
+        {
+          "op": "set",
+          "path": "/approval/counts_as_independent_verification",
+          "value": true
+        }
+      ],
+      "structure": "rejected",
+      "issue_at": "$.approval.counts_as_independent_verification"
+    },
+    {
+      "name": "approval carries an independence statement",
+      "base": "ftc:review-record:example.approval",
+      "changes": [
+        {
+          "op": "set",
+          "path": "/approval/external_review",
+          "value": {
+            "process": {
+              "process_id": "example.consistency-1",
+              "kind": "two_person_consistency"
+            },
+            "state": "deferred"
+          }
+        },
+        {
+          "op": "set",
+          "path": "/visible_notice",
+          "value": "External review is deferred."
+        },
+        {
+          "op": "set",
+          "path": "/independence",
+          "value": {
+            "preparer_id": "contributor-001",
+            "relationship": "different_person",
+            "statement": "The reviewer did not prepare the record or its evidence."
+          }
+        }
+      ],
+      "structure": "rejected",
+      "issue_at": "$.independence"
+    },
+    {
+      "name": "deferred review signed by an independent reviewer",
+      "base": "ftc:review-record:auto.zero-filled.availability.deferred",
+      "changes": [
+        {
+          "op": "set",
+          "path": "/actor",
+          "value": {
+            "actor_id": "independent-reviewer-001",
+            "actor_type": "person"
+          }
+        },
+        {
+          "op": "set",
+          "path": "/actor_role",
+          "value": "independent_reviewer"
+        }
+      ],
+      "structure": "rejected",
+      "issue_at": "$.actor_role"
+    },
+    {
+      "name": "independent reviewer declared the same person",
+      "base": "ftc:review-record:example.review-1",
+      "changes": [
+        {
+          "op": "set",
+          "path": "/independence/relationship",
+          "value": "same_person"
+        }
+      ],
+      "structure": "rejected",
+      "issue_at": "$.independence.relationship"
+    },
+    {
+      "name": "access seen for only part of the party class",
+      "base": "ftc:evidence-record:example.access-1",
+      "changes": [
+        {
+          "op": "set",
+          "path": "/access_observation/party_coverage/extent",
+          "value": "part_of_class"
+        }
+      ],
+      "structure": "accepted",
+      "open_semantic_rule": "DA-3"
+    },
+    {
+      "name": "access observation without party coverage",
+      "base": "ftc:evidence-record:example.access-1",
+      "changes": [
+        {
+          "op": "remove",
+          "path": "/access_observation/party_coverage"
+        }
+      ],
+      "structure": "rejected",
+      "issue_at": "$.access_observation"
+    }
+  ]
+}

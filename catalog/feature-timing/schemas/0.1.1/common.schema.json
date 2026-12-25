@@ -1,0 +1,945 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://aegis.invalid/ftc/0.1.1/common.schema.json",
+  "title": "Feature Timing Catalog: shared definitions",
+  "$defs": {
+    "text": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 2000,
+      "pattern": "^\\S(.*\\S)?(?![\\s\\S])",
+      "not": {
+        "pattern": "^([Nn]/?[Aa]|[Nn]ull|NULL|[Nn]one|[Uu]nknown|TBD|[-?.]+)(?![\\s\\S])"
+      }
+    },
+    "text_list": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "$ref": "#/$defs/text"
+      }
+    },
+    "slug": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9._-]{0,120}(?![\\s\\S])"
+    },
+    "sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}(?![\\s\\S])",
+      "not": {
+        "pattern": "^0{64}(?![\\s\\S])"
+      }
+    },
+    "commit": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{40}(?![\\s\\S])"
+    },
+    "url": {
+      "type": "string",
+      "format": "uri",
+      "pattern": "^https://[^\\s]+(?![\\s\\S])"
+    },
+    "date": {
+      "type": "string",
+      "format": "date",
+      "pattern": "^[0-9]{4}-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])(?![\\s\\S])"
+    },
+    "month": {
+      "type": "string",
+      "pattern": "^[0-9]{4}-(0[1-9]|1[0-2])(?![\\s\\S])"
+    },
+    "instant": {
+      "type": "string",
+      "format": "date-time",
+      "pattern": "^[0-9]{4}-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])T([01][0-9]|2[0-3]):[0-5][0-9]:[0-5][0-9](\\.[0-9]{1,6})?(Z|[+-]([01][0-9]|2[0-3]):[0-5][0-9])(?![\\s\\S])"
+    },
+    "utc_instant": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/instant"
+        },
+        {
+          "pattern": "^[^.]*Z(?![\\s\\S])"
+        }
+      ]
+    },
+    "record_id": {
+      "type": "string",
+      "pattern": "^ftc:(data-source|source-release|source-field|semantic-claim|canonical-concept|derivation|derived-feature|feature-usage|decision-context|temporal-claim|evidence-record|assessment|reassessment-trigger|learned-transformation|review-record):[a-z0-9][a-z0-9._-]{0,120}(?![\\s\\S])"
+    },
+    "ref": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "record_id",
+        "record_version"
+      ],
+      "properties": {
+        "record_id": {
+          "$ref": "#/$defs/record_id"
+        },
+        "record_version": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9007199254740991
+        },
+        "record_sha256": {
+          "$ref": "#/$defs/sha256"
+        }
+      }
+    },
+    "pinned_ref": {
+      "$ref": "#/$defs/ref",
+      "required": [
+        "record_sha256"
+      ]
+    },
+    "ref_data_source": {
+      "$ref": "#/$defs/ref",
+      "properties": {
+        "record_id": {
+          "pattern": "^ftc:data-source:"
+        }
+      }
+    },
+    "ref_source_release": {
+      "$ref": "#/$defs/ref",
+      "properties": {
+        "record_id": {
+          "pattern": "^ftc:source-release:"
+        }
+      }
+    },
+    "ref_source_field": {
+      "$ref": "#/$defs/ref",
+      "properties": {
+        "record_id": {
+          "pattern": "^ftc:source-field:"
+        }
+      }
+    },
+    "ref_canonical_concept": {
+      "$ref": "#/$defs/ref",
+      "properties": {
+        "record_id": {
+          "pattern": "^ftc:canonical-concept:"
+        }
+      }
+    },
+    "ref_derivation": {
+      "$ref": "#/$defs/ref",
+      "properties": {
+        "record_id": {
+          "pattern": "^ftc:derivation:"
+        }
+      }
+    },
+    "ref_derived_feature": {
+      "$ref": "#/$defs/ref",
+      "properties": {
+        "record_id": {
+          "pattern": "^ftc:derived-feature:"
+        }
+      }
+    },
+    "ref_field_or_feature": {
+      "$ref": "#/$defs/ref",
+      "properties": {
+        "record_id": {
+          "pattern": "^ftc:(source-field|derived-feature):"
+        }
+      }
+    },
+    "ref_feature_usage": {
+      "$ref": "#/$defs/ref",
+      "properties": {
+        "record_id": {
+          "pattern": "^ftc:feature-usage:"
+        }
+      }
+    },
+    "ref_decision_context": {
+      "$ref": "#/$defs/ref",
+      "properties": {
+        "record_id": {
+          "pattern": "^ftc:decision-context:"
+        }
+      }
+    },
+    "ref_temporal_claim": {
+      "$ref": "#/$defs/ref",
+      "properties": {
+        "record_id": {
+          "pattern": "^ftc:temporal-claim:"
+        }
+      }
+    },
+    "ref_evidence": {
+      "$ref": "#/$defs/ref",
+      "properties": {
+        "record_id": {
+          "pattern": "^ftc:evidence-record:"
+        }
+      }
+    },
+    "ref_assessment": {
+      "$ref": "#/$defs/ref",
+      "properties": {
+        "record_id": {
+          "pattern": "^ftc:assessment:"
+        }
+      }
+    },
+    "ref_trigger": {
+      "$ref": "#/$defs/ref",
+      "properties": {
+        "record_id": {
+          "pattern": "^ftc:reassessment-trigger:"
+        }
+      }
+    },
+    "ref_learned_transformation": {
+      "$ref": "#/$defs/ref",
+      "properties": {
+        "record_id": {
+          "pattern": "^ftc:learned-transformation:"
+        }
+      }
+    },
+    "ref_review": {
+      "$ref": "#/$defs/ref",
+      "properties": {
+        "record_id": {
+          "pattern": "^ftc:review-record:"
+        }
+      }
+    },
+    "evidence_refs": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "$ref": "#/$defs/ref_evidence"
+      }
+    },
+    "claim_refs": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "$ref": "#/$defs/ref_temporal_claim"
+      }
+    },
+    "repo_location": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "commit",
+        "path",
+        "file_sha256"
+      ],
+      "anyOf": [
+        {
+          "required": [
+            "lines"
+          ]
+        },
+        {
+          "required": [
+            "json_pointer"
+          ]
+        }
+      ],
+      "properties": {
+        "commit": {
+          "$ref": "#/$defs/commit"
+        },
+        "path": {
+          "$comment": "One spelling per path: no empty, . or .. part and no part that ends in a dot. Protected folders are refused in any letter case.",
+          "type": "string",
+          "pattern": "^(?=[A-Za-z0-9_])[A-Za-z0-9_.-]*[A-Za-z0-9_-](/[A-Za-z0-9_.-]*[A-Za-z0-9_-])*(?![\\s\\S])",
+          "not": {
+            "pattern": "^([Aa][Rr][Tt][Ii][Ff][Aa][Cc][Tt][Ss]|[Dd][Aa][Tt][Aa]/([Rr][Aa][Ww]|[Pp][Rr][Oo][Cc][Ee][Ss][Ss][Ee][Dd]))(/|(?![\\s\\S]))"
+          }
+        },
+        "file_sha256": {
+          "$ref": "#/$defs/sha256"
+        },
+        "lines": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "start",
+            "end"
+          ],
+          "properties": {
+            "start": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 9007199254740991
+            },
+            "end": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 9007199254740991
+            }
+          }
+        },
+        "json_pointer": {
+          "type": "string",
+          "pattern": "^(/([^~/]|~[01])*)+(?![\\s\\S])"
+        }
+      }
+    },
+    "source_basis": {
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "evidence"
+          ],
+          "properties": {
+            "evidence": {
+              "$ref": "#/$defs/ref_evidence"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "repository"
+          ],
+          "properties": {
+            "repository": {
+              "$ref": "#/$defs/repo_location"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "assumption"
+          ],
+          "properties": {
+            "assumption": {
+              "$ref": "#/$defs/text"
+            }
+          }
+        }
+      ]
+    },
+    "missing": {
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "state",
+            "searched",
+            "searched_on"
+          ],
+          "properties": {
+            "state": {
+              "const": "investigated_unknown"
+            },
+            "searched": {
+              "$ref": "#/$defs/text_list"
+            },
+            "searched_on": {
+              "$ref": "#/$defs/date"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "state",
+            "open_question"
+          ],
+          "properties": {
+            "state": {
+              "const": "not_investigated"
+            },
+            "open_question": {
+              "$ref": "#/$defs/text"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "state",
+            "study",
+            "explanation"
+          ],
+          "properties": {
+            "state": {
+              "const": "not_defined_by_study"
+            },
+            "study": {
+              "$ref": "#/$defs/repo_location"
+            },
+            "explanation": {
+              "$ref": "#/$defs/text"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "state",
+            "reason"
+          ],
+          "properties": {
+            "state": {
+              "const": "not_applicable"
+            },
+            "reason": {
+              "$ref": "#/$defs/text"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "state",
+            "rule"
+          ],
+          "properties": {
+            "state": {
+              "const": "protected"
+            },
+            "rule": {
+              "$ref": "#/$defs/text"
+            }
+          }
+        }
+      ]
+    },
+    "present_shape": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "state",
+        "value",
+        "source"
+      ],
+      "properties": {
+        "state": {
+          "const": "present"
+        },
+        "value": true,
+        "source": {
+          "$ref": "#/$defs/source_basis"
+        }
+      }
+    },
+    "maybe_text": {
+      "oneOf": [
+        {
+          "$ref": "#/$defs/missing"
+        },
+        {
+          "$ref": "#/$defs/present_shape",
+          "properties": {
+            "value": {
+              "$ref": "#/$defs/text"
+            }
+          }
+        }
+      ]
+    },
+    "maybe_url": {
+      "oneOf": [
+        {
+          "$ref": "#/$defs/missing"
+        },
+        {
+          "$ref": "#/$defs/present_shape",
+          "properties": {
+            "value": {
+              "$ref": "#/$defs/url"
+            }
+          }
+        }
+      ]
+    },
+    "maybe_sha256": {
+      "oneOf": [
+        {
+          "$ref": "#/$defs/missing"
+        },
+        {
+          "$ref": "#/$defs/present_shape",
+          "properties": {
+            "value": {
+              "$ref": "#/$defs/sha256"
+            }
+          }
+        }
+      ]
+    },
+    "maybe_time": {
+      "oneOf": [
+        {
+          "$ref": "#/$defs/missing"
+        },
+        {
+          "$ref": "#/$defs/present_shape",
+          "properties": {
+            "value": {
+              "$ref": "time.schema.json#/$defs/temporal_value"
+            }
+          }
+        }
+      ]
+    },
+    "maybe_party": {
+      "oneOf": [
+        {
+          "$ref": "#/$defs/missing"
+        },
+        {
+          "$ref": "#/$defs/present_shape",
+          "properties": {
+            "value": {
+              "$ref": "#/$defs/party"
+            }
+          }
+        }
+      ]
+    },
+    "maybe_channel": {
+      "oneOf": [
+        {
+          "$ref": "#/$defs/missing"
+        },
+        {
+          "$ref": "#/$defs/present_shape",
+          "properties": {
+            "value": {
+              "$ref": "#/$defs/channel"
+            }
+          }
+        }
+      ]
+    },
+    "maybe_actor": {
+      "oneOf": [
+        {
+          "$ref": "#/$defs/missing"
+        },
+        {
+          "$ref": "#/$defs/present_shape",
+          "properties": {
+            "value": {
+              "$ref": "#/$defs/actor"
+            }
+          }
+        }
+      ]
+    },
+    "party": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "party_class",
+        "description"
+      ],
+      "properties": {
+        "party_class": {
+          "$ref": "#/$defs/slug"
+        },
+        "description": {
+          "$ref": "#/$defs/text"
+        }
+      }
+    },
+    "channel": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "channel_id",
+        "description"
+      ],
+      "properties": {
+        "channel_id": {
+          "$ref": "#/$defs/slug"
+        },
+        "description": {
+          "$ref": "#/$defs/text"
+        }
+      }
+    },
+    "actor": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "actor_id",
+        "actor_type"
+      ],
+      "properties": {
+        "actor_id": {
+          "type": "string"
+        },
+        "actor_type": {
+          "enum": [
+            "person",
+            "organization"
+          ]
+        }
+      },
+      "if": {
+        "properties": {
+          "actor_type": {
+            "const": "person"
+          }
+        },
+        "required": [
+          "actor_type"
+        ]
+      },
+      "then": {
+        "properties": {
+          "actor_id": {
+            "$ref": "#/$defs/person_actor_id"
+          }
+        }
+      },
+      "else": {
+        "properties": {
+          "actor_id": {
+            "$ref": "#/$defs/organization_actor_id"
+          }
+        }
+      }
+    },
+    "ai_contribution": {
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "level"
+          ],
+          "properties": {
+            "level": {
+              "const": "none"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "level",
+            "system",
+            "description"
+          ],
+          "properties": {
+            "level": {
+              "enum": [
+                "assisted",
+                "drafted"
+              ]
+            },
+            "system": {
+              "$ref": "#/$defs/text"
+            },
+            "description": {
+              "$ref": "#/$defs/text"
+            }
+          }
+        }
+      ]
+    },
+    "study_target": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kind",
+        "identity_status",
+        "definition"
+      ],
+      "properties": {
+        "kind": {
+          "enum": [
+            "model",
+            "cohort",
+            "experiment",
+            "report"
+          ]
+        },
+        "identity_status": {
+          "enum": [
+            "existing_id",
+            "code_location_only"
+          ]
+        },
+        "existing_id": {
+          "$ref": "#/$defs/text"
+        },
+        "description": {
+          "$ref": "#/$defs/text"
+        },
+        "definition": {
+          "$ref": "#/$defs/repo_location"
+        }
+      },
+      "if": {
+        "properties": {
+          "identity_status": {
+            "const": "existing_id"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "existing_id"
+        ]
+      },
+      "else": {
+        "required": [
+          "description"
+        ],
+        "properties": {
+          "existing_id": false
+        }
+      }
+    },
+    "dependency_end": {
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "record"
+          ],
+          "properties": {
+            "record": {
+              "$ref": "#/$defs/ref"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "study_target"
+          ],
+          "properties": {
+            "study_target": {
+              "$ref": "#/$defs/study_target"
+            }
+          }
+        }
+      ]
+    },
+    "dependency": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "relation",
+        "source",
+        "target",
+        "effect",
+        "established_at"
+      ],
+      "properties": {
+        "relation": {
+          "enum": [
+            "trains",
+            "evaluates",
+            "uses",
+            "inherits",
+            "reports"
+          ]
+        },
+        "source": {
+          "$ref": "#/$defs/dependency_end"
+        },
+        "target": {
+          "$ref": "#/$defs/dependency_end"
+        },
+        "effect": {
+          "enum": [
+            "model_input",
+            "indirect_through_cohort",
+            "indirect_through_label",
+            "report_only"
+          ]
+        },
+        "established_at": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/repo_location"
+          }
+        }
+      }
+    },
+    "temporal_anchor": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "anchors",
+        "source_field",
+        "anchor_claims",
+        "established_at"
+      ],
+      "properties": {
+        "anchors": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "enum": [
+              "decision_time",
+              "score_time",
+              "outcome_window_start",
+              "outcome_window_end"
+            ]
+          }
+        },
+        "source_field": {
+          "$ref": "#/$defs/ref_source_field"
+        },
+        "anchor_claims": {
+          "$ref": "#/$defs/claim_refs"
+        },
+        "established_at": {
+          "$ref": "#/$defs/repo_location"
+        }
+      }
+    },
+    "envelope": {
+      "type": "object",
+      "required": [
+        "schema_version",
+        "record_type",
+        "record_id",
+        "record_version",
+        "created_at",
+        "prepared_by",
+        "ai_contribution"
+      ],
+      "properties": {
+        "schema_version": {
+          "const": "0.1.1"
+        },
+        "record_type": {
+          "type": "string"
+        },
+        "record_id": {
+          "$ref": "#/$defs/record_id"
+        },
+        "record_version": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9007199254740991
+        },
+        "created_at": {
+          "$ref": "#/$defs/utc_instant"
+        },
+        "prepared_by": {
+          "$ref": "#/$defs/actor"
+        },
+        "ai_contribution": {
+          "$ref": "#/$defs/ai_contribution"
+        },
+        "supersedes": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "record",
+            "relation",
+            "reason"
+          ],
+          "properties": {
+            "record": {
+              "$ref": "#/$defs/pinned_ref"
+            },
+            "relation": {
+              "enum": [
+                "new_version",
+                "correction",
+                "replacement"
+              ]
+            },
+            "reason": {
+              "$ref": "#/$defs/text"
+            }
+          }
+        },
+        "notes": {
+          "$ref": "#/$defs/text"
+        }
+      },
+      "if": {
+        "properties": {
+          "record_version": {
+            "minimum": 2
+          }
+        },
+        "required": [
+          "record_version"
+        ]
+      },
+      "then": {
+        "required": [
+          "supersedes"
+        ]
+      }
+    },
+    "person_actor_id": {
+      "type": "string",
+      "pattern": "^(project-owner|contributor|independent-reviewer|external-verifier)-[0-9]{3}(?![\\s\\S])"
+    },
+    "organization_actor_id": {
+      "type": "string",
+      "pattern": "^org-[a-z0-9]+(-[a-z0-9]+)*(?![\\s\\S])",
+      "maxLength": 60
+    },
+    "pinned_ref_review": {
+      "$ref": "#/$defs/pinned_ref",
+      "properties": {
+        "record_id": {
+          "pattern": "^ftc:review-record:"
+        }
+      }
+    },
+    "review_process": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "process_id",
+        "kind"
+      ],
+      "properties": {
+        "process_id": {
+          "$ref": "#/$defs/slug"
+        },
+        "kind": {
+          "enum": [
+            "two_person_consistency",
+            "single_independent_review"
+          ]
+        }
+      }
+    },
+    "label_event_kind": {
+      "enum": [
+        "label_observed",
+        "label_published"
+      ]
+    }
+  }
+}

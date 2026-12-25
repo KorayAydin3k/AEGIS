@@ -1,0 +1,100 @@
+{
+  "schema_version": "0.1.1",
+  "schemas": [
+    {
+      "id": "https://aegis.invalid/ftc/0.1.1/assessment.schema.json",
+      "file": "assessment.schema.json",
+      "sha256": "9f46c6d916b7d4752df9c58518d4d5e64692b9eaf1319592c25c20bd4af2ecbf"
+    },
+    {
+      "id": "https://aegis.invalid/ftc/0.1.1/canonical-concept.schema.json",
+      "file": "canonical-concept.schema.json",
+      "sha256": "43ec4aa78c1288e05006ed9ea2b76a71b2746f80bb0f741ff486d2995cfaeccb"
+    },
+    {
+      "id": "https://aegis.invalid/ftc/0.1.1/common.schema.json",
+      "file": "common.schema.json",
+      "sha256": "20c01f0f40da2f2ea4b6717d93597e23784fdc082ca02d25a9cef66574549809"
+    },
+    {
+      "id": "https://aegis.invalid/ftc/0.1.1/data-source.schema.json",
+      "file": "data-source.schema.json",
+      "sha256": "093b2d784b43dde5e6612a4b5217cb73907e01a072fa0425618a4457f75f78e1"
+    },
+    {
+      "id": "https://aegis.invalid/ftc/0.1.1/decision-context.schema.json",
+      "file": "decision-context.schema.json",
+      "sha256": "341d13c11c1aceabe36f8e93e80113ea37a622441bef8e9cb9d2a067d76f5a1c"
+    },
+    {
+      "id": "https://aegis.invalid/ftc/0.1.1/derivation.schema.json",
+      "file": "derivation.schema.json",
+      "sha256": "d06b671bd24ba7a8e387501dbd5d08ade759f43db5675da2719f799b3e22ff6c"
+    },
+    {
+      "id": "https://aegis.invalid/ftc/0.1.1/derived-feature.schema.json",
+      "file": "derived-feature.schema.json",
+      "sha256": "446d675291791334372f9e0c7808c0d3242045eb5b8eed355ad4fe38784491f6"
+    },
+    {
+      "id": "https://aegis.invalid/ftc/0.1.1/evidence-record.schema.json",
+      "file": "evidence-record.schema.json",
+      "sha256": "a699ee11b4ddc3918cf8168c345d8562ec8f6064fa6defb2bccff4fc1256aa6c"
+    },
+    {
+      "id": "https://aegis.invalid/ftc/0.1.1/feature-usage.schema.json",
+      "file": "feature-usage.schema.json",
+      "sha256": "f6c59b77311ce0c7319516434b8d2d61b86b39c63809afd0b610269298efd1fe"
+    },
+    {
+      "id": "https://aegis.invalid/ftc/0.1.1/learned-transformation.schema.json",
+      "file": "learned-transformation.schema.json",
+      "sha256": "111d14623bb4a7c2ee74abc1536683e54999d94d948a8664f3a17ae3e8b1d5e8"
+    },
+    {
+      "id": "https://aegis.invalid/ftc/0.1.1/reassessment-trigger.schema.json",
+      "file": "reassessment-trigger.schema.json",
+      "sha256": "6766ba1e3fbafb011a9a8bf234cd567d472e0dfad26b3cf517a4fd36521ee7fd"
+    },
+    {
+      "id": "https://aegis.invalid/ftc/0.1.1/record-set.schema.json",
+      "file": "record-set.schema.json",
+      "sha256": "6ce7ff38ad2527a0844b5f2e23c5c83640007bdd80bd07af273931fa87fbff14"
+    },
+    {
+      "id": "https://aegis.invalid/ftc/0.1.1/record.schema.json",
+      "file": "record.schema.json",
+      "sha256": "6e900f6e26404440027b5c32f5521928708713538728ef54086284dca55d0b55"
+    },
+    {
+      "id": "https://aegis.invalid/ftc/0.1.1/review-record.schema.json",
+      "file": "review-record.schema.json",
+      "sha256": "61d6411fec258b55d8afc845d40b3c89b15436f1de929f26444318b5191b47a7"
+    },
+    {
+      "id": "https://aegis.invalid/ftc/0.1.1/semantic-claim.schema.json",
+      "file": "semantic-claim.schema.json",
+      "sha256": "3cf6b17784e07b02448599a11bcd091e4d129b70204e53f5fb9dbe52cd352c43"
+    },
+    {
+      "id": "https://aegis.invalid/ftc/0.1.1/source-field.schema.json",
+      "file": "source-field.schema.json",
+      "sha256": "04061ae50116b17b1b3ac347bf17fbc86423860111c0e42d1bb9c46fe318aff9"
+    },
+    {
+      "id": "https://aegis.invalid/ftc/0.1.1/source-release.schema.json",
+      "file": "source-release.schema.json",
+      "sha256": "57381d12d9faed31457008e0e96107f0b17ed28c79a8a3ca1786a19ff668afe7"
+    },
+    {
+      "id": "https://aegis.invalid/ftc/0.1.1/temporal-claim.schema.json",
+      "file": "temporal-claim.schema.json",
+      "sha256": "b2efb92ff169bdff43d1653b568bf611afd1ac1b527ea01c922673372a95f865"
+    },
+    {
+      "id": "https://aegis.invalid/ftc/0.1.1/time.schema.json",
+      "file": "time.schema.json",
+      "sha256": "1de567e227d0a69028c0ee15311f8676b9a22846d3562a6cd5f743fcf52177d2"
+    }
+  ]
+}
