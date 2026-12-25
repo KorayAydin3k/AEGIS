@@ -1,0 +1,1835 @@
+{
+  "records": [
+    {
+      "schema_version": "0.1.1",
+      "record_type": "temporal-claim",
+      "record_id": "ftc:temporal-claim:example.release-1.publication",
+      "record_version": 1,
+      "created_at": "2030-04-01T08:00:00Z",
+      "prepared_by": {
+        "actor_id": "contributor-001",
+        "actor_type": "person"
+      },
+      "ai_contribution": {
+        "level": "drafted",
+        "system": "Claude",
+        "description": "Invented record for tests."
+      },
+      "notes": "Synthetic. Invented for tests, not a finding about any real data.",
+      "subject": {
+        "record_id": "ftc:source-release:example.release-1",
+        "record_version": 1
+      },
+      "dimension": "publication",
+      "scope": "One synthetic release in one channel.",
+      "statement": {
+        "state": "present",
+        "value": {
+          "form": "exact",
+          "at": {
+            "granularity": "instant",
+            "value": "2030-03-05T09:00:00Z",
+            "precision": "second",
+            "original_zone": {
+              "kind": "iana",
+              "name": "UTC"
+            }
+          }
+        }
+      },
+      "evidence": [
+        {
+          "record_id": "ftc:evidence-record:example.release-1.publication-check",
+          "record_version": 1
+        }
+      ],
+      "publication_channel": {
+        "channel_id": "example-portal",
+        "description": "Synthetic access channel"
+      }
+    },
+    {
+      "schema_version": "0.1.1",
+      "record_type": "evidence-record",
+      "record_id": "ftc:evidence-record:example.release-1.publication-check",
+      "record_version": 1,
+      "created_at": "2030-04-01T08:00:00Z",
+      "prepared_by": {
+        "actor_id": "contributor-001",
+        "actor_type": "person"
+      },
+      "ai_contribution": {
+        "level": "drafted",
+        "system": "Claude",
+        "description": "Invented record for tests."
+      },
+      "notes": "Synthetic. Invented for tests, not a finding about any real data.",
+      "evidence_type": "external_verification",
+      "observation": "The invented portal lists the release with the stated time of publication.",
+      "sources": [
+        {
+          "release": {
+            "record_id": "ftc:source-release:example.release-1",
+            "record_version": 1
+          }
+        },
+        {
+          "external_url": "https://example.invalid/release-list"
+        }
+      ],
+      "about_claims": [
+        {
+          "record_id": "ftc:temporal-claim:example.release-1.publication",
+          "record_version": 1
+        }
+      ],
+      "scope": "The publication of one synthetic release through one channel.",
+      "exclusions": {
+        "state": "not_applicable",
+        "reason": "Nothing was excluded."
+      },
+      "collection_method": "Comparison of the invented release list with the release file.",
+      "collected_at": {
+        "state": "present",
+        "value": {
+          "form": "exact",
+          "at": {
+            "granularity": "instant",
+            "value": "2030-03-20T10:00:00Z",
+            "precision": "second",
+            "original_zone": {
+              "kind": "iana",
+              "name": "UTC"
+            }
+          }
+        },
+        "source": {
+          "evidence": {
+            "record_id": "ftc:evidence-record:example.study-protocol",
+            "record_version": 1
+          }
+        }
+      },
+      "access_channel": {
+        "state": "present",
+        "value": {
+          "channel_id": "example-portal",
+          "description": "Synthetic access channel"
+        },
+        "source": {
+          "evidence": {
+            "record_id": "ftc:evidence-record:example.study-protocol",
+            "record_version": 1
+          }
+        }
+      },
+      "content_sha256": {
+        "state": "present",
+        "value": "abababababababababababababababababababababababababababababababab",
+        "source": {
+          "evidence": {
+            "record_id": "ftc:evidence-record:example.study-protocol",
+            "record_version": 1
+          }
+        }
+      },
+      "basis": "independently_verified",
+      "coverage": "full_for_stated_scope",
+      "consistency": "single_source",
+      "currency_when_recorded": "current",
+      "limitations": [
+        "Shows when the file was open through one channel, not when a person first knew a value."
+      ],
+      "verification": {
+        "verifier": {
+          "state": "present",
+          "value": {
+            "actor_id": "external-verifier-001",
+            "actor_type": "person"
+          },
+          "source": {
+            "evidence": {
+              "record_id": "ftc:evidence-record:example.study-protocol",
+              "record_version": 1
+            }
+          }
+        },
+        "verified_at": {
+          "state": "present",
+          "value": {
+            "form": "exact",
+            "at": {
+              "granularity": "instant",
+              "value": "2030-03-20T10:00:00Z",
+              "precision": "second",
+              "original_zone": {
+                "kind": "iana",
+                "name": "UTC"
+              }
+            }
+          },
+          "source": {
+            "evidence": {
+              "record_id": "ftc:evidence-record:example.study-protocol",
+              "record_version": 1
+            }
+          }
+        },
+        "steps": {
+          "state": "present",
+          "value": "Open the release list, find the release, compare its time and file hash with the claim.",
+          "source": {
+            "evidence": {
+              "record_id": "ftc:evidence-record:example.study-protocol",
+              "record_version": 1
+            }
+          }
+        },
+        "external_sources": [
+          "https://example.invalid/release-list"
+        ],
+        "comparison_scope": "One release and one time of publication.",
+        "result": "all_compared_items_match",
+        "exceptions": {
+          "state": "not_applicable",
+          "reason": "No exception was found."
+        },
+        "material_exceptions": "none",
+        "stored_response_sha256": {
+          "state": "present",
+          "value": "abababababababababababababababababababababababababababababababab",
+          "source": {
+            "evidence": {
+              "record_id": "ftc:evidence-record:example.study-protocol",
+              "record_version": 1
+            }
+          }
+        },
+        "independent_review": "not_requested"
+      }
+    },
+    {
+      "schema_version": "0.1.1",
+      "record_type": "evidence-record",
+      "record_id": "ftc:evidence-record:example.balance.presence",
+      "record_version": 1,
+      "created_at": "2030-04-01T08:00:00Z",
+      "prepared_by": {
+        "actor_id": "contributor-001",
+        "actor_type": "person"
+      },
+      "ai_contribution": {
+        "level": "drafted",
+        "system": "Claude",
+        "description": "Invented record for tests."
+      },
+      "notes": "Synthetic. Invented for tests, not a finding about any real data.",
+      "evidence_type": "external_verification",
+      "observation": "The invented release holds the example field with its values.",
+      "sources": [
+        {
+          "release": {
+            "record_id": "ftc:source-release:example.release-1",
+            "record_version": 1
+          }
+        }
+      ],
+      "scope": "Every value of the example field in one synthetic release.",
+      "exclusions": {
+        "state": "not_applicable",
+        "reason": "Nothing was excluded."
+      },
+      "collection_method": "Reading of the invented release file.",
+      "collected_at": {
+        "state": "present",
+        "value": {
+          "form": "exact",
+          "at": {
+            "granularity": "instant",
+            "value": "2030-03-20T10:00:00Z",
+            "precision": "second",
+            "original_zone": {
+              "kind": "iana",
+              "name": "UTC"
+            }
+          }
+        },
+        "source": {
+          "evidence": {
+            "record_id": "ftc:evidence-record:example.study-protocol",
+            "record_version": 1
+          }
+        }
+      },
+      "access_channel": {
+        "state": "present",
+        "value": {
+          "channel_id": "example-portal",
+          "description": "Synthetic access channel"
+        },
+        "source": {
+          "evidence": {
+            "record_id": "ftc:evidence-record:example.study-protocol",
+            "record_version": 1
+          }
+        }
+      },
+      "content_sha256": {
+        "state": "present",
+        "value": "abababababababababababababababababababababababababababababababab",
+        "source": {
+          "evidence": {
+            "record_id": "ftc:evidence-record:example.study-protocol",
+            "record_version": 1
+          }
+        }
+      },
+      "basis": "independently_verified",
+      "coverage": "full_for_stated_scope",
+      "consistency": "single_source",
+      "currency_when_recorded": "current",
+      "limitations": [
+        "Shows what the file holds, not when it was published."
+      ],
+      "verification": {
+        "verifier": {
+          "state": "present",
+          "value": {
+            "actor_id": "external-verifier-001",
+            "actor_type": "person"
+          },
+          "source": {
+            "evidence": {
+              "record_id": "ftc:evidence-record:example.study-protocol",
+              "record_version": 1
+            }
+          }
+        },
+        "verified_at": {
+          "state": "present",
+          "value": {
+            "form": "exact",
+            "at": {
+              "granularity": "instant",
+              "value": "2030-03-20T10:00:00Z",
+              "precision": "second",
+              "original_zone": {
+                "kind": "iana",
+                "name": "UTC"
+              }
+            }
+          },
+          "source": {
+            "evidence": {
+              "record_id": "ftc:evidence-record:example.study-protocol",
+              "record_version": 1
+            }
+          }
+        },
+        "steps": {
+          "state": "present",
+          "value": "Open the release file, find the field, compare the file hash with the release.",
+          "source": {
+            "evidence": {
+              "record_id": "ftc:evidence-record:example.study-protocol",
+              "record_version": 1
+            }
+          }
+        },
+        "external_sources": [
+          "https://example.invalid/release-1"
+        ],
+        "comparison_scope": "One release and one field.",
+        "result": "all_compared_items_match",
+        "exceptions": {
+          "state": "not_applicable",
+          "reason": "No exception was found."
+        },
+        "material_exceptions": "none",
+        "stored_response_sha256": {
+          "state": "present",
+          "value": "abababababababababababababababababababababababababababababababab",
+          "source": {
+            "evidence": {
+              "record_id": "ftc:evidence-record:example.study-protocol",
+              "record_version": 1
+            }
+          }
+        },
+        "independent_review": "not_requested"
+      }
+    },
+    {
+      "schema_version": "0.1.1",
+      "record_type": "temporal-claim",
+      "record_id": "ftc:temporal-claim:example.balance.published",
+      "record_version": 1,
+      "created_at": "2030-04-01T08:00:00Z",
+      "prepared_by": {
+        "actor_id": "contributor-001",
+        "actor_type": "person"
+      },
+      "ai_contribution": {
+        "level": "drafted",
+        "system": "Claude",
+        "description": "Invented record for tests."
+      },
+      "notes": "Synthetic. Invented for tests, not a finding about any real data.",
+      "subject": {
+        "record_id": "ftc:source-field:example.balance",
+        "record_version": 1
+      },
+      "dimension": "actual_availability",
+      "source_release": {
+        "record_id": "ftc:source-release:example.release-1",
+        "record_version": 1
+      },
+      "scope": "Every value of the example field in one synthetic release.",
+      "statement": {
+        "state": "present",
+        "value": {
+          "form": "not_after",
+          "boundary": {
+            "limit": {
+              "granularity": "instant",
+              "value": "2030-03-05T09:00:00Z",
+              "precision": "second",
+              "original_zone": {
+                "kind": "iana",
+                "name": "UTC"
+              }
+            },
+            "inclusive": true
+          }
+        }
+      },
+      "evidence": [
+        {
+          "record_id": "ftc:evidence-record:example.release-1.publication-check",
+          "record_version": 1
+        },
+        {
+          "record_id": "ftc:evidence-record:example.balance.presence",
+          "record_version": 1
+        }
+      ],
+      "access": {
+        "accessing_party": {
+          "state": "present",
+          "value": {
+            "party_class": "example-analyst",
+            "description": "Synthetic accessing party"
+          },
+          "source": {
+            "evidence": {
+              "record_id": "ftc:evidence-record:example.study-protocol",
+              "record_version": 1
+            }
+          }
+        },
+        "access_channel": {
+          "state": "present",
+          "value": {
+            "channel_id": "example-portal",
+            "description": "Synthetic access channel"
+          },
+          "source": {
+            "evidence": {
+              "record_id": "ftc:evidence-record:example.study-protocol",
+              "record_version": 1
+            }
+          }
+        }
+      },
+      "availability_basis": "verified_publication",
+      "publication_support": {
+        "source_release": {
+          "record_id": "ftc:source-release:example.release-1",
+          "record_version": 1
+        },
+        "publication_claim": {
+          "record_id": "ftc:temporal-claim:example.release-1.publication",
+          "record_version": 1
+        },
+        "publication_verification": {
+          "record_id": "ftc:evidence-record:example.release-1.publication-check",
+          "record_version": 1
+        },
+        "field_presence": {
+          "record_id": "ftc:evidence-record:example.balance.presence",
+          "record_version": 1
+        }
+      }
+    },
+    {
+      "schema_version": "0.1.1",
+      "record_type": "assessment",
+      "record_id": "ftc:assessment:example.balance.published",
+      "record_version": 1,
+      "created_at": "2030-04-01T08:00:00Z",
+      "prepared_by": {
+        "actor_id": "contributor-001",
+        "actor_type": "person"
+      },
+      "ai_contribution": {
+        "level": "drafted",
+        "system": "Claude",
+        "description": "Invented record for tests."
+      },
+      "notes": "Synthetic. Invented for tests, not a finding about any real data.",
+      "family": "point_in_time_availability",
+      "subject": {
+        "record_id": "ftc:source-field:example.balance",
+        "record_version": 1
+      },
+      "authority": "native",
+      "outcome": "supported_in_scope",
+      "decision_context": {
+        "record_id": "ftc:decision-context:example.decision",
+        "record_version": 1
+      },
+      "scope": "One party class, channel, release and decision time.",
+      "rationale": "A verified publication precedes the decision.",
+      "evidence_coverage": "full_for_stated_scope",
+      "evidence": [
+        {
+          "record_id": "ftc:evidence-record:example.release-1.publication-check",
+          "record_version": 1
+        },
+        {
+          "record_id": "ftc:evidence-record:example.balance.presence",
+          "record_version": 1
+        }
+      ],
+      "temporal_claims": [
+        {
+          "record_id": "ftc:temporal-claim:example.balance.published",
+          "record_version": 1
+        },
+        {
+          "record_id": "ftc:temporal-claim:example.release-1.publication",
+          "record_version": 1
+        }
+      ],
+      "support": {
+        "availability_claims": [
+          {
+            "record_id": "ftc:temporal-claim:example.balance.published",
+            "record_version": 1
+          }
+        ],
+        "ordering_basis": "reliable_instants"
+      },
+      "limitations": [
+        "Does not show first knowledge."
+      ],
+      "reassess_when": [
+        "The release list is corrected"
+      ]
+    },
+    {
+      "schema_version": "0.1.1",
+      "record_type": "source-field",
+      "record_id": "ftc:source-field:example.limit",
+      "record_version": 1,
+      "created_at": "2030-04-01T08:00:00Z",
+      "prepared_by": {
+        "actor_id": "contributor-001",
+        "actor_type": "person"
+      },
+      "ai_contribution": {
+        "level": "drafted",
+        "system": "Claude",
+        "description": "Invented record for tests."
+      },
+      "notes": "Synthetic. Invented for tests, not a finding about any real data.",
+      "data_source": {
+        "record_id": "ftc:data-source:uci-350",
+        "record_version": 1
+      },
+      "original_name": "EXAMPLE_LIMIT",
+      "provider": "Synthetic provider",
+      "schema_context": {
+        "name": "Synthetic layout",
+        "version": {
+          "state": "not_applicable",
+          "reason": "The layout is invented."
+        }
+      },
+      "observed_in": [
+        {
+          "record_id": "ftc:source-release:example.release-1",
+          "record_version": 1
+        }
+      ]
+    },
+    {
+      "schema_version": "0.1.1",
+      "record_type": "evidence-record",
+      "record_id": "ftc:evidence-record:example.access-2",
+      "record_version": 1,
+      "created_at": "2030-04-01T08:00:00Z",
+      "prepared_by": {
+        "actor_id": "contributor-001",
+        "actor_type": "person"
+      },
+      "ai_contribution": {
+        "level": "drafted",
+        "system": "Claude",
+        "description": "Invented record for tests."
+      },
+      "notes": "Synthetic. Invented for tests, not a finding about any real data.",
+      "evidence_type": "direct_access_observation",
+      "observation": "The stated party class retrieved the field through the stated channel.",
+      "sources": [
+        {
+          "release": {
+            "record_id": "ftc:source-release:example.release-1",
+            "record_version": 1
+          }
+        }
+      ],
+      "scope": "Every value of the example field in one synthetic release.",
+      "exclusions": {
+        "state": "not_applicable",
+        "reason": "Nothing was excluded."
+      },
+      "collection_method": "Comparison of an archived access log with the release file.",
+      "collected_at": {
+        "state": "present",
+        "value": {
+          "form": "exact",
+          "at": {
+            "granularity": "instant",
+            "value": "2030-03-20T10:00:00Z",
+            "precision": "second",
+            "original_zone": {
+              "kind": "iana",
+              "name": "UTC"
+            }
+          }
+        },
+        "source": {
+          "evidence": {
+            "record_id": "ftc:evidence-record:example.study-protocol",
+            "record_version": 1
+          }
+        }
+      },
+      "access_channel": {
+        "state": "present",
+        "value": {
+          "channel_id": "example-portal",
+          "description": "Synthetic access channel"
+        },
+        "source": {
+          "evidence": {
+            "record_id": "ftc:evidence-record:example.study-protocol",
+            "record_version": 1
+          }
+        }
+      },
+      "content_sha256": {
+        "state": "present",
+        "value": "abababababababababababababababababababababababababababababababab",
+        "source": {
+          "evidence": {
+            "record_id": "ftc:evidence-record:example.study-protocol",
+            "record_version": 1
+          }
+        }
+      },
+      "basis": "independently_verified",
+      "coverage": "full_for_stated_scope",
+      "consistency": "single_source",
+      "currency_when_recorded": "current",
+      "limitations": [
+        "Shows possible access, not when a person first knew the value."
+      ],
+      "access_observation": {
+        "source_field": {
+          "record_id": "ftc:source-field:example.limit",
+          "record_version": 1
+        },
+        "observed_object": {
+          "release": {
+            "record_id": "ftc:source-release:example.release-1",
+            "record_version": 1
+          }
+        },
+        "value_coverage": "values_in_stated_scope",
+        "accessing_party": {
+          "party_class": "example-analyst",
+          "description": "Synthetic accessing party"
+        },
+        "party_coverage": {
+          "extent": "whole_class",
+          "basis": "The portal gives every member of the class the same access."
+        },
+        "access_channel": {
+          "channel_id": "example-portal",
+          "description": "Synthetic access channel"
+        },
+        "accessed_at": {
+          "form": "exact",
+          "at": {
+            "granularity": "instant",
+            "value": "2030-03-05T10:00:00Z",
+            "precision": "second",
+            "original_zone": {
+              "kind": "iana",
+              "name": "UTC"
+            }
+          }
+        },
+        "access_result": "value_retrieved",
+        "corroboration": {
+          "kind": "system_access_log",
+          "sources": [
+            {
+              "external_url": "https://example.invalid/access-log"
+            }
+          ]
+        },
+        "proves_first_knowledge": false
+      },
+      "verification": {
+        "verifier": {
+          "state": "present",
+          "value": {
+            "actor_id": "external-verifier-001",
+            "actor_type": "person"
+          },
+          "source": {
+            "evidence": {
+              "record_id": "ftc:evidence-record:example.study-protocol",
+              "record_version": 1
+            }
+          }
+        },
+        "verified_at": {
+          "state": "present",
+          "value": {
+            "form": "exact",
+            "at": {
+              "granularity": "instant",
+              "value": "2030-03-20T10:00:00Z",
+              "precision": "second",
+              "original_zone": {
+                "kind": "iana",
+                "name": "UTC"
+              }
+            }
+          },
+          "source": {
+            "evidence": {
+              "record_id": "ftc:evidence-record:example.study-protocol",
+              "record_version": 1
+            }
+          }
+        },
+        "steps": {
+          "state": "present",
+          "value": "Open the log, find the retrieval, compare its file hash with the release.",
+          "source": {
+            "evidence": {
+              "record_id": "ftc:evidence-record:example.study-protocol",
+              "record_version": 1
+            }
+          }
+        },
+        "external_sources": [
+          "https://example.invalid/access-log"
+        ],
+        "comparison_scope": "One release and one field.",
+        "result": "all_compared_items_match",
+        "exceptions": {
+          "state": "not_applicable",
+          "reason": "No exception was found."
+        },
+        "material_exceptions": "none",
+        "stored_response_sha256": {
+          "state": "present",
+          "value": "abababababababababababababababababababababababababababababababab",
+          "source": {
+            "evidence": {
+              "record_id": "ftc:evidence-record:example.study-protocol",
+              "record_version": 1
+            }
+          }
+        },
+        "independent_review": "not_requested"
+      }
+    },
+    {
+      "schema_version": "0.1.1",
+      "record_type": "temporal-claim",
+      "record_id": "ftc:temporal-claim:example.limit.available",
+      "record_version": 1,
+      "created_at": "2030-04-01T08:00:00Z",
+      "prepared_by": {
+        "actor_id": "contributor-001",
+        "actor_type": "person"
+      },
+      "ai_contribution": {
+        "level": "drafted",
+        "system": "Claude",
+        "description": "Invented record for tests."
+      },
+      "notes": "Synthetic. Invented for tests, not a finding about any real data.",
+      "subject": {
+        "record_id": "ftc:source-field:example.limit",
+        "record_version": 1
+      },
+      "dimension": "actual_availability",
+      "source_release": {
+        "record_id": "ftc:source-release:example.release-1",
+        "record_version": 1
+      },
+      "scope": "Every value of the example field in one synthetic release.",
+      "statement": {
+        "state": "present",
+        "value": {
+          "form": "not_after",
+          "boundary": {
+            "limit": {
+              "granularity": "instant",
+              "value": "2030-03-05T10:00:00Z",
+              "precision": "second",
+              "original_zone": {
+                "kind": "iana",
+                "name": "UTC"
+              }
+            },
+            "inclusive": true
+          }
+        }
+      },
+      "evidence": [
+        {
+          "record_id": "ftc:evidence-record:example.access-2",
+          "record_version": 1
+        }
+      ],
+      "access": {
+        "accessing_party": {
+          "state": "present",
+          "value": {
+            "party_class": "example-analyst",
+            "description": "Synthetic accessing party"
+          },
+          "source": {
+            "evidence": {
+              "record_id": "ftc:evidence-record:example.study-protocol",
+              "record_version": 1
+            }
+          }
+        },
+        "access_channel": {
+          "state": "present",
+          "value": {
+            "channel_id": "example-portal",
+            "description": "Synthetic access channel"
+          },
+          "source": {
+            "evidence": {
+              "record_id": "ftc:evidence-record:example.study-protocol",
+              "record_version": 1
+            }
+          }
+        }
+      },
+      "availability_basis": "direct_access_evidence",
+      "direct_access_support": {
+        "evidence": {
+          "record_id": "ftc:evidence-record:example.access-2",
+          "record_version": 1
+        }
+      }
+    },
+    {
+      "schema_version": "0.1.1",
+      "record_type": "derivation",
+      "record_id": "ftc:derivation:example.utilization",
+      "record_version": 1,
+      "created_at": "2030-04-01T08:00:00Z",
+      "prepared_by": {
+        "actor_id": "contributor-001",
+        "actor_type": "person"
+      },
+      "ai_contribution": {
+        "level": "drafted",
+        "system": "Claude",
+        "description": "Invented record for tests."
+      },
+      "notes": "Synthetic. Invented for tests, not a finding about any real data.",
+      "pipeline": "example-pipeline",
+      "kind": "fixed_rule",
+      "inputs": [
+        {
+          "input": {
+            "record_id": "ftc:source-field:example.balance",
+            "record_version": 1
+          },
+          "requirement": "required"
+        },
+        {
+          "input": {
+            "record_id": "ftc:source-field:example.limit",
+            "record_version": 1
+          },
+          "requirement": "optional_with_fallback",
+          "fallback": "A missing limit counts as the balance itself."
+        }
+      ],
+      "rule": "The balance divided by the limit.",
+      "established_at": [
+        {
+          "commit": "29b8ad5dde26d45b2f9c27d2c85b98d333b2f066",
+          "path": "catalog/feature-timing/fixtures/valid/synthetic-access-and-review.json",
+          "file_sha256": "0e4a4da440884fadb81bff499130f60f0d24492783349c1a17c69070ddcbb893",
+          "json_pointer": "/records/0/scope"
+        }
+      ],
+      "missing_value_behavior": {
+        "state": "present",
+        "value": "A missing required input gives a missing value.",
+        "source": {
+          "evidence": {
+            "record_id": "ftc:evidence-record:example.study-protocol",
+            "record_version": 1
+          }
+        }
+      },
+      "temporal_effect": {
+        "state": "present",
+        "value": "Everything that is needed has to be there first.",
+        "source": {
+          "evidence": {
+            "record_id": "ftc:evidence-record:example.study-protocol",
+            "record_version": 1
+          }
+        }
+      }
+    },
+    {
+      "schema_version": "0.1.1",
+      "record_type": "derived-feature",
+      "record_id": "ftc:derived-feature:example.utilization",
+      "record_version": 1,
+      "created_at": "2030-04-01T08:00:00Z",
+      "prepared_by": {
+        "actor_id": "contributor-001",
+        "actor_type": "person"
+      },
+      "ai_contribution": {
+        "level": "drafted",
+        "system": "Claude",
+        "description": "Invented record for tests."
+      },
+      "notes": "Synthetic. Invented for tests, not a finding about any real data.",
+      "feature_name": "utilization",
+      "pipeline": "example-pipeline",
+      "derivation": {
+        "record_id": "ftc:derivation:example.utilization",
+        "record_version": 1
+      },
+      "meaning": {
+        "state": "present",
+        "value": "Share of the limit that is used.",
+        "source": {
+          "evidence": {
+            "record_id": "ftc:evidence-record:example.study-protocol",
+            "record_version": 1
+          }
+        }
+      }
+    },
+    {
+      "schema_version": "0.1.1",
+      "record_type": "temporal-claim",
+      "record_id": "ftc:temporal-claim:example.utilization.available",
+      "record_version": 1,
+      "created_at": "2030-04-01T08:00:00Z",
+      "prepared_by": {
+        "actor_id": "contributor-001",
+        "actor_type": "person"
+      },
+      "ai_contribution": {
+        "level": "drafted",
+        "system": "Claude",
+        "description": "Invented record for tests."
+      },
+      "notes": "Synthetic. Invented for tests, not a finding about any real data.",
+      "subject": {
+        "record_id": "ftc:derived-feature:example.utilization",
+        "record_version": 1
+      },
+      "dimension": "actual_availability",
+      "source_release": {
+        "record_id": "ftc:source-release:example.release-1",
+        "record_version": 1
+      },
+      "scope": "Every value of the example feature in one synthetic release.",
+      "statement": {
+        "state": "present",
+        "value": {
+          "form": "not_after",
+          "boundary": {
+            "limit": {
+              "granularity": "instant",
+              "value": "2030-03-05T10:00:00Z",
+              "precision": "second",
+              "original_zone": {
+                "kind": "iana",
+                "name": "UTC"
+              }
+            },
+            "inclusive": true
+          }
+        }
+      },
+      "evidence": [
+        {
+          "record_id": "ftc:evidence-record:example.access-1",
+          "record_version": 1
+        },
+        {
+          "record_id": "ftc:evidence-record:example.access-2",
+          "record_version": 1
+        }
+      ],
+      "access": {
+        "accessing_party": {
+          "state": "present",
+          "value": {
+            "party_class": "example-analyst",
+            "description": "Synthetic accessing party"
+          },
+          "source": {
+            "evidence": {
+              "record_id": "ftc:evidence-record:example.study-protocol",
+              "record_version": 1
+            }
+          }
+        },
+        "access_channel": {
+          "state": "present",
+          "value": {
+            "channel_id": "example-portal",
+            "description": "Synthetic access channel"
+          },
+          "source": {
+            "evidence": {
+              "record_id": "ftc:evidence-record:example.study-protocol",
+              "record_version": 1
+            }
+          }
+        }
+      },
+      "availability_basis": "latest_required_input",
+      "input_claims": [
+        {
+          "record_id": "ftc:temporal-claim:example.balance.available",
+          "record_version": 1
+        },
+        {
+          "record_id": "ftc:temporal-claim:example.limit.available",
+          "record_version": 1
+        }
+      ]
+    },
+    {
+      "schema_version": "0.1.1",
+      "record_type": "derivation",
+      "record_id": "ftc:derivation:example.high-utilization",
+      "record_version": 1,
+      "created_at": "2030-04-01T08:00:00Z",
+      "prepared_by": {
+        "actor_id": "contributor-001",
+        "actor_type": "person"
+      },
+      "ai_contribution": {
+        "level": "drafted",
+        "system": "Claude",
+        "description": "Invented record for tests."
+      },
+      "notes": "Synthetic. Invented for tests, not a finding about any real data.",
+      "pipeline": "example-pipeline",
+      "kind": "fixed_rule",
+      "inputs": [
+        {
+          "input": {
+            "record_id": "ftc:derived-feature:example.utilization",
+            "record_version": 1
+          },
+          "requirement": "required"
+        }
+      ],
+      "rule": "One when the utilization is above 0.9.",
+      "established_at": [
+        {
+          "commit": "29b8ad5dde26d45b2f9c27d2c85b98d333b2f066",
+          "path": "catalog/feature-timing/fixtures/valid/synthetic-access-and-review.json",
+          "file_sha256": "0e4a4da440884fadb81bff499130f60f0d24492783349c1a17c69070ddcbb893",
+          "json_pointer": "/records/0/scope"
+        }
+      ],
+      "missing_value_behavior": {
+        "state": "present",
+        "value": "A missing required input gives a missing value.",
+        "source": {
+          "evidence": {
+            "record_id": "ftc:evidence-record:example.study-protocol",
+            "record_version": 1
+          }
+        }
+      },
+      "temporal_effect": {
+        "state": "present",
+        "value": "Everything that is needed has to be there first.",
+        "source": {
+          "evidence": {
+            "record_id": "ftc:evidence-record:example.study-protocol",
+            "record_version": 1
+          }
+        }
+      }
+    },
+    {
+      "schema_version": "0.1.1",
+      "record_type": "derived-feature",
+      "record_id": "ftc:derived-feature:example.high-utilization",
+      "record_version": 1,
+      "created_at": "2030-04-01T08:00:00Z",
+      "prepared_by": {
+        "actor_id": "contributor-001",
+        "actor_type": "person"
+      },
+      "ai_contribution": {
+        "level": "drafted",
+        "system": "Claude",
+        "description": "Invented record for tests."
+      },
+      "notes": "Synthetic. Invented for tests, not a finding about any real data.",
+      "feature_name": "high-utilization",
+      "pipeline": "example-pipeline",
+      "derivation": {
+        "record_id": "ftc:derivation:example.high-utilization",
+        "record_version": 1
+      },
+      "meaning": {
+        "state": "present",
+        "value": "Whether most of the limit is used.",
+        "source": {
+          "evidence": {
+            "record_id": "ftc:evidence-record:example.study-protocol",
+            "record_version": 1
+          }
+        }
+      }
+    },
+    {
+      "schema_version": "0.1.1",
+      "record_type": "temporal-claim",
+      "record_id": "ftc:temporal-claim:example.high-utilization.available",
+      "record_version": 1,
+      "created_at": "2030-04-01T08:00:00Z",
+      "prepared_by": {
+        "actor_id": "contributor-001",
+        "actor_type": "person"
+      },
+      "ai_contribution": {
+        "level": "drafted",
+        "system": "Claude",
+        "description": "Invented record for tests."
+      },
+      "notes": "Synthetic. Invented for tests, not a finding about any real data.",
+      "subject": {
+        "record_id": "ftc:derived-feature:example.high-utilization",
+        "record_version": 1
+      },
+      "dimension": "actual_availability",
+      "source_release": {
+        "record_id": "ftc:source-release:example.release-1",
+        "record_version": 1
+      },
+      "scope": "Every value of the example feature in one synthetic release.",
+      "statement": {
+        "state": "present",
+        "value": {
+          "form": "not_after",
+          "boundary": {
+            "limit": {
+              "granularity": "instant",
+              "value": "2030-03-05T10:00:00Z",
+              "precision": "second",
+              "original_zone": {
+                "kind": "iana",
+                "name": "UTC"
+              }
+            },
+            "inclusive": true
+          }
+        }
+      },
+      "evidence": [
+        {
+          "record_id": "ftc:evidence-record:example.access-1",
+          "record_version": 1
+        },
+        {
+          "record_id": "ftc:evidence-record:example.access-2",
+          "record_version": 1
+        }
+      ],
+      "access": {
+        "accessing_party": {
+          "state": "present",
+          "value": {
+            "party_class": "example-analyst",
+            "description": "Synthetic accessing party"
+          },
+          "source": {
+            "evidence": {
+              "record_id": "ftc:evidence-record:example.study-protocol",
+              "record_version": 1
+            }
+          }
+        },
+        "access_channel": {
+          "state": "present",
+          "value": {
+            "channel_id": "example-portal",
+            "description": "Synthetic access channel"
+          },
+          "source": {
+            "evidence": {
+              "record_id": "ftc:evidence-record:example.study-protocol",
+              "record_version": 1
+            }
+          }
+        }
+      },
+      "availability_basis": "latest_required_input",
+      "input_claims": [
+        {
+          "record_id": "ftc:temporal-claim:example.utilization.available",
+          "record_version": 1
+        }
+      ]
+    },
+    {
+      "schema_version": "0.1.1",
+      "record_type": "assessment",
+      "record_id": "ftc:assessment:example.high-utilization.availability",
+      "record_version": 1,
+      "created_at": "2030-04-01T08:00:00Z",
+      "prepared_by": {
+        "actor_id": "contributor-001",
+        "actor_type": "person"
+      },
+      "ai_contribution": {
+        "level": "drafted",
+        "system": "Claude",
+        "description": "Invented record for tests."
+      },
+      "notes": "Synthetic. Invented for tests, not a finding about any real data.",
+      "family": "point_in_time_availability",
+      "subject": {
+        "record_id": "ftc:derived-feature:example.high-utilization",
+        "record_version": 1
+      },
+      "authority": "native",
+      "outcome": "supported_in_scope",
+      "decision_context": {
+        "record_id": "ftc:decision-context:example.decision",
+        "record_version": 1
+      },
+      "scope": "One party class, channel, release and decision time.",
+      "rationale": "Everything that the feature needs was there before the decision.",
+      "evidence_coverage": "full_for_stated_scope",
+      "evidence": [
+        {
+          "record_id": "ftc:evidence-record:example.access-1",
+          "record_version": 1
+        },
+        {
+          "record_id": "ftc:evidence-record:example.access-2",
+          "record_version": 1
+        }
+      ],
+      "temporal_claims": [
+        {
+          "record_id": "ftc:temporal-claim:example.high-utilization.available",
+          "record_version": 1
+        }
+      ],
+      "support": {
+        "availability_claims": [
+          {
+            "record_id": "ftc:temporal-claim:example.high-utilization.available",
+            "record_version": 1
+          }
+        ],
+        "ordering_basis": "reliable_instants"
+      },
+      "limitations": [
+        "Does not show first knowledge."
+      ],
+      "reassess_when": [
+        "The derivation or a claim about an input changes"
+      ]
+    },
+    {
+      "schema_version": "0.1.1",
+      "record_type": "learned-transformation",
+      "record_id": "ftc:learned-transformation:example.balance-scaler",
+      "record_version": 1,
+      "created_at": "2030-04-01T08:00:00Z",
+      "prepared_by": {
+        "actor_id": "contributor-001",
+        "actor_type": "person"
+      },
+      "ai_contribution": {
+        "level": "drafted",
+        "system": "Claude",
+        "description": "Invented record for tests."
+      },
+      "notes": "Synthetic. Invented for tests, not a finding about any real data.",
+      "target": {
+        "kind": "model",
+        "identity_status": "code_location_only",
+        "description": "Invented model",
+        "definition": {
+          "commit": "29b8ad5dde26d45b2f9c27d2c85b98d333b2f066",
+          "path": "catalog/feature-timing/fixtures/valid/synthetic-access-and-review.json",
+          "file_sha256": "0e4a4da440884fadb81bff499130f60f0d24492783349c1a17c69070ddcbb893",
+          "json_pointer": "/records/0/scope"
+        }
+      },
+      "step": "Standard scaler for the balance",
+      "step_scope": "preprocessing",
+      "parameter_kinds": [
+        "mean",
+        "scale"
+      ],
+      "inputs": [
+        {
+          "record_id": "ftc:source-field:example.balance",
+          "record_version": 1
+        }
+      ],
+      "training_cohort": {
+        "kind": "cohort",
+        "identity_status": "code_location_only",
+        "description": "Invented training rows",
+        "definition": {
+          "commit": "29b8ad5dde26d45b2f9c27d2c85b98d333b2f066",
+          "path": "catalog/feature-timing/fixtures/valid/synthetic-access-and-review.json",
+          "file_sha256": "0e4a4da440884fadb81bff499130f60f0d24492783349c1a17c69070ddcbb893",
+          "json_pointer": "/records/0/scope"
+        }
+      },
+      "training_releases": [
+        {
+          "record_id": "ftc:source-release:example.release-1",
+          "record_version": 1
+        }
+      ],
+      "label_use": "no_labels",
+      "training_data_ready": {
+        "state": "present",
+        "value": {
+          "form": "exact",
+          "at": {
+            "granularity": "instant",
+            "value": "2030-03-04T14:05:00Z",
+            "precision": "second",
+            "original_zone": {
+              "kind": "iana",
+              "name": "UTC"
+            }
+          }
+        },
+        "source": {
+          "evidence": {
+            "record_id": "ftc:evidence-record:example.study-protocol",
+            "record_version": 1
+          }
+        }
+      },
+      "parameters_ready": {
+        "state": "present",
+        "value": {
+          "form": "exact",
+          "at": {
+            "granularity": "instant",
+            "value": "2030-03-06T08:00:00Z",
+            "precision": "second",
+            "original_zone": {
+              "kind": "iana",
+              "name": "UTC"
+            }
+          }
+        },
+        "source": {
+          "evidence": {
+            "record_id": "ftc:evidence-record:example.study-protocol",
+            "record_version": 1
+          }
+        }
+      },
+      "established_at": [
+        {
+          "commit": "29b8ad5dde26d45b2f9c27d2c85b98d333b2f066",
+          "path": "catalog/feature-timing/fixtures/valid/synthetic-access-and-review.json",
+          "file_sha256": "0e4a4da440884fadb81bff499130f60f0d24492783349c1a17c69070ddcbb893",
+          "json_pointer": "/records/0/scope"
+        }
+      ]
+    },
+    {
+      "schema_version": "0.1.1",
+      "record_type": "derivation",
+      "record_id": "ftc:derivation:example.balance-standardized",
+      "record_version": 1,
+      "created_at": "2030-04-01T08:00:00Z",
+      "prepared_by": {
+        "actor_id": "contributor-001",
+        "actor_type": "person"
+      },
+      "ai_contribution": {
+        "level": "drafted",
+        "system": "Claude",
+        "description": "Invented record for tests."
+      },
+      "notes": "Synthetic. Invented for tests, not a finding about any real data.",
+      "pipeline": "example-pipeline",
+      "kind": "learned",
+      "inputs": [
+        {
+          "input": {
+            "record_id": "ftc:source-field:example.balance",
+            "record_version": 1
+          },
+          "requirement": "required"
+        }
+      ],
+      "rule": "Subtract the training mean and divide by the training scale.",
+      "established_at": [
+        {
+          "commit": "29b8ad5dde26d45b2f9c27d2c85b98d333b2f066",
+          "path": "catalog/feature-timing/fixtures/valid/synthetic-access-and-review.json",
+          "file_sha256": "0e4a4da440884fadb81bff499130f60f0d24492783349c1a17c69070ddcbb893",
+          "json_pointer": "/records/0/scope"
+        }
+      ],
+      "missing_value_behavior": {
+        "state": "present",
+        "value": "A missing required input gives a missing value.",
+        "source": {
+          "evidence": {
+            "record_id": "ftc:evidence-record:example.study-protocol",
+            "record_version": 1
+          }
+        }
+      },
+      "temporal_effect": {
+        "state": "present",
+        "value": "Everything that is needed has to be there first.",
+        "source": {
+          "evidence": {
+            "record_id": "ftc:evidence-record:example.study-protocol",
+            "record_version": 1
+          }
+        }
+      },
+      "learned_transformation": {
+        "record_id": "ftc:learned-transformation:example.balance-scaler",
+        "record_version": 1
+      }
+    },
+    {
+      "schema_version": "0.1.1",
+      "record_type": "derived-feature",
+      "record_id": "ftc:derived-feature:example.balance-standardized",
+      "record_version": 1,
+      "created_at": "2030-04-01T08:00:00Z",
+      "prepared_by": {
+        "actor_id": "contributor-001",
+        "actor_type": "person"
+      },
+      "ai_contribution": {
+        "level": "drafted",
+        "system": "Claude",
+        "description": "Invented record for tests."
+      },
+      "notes": "Synthetic. Invented for tests, not a finding about any real data.",
+      "feature_name": "balance-standardized",
+      "pipeline": "example-pipeline",
+      "derivation": {
+        "record_id": "ftc:derivation:example.balance-standardized",
+        "record_version": 1
+      },
+      "meaning": {
+        "state": "present",
+        "value": "The balance on the training scale.",
+        "source": {
+          "evidence": {
+            "record_id": "ftc:evidence-record:example.study-protocol",
+            "record_version": 1
+          }
+        }
+      }
+    },
+    {
+      "schema_version": "0.1.1",
+      "record_type": "temporal-claim",
+      "record_id": "ftc:temporal-claim:example.balance-standardized.available",
+      "record_version": 1,
+      "created_at": "2030-04-01T08:00:00Z",
+      "prepared_by": {
+        "actor_id": "contributor-001",
+        "actor_type": "person"
+      },
+      "ai_contribution": {
+        "level": "drafted",
+        "system": "Claude",
+        "description": "Invented record for tests."
+      },
+      "notes": "Synthetic. Invented for tests, not a finding about any real data.",
+      "subject": {
+        "record_id": "ftc:derived-feature:example.balance-standardized",
+        "record_version": 1
+      },
+      "dimension": "actual_availability",
+      "source_release": {
+        "record_id": "ftc:source-release:example.release-1",
+        "record_version": 1
+      },
+      "scope": "Every value of the example feature in one synthetic release.",
+      "statement": {
+        "state": "present",
+        "value": {
+          "form": "not_after",
+          "boundary": {
+            "limit": {
+              "granularity": "instant",
+              "value": "2030-03-06T08:00:00Z",
+              "precision": "second",
+              "original_zone": {
+                "kind": "iana",
+                "name": "UTC"
+              }
+            },
+            "inclusive": true
+          }
+        }
+      },
+      "evidence": [
+        {
+          "record_id": "ftc:evidence-record:example.access-1",
+          "record_version": 1
+        }
+      ],
+      "access": {
+        "accessing_party": {
+          "state": "present",
+          "value": {
+            "party_class": "example-analyst",
+            "description": "Synthetic accessing party"
+          },
+          "source": {
+            "evidence": {
+              "record_id": "ftc:evidence-record:example.study-protocol",
+              "record_version": 1
+            }
+          }
+        },
+        "access_channel": {
+          "state": "present",
+          "value": {
+            "channel_id": "example-portal",
+            "description": "Synthetic access channel"
+          },
+          "source": {
+            "evidence": {
+              "record_id": "ftc:evidence-record:example.study-protocol",
+              "record_version": 1
+            }
+          }
+        }
+      },
+      "availability_basis": "latest_required_input",
+      "input_claims": [
+        {
+          "record_id": "ftc:temporal-claim:example.balance.available",
+          "record_version": 1
+        }
+      ]
+    },
+    {
+      "schema_version": "0.1.1",
+      "record_type": "assessment",
+      "record_id": "ftc:assessment:example.balance-standardized.availability",
+      "record_version": 1,
+      "created_at": "2030-04-01T08:00:00Z",
+      "prepared_by": {
+        "actor_id": "contributor-001",
+        "actor_type": "person"
+      },
+      "ai_contribution": {
+        "level": "drafted",
+        "system": "Claude",
+        "description": "Invented record for tests."
+      },
+      "notes": "Synthetic. Invented for tests, not a finding about any real data.",
+      "family": "point_in_time_availability",
+      "subject": {
+        "record_id": "ftc:derived-feature:example.balance-standardized",
+        "record_version": 1
+      },
+      "authority": "native",
+      "outcome": "supported_in_scope",
+      "decision_context": {
+        "record_id": "ftc:decision-context:example.decision",
+        "record_version": 1
+      },
+      "scope": "One party class, channel, release and decision time.",
+      "rationale": "Everything that the feature needs was there before the decision.",
+      "evidence_coverage": "full_for_stated_scope",
+      "evidence": [
+        {
+          "record_id": "ftc:evidence-record:example.access-1",
+          "record_version": 1
+        }
+      ],
+      "temporal_claims": [
+        {
+          "record_id": "ftc:temporal-claim:example.balance-standardized.available",
+          "record_version": 1
+        }
+      ],
+      "support": {
+        "availability_claims": [
+          {
+            "record_id": "ftc:temporal-claim:example.balance-standardized.available",
+            "record_version": 1
+          }
+        ],
+        "ordering_basis": "reliable_instants"
+      },
+      "limitations": [
+        "Does not show first knowledge."
+      ],
+      "reassess_when": [
+        "The derivation or a claim about an input changes"
+      ]
+    },
+    {
+      "schema_version": "0.1.1",
+      "record_type": "temporal-claim",
+      "record_id": "ftc:temporal-claim:example.balance.label",
+      "record_version": 1,
+      "created_at": "2030-05-12T08:00:00Z",
+      "prepared_by": {
+        "actor_id": "contributor-001",
+        "actor_type": "person"
+      },
+      "ai_contribution": {
+        "level": "drafted",
+        "system": "Claude",
+        "description": "Invented record for tests."
+      },
+      "notes": "Synthetic. Invented for tests, not a finding about any real data.",
+      "subject": {
+        "record_id": "ftc:source-field:example.balance",
+        "record_version": 1
+      },
+      "dimension": "label_observation",
+      "scope": "When the balance of one invented account at the end of April 2030 was seen as its outcome.",
+      "statement": {
+        "state": "present",
+        "value": {
+          "form": "date_only",
+          "on": {
+            "granularity": "day",
+            "value": "2030-05-10",
+            "zone": {
+              "kind": "iana",
+              "name": "UTC"
+            }
+          }
+        }
+      },
+      "evidence": [
+        {
+          "record_id": "ftc:evidence-record:example.balance.label-check",
+          "record_version": 1
+        }
+      ],
+      "label_event": {
+        "kind": "label_observed",
+        "evidence": {
+          "record_id": "ftc:evidence-record:example.balance.label-check",
+          "record_version": 1
+        }
+      }
+    },
+    {
+      "schema_version": "0.1.1",
+      "record_type": "evidence-record",
+      "record_id": "ftc:evidence-record:example.balance.label-check",
+      "record_version": 1,
+      "created_at": "2030-05-12T08:00:00Z",
+      "prepared_by": {
+        "actor_id": "contributor-001",
+        "actor_type": "person"
+      },
+      "ai_contribution": {
+        "level": "drafted",
+        "system": "Claude",
+        "description": "Invented record for tests."
+      },
+      "notes": "Synthetic. Invented for tests, not a finding about any real data.",
+      "evidence_type": "external_verification",
+      "observation": "The invented outcome list says on which day the outcome was seen.",
+      "sources": [
+        {
+          "external_url": "https://example.invalid/outcome-list"
+        }
+      ],
+      "about_claims": [
+        {
+          "record_id": "ftc:temporal-claim:example.balance.label",
+          "record_version": 1
+        }
+      ],
+      "scope": "The day on which the outcome of one invented account was seen.",
+      "exclusions": {
+        "state": "not_applicable",
+        "reason": "Nothing was excluded."
+      },
+      "collection_method": "Comparison of the invented outcome list with the claim.",
+      "collected_at": {
+        "state": "present",
+        "value": {
+          "form": "exact",
+          "at": {
+            "granularity": "instant",
+            "value": "2030-05-11T10:00:00Z",
+            "precision": "second",
+            "original_zone": {
+              "kind": "iana",
+              "name": "UTC"
+            }
+          }
+        },
+        "source": {
+          "evidence": {
+            "record_id": "ftc:evidence-record:example.study-protocol",
+            "record_version": 1
+          }
+        }
+      },
+      "access_channel": {
+        "state": "present",
+        "value": {
+          "channel_id": "example-portal",
+          "description": "Synthetic access channel"
+        },
+        "source": {
+          "evidence": {
+            "record_id": "ftc:evidence-record:example.study-protocol",
+            "record_version": 1
+          }
+        }
+      },
+      "content_sha256": {
+        "state": "present",
+        "value": "abababababababababababababababababababababababababababababababab",
+        "source": {
+          "evidence": {
+            "record_id": "ftc:evidence-record:example.study-protocol",
+            "record_version": 1
+          }
+        }
+      },
+      "basis": "independently_verified",
+      "coverage": "full_for_stated_scope",
+      "consistency": "single_source",
+      "currency_when_recorded": "current",
+      "limitations": [
+        "Shows when the outcome was seen, not when it happened or when the outcome window ended."
+      ],
+      "verification": {
+        "verifier": {
+          "state": "present",
+          "value": {
+            "actor_id": "external-verifier-001",
+            "actor_type": "person"
+          },
+          "source": {
+            "evidence": {
+              "record_id": "ftc:evidence-record:example.study-protocol",
+              "record_version": 1
+            }
+          }
+        },
+        "verified_at": {
+          "state": "present",
+          "value": {
+            "form": "exact",
+            "at": {
+              "granularity": "instant",
+              "value": "2030-05-11T10:00:00Z",
+              "precision": "second",
+              "original_zone": {
+                "kind": "iana",
+                "name": "UTC"
+              }
+            }
+          },
+          "source": {
+            "evidence": {
+              "record_id": "ftc:evidence-record:example.study-protocol",
+              "record_version": 1
+            }
+          }
+        },
+        "steps": {
+          "state": "present",
+          "value": "Open the outcome list, find the account, compare its day with the claim.",
+          "source": {
+            "evidence": {
+              "record_id": "ftc:evidence-record:example.study-protocol",
+              "record_version": 1
+            }
+          }
+        },
+        "external_sources": [
+          "https://example.invalid/outcome-list"
+        ],
+        "comparison_scope": "One account and one day.",
+        "result": "all_compared_items_match",
+        "exceptions": {
+          "state": "not_applicable",
+          "reason": "No exception was found."
+        },
+        "material_exceptions": "none",
+        "stored_response_sha256": {
+          "state": "present",
+          "value": "abababababababababababababababababababababababababababababababab",
+          "source": {
+            "evidence": {
+              "record_id": "ftc:evidence-record:example.study-protocol",
+              "record_version": 1
+            }
+          }
+        },
+        "independent_review": "not_requested"
+      }
+    }
+  ]
+}
