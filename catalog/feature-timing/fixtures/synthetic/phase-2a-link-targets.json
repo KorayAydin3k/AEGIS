@@ -1,0 +1,284 @@
+{
+  "records": [
+    {
+      "schema_version": "0.1.1",
+      "record_type": "source-release",
+      "record_id": "ftc:source-release:example.release-1",
+      "record_version": 1,
+      "created_at": "2030-04-01T08:00:00Z",
+      "prepared_by": {
+        "actor_id": "contributor-001",
+        "actor_type": "person"
+      },
+      "ai_contribution": {
+        "level": "drafted",
+        "system": "Claude",
+        "description": "Invented record for tests."
+      },
+      "notes": "Synthetic. Invented for tests, not a finding about any real data. The data source reference only completes the link: UCI did not publish this release.",
+      "data_source": {
+        "record_id": "ftc:data-source:uci-350",
+        "record_version": 1
+      },
+      "sha256": "abababababababababababababababababababababababababababababababab",
+      "sha256_scope": "complete_file_bytes",
+      "file_name": "example-release-1.csv",
+      "source_url": {
+        "state": "not_applicable",
+        "reason": "The release is invented and was never published."
+      },
+      "pinned_at": [
+        {
+          "commit": "29b8ad5dde26d45b2f9c27d2c85b98d333b2f066",
+          "path": "catalog/feature-timing/fixtures/valid/synthetic-access-and-review.json",
+          "file_sha256": "0e4a4da440884fadb81bff499130f60f0d24492783349c1a17c69070ddcbb893",
+          "json_pointer": "/records/0/content_sha256/value"
+        }
+      ],
+      "declared_marker": {
+        "state": "not_applicable",
+        "reason": "The invented release declares no version."
+      }
+    },
+    {
+      "schema_version": "0.1.1",
+      "record_type": "source-field",
+      "record_id": "ftc:source-field:example.balance",
+      "record_version": 1,
+      "created_at": "2030-04-01T08:00:00Z",
+      "prepared_by": {
+        "actor_id": "contributor-001",
+        "actor_type": "person"
+      },
+      "ai_contribution": {
+        "level": "drafted",
+        "system": "Claude",
+        "description": "Invented record for tests."
+      },
+      "notes": "Synthetic. Invented for tests, not a finding about any real data. The data source reference only completes the link: UCI has no such field.",
+      "data_source": {
+        "record_id": "ftc:data-source:uci-350",
+        "record_version": 1
+      },
+      "original_name": "EXAMPLE_BALANCE",
+      "provider": "Synthetic provider",
+      "schema_context": {
+        "name": "Synthetic layout",
+        "version": {
+          "state": "not_applicable",
+          "reason": "The layout is invented."
+        }
+      },
+      "observed_in": [
+        {
+          "record_id": "ftc:source-release:example.release-1",
+          "record_version": 1
+        }
+      ]
+    },
+    {
+      "schema_version": "0.1.1",
+      "record_type": "evidence-record",
+      "record_id": "ftc:evidence-record:example.study-protocol",
+      "record_version": 1,
+      "created_at": "2030-04-01T08:00:00Z",
+      "prepared_by": {
+        "actor_id": "contributor-001",
+        "actor_type": "person"
+      },
+      "ai_contribution": {
+        "level": "drafted",
+        "system": "Claude",
+        "description": "Invented record for tests."
+      },
+      "notes": "Synthetic. Invented for tests, not a finding about any real data.",
+      "evidence_type": "source_declaration",
+      "observation": "The invented protocol names the party, the channel and the decision time.",
+      "sources": [
+        {
+          "external_url": "https://example.invalid/study-protocol"
+        }
+      ],
+      "scope": "One synthetic study.",
+      "exclusions": {
+        "state": "not_applicable",
+        "reason": "Nothing was excluded."
+      },
+      "collection_method": "Invented for tests.",
+      "collected_at": {
+        "state": "not_applicable",
+        "reason": "The protocol is invented."
+      },
+      "access_channel": {
+        "state": "not_applicable",
+        "reason": "The protocol is invented."
+      },
+      "content_sha256": {
+        "state": "not_applicable",
+        "reason": "The protocol is invented and has no file."
+      },
+      "basis": "declared",
+      "coverage": "full_for_stated_scope",
+      "consistency": "single_source",
+      "currency_when_recorded": "current",
+      "limitations": [
+        "Synthetic. It supports no real claim."
+      ]
+    },
+    {
+      "schema_version": "0.1.1",
+      "record_type": "decision-context",
+      "record_id": "ftc:decision-context:example.decision",
+      "record_version": 1,
+      "created_at": "2030-04-01T08:00:00Z",
+      "prepared_by": {
+        "actor_id": "contributor-001",
+        "actor_type": "person"
+      },
+      "ai_contribution": {
+        "level": "drafted",
+        "system": "Claude",
+        "description": "Invented record for tests."
+      },
+      "notes": "Synthetic. Invented for tests, not a finding about any real data.",
+      "question": "Will the invented account miss its next payment?",
+      "decision_unit": "Invented account",
+      "accessing_party": {
+        "state": "present",
+        "value": {
+          "party_class": "example-analyst",
+          "description": "Synthetic accessing party"
+        },
+        "source": {
+          "evidence": {
+            "record_id": "ftc:evidence-record:example.study-protocol",
+            "record_version": 1
+          }
+        }
+      },
+      "access_channel": {
+        "state": "present",
+        "value": {
+          "channel_id": "example-portal",
+          "description": "Synthetic access channel"
+        },
+        "source": {
+          "evidence": {
+            "record_id": "ftc:evidence-record:example.study-protocol",
+            "record_version": 1
+          }
+        }
+      },
+      "decision_time": {
+        "state": "present",
+        "value": {
+          "form": "exact",
+          "at": {
+            "granularity": "instant",
+            "value": "2030-03-10T09:00:00Z",
+            "precision": "second",
+            "original_zone": {
+              "kind": "iana",
+              "name": "UTC"
+            }
+          }
+        },
+        "source": {
+          "evidence": {
+            "record_id": "ftc:evidence-record:example.study-protocol",
+            "record_version": 1
+          }
+        }
+      },
+      "score_time": {
+        "state": "present",
+        "value": {
+          "form": "exact",
+          "at": {
+            "granularity": "instant",
+            "value": "2030-03-10T08:00:00Z",
+            "precision": "second",
+            "original_zone": {
+              "kind": "iana",
+              "name": "UTC"
+            }
+          }
+        },
+        "source": {
+          "evidence": {
+            "record_id": "ftc:evidence-record:example.study-protocol",
+            "record_version": 1
+          }
+        }
+      },
+      "outcome_window": {
+        "state": "present",
+        "value": {
+          "form": "interval",
+          "start": {
+            "limit": {
+              "granularity": "day",
+              "value": "2030-04-01",
+              "zone": {
+                "kind": "iana",
+                "name": "UTC"
+              }
+            },
+            "inclusive": true
+          },
+          "end": {
+            "limit": {
+              "granularity": "day",
+              "value": "2030-04-30",
+              "zone": {
+                "kind": "iana",
+                "name": "UTC"
+              }
+            },
+            "inclusive": true
+          }
+        },
+        "source": {
+          "evidence": {
+            "record_id": "ftc:evidence-record:example.study-protocol",
+            "record_version": 1
+          }
+        }
+      },
+      "label_observation": {
+        "method": {
+          "state": "present",
+          "value": "Invented outcome list.",
+          "source": {
+            "evidence": {
+              "record_id": "ftc:evidence-record:example.study-protocol",
+              "record_version": 1
+            }
+          }
+        },
+        "time": {
+          "state": "present",
+          "value": {
+            "form": "date_only",
+            "on": {
+              "granularity": "day",
+              "value": "2030-05-10",
+              "zone": {
+                "kind": "iana",
+                "name": "UTC"
+              }
+            }
+          },
+          "source": {
+            "evidence": {
+              "record_id": "ftc:evidence-record:example.study-protocol",
+              "record_version": 1
+            }
+          }
+        },
+        "event": "label_observed"
+      },
+      "completeness": "complete"
+    }
+  ]
+}
