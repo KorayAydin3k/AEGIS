@@ -1,0 +1,560 @@
+{
+  "records": [
+    {
+      "schema_version": "0.1.1",
+      "record_type": "assessment",
+      "record_id": "ftc:assessment:uci.350.limit-bal.availability",
+      "record_version": 1,
+      "created_at": "2026-12-27T16:00:00Z",
+      "prepared_by": {
+        "actor_id": "project-owner-003",
+        "actor_type": "person"
+      },
+      "ai_contribution": {
+        "level": "drafted",
+        "system": "Claude",
+        "description": "Claude read the pinned repository files and wrote this record. The named person answers for it and had not reviewed it when it was written."
+      },
+      "authority": "native",
+      "decision_context": {
+        "record_id": "ftc:decision-context:uci.350.september-2005-close",
+        "record_version": 1
+      },
+      "family": "point_in_time_availability",
+      "subject": {
+        "record_id": "ftc:source-field:uci.350.limit-bal",
+        "record_version": 1
+      },
+      "outcome": "not_established",
+      "scope": "The published limit of each client, seen from the September 2005 close.",
+      "rationale": "The project states that the historical timestamp of the limit is unknown. The study names no deciding party and no channel. The project does list the limit as a candidate input at the September close. That is a choice of the design and no proof of access. Its data page assumes that statements, payments and status are available before scoring and does not name the limit. Nothing cited shows that the published value is the one that applied at the close. This does not show that the value was unavailable.",
+      "evidence_coverage": "partial",
+      "evidence": [
+        {
+          "record_id": "ftc:evidence-record:uci.350.limit-time-unknown",
+          "record_version": 1
+        },
+        {
+          "record_id": "ftc:evidence-record:uci.350.limit-definition",
+          "record_version": 1
+        },
+        {
+          "record_id": "ftc:evidence-record:uci.350.field-read",
+          "record_version": 1
+        },
+        {
+          "record_id": "ftc:evidence-record:uci.350.september-input-list",
+          "record_version": 1
+        },
+        {
+          "record_id": "ftc:evidence-record:uci.350.dictionary-months",
+          "record_version": 1
+        }
+      ],
+      "temporal_claims": [
+        {
+          "record_id": "ftc:temporal-claim:uci.350.limit-bal.observation",
+          "record_version": 1
+        },
+        {
+          "record_id": "ftc:temporal-claim:uci.350.limit-bal.availability",
+          "record_version": 1
+        }
+      ],
+      "unmet_conditions": [
+        "The day or period to which the limit applies is not known",
+        "The study names no party that reads the limit to decide",
+        "The study names no access channel",
+        "No record shows that this party retrieved or saw the value before the September 2005 close"
+      ],
+      "limitations": [
+        "The published archive cannot itself be the channel at that moment, because it also holds the October 2005 outcome.",
+        "The dataset is one historical cohort. No earlier release was compared, so later changes of a limit were not examined.",
+        "Leakage was not assessed.",
+        "The two-person external review is deferred."
+      ],
+      "reassess_when": [
+        "A provider record states the date of the limit",
+        "A deciding party and its access are documented",
+        "A dated release with the same clients appears"
+      ]
+    },
+    {
+      "schema_version": "0.1.1",
+      "record_type": "assessment",
+      "record_id": "ftc:assessment:uci.350.logistic.model-readiness",
+      "record_version": 1,
+      "created_at": "2026-12-27T16:00:00Z",
+      "prepared_by": {
+        "actor_id": "project-owner-003",
+        "actor_type": "person"
+      },
+      "ai_contribution": {
+        "level": "drafted",
+        "system": "Claude",
+        "description": "Claude read the pinned repository files and wrote this record. The named person answers for it and had not reviewed it when it was written."
+      },
+      "authority": "native",
+      "decision_context": {
+        "record_id": "ftc:decision-context:uci.350.september-2005-close",
+        "record_version": 1
+      },
+      "family": "learned_transformation_readiness",
+      "subject": {
+        "record_id": "ftc:learned-transformation:uci.350.logistic.fitted-model",
+        "record_version": 1
+      },
+      "outcome": "not_ready",
+      "scope": "This fitted model at the September 2005 close only.",
+      "rationale": "The model is fitted on October 2005 outcomes. They lie after the September 2005 close, so this fitted model could not have existed at that moment.",
+      "evidence_coverage": "full_for_stated_scope",
+      "evidence": [
+        {
+          "record_id": "ftc:evidence-record:uci.350.logistic.training-uses-label",
+          "record_version": 1
+        },
+        {
+          "record_id": "ftc:evidence-record:uci.350.split-uses-label",
+          "record_version": 1
+        },
+        {
+          "record_id": "ftc:evidence-record:uci.350.evaluation-partitions",
+          "record_version": 1
+        }
+      ],
+      "limitations": [
+        "The project data page poses the question for a past month. The model is evaluated on validation customers of the same month. This result does not invalidate that comparison.",
+        "This is no finding of leakage.",
+        "The assessment says nothing about scoring later months with the model.",
+        "The two-person external review is deferred."
+      ],
+      "reassess_when": [
+        "The training partition or the scoring moment changes"
+      ]
+    },
+    {
+      "schema_version": "0.1.1",
+      "record_type": "assessment",
+      "record_id": "ftc:assessment:uci.350.logistic.scaler-readiness",
+      "record_version": 1,
+      "created_at": "2026-12-27T16:00:00Z",
+      "prepared_by": {
+        "actor_id": "project-owner-003",
+        "actor_type": "person"
+      },
+      "ai_contribution": {
+        "level": "drafted",
+        "system": "Claude",
+        "description": "Claude read the pinned repository files and wrote this record. The named person answers for it and had not reviewed it when it was written."
+      },
+      "authority": "native",
+      "decision_context": {
+        "record_id": "ftc:decision-context:uci.350.september-2005-close",
+        "record_version": 1
+      },
+      "family": "learned_transformation_readiness",
+      "subject": {
+        "record_id": "ftc:learned-transformation:uci.350.logistic.scaler",
+        "record_version": 1
+      },
+      "outcome": "not_ready",
+      "scope": "This fitted scaler, with the training customers of the study, at the September 2005 close only.",
+      "rationale": "The scaler itself uses no outcome. The split that chooses its training customers does use the October 2005 outcome. This procedure could therefore not have produced the fitted scaler at the September 2005 close.",
+      "evidence_coverage": "full_for_stated_scope",
+      "evidence": [
+        {
+          "record_id": "ftc:evidence-record:uci.350.split-uses-label",
+          "record_version": 1
+        },
+        {
+          "record_id": "ftc:evidence-record:uci.350.scaler-fit",
+          "record_version": 1
+        }
+      ],
+      "limitations": [
+        "A scaler fitted on customers chosen without the outcome was not examined.",
+        "This is no finding of leakage.",
+        "The two-person external review is deferred."
+      ],
+      "reassess_when": [
+        "The training partition or the scoring moment changes"
+      ]
+    },
+    {
+      "schema_version": "0.1.1",
+      "record_type": "assessment",
+      "record_id": "ftc:assessment:uci.350.xgboost.model-readiness",
+      "record_version": 1,
+      "created_at": "2026-12-27T16:00:00Z",
+      "prepared_by": {
+        "actor_id": "project-owner-003",
+        "actor_type": "person"
+      },
+      "ai_contribution": {
+        "level": "drafted",
+        "system": "Claude",
+        "description": "Claude read the pinned repository files and wrote this record. The named person answers for it and had not reviewed it when it was written."
+      },
+      "authority": "native",
+      "decision_context": {
+        "record_id": "ftc:decision-context:uci.350.september-2005-close",
+        "record_version": 1
+      },
+      "family": "learned_transformation_readiness",
+      "subject": {
+        "record_id": "ftc:learned-transformation:uci.350.xgboost.fitted-model",
+        "record_version": 1
+      },
+      "outcome": "not_ready",
+      "scope": "This fitted model at the September 2005 close only.",
+      "rationale": "The model is fitted on October 2005 outcomes. They lie after the September 2005 close, so this fitted model could not have existed at that moment.",
+      "evidence_coverage": "full_for_stated_scope",
+      "evidence": [
+        {
+          "record_id": "ftc:evidence-record:uci.350.xgboost.training-uses-label",
+          "record_version": 1
+        },
+        {
+          "record_id": "ftc:evidence-record:uci.350.split-uses-label",
+          "record_version": 1
+        },
+        {
+          "record_id": "ftc:evidence-record:uci.350.evaluation-partitions",
+          "record_version": 1
+        }
+      ],
+      "limitations": [
+        "The model card calls the review hypothetical. The model is evaluated on the test customers of the same month. This result does not invalidate that test.",
+        "This is no finding of leakage.",
+        "The assessment says nothing about scoring later months with the model.",
+        "The two-person external review is deferred."
+      ],
+      "reassess_when": [
+        "The training partition or the scoring moment changes"
+      ]
+    },
+    {
+      "schema_version": "0.1.1",
+      "record_type": "assessment",
+      "record_id": "ftc:assessment:uci.350.xgboost.scaler-readiness",
+      "record_version": 1,
+      "created_at": "2026-12-27T16:00:00Z",
+      "prepared_by": {
+        "actor_id": "project-owner-003",
+        "actor_type": "person"
+      },
+      "ai_contribution": {
+        "level": "drafted",
+        "system": "Claude",
+        "description": "Claude read the pinned repository files and wrote this record. The named person answers for it and had not reviewed it when it was written."
+      },
+      "authority": "native",
+      "decision_context": {
+        "record_id": "ftc:decision-context:uci.350.september-2005-close",
+        "record_version": 1
+      },
+      "family": "learned_transformation_readiness",
+      "subject": {
+        "record_id": "ftc:learned-transformation:uci.350.xgboost.scaler",
+        "record_version": 1
+      },
+      "outcome": "not_ready",
+      "scope": "This fitted scaler, with the training customers of the study, at the September 2005 close only.",
+      "rationale": "The scaler itself uses no outcome. The split that chooses its training customers does use the October 2005 outcome. This procedure could therefore not have produced the fitted scaler at the September 2005 close.",
+      "evidence_coverage": "full_for_stated_scope",
+      "evidence": [
+        {
+          "record_id": "ftc:evidence-record:uci.350.split-uses-label",
+          "record_version": 1
+        },
+        {
+          "record_id": "ftc:evidence-record:uci.350.scaler-fit",
+          "record_version": 1
+        }
+      ],
+      "limitations": [
+        "A scaler fitted on customers chosen without the outcome was not examined.",
+        "This is no finding of leakage.",
+        "The two-person external review is deferred."
+      ],
+      "reassess_when": [
+        "The training partition or the scoring moment changes"
+      ]
+    },
+    {
+      "schema_version": "0.1.1",
+      "record_type": "assessment",
+      "record_id": "ftc:assessment:uci.350.catboost.model-readiness",
+      "record_version": 1,
+      "created_at": "2026-12-27T16:00:00Z",
+      "prepared_by": {
+        "actor_id": "project-owner-003",
+        "actor_type": "person"
+      },
+      "ai_contribution": {
+        "level": "drafted",
+        "system": "Claude",
+        "description": "Claude read the pinned repository files and wrote this record. The named person answers for it and had not reviewed it when it was written."
+      },
+      "authority": "native",
+      "decision_context": {
+        "record_id": "ftc:decision-context:uci.350.september-2005-close",
+        "record_version": 1
+      },
+      "family": "learned_transformation_readiness",
+      "subject": {
+        "record_id": "ftc:learned-transformation:uci.350.catboost.fitted-model",
+        "record_version": 1
+      },
+      "outcome": "not_ready",
+      "scope": "This fitted model at the September 2005 close only.",
+      "rationale": "The model is fitted on October 2005 outcomes. They lie after the September 2005 close, so this fitted model could not have existed at that moment.",
+      "evidence_coverage": "full_for_stated_scope",
+      "evidence": [
+        {
+          "record_id": "ftc:evidence-record:uci.350.catboost.training-uses-label",
+          "record_version": 1
+        },
+        {
+          "record_id": "ftc:evidence-record:uci.350.split-uses-label",
+          "record_version": 1
+        },
+        {
+          "record_id": "ftc:evidence-record:uci.350.evaluation-partitions",
+          "record_version": 1
+        }
+      ],
+      "limitations": [
+        "The project data page poses the question for a past month. The model is evaluated on validation customers of the same month. This result does not invalidate that comparison.",
+        "This is no finding of leakage.",
+        "The assessment says nothing about scoring later months with the model.",
+        "The two-person external review is deferred."
+      ],
+      "reassess_when": [
+        "The training partition or the scoring moment changes"
+      ]
+    },
+    {
+      "schema_version": "0.1.1",
+      "record_type": "review-record",
+      "record_id": "ftc:review-record:uci.350.limit-bal.availability.external-review-deferred",
+      "record_version": 1,
+      "created_at": "2026-12-27T16:00:00Z",
+      "prepared_by": {
+        "actor_id": "project-owner-003",
+        "actor_type": "person"
+      },
+      "ai_contribution": {
+        "level": "drafted",
+        "system": "Claude",
+        "description": "Claude read the pinned repository files and wrote this record. The named person answers for it and had not reviewed it when it was written."
+      },
+      "reviewed_record": {
+        "record_id": "ftc:assessment:uci.350.limit-bal.availability",
+        "record_version": 1,
+        "record_sha256": "84bc62eb13645d8dcba2bc109cc90269253b82b957551d211f8bf228f074e036"
+      },
+      "status": "external_review_deferred",
+      "deferral": {
+        "reason": "The project owner deferred the external review. No external reviewer is named in the project.",
+        "open_items": [
+          "Independent consistency review by two people"
+        ],
+        "reviewers": {
+          "state": "not_investigated",
+          "open_question": "Which two people will review this record?"
+        }
+      },
+      "visible_notice": "The two-person external review is deferred. Nobody has independently reviewed this assessment.",
+      "review_process": {
+        "process_id": "uci.350.limit-bal.availability.consistency-1",
+        "kind": "two_person_consistency"
+      }
+    },
+    {
+      "schema_version": "0.1.1",
+      "record_type": "review-record",
+      "record_id": "ftc:review-record:uci.350.logistic.model-readiness.external-review-deferred",
+      "record_version": 1,
+      "created_at": "2026-12-27T16:00:00Z",
+      "prepared_by": {
+        "actor_id": "project-owner-003",
+        "actor_type": "person"
+      },
+      "ai_contribution": {
+        "level": "drafted",
+        "system": "Claude",
+        "description": "Claude read the pinned repository files and wrote this record. The named person answers for it and had not reviewed it when it was written."
+      },
+      "reviewed_record": {
+        "record_id": "ftc:assessment:uci.350.logistic.model-readiness",
+        "record_version": 1,
+        "record_sha256": "925a1c77262ee2e52ac3cb2a14fb18a655b07c07299738625763a6bb299be930"
+      },
+      "status": "external_review_deferred",
+      "deferral": {
+        "reason": "The project owner deferred the external review. No external reviewer is named in the project.",
+        "open_items": [
+          "Independent consistency review by two people"
+        ],
+        "reviewers": {
+          "state": "not_investigated",
+          "open_question": "Which two people will review this record?"
+        }
+      },
+      "visible_notice": "The two-person external review is deferred. Nobody has independently reviewed this assessment.",
+      "review_process": {
+        "process_id": "uci.350.logistic.model-readiness.consistency-1",
+        "kind": "two_person_consistency"
+      }
+    },
+    {
+      "schema_version": "0.1.1",
+      "record_type": "review-record",
+      "record_id": "ftc:review-record:uci.350.logistic.scaler-readiness.external-review-deferred",
+      "record_version": 1,
+      "created_at": "2026-12-27T16:00:00Z",
+      "prepared_by": {
+        "actor_id": "project-owner-003",
+        "actor_type": "person"
+      },
+      "ai_contribution": {
+        "level": "drafted",
+        "system": "Claude",
+        "description": "Claude read the pinned repository files and wrote this record. The named person answers for it and had not reviewed it when it was written."
+      },
+      "reviewed_record": {
+        "record_id": "ftc:assessment:uci.350.logistic.scaler-readiness",
+        "record_version": 1,
+        "record_sha256": "f335ef6c401539bd46c295963c5993500d45f5e846df243618efee80a5ceb707"
+      },
+      "status": "external_review_deferred",
+      "deferral": {
+        "reason": "The project owner deferred the external review. No external reviewer is named in the project.",
+        "open_items": [
+          "Independent consistency review by two people"
+        ],
+        "reviewers": {
+          "state": "not_investigated",
+          "open_question": "Which two people will review this record?"
+        }
+      },
+      "visible_notice": "The two-person external review is deferred. Nobody has independently reviewed this assessment.",
+      "review_process": {
+        "process_id": "uci.350.logistic.scaler-readiness.consistency-1",
+        "kind": "two_person_consistency"
+      }
+    },
+    {
+      "schema_version": "0.1.1",
+      "record_type": "review-record",
+      "record_id": "ftc:review-record:uci.350.xgboost.model-readiness.external-review-deferred",
+      "record_version": 1,
+      "created_at": "2026-12-27T16:00:00Z",
+      "prepared_by": {
+        "actor_id": "project-owner-003",
+        "actor_type": "person"
+      },
+      "ai_contribution": {
+        "level": "drafted",
+        "system": "Claude",
+        "description": "Claude read the pinned repository files and wrote this record. The named person answers for it and had not reviewed it when it was written."
+      },
+      "reviewed_record": {
+        "record_id": "ftc:assessment:uci.350.xgboost.model-readiness",
+        "record_version": 1,
+        "record_sha256": "3bc6c0f0e4f6c8e7f8f1a372f5161b66e96cd8e8ae657f6d50af9ba92d90e3ca"
+      },
+      "status": "external_review_deferred",
+      "deferral": {
+        "reason": "The project owner deferred the external review. No external reviewer is named in the project.",
+        "open_items": [
+          "Independent consistency review by two people"
+        ],
+        "reviewers": {
+          "state": "not_investigated",
+          "open_question": "Which two people will review this record?"
+        }
+      },
+      "visible_notice": "The two-person external review is deferred. Nobody has independently reviewed this assessment.",
+      "review_process": {
+        "process_id": "uci.350.xgboost.model-readiness.consistency-1",
+        "kind": "two_person_consistency"
+      }
+    },
+    {
+      "schema_version": "0.1.1",
+      "record_type": "review-record",
+      "record_id": "ftc:review-record:uci.350.xgboost.scaler-readiness.external-review-deferred",
+      "record_version": 1,
+      "created_at": "2026-12-27T16:00:00Z",
+      "prepared_by": {
+        "actor_id": "project-owner-003",
+        "actor_type": "person"
+      },
+      "ai_contribution": {
+        "level": "drafted",
+        "system": "Claude",
+        "description": "Claude read the pinned repository files and wrote this record. The named person answers for it and had not reviewed it when it was written."
+      },
+      "reviewed_record": {
+        "record_id": "ftc:assessment:uci.350.xgboost.scaler-readiness",
+        "record_version": 1,
+        "record_sha256": "b757f8c26bfe7f105c0f54d734de3740e9ec25e2b1b724c64d87375b91204296"
+      },
+      "status": "external_review_deferred",
+      "deferral": {
+        "reason": "The project owner deferred the external review. No external reviewer is named in the project.",
+        "open_items": [
+          "Independent consistency review by two people"
+        ],
+        "reviewers": {
+          "state": "not_investigated",
+          "open_question": "Which two people will review this record?"
+        }
+      },
+      "visible_notice": "The two-person external review is deferred. Nobody has independently reviewed this assessment.",
+      "review_process": {
+        "process_id": "uci.350.xgboost.scaler-readiness.consistency-1",
+        "kind": "two_person_consistency"
+      }
+    },
+    {
+      "schema_version": "0.1.1",
+      "record_type": "review-record",
+      "record_id": "ftc:review-record:uci.350.catboost.model-readiness.external-review-deferred",
+      "record_version": 1,
+      "created_at": "2026-12-27T16:00:00Z",
+      "prepared_by": {
+        "actor_id": "project-owner-003",
+        "actor_type": "person"
+      },
+      "ai_contribution": {
+        "level": "drafted",
+        "system": "Claude",
+        "description": "Claude read the pinned repository files and wrote this record. The named person answers for it and had not reviewed it when it was written."
+      },
+      "reviewed_record": {
+        "record_id": "ftc:assessment:uci.350.catboost.model-readiness",
+        "record_version": 1,
+        "record_sha256": "9ddfabb60b0c8e78c9496266f65dcfc86e5168ba65c7a9e4d46b23a914a6ba64"
+      },
+      "status": "external_review_deferred",
+      "deferral": {
+        "reason": "The project owner deferred the external review. No external reviewer is named in the project.",
+        "open_items": [
+          "Independent consistency review by two people"
+        ],
+        "reviewers": {
+          "state": "not_investigated",
+          "open_question": "Which two people will review this record?"
+        }
+      },
+      "visible_notice": "The two-person external review is deferred. Nobody has independently reviewed this assessment.",
+      "review_process": {
+        "process_id": "uci.350.catboost.model-readiness.consistency-1",
+        "kind": "two_person_consistency"
+      }
+    }
+  ]
+}

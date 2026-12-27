@@ -231,7 +231,7 @@ The registry covers 6 Taiwan, 4 SBA, 1 South German and 12 auto experiments. Ele
 | Inputs, splits and model selection | [Technical reference](RESEARCH.md) · [Model card](docs/model-card.md) |
 | Published report and code fingerprints | [Source integrity](docs/source-integrity.md) · [Verification guide](RESEARCH.md#verify-research-evidence) |
 | Study lineage | [Taiwan](reports/uci350-holdout.lineage.json) · [SBA 2022](reports/sba-holdout-2022.lineage.json) · [SBA 2023](reports/sba-calibration-2023.lineage.json) · [South German](reports/south-german-credit.lineage.json) |
-| When a model input became available | [Feature Timing Catalog](docs/feature-timing-catalog.md) |
+| What is known about when a model input became available | [Feature Timing Catalog](docs/feature-timing-catalog.md) |
 | Rebuild from raw filings | [Auto replay instructions](docs/auto-replays.md) |
 | Implementation | [Python and FastAPI](src/aegis/) · [Dashboard](src/aegis/web/) · [Benchmark runners](benchmarks/) · [Published reports](reports/) |
 

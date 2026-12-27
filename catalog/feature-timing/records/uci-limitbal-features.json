@@ -1,0 +1,1385 @@
+{
+  "records": [
+    {
+      "schema_version": "0.1.1",
+      "record_type": "learned-transformation",
+      "record_id": "ftc:learned-transformation:uci.350.logistic.scaler",
+      "record_version": 1,
+      "created_at": "2026-12-27T16:00:00Z",
+      "prepared_by": {
+        "actor_id": "project-owner-003",
+        "actor_type": "person"
+      },
+      "ai_contribution": {
+        "level": "drafted",
+        "system": "Claude",
+        "description": "Claude read the pinned repository files and wrote this record. The named person answers for it and had not reviewed it when it was written."
+      },
+      "target": {
+        "kind": "model",
+        "identity_status": "code_location_only",
+        "description": "UCI logistic regression baseline",
+        "definition": {
+          "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+          "path": "src/aegis/baseline.py",
+          "file_sha256": "4db6a9f10d1bbe2957d01a683374197cac4a77bb822be813494371f146e5e205",
+          "lines": {
+            "start": 71,
+            "end": 74
+          }
+        }
+      },
+      "step": "StandardScaler for the monetary inputs",
+      "step_scope": "preprocessing",
+      "parameter_kinds": [
+        "mean",
+        "scale"
+      ],
+      "inputs": [
+        {
+          "record_id": "ftc:source-field:uci.350.limit-bal",
+          "record_version": 1
+        }
+      ],
+      "training_cohort": {
+        "kind": "cohort",
+        "identity_status": "code_location_only",
+        "description": "UCI training partition",
+        "definition": {
+          "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+          "path": "src/aegis/split.py",
+          "file_sha256": "49a1141bcddd2402bfcdf5d53af11095a2f94214652364d41c391731a790284d",
+          "lines": {
+            "start": 38,
+            "end": 49
+          }
+        }
+      },
+      "training_releases": [
+        {
+          "record_id": "ftc:source-release:uci.350.archive",
+          "record_version": 1
+        }
+      ],
+      "label_use": "no_labels",
+      "training_data_ready": {
+        "state": "investigated_unknown",
+        "searched": [
+          "docs/temporal-validation.md",
+          "docs/dataset.md",
+          "docs/model-card.md"
+        ],
+        "searched_on": "2026-12-27"
+      },
+      "parameters_ready": {
+        "state": "investigated_unknown",
+        "searched": [
+          "docs/temporal-validation.md",
+          "docs/dataset.md",
+          "docs/model-card.md"
+        ],
+        "searched_on": "2026-12-27"
+      },
+      "established_at": [
+        {
+          "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+          "path": "src/aegis/baseline.py",
+          "file_sha256": "4db6a9f10d1bbe2957d01a683374197cac4a77bb822be813494371f146e5e205",
+          "lines": {
+            "start": 62,
+            "end": 68
+          }
+        },
+        {
+          "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+          "path": "src/aegis/baseline.py",
+          "file_sha256": "4db6a9f10d1bbe2957d01a683374197cac4a77bb822be813494371f146e5e205",
+          "lines": {
+            "start": 71,
+            "end": 74
+          }
+        },
+        {
+          "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+          "path": "src/aegis/baseline.py",
+          "file_sha256": "4db6a9f10d1bbe2957d01a683374197cac4a77bb822be813494371f146e5e205",
+          "lines": {
+            "start": 39,
+            "end": 55
+          }
+        },
+        {
+          "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+          "path": "src/aegis/baseline.py",
+          "file_sha256": "4db6a9f10d1bbe2957d01a683374197cac4a77bb822be813494371f146e5e205",
+          "lines": {
+            "start": 100,
+            "end": 109
+          }
+        },
+        {
+          "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+          "path": "src/aegis/baseline.py",
+          "file_sha256": "4db6a9f10d1bbe2957d01a683374197cac4a77bb822be813494371f146e5e205",
+          "lines": {
+            "start": 112,
+            "end": 119
+          }
+        }
+      ],
+      "notes": "The scaler does not read the label when it is fitted. The label still decides which customers are in the training partition. The step also standardizes the statements and payments, which are outside this pilot."
+    },
+    {
+      "schema_version": "0.1.1",
+      "record_type": "derivation",
+      "record_id": "ftc:derivation:uci.350.logistic.limit-bal-standardized",
+      "record_version": 1,
+      "created_at": "2026-12-27T16:00:00Z",
+      "prepared_by": {
+        "actor_id": "project-owner-003",
+        "actor_type": "person"
+      },
+      "ai_contribution": {
+        "level": "drafted",
+        "system": "Claude",
+        "description": "Claude read the pinned repository files and wrote this record. The named person answers for it and had not reviewed it when it was written."
+      },
+      "pipeline": "uci350-baseline",
+      "kind": "learned",
+      "inputs": [
+        {
+          "input": {
+            "record_id": "ftc:source-field:uci.350.limit-bal",
+            "record_version": 1
+          },
+          "requirement": "required"
+        }
+      ],
+      "rule": "Subtract the mean of the training customers and divide by their standard deviation.",
+      "established_at": [
+        {
+          "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+          "path": "src/aegis/baseline.py",
+          "file_sha256": "4db6a9f10d1bbe2957d01a683374197cac4a77bb822be813494371f146e5e205",
+          "lines": {
+            "start": 62,
+            "end": 68
+          }
+        },
+        {
+          "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+          "path": "src/aegis/baseline.py",
+          "file_sha256": "4db6a9f10d1bbe2957d01a683374197cac4a77bb822be813494371f146e5e205",
+          "lines": {
+            "start": 71,
+            "end": 74
+          }
+        },
+        {
+          "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+          "path": "src/aegis/baseline.py",
+          "file_sha256": "4db6a9f10d1bbe2957d01a683374197cac4a77bb822be813494371f146e5e205",
+          "lines": {
+            "start": 39,
+            "end": 55
+          }
+        },
+        {
+          "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+          "path": "src/aegis/baseline.py",
+          "file_sha256": "4db6a9f10d1bbe2957d01a683374197cac4a77bb822be813494371f146e5e205",
+          "lines": {
+            "start": 100,
+            "end": 109
+          }
+        },
+        {
+          "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+          "path": "src/aegis/baseline.py",
+          "file_sha256": "4db6a9f10d1bbe2957d01a683374197cac4a77bb822be813494371f146e5e205",
+          "lines": {
+            "start": 112,
+            "end": 119
+          }
+        }
+      ],
+      "missing_value_behavior": {
+        "state": "not_defined_by_study",
+        "study": {
+          "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+          "path": "src/aegis/baseline.py",
+          "file_sha256": "4db6a9f10d1bbe2957d01a683374197cac4a77bb822be813494371f146e5e205",
+          "lines": {
+            "start": 62,
+            "end": 68
+          }
+        },
+        "explanation": "The transformation names no fallback for a missing limit."
+      },
+      "temporal_effect": {
+        "state": "present",
+        "value": "The result depends on the limits of the training customers, not only on the limit of the scored customer.",
+        "source": {
+          "repository": {
+            "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+            "path": "src/aegis/baseline.py",
+            "file_sha256": "4db6a9f10d1bbe2957d01a683374197cac4a77bb822be813494371f146e5e205",
+            "lines": {
+              "start": 62,
+              "end": 68
+            }
+          }
+        }
+      },
+      "learned_transformation": {
+        "record_id": "ftc:learned-transformation:uci.350.logistic.scaler",
+        "record_version": 1
+      }
+    },
+    {
+      "schema_version": "0.1.1",
+      "record_type": "derived-feature",
+      "record_id": "ftc:derived-feature:uci.350.logistic.limit-bal-standardized",
+      "record_version": 1,
+      "created_at": "2026-12-27T16:00:00Z",
+      "prepared_by": {
+        "actor_id": "project-owner-003",
+        "actor_type": "person"
+      },
+      "ai_contribution": {
+        "level": "drafted",
+        "system": "Claude",
+        "description": "Claude read the pinned repository files and wrote this record. The named person answers for it and had not reviewed it when it was written."
+      },
+      "feature_name": "LIMIT_BAL standardized",
+      "pipeline": "uci350-baseline",
+      "derivation": {
+        "record_id": "ftc:derivation:uci.350.logistic.limit-bal-standardized",
+        "record_version": 1
+      },
+      "meaning": {
+        "state": "present",
+        "value": "Credit limit in standard deviations from the mean of the training customers.",
+        "source": {
+          "repository": {
+            "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+            "path": "src/aegis/baseline.py",
+            "file_sha256": "4db6a9f10d1bbe2957d01a683374197cac4a77bb822be813494371f146e5e205",
+            "lines": {
+              "start": 62,
+              "end": 68
+            }
+          }
+        }
+      }
+    },
+    {
+      "schema_version": "0.1.1",
+      "record_type": "learned-transformation",
+      "record_id": "ftc:learned-transformation:uci.350.logistic.fitted-model",
+      "record_version": 1,
+      "created_at": "2026-12-27T16:00:00Z",
+      "prepared_by": {
+        "actor_id": "project-owner-003",
+        "actor_type": "person"
+      },
+      "ai_contribution": {
+        "level": "drafted",
+        "system": "Claude",
+        "description": "Claude read the pinned repository files and wrote this record. The named person answers for it and had not reviewed it when it was written."
+      },
+      "target": {
+        "kind": "model",
+        "identity_status": "code_location_only",
+        "description": "UCI logistic regression baseline",
+        "definition": {
+          "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+          "path": "src/aegis/baseline.py",
+          "file_sha256": "4db6a9f10d1bbe2957d01a683374197cac4a77bb822be813494371f146e5e205",
+          "lines": {
+            "start": 71,
+            "end": 74
+          }
+        }
+      },
+      "step": "Logistic regression fit",
+      "step_scope": "fitted_model",
+      "parameter_kinds": [
+        "coefficients",
+        "intercept"
+      ],
+      "inputs": [
+        {
+          "record_id": "ftc:derived-feature:uci.350.logistic.limit-bal-standardized",
+          "record_version": 1
+        }
+      ],
+      "training_cohort": {
+        "kind": "cohort",
+        "identity_status": "code_location_only",
+        "description": "UCI training partition",
+        "definition": {
+          "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+          "path": "src/aegis/split.py",
+          "file_sha256": "49a1141bcddd2402bfcdf5d53af11095a2f94214652364d41c391731a790284d",
+          "lines": {
+            "start": 38,
+            "end": 49
+          }
+        }
+      },
+      "training_releases": [
+        {
+          "record_id": "ftc:source-release:uci.350.archive",
+          "record_version": 1
+        }
+      ],
+      "label_use": "uses_labels",
+      "training_data_ready": {
+        "state": "investigated_unknown",
+        "searched": [
+          "docs/temporal-validation.md",
+          "docs/dataset.md",
+          "docs/model-card.md"
+        ],
+        "searched_on": "2026-12-27"
+      },
+      "parameters_ready": {
+        "state": "investigated_unknown",
+        "searched": [
+          "docs/temporal-validation.md",
+          "docs/dataset.md",
+          "docs/model-card.md"
+        ],
+        "searched_on": "2026-12-27"
+      },
+      "established_at": [
+        {
+          "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+          "path": "src/aegis/baseline.py",
+          "file_sha256": "4db6a9f10d1bbe2957d01a683374197cac4a77bb822be813494371f146e5e205",
+          "lines": {
+            "start": 39,
+            "end": 55
+          }
+        },
+        {
+          "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+          "path": "src/aegis/baseline.py",
+          "file_sha256": "4db6a9f10d1bbe2957d01a683374197cac4a77bb822be813494371f146e5e205",
+          "lines": {
+            "start": 100,
+            "end": 109
+          }
+        },
+        {
+          "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+          "path": "src/aegis/baseline.py",
+          "file_sha256": "4db6a9f10d1bbe2957d01a683374197cac4a77bb822be813494371f146e5e205",
+          "lines": {
+            "start": 112,
+            "end": 119
+          }
+        }
+      ],
+      "notes": "Only the credit limit is listed as an input. The model has 18 more inputs, which are outside this pilot."
+    },
+    {
+      "schema_version": "0.1.1",
+      "record_type": "feature-usage",
+      "record_id": "ftc:feature-usage:uci.350.logistic.limit-bal-standardized",
+      "record_version": 1,
+      "created_at": "2026-12-27T16:00:00Z",
+      "prepared_by": {
+        "actor_id": "project-owner-003",
+        "actor_type": "person"
+      },
+      "ai_contribution": {
+        "level": "drafted",
+        "system": "Claude",
+        "description": "Claude read the pinned repository files and wrote this record. The named person answers for it and had not reviewed it when it was written."
+      },
+      "subject": {
+        "record_id": "ftc:derived-feature:uci.350.logistic.limit-bal-standardized",
+        "record_version": 1
+      },
+      "role": "derived_input",
+      "target": {
+        "kind": "model",
+        "identity_status": "code_location_only",
+        "description": "UCI logistic regression baseline",
+        "definition": {
+          "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+          "path": "src/aegis/baseline.py",
+          "file_sha256": "4db6a9f10d1bbe2957d01a683374197cac4a77bb822be813494371f146e5e205",
+          "lines": {
+            "start": 71,
+            "end": 74
+          }
+        }
+      },
+      "rule": "The standardized limit is one input of the logistic regression.",
+      "established_at": [
+        {
+          "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+          "path": "src/aegis/split.py",
+          "file_sha256": "49a1141bcddd2402bfcdf5d53af11095a2f94214652364d41c391731a790284d",
+          "lines": {
+            "start": 15,
+            "end": 15
+          }
+        },
+        {
+          "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+          "path": "src/aegis/baseline.py",
+          "file_sha256": "4db6a9f10d1bbe2957d01a683374197cac4a77bb822be813494371f146e5e205",
+          "lines": {
+            "start": 62,
+            "end": 68
+          }
+        },
+        {
+          "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+          "path": "src/aegis/baseline.py",
+          "file_sha256": "4db6a9f10d1bbe2957d01a683374197cac4a77bb822be813494371f146e5e205",
+          "lines": {
+            "start": 71,
+            "end": 74
+          }
+        },
+        {
+          "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+          "path": "src/aegis/baseline.py",
+          "file_sha256": "4db6a9f10d1bbe2957d01a683374197cac4a77bb822be813494371f146e5e205",
+          "lines": {
+            "start": 39,
+            "end": 55
+          }
+        },
+        {
+          "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+          "path": "src/aegis/baseline.py",
+          "file_sha256": "4db6a9f10d1bbe2957d01a683374197cac4a77bb822be813494371f146e5e205",
+          "lines": {
+            "start": 100,
+            "end": 109
+          }
+        },
+        {
+          "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+          "path": "src/aegis/baseline.py",
+          "file_sha256": "4db6a9f10d1bbe2957d01a683374197cac4a77bb822be813494371f146e5e205",
+          "lines": {
+            "start": 112,
+            "end": 119
+          }
+        },
+        {
+          "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+          "path": "reports/uci350-baseline.json",
+          "file_sha256": "6fcf5b71c7cf794927eb7b8d8ed2d3679fbed656bba13673d039b2b57a03d3e7",
+          "json_pointer": "/feature_order/0"
+        }
+      ],
+      "mapping_method": "manual",
+      "decision_context": {
+        "record_id": "ftc:decision-context:uci.350.september-2005-close",
+        "record_version": 1
+      },
+      "notes": "This pilot covers three models. It is not a complete list of the analyses that use the limit."
+    },
+    {
+      "schema_version": "0.1.1",
+      "record_type": "learned-transformation",
+      "record_id": "ftc:learned-transformation:uci.350.xgboost.scaler",
+      "record_version": 1,
+      "created_at": "2026-12-27T16:00:00Z",
+      "prepared_by": {
+        "actor_id": "project-owner-003",
+        "actor_type": "person"
+      },
+      "ai_contribution": {
+        "level": "drafted",
+        "system": "Claude",
+        "description": "Claude read the pinned repository files and wrote this record. The named person answers for it and had not reviewed it when it was written."
+      },
+      "target": {
+        "kind": "model",
+        "identity_status": "code_location_only",
+        "description": "UCI XGBoost model uci350-xgb-raw-v1",
+        "definition": {
+          "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+          "path": "src/aegis/comparison.py",
+          "file_sha256": "a3c5e95c17436c599a147ad4ebaee53a71209d0fd258fb2cc5485ed7ac14b8cd",
+          "lines": {
+            "start": 30,
+            "end": 36
+          }
+        }
+      },
+      "step": "StandardScaler for the monetary inputs",
+      "step_scope": "preprocessing",
+      "parameter_kinds": [
+        "mean",
+        "scale"
+      ],
+      "inputs": [
+        {
+          "record_id": "ftc:source-field:uci.350.limit-bal",
+          "record_version": 1
+        }
+      ],
+      "training_cohort": {
+        "kind": "cohort",
+        "identity_status": "code_location_only",
+        "description": "UCI training partition",
+        "definition": {
+          "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+          "path": "src/aegis/split.py",
+          "file_sha256": "49a1141bcddd2402bfcdf5d53af11095a2f94214652364d41c391731a790284d",
+          "lines": {
+            "start": 38,
+            "end": 49
+          }
+        }
+      },
+      "training_releases": [
+        {
+          "record_id": "ftc:source-release:uci.350.archive",
+          "record_version": 1
+        }
+      ],
+      "label_use": "no_labels",
+      "training_data_ready": {
+        "state": "investigated_unknown",
+        "searched": [
+          "docs/temporal-validation.md",
+          "docs/dataset.md",
+          "docs/model-card.md"
+        ],
+        "searched_on": "2026-12-27"
+      },
+      "parameters_ready": {
+        "state": "investigated_unknown",
+        "searched": [
+          "docs/temporal-validation.md",
+          "docs/dataset.md",
+          "docs/model-card.md"
+        ],
+        "searched_on": "2026-12-27"
+      },
+      "established_at": [
+        {
+          "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+          "path": "src/aegis/baseline.py",
+          "file_sha256": "4db6a9f10d1bbe2957d01a683374197cac4a77bb822be813494371f146e5e205",
+          "lines": {
+            "start": 62,
+            "end": 68
+          }
+        },
+        {
+          "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+          "path": "src/aegis/comparison.py",
+          "file_sha256": "a3c5e95c17436c599a147ad4ebaee53a71209d0fd258fb2cc5485ed7ac14b8cd",
+          "lines": {
+            "start": 30,
+            "end": 36
+          }
+        },
+        {
+          "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+          "path": "src/aegis/baseline.py",
+          "file_sha256": "4db6a9f10d1bbe2957d01a683374197cac4a77bb822be813494371f146e5e205",
+          "lines": {
+            "start": 39,
+            "end": 55
+          }
+        },
+        {
+          "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+          "path": "src/aegis/baseline.py",
+          "file_sha256": "4db6a9f10d1bbe2957d01a683374197cac4a77bb822be813494371f146e5e205",
+          "lines": {
+            "start": 100,
+            "end": 109
+          }
+        },
+        {
+          "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+          "path": "src/aegis/xgb_calibration.py",
+          "file_sha256": "2edb380cd9ab5644da743506d395db9ac95e39c943bbe1f872ebc0f647954824",
+          "lines": {
+            "start": 37,
+            "end": 42
+          }
+        },
+        {
+          "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+          "path": "src/aegis/xgb_calibration.py",
+          "file_sha256": "2edb380cd9ab5644da743506d395db9ac95e39c943bbe1f872ebc0f647954824",
+          "lines": {
+            "start": 57,
+            "end": 63
+          }
+        },
+        {
+          "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+          "path": "src/aegis/xgb_calibration.py",
+          "file_sha256": "2edb380cd9ab5644da743506d395db9ac95e39c943bbe1f872ebc0f647954824",
+          "lines": {
+            "start": 71,
+            "end": 71
+          }
+        },
+        {
+          "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+          "path": "src/aegis/xgb_calibration.py",
+          "file_sha256": "2edb380cd9ab5644da743506d395db9ac95e39c943bbe1f872ebc0f647954824",
+          "lines": {
+            "start": 82,
+            "end": 83
+          }
+        },
+        {
+          "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+          "path": "reports/uci350-xgb-calibration.json",
+          "file_sha256": "fea0609fdcd47ed3ed3b548bdcf42c540963c89ce608f9f30123f0f782cdea6c",
+          "json_pointer": "/validation_selection"
+        }
+      ],
+      "notes": "The scaler does not read the label when it is fitted. The label still decides which customers are in the training partition. The step also standardizes the statements and payments, which are outside this pilot."
+    },
+    {
+      "schema_version": "0.1.1",
+      "record_type": "derivation",
+      "record_id": "ftc:derivation:uci.350.xgboost.limit-bal-standardized",
+      "record_version": 1,
+      "created_at": "2026-12-27T16:00:00Z",
+      "prepared_by": {
+        "actor_id": "project-owner-003",
+        "actor_type": "person"
+      },
+      "ai_contribution": {
+        "level": "drafted",
+        "system": "Claude",
+        "description": "Claude read the pinned repository files and wrote this record. The named person answers for it and had not reviewed it when it was written."
+      },
+      "pipeline": "uci350-xgb-raw-v1",
+      "kind": "learned",
+      "inputs": [
+        {
+          "input": {
+            "record_id": "ftc:source-field:uci.350.limit-bal",
+            "record_version": 1
+          },
+          "requirement": "required"
+        }
+      ],
+      "rule": "Subtract the mean of the training customers and divide by their standard deviation.",
+      "established_at": [
+        {
+          "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+          "path": "src/aegis/baseline.py",
+          "file_sha256": "4db6a9f10d1bbe2957d01a683374197cac4a77bb822be813494371f146e5e205",
+          "lines": {
+            "start": 62,
+            "end": 68
+          }
+        },
+        {
+          "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+          "path": "src/aegis/comparison.py",
+          "file_sha256": "a3c5e95c17436c599a147ad4ebaee53a71209d0fd258fb2cc5485ed7ac14b8cd",
+          "lines": {
+            "start": 30,
+            "end": 36
+          }
+        },
+        {
+          "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+          "path": "src/aegis/baseline.py",
+          "file_sha256": "4db6a9f10d1bbe2957d01a683374197cac4a77bb822be813494371f146e5e205",
+          "lines": {
+            "start": 39,
+            "end": 55
+          }
+        },
+        {
+          "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+          "path": "src/aegis/baseline.py",
+          "file_sha256": "4db6a9f10d1bbe2957d01a683374197cac4a77bb822be813494371f146e5e205",
+          "lines": {
+            "start": 100,
+            "end": 109
+          }
+        },
+        {
+          "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+          "path": "src/aegis/xgb_calibration.py",
+          "file_sha256": "2edb380cd9ab5644da743506d395db9ac95e39c943bbe1f872ebc0f647954824",
+          "lines": {
+            "start": 37,
+            "end": 42
+          }
+        },
+        {
+          "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+          "path": "src/aegis/xgb_calibration.py",
+          "file_sha256": "2edb380cd9ab5644da743506d395db9ac95e39c943bbe1f872ebc0f647954824",
+          "lines": {
+            "start": 57,
+            "end": 63
+          }
+        },
+        {
+          "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+          "path": "src/aegis/xgb_calibration.py",
+          "file_sha256": "2edb380cd9ab5644da743506d395db9ac95e39c943bbe1f872ebc0f647954824",
+          "lines": {
+            "start": 71,
+            "end": 71
+          }
+        },
+        {
+          "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+          "path": "src/aegis/xgb_calibration.py",
+          "file_sha256": "2edb380cd9ab5644da743506d395db9ac95e39c943bbe1f872ebc0f647954824",
+          "lines": {
+            "start": 82,
+            "end": 83
+          }
+        },
+        {
+          "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+          "path": "reports/uci350-xgb-calibration.json",
+          "file_sha256": "fea0609fdcd47ed3ed3b548bdcf42c540963c89ce608f9f30123f0f782cdea6c",
+          "json_pointer": "/validation_selection"
+        }
+      ],
+      "missing_value_behavior": {
+        "state": "not_defined_by_study",
+        "study": {
+          "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+          "path": "src/aegis/baseline.py",
+          "file_sha256": "4db6a9f10d1bbe2957d01a683374197cac4a77bb822be813494371f146e5e205",
+          "lines": {
+            "start": 62,
+            "end": 68
+          }
+        },
+        "explanation": "The transformation names no fallback for a missing limit."
+      },
+      "temporal_effect": {
+        "state": "present",
+        "value": "The result depends on the limits of the training customers, not only on the limit of the scored customer.",
+        "source": {
+          "repository": {
+            "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+            "path": "src/aegis/baseline.py",
+            "file_sha256": "4db6a9f10d1bbe2957d01a683374197cac4a77bb822be813494371f146e5e205",
+            "lines": {
+              "start": 62,
+              "end": 68
+            }
+          }
+        }
+      },
+      "learned_transformation": {
+        "record_id": "ftc:learned-transformation:uci.350.xgboost.scaler",
+        "record_version": 1
+      }
+    },
+    {
+      "schema_version": "0.1.1",
+      "record_type": "derived-feature",
+      "record_id": "ftc:derived-feature:uci.350.xgboost.limit-bal-standardized",
+      "record_version": 1,
+      "created_at": "2026-12-27T16:00:00Z",
+      "prepared_by": {
+        "actor_id": "project-owner-003",
+        "actor_type": "person"
+      },
+      "ai_contribution": {
+        "level": "drafted",
+        "system": "Claude",
+        "description": "Claude read the pinned repository files and wrote this record. The named person answers for it and had not reviewed it when it was written."
+      },
+      "feature_name": "LIMIT_BAL standardized",
+      "pipeline": "uci350-xgb-raw-v1",
+      "derivation": {
+        "record_id": "ftc:derivation:uci.350.xgboost.limit-bal-standardized",
+        "record_version": 1
+      },
+      "meaning": {
+        "state": "present",
+        "value": "Credit limit in standard deviations from the mean of the training customers.",
+        "source": {
+          "repository": {
+            "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+            "path": "src/aegis/baseline.py",
+            "file_sha256": "4db6a9f10d1bbe2957d01a683374197cac4a77bb822be813494371f146e5e205",
+            "lines": {
+              "start": 62,
+              "end": 68
+            }
+          }
+        }
+      }
+    },
+    {
+      "schema_version": "0.1.1",
+      "record_type": "learned-transformation",
+      "record_id": "ftc:learned-transformation:uci.350.xgboost.fitted-model",
+      "record_version": 1,
+      "created_at": "2026-12-27T16:00:00Z",
+      "prepared_by": {
+        "actor_id": "project-owner-003",
+        "actor_type": "person"
+      },
+      "ai_contribution": {
+        "level": "drafted",
+        "system": "Claude",
+        "description": "Claude read the pinned repository files and wrote this record. The named person answers for it and had not reviewed it when it was written."
+      },
+      "target": {
+        "kind": "model",
+        "identity_status": "code_location_only",
+        "description": "UCI XGBoost model uci350-xgb-raw-v1",
+        "definition": {
+          "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+          "path": "src/aegis/comparison.py",
+          "file_sha256": "a3c5e95c17436c599a147ad4ebaee53a71209d0fd258fb2cc5485ed7ac14b8cd",
+          "lines": {
+            "start": 30,
+            "end": 36
+          }
+        }
+      },
+      "step": "XGBoost fit",
+      "step_scope": "fitted_model",
+      "parameter_kinds": [
+        "trees"
+      ],
+      "inputs": [
+        {
+          "record_id": "ftc:derived-feature:uci.350.xgboost.limit-bal-standardized",
+          "record_version": 1
+        }
+      ],
+      "training_cohort": {
+        "kind": "cohort",
+        "identity_status": "code_location_only",
+        "description": "UCI training partition",
+        "definition": {
+          "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+          "path": "src/aegis/split.py",
+          "file_sha256": "49a1141bcddd2402bfcdf5d53af11095a2f94214652364d41c391731a790284d",
+          "lines": {
+            "start": 38,
+            "end": 49
+          }
+        }
+      },
+      "training_releases": [
+        {
+          "record_id": "ftc:source-release:uci.350.archive",
+          "record_version": 1
+        }
+      ],
+      "label_use": "uses_labels",
+      "training_data_ready": {
+        "state": "investigated_unknown",
+        "searched": [
+          "docs/temporal-validation.md",
+          "docs/dataset.md",
+          "docs/model-card.md"
+        ],
+        "searched_on": "2026-12-27"
+      },
+      "parameters_ready": {
+        "state": "investigated_unknown",
+        "searched": [
+          "docs/temporal-validation.md",
+          "docs/dataset.md",
+          "docs/model-card.md"
+        ],
+        "searched_on": "2026-12-27"
+      },
+      "established_at": [
+        {
+          "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+          "path": "src/aegis/baseline.py",
+          "file_sha256": "4db6a9f10d1bbe2957d01a683374197cac4a77bb822be813494371f146e5e205",
+          "lines": {
+            "start": 39,
+            "end": 55
+          }
+        },
+        {
+          "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+          "path": "src/aegis/baseline.py",
+          "file_sha256": "4db6a9f10d1bbe2957d01a683374197cac4a77bb822be813494371f146e5e205",
+          "lines": {
+            "start": 100,
+            "end": 109
+          }
+        },
+        {
+          "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+          "path": "src/aegis/xgb_calibration.py",
+          "file_sha256": "2edb380cd9ab5644da743506d395db9ac95e39c943bbe1f872ebc0f647954824",
+          "lines": {
+            "start": 37,
+            "end": 42
+          }
+        },
+        {
+          "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+          "path": "src/aegis/xgb_calibration.py",
+          "file_sha256": "2edb380cd9ab5644da743506d395db9ac95e39c943bbe1f872ebc0f647954824",
+          "lines": {
+            "start": 57,
+            "end": 63
+          }
+        },
+        {
+          "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+          "path": "src/aegis/xgb_calibration.py",
+          "file_sha256": "2edb380cd9ab5644da743506d395db9ac95e39c943bbe1f872ebc0f647954824",
+          "lines": {
+            "start": 71,
+            "end": 71
+          }
+        },
+        {
+          "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+          "path": "src/aegis/xgb_calibration.py",
+          "file_sha256": "2edb380cd9ab5644da743506d395db9ac95e39c943bbe1f872ebc0f647954824",
+          "lines": {
+            "start": 82,
+            "end": 83
+          }
+        },
+        {
+          "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+          "path": "reports/uci350-xgb-calibration.json",
+          "file_sha256": "fea0609fdcd47ed3ed3b548bdcf42c540963c89ce608f9f30123f0f782cdea6c",
+          "json_pointer": "/validation_selection"
+        }
+      ],
+      "notes": "Only the credit limit is listed as an input. The model has 18 more inputs, which are outside this pilot. The hash covers the published pipeline file, which also holds the scaler. The file was not opened for this record. That it is the output of the cited training code was not checked here.",
+      "fitted_artifact_sha256": {
+        "state": "present",
+        "value": "6c1aa131421159b3a24187841ce6af5342313a64337ea8a65e2876092bc3eb01",
+        "source": {
+          "repository": {
+            "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+            "path": "src/aegis/release_model.py",
+            "file_sha256": "2ce2b79878e25cff367011b434b2d0d350d425c0e8d894df4ec13dee5029c30f",
+            "lines": {
+              "start": 10,
+              "end": 11
+            }
+          }
+        }
+      }
+    },
+    {
+      "schema_version": "0.1.1",
+      "record_type": "feature-usage",
+      "record_id": "ftc:feature-usage:uci.350.xgboost.limit-bal-standardized",
+      "record_version": 1,
+      "created_at": "2026-12-27T16:00:00Z",
+      "prepared_by": {
+        "actor_id": "project-owner-003",
+        "actor_type": "person"
+      },
+      "ai_contribution": {
+        "level": "drafted",
+        "system": "Claude",
+        "description": "Claude read the pinned repository files and wrote this record. The named person answers for it and had not reviewed it when it was written."
+      },
+      "subject": {
+        "record_id": "ftc:derived-feature:uci.350.xgboost.limit-bal-standardized",
+        "record_version": 1
+      },
+      "role": "derived_input",
+      "target": {
+        "kind": "model",
+        "identity_status": "code_location_only",
+        "description": "UCI XGBoost model uci350-xgb-raw-v1",
+        "definition": {
+          "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+          "path": "src/aegis/comparison.py",
+          "file_sha256": "a3c5e95c17436c599a147ad4ebaee53a71209d0fd258fb2cc5485ed7ac14b8cd",
+          "lines": {
+            "start": 30,
+            "end": 36
+          }
+        }
+      },
+      "rule": "The standardized limit is one input of the XGBoost trees.",
+      "established_at": [
+        {
+          "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+          "path": "src/aegis/split.py",
+          "file_sha256": "49a1141bcddd2402bfcdf5d53af11095a2f94214652364d41c391731a790284d",
+          "lines": {
+            "start": 15,
+            "end": 15
+          }
+        },
+        {
+          "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+          "path": "src/aegis/baseline.py",
+          "file_sha256": "4db6a9f10d1bbe2957d01a683374197cac4a77bb822be813494371f146e5e205",
+          "lines": {
+            "start": 62,
+            "end": 68
+          }
+        },
+        {
+          "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+          "path": "src/aegis/comparison.py",
+          "file_sha256": "a3c5e95c17436c599a147ad4ebaee53a71209d0fd258fb2cc5485ed7ac14b8cd",
+          "lines": {
+            "start": 30,
+            "end": 36
+          }
+        },
+        {
+          "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+          "path": "src/aegis/baseline.py",
+          "file_sha256": "4db6a9f10d1bbe2957d01a683374197cac4a77bb822be813494371f146e5e205",
+          "lines": {
+            "start": 39,
+            "end": 55
+          }
+        },
+        {
+          "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+          "path": "src/aegis/baseline.py",
+          "file_sha256": "4db6a9f10d1bbe2957d01a683374197cac4a77bb822be813494371f146e5e205",
+          "lines": {
+            "start": 100,
+            "end": 109
+          }
+        },
+        {
+          "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+          "path": "src/aegis/xgb_calibration.py",
+          "file_sha256": "2edb380cd9ab5644da743506d395db9ac95e39c943bbe1f872ebc0f647954824",
+          "lines": {
+            "start": 37,
+            "end": 42
+          }
+        },
+        {
+          "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+          "path": "src/aegis/xgb_calibration.py",
+          "file_sha256": "2edb380cd9ab5644da743506d395db9ac95e39c943bbe1f872ebc0f647954824",
+          "lines": {
+            "start": 57,
+            "end": 63
+          }
+        },
+        {
+          "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+          "path": "src/aegis/xgb_calibration.py",
+          "file_sha256": "2edb380cd9ab5644da743506d395db9ac95e39c943bbe1f872ebc0f647954824",
+          "lines": {
+            "start": 71,
+            "end": 71
+          }
+        },
+        {
+          "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+          "path": "src/aegis/xgb_calibration.py",
+          "file_sha256": "2edb380cd9ab5644da743506d395db9ac95e39c943bbe1f872ebc0f647954824",
+          "lines": {
+            "start": 82,
+            "end": 83
+          }
+        },
+        {
+          "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+          "path": "reports/uci350-xgb-calibration.json",
+          "file_sha256": "fea0609fdcd47ed3ed3b548bdcf42c540963c89ce608f9f30123f0f782cdea6c",
+          "json_pointer": "/validation_selection"
+        },
+        {
+          "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+          "path": "reports/uci350-xgb-calibration.json",
+          "file_sha256": "fea0609fdcd47ed3ed3b548bdcf42c540963c89ce608f9f30123f0f782cdea6c",
+          "json_pointer": "/feature_order/0"
+        },
+        {
+          "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+          "path": "src/aegis/api.py",
+          "file_sha256": "112461bb637d47b50f52d55bb17819385fc80dd092a473863c817f8613d80a13",
+          "lines": {
+            "start": 30,
+            "end": 30
+          }
+        },
+        {
+          "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+          "path": "src/aegis/api.py",
+          "file_sha256": "112461bb637d47b50f52d55bb17819385fc80dd092a473863c817f8613d80a13",
+          "lines": {
+            "start": 45,
+            "end": 70
+          }
+        },
+        {
+          "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+          "path": "src/aegis/api.py",
+          "file_sha256": "112461bb637d47b50f52d55bb17819385fc80dd092a473863c817f8613d80a13",
+          "lines": {
+            "start": 144,
+            "end": 153
+          }
+        },
+        {
+          "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+          "path": "src/aegis/api.py",
+          "file_sha256": "112461bb637d47b50f52d55bb17819385fc80dd092a473863c817f8613d80a13",
+          "lines": {
+            "start": 156,
+            "end": 159
+          }
+        },
+        {
+          "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+          "path": "src/aegis/api.py",
+          "file_sha256": "112461bb637d47b50f52d55bb17819385fc80dd092a473863c817f8613d80a13",
+          "lines": {
+            "start": 188,
+            "end": 191
+          }
+        },
+        {
+          "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+          "path": "src/aegis/release_model.py",
+          "file_sha256": "2ce2b79878e25cff367011b434b2d0d350d425c0e8d894df4ec13dee5029c30f",
+          "lines": {
+            "start": 10,
+            "end": 18
+          }
+        }
+      ],
+      "mapping_method": "manual",
+      "decision_context": {
+        "record_id": "ftc:decision-context:uci.350.september-2005-close",
+        "record_version": 1
+      },
+      "notes": "This pilot covers three models. It is not a complete list of the analyses that use the limit. This is the model that the research API serves. The API takes the limit from the request and asks for no date of the limit."
+    },
+    {
+      "schema_version": "0.1.1",
+      "record_type": "learned-transformation",
+      "record_id": "ftc:learned-transformation:uci.350.catboost.fitted-model",
+      "record_version": 1,
+      "created_at": "2026-12-27T16:00:00Z",
+      "prepared_by": {
+        "actor_id": "project-owner-003",
+        "actor_type": "person"
+      },
+      "ai_contribution": {
+        "level": "drafted",
+        "system": "Claude",
+        "description": "Claude read the pinned repository files and wrote this record. The named person answers for it and had not reviewed it when it was written."
+      },
+      "target": {
+        "kind": "model",
+        "identity_status": "code_location_only",
+        "description": "UCI CatBoost study model",
+        "definition": {
+          "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+          "path": "src/aegis/catboost_study.py",
+          "file_sha256": "8cc4cca511160b18c84fac908ab3fa629e950d7431762ac2e75ba02c85931261",
+          "lines": {
+            "start": 48,
+            "end": 49
+          }
+        }
+      },
+      "step": "CatBoost fit",
+      "step_scope": "fitted_model",
+      "parameter_kinds": [
+        "trees"
+      ],
+      "inputs": [
+        {
+          "record_id": "ftc:source-field:uci.350.limit-bal",
+          "record_version": 1
+        }
+      ],
+      "training_cohort": {
+        "kind": "cohort",
+        "identity_status": "code_location_only",
+        "description": "UCI training partition",
+        "definition": {
+          "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+          "path": "src/aegis/split.py",
+          "file_sha256": "49a1141bcddd2402bfcdf5d53af11095a2f94214652364d41c391731a790284d",
+          "lines": {
+            "start": 38,
+            "end": 49
+          }
+        }
+      },
+      "training_releases": [
+        {
+          "record_id": "ftc:source-release:uci.350.archive",
+          "record_version": 1
+        }
+      ],
+      "label_use": "uses_labels",
+      "training_data_ready": {
+        "state": "investigated_unknown",
+        "searched": [
+          "docs/temporal-validation.md",
+          "docs/dataset.md",
+          "docs/model-card.md"
+        ],
+        "searched_on": "2026-12-27"
+      },
+      "parameters_ready": {
+        "state": "investigated_unknown",
+        "searched": [
+          "docs/temporal-validation.md",
+          "docs/dataset.md",
+          "docs/model-card.md"
+        ],
+        "searched_on": "2026-12-27"
+      },
+      "established_at": [
+        {
+          "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+          "path": "src/aegis/baseline.py",
+          "file_sha256": "4db6a9f10d1bbe2957d01a683374197cac4a77bb822be813494371f146e5e205",
+          "lines": {
+            "start": 39,
+            "end": 55
+          }
+        },
+        {
+          "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+          "path": "src/aegis/baseline.py",
+          "file_sha256": "4db6a9f10d1bbe2957d01a683374197cac4a77bb822be813494371f146e5e205",
+          "lines": {
+            "start": 100,
+            "end": 109
+          }
+        },
+        {
+          "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+          "path": "src/aegis/catboost_study.py",
+          "file_sha256": "8cc4cca511160b18c84fac908ab3fa629e950d7431762ac2e75ba02c85931261",
+          "lines": {
+            "start": 36,
+            "end": 57
+          }
+        }
+      ],
+      "notes": "Only the credit limit is listed as an input. The model has 18 more inputs, which are outside this pilot."
+    },
+    {
+      "schema_version": "0.1.1",
+      "record_type": "feature-usage",
+      "record_id": "ftc:feature-usage:uci.350.catboost.limit-bal",
+      "record_version": 1,
+      "created_at": "2026-12-27T16:00:00Z",
+      "prepared_by": {
+        "actor_id": "project-owner-003",
+        "actor_type": "person"
+      },
+      "ai_contribution": {
+        "level": "drafted",
+        "system": "Claude",
+        "description": "Claude read the pinned repository files and wrote this record. The named person answers for it and had not reviewed it when it was written."
+      },
+      "subject": {
+        "record_id": "ftc:source-field:uci.350.limit-bal",
+        "record_version": 1
+      },
+      "role": "direct_input",
+      "target": {
+        "kind": "model",
+        "identity_status": "code_location_only",
+        "description": "UCI CatBoost study model",
+        "definition": {
+          "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+          "path": "src/aegis/catboost_study.py",
+          "file_sha256": "8cc4cca511160b18c84fac908ab3fa629e950d7431762ac2e75ba02c85931261",
+          "lines": {
+            "start": 48,
+            "end": 49
+          }
+        }
+      },
+      "rule": "The limit is passed on without standardization. Only the repayment codes are turned into text.",
+      "established_at": [
+        {
+          "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+          "path": "src/aegis/split.py",
+          "file_sha256": "49a1141bcddd2402bfcdf5d53af11095a2f94214652364d41c391731a790284d",
+          "lines": {
+            "start": 15,
+            "end": 15
+          }
+        },
+        {
+          "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+          "path": "src/aegis/catboost_study.py",
+          "file_sha256": "8cc4cca511160b18c84fac908ab3fa629e950d7431762ac2e75ba02c85931261",
+          "lines": {
+            "start": 20,
+            "end": 33
+          }
+        },
+        {
+          "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+          "path": "src/aegis/baseline.py",
+          "file_sha256": "4db6a9f10d1bbe2957d01a683374197cac4a77bb822be813494371f146e5e205",
+          "lines": {
+            "start": 39,
+            "end": 55
+          }
+        },
+        {
+          "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+          "path": "src/aegis/baseline.py",
+          "file_sha256": "4db6a9f10d1bbe2957d01a683374197cac4a77bb822be813494371f146e5e205",
+          "lines": {
+            "start": 100,
+            "end": 109
+          }
+        },
+        {
+          "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+          "path": "src/aegis/catboost_study.py",
+          "file_sha256": "8cc4cca511160b18c84fac908ab3fa629e950d7431762ac2e75ba02c85931261",
+          "lines": {
+            "start": 36,
+            "end": 57
+          }
+        },
+        {
+          "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+          "path": "reports/uci350-catboost-study.json",
+          "file_sha256": "1a58262daf098f0f397d521bb82873f68ef3bc2bb30b202051b2438436e931ae",
+          "json_pointer": "/feature_order/0"
+        }
+      ],
+      "mapping_method": "manual",
+      "decision_context": {
+        "record_id": "ftc:decision-context:uci.350.september-2005-close",
+        "record_version": 1
+      },
+      "notes": "This pilot covers three models. It is not a complete list of the analyses that use the limit."
+    }
+  ]
+}
