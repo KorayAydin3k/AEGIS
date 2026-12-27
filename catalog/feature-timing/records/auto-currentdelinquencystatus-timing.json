@@ -1,0 +1,2045 @@
+{
+  "records": [
+    {
+      "schema_version": "0.1.1",
+      "record_type": "decision-context",
+      "record_id": "ftc:decision-context:us-sec.abs-ee.bridgecrest.input-2026-06.outcome-2026-08",
+      "record_version": 1,
+      "created_at": "2026-12-27T15:25:00Z",
+      "prepared_by": {
+        "actor_id": "project-owner-003",
+        "actor_type": "person"
+      },
+      "ai_contribution": {
+        "level": "drafted",
+        "system": "Claude",
+        "description": "Claude read the pinned repository files and wrote this record. The named person answers for it and had not reviewed it when it was written."
+      },
+      "question": "Which loans with a positive June 2026 ending balance will report a positive principal charge-off in 2026-08?",
+      "decision_unit": "Loan in one trust and one reporting month",
+      "accessing_party": {
+        "state": "not_defined_by_study",
+        "study": {
+          "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+          "path": "docs/auto-transfer.md",
+          "file_sha256": "a9ec6f3a87d4224f8789d37726f7887566842f2306c894b25c482755144efa1f",
+          "lines": {
+            "start": 5,
+            "end": 19
+          }
+        },
+        "explanation": "The design section names no party that reads the value to make a decision. It says that dates simulate access to public reports and that there was no prospective deployment."
+      },
+      "access_channel": {
+        "state": "present",
+        "value": {
+          "channel_id": "sec-edgar",
+          "description": "SEC EDGAR web archive"
+        },
+        "source": {
+          "repository": {
+            "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+            "path": "benchmarks/auto_transfer_sources.json",
+            "file_sha256": "78dc37f0272fb61910638ad1a1b8bc41612602d10da0af278533dd3891d0239b",
+            "json_pointer": "/2024-1/5/url"
+          }
+        }
+      },
+      "decision_time": {
+        "state": "not_defined_by_study",
+        "study": {
+          "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+          "path": "reports/auto-transfer.json",
+          "file_sha256": "9e75abe0f2ac422f8d68e6d053ca5b3b6ef67cb9b1c7342037c7d5e73c2a880c",
+          "json_pointer": "/evaluations/0"
+        },
+        "explanation": "The report entry gives no decision time."
+      },
+      "score_time": {
+        "state": "not_defined_by_study",
+        "study": {
+          "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+          "path": "benchmarks/auto_transfer.py",
+          "file_sha256": "deea48fd169a293fa3df23f26e70f44887260b1d53c26dfa3ba29376a039f04c",
+          "lines": {
+            "start": 101,
+            "end": 103
+          }
+        },
+        "explanation": "scored_after repeats the filing day of the input file. The cited lines state no time at which a model ran."
+      },
+      "outcome_window": {
+        "state": "present",
+        "value": {
+          "form": "month",
+          "in": {
+            "granularity": "month",
+            "value": "2026-08",
+            "zone": {
+              "kind": "unknown",
+              "detail": {
+                "state": "not_investigated",
+                "open_question": "Which calendar does the servicer use?"
+              }
+            }
+          }
+        },
+        "source": {
+          "repository": {
+            "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+            "path": "reports/auto-transfer.json",
+            "file_sha256": "9e75abe0f2ac422f8d68e6d053ca5b3b6ef67cb9b1c7342037c7d5e73c2a880c",
+            "json_pointer": "/evaluations/0/outcome"
+          }
+        }
+      },
+      "label_observation": {
+        "method": {
+          "state": "present",
+          "value": "A positive chargedoffPrincipalAmount in the first complete calendar month after the anchor filing. An explicit zero is a non-event. Missing, absent and negative values are excluded.",
+          "source": {
+            "repository": {
+              "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+              "path": "docs/auto-transfer.md",
+              "file_sha256": "a9ec6f3a87d4224f8789d37726f7887566842f2306c894b25c482755144efa1f",
+              "lines": {
+                "start": 17,
+                "end": 17
+              }
+            }
+          }
+        },
+        "event": "label_published",
+        "time": {
+          "state": "present",
+          "value": {
+            "form": "date_only",
+            "on": {
+              "granularity": "day",
+              "value": "2026-09-15",
+              "zone": {
+                "kind": "unknown",
+                "detail": {
+                  "state": "not_investigated",
+                  "open_question": "Which time zone applies to the recorded filing date?"
+                }
+              }
+            }
+          },
+          "source": {
+            "repository": {
+              "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+              "path": "reports/auto-transfer.json",
+              "file_sha256": "9e75abe0f2ac422f8d68e6d053ca5b3b6ef67cb9b1c7342037c7d5e73c2a880c",
+              "json_pointer": "/evaluations/0/labels_filed"
+            }
+          }
+        }
+      },
+      "completeness": "incomplete",
+      "monthly_period": {
+        "scored_after_filing_day": "2026-07-15",
+        "input_month": "2026-06",
+        "result_month": "2026-08",
+        "established_at": {
+          "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+          "path": "reports/auto-transfer.json",
+          "file_sha256": "9e75abe0f2ac422f8d68e6d053ca5b3b6ef67cb9b1c7342037c7d5e73c2a880c",
+          "json_pointer": "/evaluations/0"
+        }
+      },
+      "notes": "The context covers the trusts 2024-1, 2024-3 and 2025-1. The report gives the same months and filing days for the other two trusts (/evaluations/3 and /evaluations/6). The study takes only loans with a positive ending balance in the input month (auto_panel.py, line 85). Loans without a usable label are left out of the evaluation. The label date is a declared filing date. It is not the moment at which anyone first saw the label. The channel is the one the study takes its files from. It does not show that a lender or a servicer used it."
+    },
+    {
+      "schema_version": "0.1.1",
+      "record_type": "decision-context",
+      "record_id": "ftc:decision-context:us-sec.abs-ee.bridgecrest.input-2026-07.outcome-2026-09",
+      "record_version": 1,
+      "created_at": "2026-12-27T15:25:00Z",
+      "prepared_by": {
+        "actor_id": "project-owner-003",
+        "actor_type": "person"
+      },
+      "ai_contribution": {
+        "level": "drafted",
+        "system": "Claude",
+        "description": "Claude read the pinned repository files and wrote this record. The named person answers for it and had not reviewed it when it was written."
+      },
+      "question": "Which loans with a positive July 2026 ending balance will report a positive principal charge-off in 2026-09?",
+      "decision_unit": "Loan in one trust and one reporting month",
+      "accessing_party": {
+        "state": "not_defined_by_study",
+        "study": {
+          "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+          "path": "docs/auto-transfer.md",
+          "file_sha256": "a9ec6f3a87d4224f8789d37726f7887566842f2306c894b25c482755144efa1f",
+          "lines": {
+            "start": 5,
+            "end": 19
+          }
+        },
+        "explanation": "The design section names no party that reads the value to make a decision. It says that dates simulate access to public reports and that there was no prospective deployment."
+      },
+      "access_channel": {
+        "state": "present",
+        "value": {
+          "channel_id": "sec-edgar",
+          "description": "SEC EDGAR web archive"
+        },
+        "source": {
+          "repository": {
+            "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+            "path": "benchmarks/auto_transfer_sources.json",
+            "file_sha256": "78dc37f0272fb61910638ad1a1b8bc41612602d10da0af278533dd3891d0239b",
+            "json_pointer": "/2024-1/6/url"
+          }
+        }
+      },
+      "decision_time": {
+        "state": "not_defined_by_study",
+        "study": {
+          "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+          "path": "reports/auto-transfer.json",
+          "file_sha256": "9e75abe0f2ac422f8d68e6d053ca5b3b6ef67cb9b1c7342037c7d5e73c2a880c",
+          "json_pointer": "/evaluations/1"
+        },
+        "explanation": "The report entry gives no decision time."
+      },
+      "score_time": {
+        "state": "not_defined_by_study",
+        "study": {
+          "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+          "path": "benchmarks/auto_transfer.py",
+          "file_sha256": "deea48fd169a293fa3df23f26e70f44887260b1d53c26dfa3ba29376a039f04c",
+          "lines": {
+            "start": 101,
+            "end": 103
+          }
+        },
+        "explanation": "scored_after repeats the filing day of the input file. The cited lines state no time at which a model ran."
+      },
+      "outcome_window": {
+        "state": "present",
+        "value": {
+          "form": "month",
+          "in": {
+            "granularity": "month",
+            "value": "2026-09",
+            "zone": {
+              "kind": "unknown",
+              "detail": {
+                "state": "not_investigated",
+                "open_question": "Which calendar does the servicer use?"
+              }
+            }
+          }
+        },
+        "source": {
+          "repository": {
+            "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+            "path": "reports/auto-transfer.json",
+            "file_sha256": "9e75abe0f2ac422f8d68e6d053ca5b3b6ef67cb9b1c7342037c7d5e73c2a880c",
+            "json_pointer": "/evaluations/1/outcome"
+          }
+        }
+      },
+      "label_observation": {
+        "method": {
+          "state": "present",
+          "value": "A positive chargedoffPrincipalAmount in the first complete calendar month after the anchor filing. An explicit zero is a non-event. Missing, absent and negative values are excluded.",
+          "source": {
+            "repository": {
+              "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+              "path": "docs/auto-transfer.md",
+              "file_sha256": "a9ec6f3a87d4224f8789d37726f7887566842f2306c894b25c482755144efa1f",
+              "lines": {
+                "start": 17,
+                "end": 17
+              }
+            }
+          }
+        },
+        "event": "label_published",
+        "time": {
+          "state": "present",
+          "value": {
+            "form": "date_only",
+            "on": {
+              "granularity": "day",
+              "value": "2026-10-15",
+              "zone": {
+                "kind": "unknown",
+                "detail": {
+                  "state": "not_investigated",
+                  "open_question": "Which time zone applies to the recorded filing date?"
+                }
+              }
+            }
+          },
+          "source": {
+            "repository": {
+              "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+              "path": "reports/auto-transfer.json",
+              "file_sha256": "9e75abe0f2ac422f8d68e6d053ca5b3b6ef67cb9b1c7342037c7d5e73c2a880c",
+              "json_pointer": "/evaluations/1/labels_filed"
+            }
+          }
+        }
+      },
+      "completeness": "incomplete",
+      "monthly_period": {
+        "scored_after_filing_day": "2026-08-17",
+        "input_month": "2026-07",
+        "result_month": "2026-09",
+        "established_at": {
+          "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+          "path": "reports/auto-transfer.json",
+          "file_sha256": "9e75abe0f2ac422f8d68e6d053ca5b3b6ef67cb9b1c7342037c7d5e73c2a880c",
+          "json_pointer": "/evaluations/1"
+        }
+      },
+      "notes": "The context covers the trusts 2024-1, 2024-3 and 2025-1. The report gives the same months and filing days for the other two trusts (/evaluations/4 and /evaluations/7). The study takes only loans with a positive ending balance in the input month (auto_panel.py, line 85). Loans without a usable label are left out of the evaluation. The label date is a declared filing date. It is not the moment at which anyone first saw the label. The channel is the one the study takes its files from. It does not show that a lender or a servicer used it."
+    },
+    {
+      "schema_version": "0.1.1",
+      "record_type": "decision-context",
+      "record_id": "ftc:decision-context:us-sec.abs-ee.bridgecrest.input-2026-08.outcome-2026-10",
+      "record_version": 1,
+      "created_at": "2026-12-27T15:25:00Z",
+      "prepared_by": {
+        "actor_id": "project-owner-003",
+        "actor_type": "person"
+      },
+      "ai_contribution": {
+        "level": "drafted",
+        "system": "Claude",
+        "description": "Claude read the pinned repository files and wrote this record. The named person answers for it and had not reviewed it when it was written."
+      },
+      "question": "Which loans with a positive August 2026 ending balance will report a positive principal charge-off in 2026-10?",
+      "decision_unit": "Loan in one trust and one reporting month",
+      "accessing_party": {
+        "state": "not_defined_by_study",
+        "study": {
+          "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+          "path": "docs/auto-transfer.md",
+          "file_sha256": "a9ec6f3a87d4224f8789d37726f7887566842f2306c894b25c482755144efa1f",
+          "lines": {
+            "start": 5,
+            "end": 19
+          }
+        },
+        "explanation": "The design section names no party that reads the value to make a decision. It says that dates simulate access to public reports and that there was no prospective deployment."
+      },
+      "access_channel": {
+        "state": "present",
+        "value": {
+          "channel_id": "sec-edgar",
+          "description": "SEC EDGAR web archive"
+        },
+        "source": {
+          "repository": {
+            "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+            "path": "benchmarks/auto_transfer_sources.json",
+            "file_sha256": "78dc37f0272fb61910638ad1a1b8bc41612602d10da0af278533dd3891d0239b",
+            "json_pointer": "/2024-1/7/url"
+          }
+        }
+      },
+      "decision_time": {
+        "state": "not_defined_by_study",
+        "study": {
+          "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+          "path": "reports/auto-transfer.json",
+          "file_sha256": "9e75abe0f2ac422f8d68e6d053ca5b3b6ef67cb9b1c7342037c7d5e73c2a880c",
+          "json_pointer": "/evaluations/2"
+        },
+        "explanation": "The report entry gives no decision time."
+      },
+      "score_time": {
+        "state": "not_defined_by_study",
+        "study": {
+          "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+          "path": "benchmarks/auto_transfer.py",
+          "file_sha256": "deea48fd169a293fa3df23f26e70f44887260b1d53c26dfa3ba29376a039f04c",
+          "lines": {
+            "start": 101,
+            "end": 103
+          }
+        },
+        "explanation": "scored_after repeats the filing day of the input file. The cited lines state no time at which a model ran."
+      },
+      "outcome_window": {
+        "state": "present",
+        "value": {
+          "form": "month",
+          "in": {
+            "granularity": "month",
+            "value": "2026-10",
+            "zone": {
+              "kind": "unknown",
+              "detail": {
+                "state": "not_investigated",
+                "open_question": "Which calendar does the servicer use?"
+              }
+            }
+          }
+        },
+        "source": {
+          "repository": {
+            "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+            "path": "reports/auto-transfer.json",
+            "file_sha256": "9e75abe0f2ac422f8d68e6d053ca5b3b6ef67cb9b1c7342037c7d5e73c2a880c",
+            "json_pointer": "/evaluations/2/outcome"
+          }
+        }
+      },
+      "label_observation": {
+        "method": {
+          "state": "present",
+          "value": "A positive chargedoffPrincipalAmount in the first complete calendar month after the anchor filing. An explicit zero is a non-event. Missing, absent and negative values are excluded.",
+          "source": {
+            "repository": {
+              "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+              "path": "docs/auto-transfer.md",
+              "file_sha256": "a9ec6f3a87d4224f8789d37726f7887566842f2306c894b25c482755144efa1f",
+              "lines": {
+                "start": 17,
+                "end": 17
+              }
+            }
+          }
+        },
+        "event": "label_published",
+        "time": {
+          "state": "present",
+          "value": {
+            "form": "date_only",
+            "on": {
+              "granularity": "day",
+              "value": "2026-11-16",
+              "zone": {
+                "kind": "unknown",
+                "detail": {
+                  "state": "not_investigated",
+                  "open_question": "Which time zone applies to the recorded filing date?"
+                }
+              }
+            }
+          },
+          "source": {
+            "repository": {
+              "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+              "path": "reports/auto-transfer.json",
+              "file_sha256": "9e75abe0f2ac422f8d68e6d053ca5b3b6ef67cb9b1c7342037c7d5e73c2a880c",
+              "json_pointer": "/evaluations/2/labels_filed"
+            }
+          }
+        }
+      },
+      "completeness": "incomplete",
+      "monthly_period": {
+        "scored_after_filing_day": "2026-09-15",
+        "input_month": "2026-08",
+        "result_month": "2026-10",
+        "established_at": {
+          "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+          "path": "reports/auto-transfer.json",
+          "file_sha256": "9e75abe0f2ac422f8d68e6d053ca5b3b6ef67cb9b1c7342037c7d5e73c2a880c",
+          "json_pointer": "/evaluations/2"
+        }
+      },
+      "notes": "The context covers the trusts 2024-1, 2024-3 and 2025-1. The report gives the same months and filing days for the other two trusts (/evaluations/5 and /evaluations/8). The study takes only loans with a positive ending balance in the input month (auto_panel.py, line 85). Loans without a usable label are left out of the evaluation. The label date is a declared filing date. It is not the moment at which anyone first saw the label. The channel is the one the study takes its files from. It does not show that a lender or a servicer used it."
+    },
+    {
+      "schema_version": "0.1.1",
+      "record_type": "decision-context",
+      "record_id": "ftc:decision-context:us-sec.abs-ee.exeter-2024-1.input-2026-06.outcome-2026-08",
+      "record_version": 1,
+      "created_at": "2026-12-27T15:25:00Z",
+      "prepared_by": {
+        "actor_id": "project-owner-003",
+        "actor_type": "person"
+      },
+      "ai_contribution": {
+        "level": "drafted",
+        "system": "Claude",
+        "description": "Claude read the pinned repository files and wrote this record. The named person answers for it and had not reviewed it when it was written."
+      },
+      "question": "Which loans with a positive June 2026 ending balance will report a positive principal charge-off in 2026-08?",
+      "decision_unit": "Loan in one trust and one reporting month",
+      "accessing_party": {
+        "state": "not_defined_by_study",
+        "study": {
+          "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+          "path": "benchmarks/auto_exeter_plan.json",
+          "file_sha256": "feec101b10c533bedbdfdbdec41db9a2e7ff08be6071ec2be0aacf2c281f4fdb",
+          "lines": {
+            "start": 1,
+            "end": 29
+          }
+        },
+        "explanation": "The plan of the study names no party that reads the value to make a decision."
+      },
+      "access_channel": {
+        "state": "present",
+        "value": {
+          "channel_id": "sec-edgar",
+          "description": "SEC EDGAR web archive"
+        },
+        "source": {
+          "repository": {
+            "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+            "path": "benchmarks/auto_exeter_sources.json",
+            "file_sha256": "79ff966c860a2afa5f04462e56d997ed1725ec4fa57fc7dab1847cbf864459b1",
+            "json_pointer": "/0/url"
+          }
+        }
+      },
+      "decision_time": {
+        "state": "not_defined_by_study",
+        "study": {
+          "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+          "path": "reports/auto-exeter.json",
+          "file_sha256": "0261432f05a797f5d44cc91c102f345844cfbf7772294e04f2bf2f86ddc1fe87",
+          "json_pointer": "/evaluations/0"
+        },
+        "explanation": "The report entry gives no decision time."
+      },
+      "score_time": {
+        "state": "not_defined_by_study",
+        "study": {
+          "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+          "path": "benchmarks/auto_holdout.py",
+          "file_sha256": "da7e6eb5e93ce32d9f4cb15cfea8f8c94402c35f72d8acd8d042d5fb7f38ffb8",
+          "lines": {
+            "start": 68,
+            "end": 69
+          }
+        },
+        "explanation": "scored_after repeats the filing day of the anchor file. The cited lines state no time at which a model ran."
+      },
+      "outcome_window": {
+        "state": "present",
+        "value": {
+          "form": "month",
+          "in": {
+            "granularity": "month",
+            "value": "2026-08",
+            "zone": {
+              "kind": "unknown",
+              "detail": {
+                "state": "not_investigated",
+                "open_question": "Which calendar does the servicer use?"
+              }
+            }
+          }
+        },
+        "source": {
+          "repository": {
+            "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+            "path": "reports/auto-exeter.json",
+            "file_sha256": "0261432f05a797f5d44cc91c102f345844cfbf7772294e04f2bf2f86ddc1fe87",
+            "json_pointer": "/evaluations/0/outcome"
+          }
+        }
+      },
+      "label_observation": {
+        "method": {
+          "state": "present",
+          "value": "Positive reported principal charged off in the first full calendar month after the anchor filing. Missing rows, omitted charges and reversals are excluded.",
+          "source": {
+            "repository": {
+              "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+              "path": "docs/auto-exeter.md",
+              "file_sha256": "2e8f0280313a090c545397168f25af6e8672adc9830268b697ea89223b813859",
+              "lines": {
+                "start": 21,
+                "end": 23
+              }
+            }
+          }
+        },
+        "event": "label_published",
+        "time": {
+          "state": "present",
+          "value": {
+            "form": "date_only",
+            "on": {
+              "granularity": "day",
+              "value": "2026-09-29",
+              "zone": {
+                "kind": "unknown",
+                "detail": {
+                  "state": "not_investigated",
+                  "open_question": "Which time zone applies to the recorded filing date?"
+                }
+              }
+            }
+          },
+          "source": {
+            "repository": {
+              "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+              "path": "reports/auto-exeter.json",
+              "file_sha256": "0261432f05a797f5d44cc91c102f345844cfbf7772294e04f2bf2f86ddc1fe87",
+              "json_pointer": "/evaluations/0/labels_filed"
+            }
+          }
+        }
+      },
+      "completeness": "incomplete",
+      "monthly_period": {
+        "scored_after_filing_day": "2026-07-30",
+        "input_month": "2026-06",
+        "result_month": "2026-08",
+        "established_at": {
+          "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+          "path": "reports/auto-exeter.json",
+          "file_sha256": "0261432f05a797f5d44cc91c102f345844cfbf7772294e04f2bf2f86ddc1fe87",
+          "json_pointer": "/evaluations/0"
+        }
+      },
+      "notes": "The strict and the sensitivity rows of the report share these months and filing days (/evaluations/0 and /evaluations/1). The sensitivity rule labels some charges differently. auto_exeter.py line 73 passes the input file as the anchor file. The study takes only loans with a positive ending balance in the input month (auto_panel.py, line 85). Loans without a usable label are left out of the evaluation. The label date is a declared filing date. It is not the moment at which anyone first saw the label. The channel is the one the study takes its files from. It does not show that a lender or a servicer used it."
+    },
+    {
+      "schema_version": "0.1.1",
+      "record_type": "decision-context",
+      "record_id": "ftc:decision-context:us-sec.abs-ee.exeter-2024-1.input-2026-07.outcome-2026-09",
+      "record_version": 1,
+      "created_at": "2026-12-27T15:25:00Z",
+      "prepared_by": {
+        "actor_id": "project-owner-003",
+        "actor_type": "person"
+      },
+      "ai_contribution": {
+        "level": "drafted",
+        "system": "Claude",
+        "description": "Claude read the pinned repository files and wrote this record. The named person answers for it and had not reviewed it when it was written."
+      },
+      "question": "Which loans with a positive July 2026 ending balance will report a positive principal charge-off in 2026-09?",
+      "decision_unit": "Loan in one trust and one reporting month",
+      "accessing_party": {
+        "state": "not_defined_by_study",
+        "study": {
+          "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+          "path": "benchmarks/auto_exeter_plan.json",
+          "file_sha256": "feec101b10c533bedbdfdbdec41db9a2e7ff08be6071ec2be0aacf2c281f4fdb",
+          "lines": {
+            "start": 1,
+            "end": 29
+          }
+        },
+        "explanation": "The plan of the study names no party that reads the value to make a decision."
+      },
+      "access_channel": {
+        "state": "present",
+        "value": {
+          "channel_id": "sec-edgar",
+          "description": "SEC EDGAR web archive"
+        },
+        "source": {
+          "repository": {
+            "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+            "path": "benchmarks/auto_exeter_sources.json",
+            "file_sha256": "79ff966c860a2afa5f04462e56d997ed1725ec4fa57fc7dab1847cbf864459b1",
+            "json_pointer": "/1/url"
+          }
+        }
+      },
+      "decision_time": {
+        "state": "not_defined_by_study",
+        "study": {
+          "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+          "path": "reports/auto-exeter.json",
+          "file_sha256": "0261432f05a797f5d44cc91c102f345844cfbf7772294e04f2bf2f86ddc1fe87",
+          "json_pointer": "/evaluations/2"
+        },
+        "explanation": "The report entry gives no decision time."
+      },
+      "score_time": {
+        "state": "not_defined_by_study",
+        "study": {
+          "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+          "path": "benchmarks/auto_holdout.py",
+          "file_sha256": "da7e6eb5e93ce32d9f4cb15cfea8f8c94402c35f72d8acd8d042d5fb7f38ffb8",
+          "lines": {
+            "start": 68,
+            "end": 69
+          }
+        },
+        "explanation": "scored_after repeats the filing day of the anchor file. The cited lines state no time at which a model ran."
+      },
+      "outcome_window": {
+        "state": "present",
+        "value": {
+          "form": "month",
+          "in": {
+            "granularity": "month",
+            "value": "2026-09",
+            "zone": {
+              "kind": "unknown",
+              "detail": {
+                "state": "not_investigated",
+                "open_question": "Which calendar does the servicer use?"
+              }
+            }
+          }
+        },
+        "source": {
+          "repository": {
+            "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+            "path": "reports/auto-exeter.json",
+            "file_sha256": "0261432f05a797f5d44cc91c102f345844cfbf7772294e04f2bf2f86ddc1fe87",
+            "json_pointer": "/evaluations/2/outcome"
+          }
+        }
+      },
+      "label_observation": {
+        "method": {
+          "state": "present",
+          "value": "Positive reported principal charged off in the first full calendar month after the anchor filing. Missing rows, omitted charges and reversals are excluded.",
+          "source": {
+            "repository": {
+              "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+              "path": "docs/auto-exeter.md",
+              "file_sha256": "2e8f0280313a090c545397168f25af6e8672adc9830268b697ea89223b813859",
+              "lines": {
+                "start": 21,
+                "end": 23
+              }
+            }
+          }
+        },
+        "event": "label_published",
+        "time": {
+          "state": "present",
+          "value": {
+            "form": "date_only",
+            "on": {
+              "granularity": "day",
+              "value": "2026-10-29",
+              "zone": {
+                "kind": "unknown",
+                "detail": {
+                  "state": "not_investigated",
+                  "open_question": "Which time zone applies to the recorded filing date?"
+                }
+              }
+            }
+          },
+          "source": {
+            "repository": {
+              "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+              "path": "reports/auto-exeter.json",
+              "file_sha256": "0261432f05a797f5d44cc91c102f345844cfbf7772294e04f2bf2f86ddc1fe87",
+              "json_pointer": "/evaluations/2/labels_filed"
+            }
+          }
+        }
+      },
+      "completeness": "incomplete",
+      "monthly_period": {
+        "scored_after_filing_day": "2026-08-31",
+        "input_month": "2026-07",
+        "result_month": "2026-09",
+        "established_at": {
+          "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+          "path": "reports/auto-exeter.json",
+          "file_sha256": "0261432f05a797f5d44cc91c102f345844cfbf7772294e04f2bf2f86ddc1fe87",
+          "json_pointer": "/evaluations/2"
+        }
+      },
+      "notes": "The strict and the sensitivity rows of the report share these months and filing days (/evaluations/2 and /evaluations/3). The sensitivity rule labels some charges differently. auto_exeter.py line 73 passes the input file as the anchor file. The study takes only loans with a positive ending balance in the input month (auto_panel.py, line 85). Loans without a usable label are left out of the evaluation. The label date is a declared filing date. It is not the moment at which anyone first saw the label. The channel is the one the study takes its files from. It does not show that a lender or a servicer used it."
+    },
+    {
+      "schema_version": "0.1.1",
+      "record_type": "decision-context",
+      "record_id": "ftc:decision-context:us-sec.abs-ee.exeter-2024-1.input-2026-08.outcome-2026-10",
+      "record_version": 1,
+      "created_at": "2026-12-27T15:25:00Z",
+      "prepared_by": {
+        "actor_id": "project-owner-003",
+        "actor_type": "person"
+      },
+      "ai_contribution": {
+        "level": "drafted",
+        "system": "Claude",
+        "description": "Claude read the pinned repository files and wrote this record. The named person answers for it and had not reviewed it when it was written."
+      },
+      "question": "Which loans with a positive August 2026 ending balance will report a positive principal charge-off in 2026-10?",
+      "decision_unit": "Loan in one trust and one reporting month",
+      "accessing_party": {
+        "state": "not_defined_by_study",
+        "study": {
+          "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+          "path": "benchmarks/auto_exeter_plan.json",
+          "file_sha256": "feec101b10c533bedbdfdbdec41db9a2e7ff08be6071ec2be0aacf2c281f4fdb",
+          "lines": {
+            "start": 1,
+            "end": 29
+          }
+        },
+        "explanation": "The plan of the study names no party that reads the value to make a decision."
+      },
+      "access_channel": {
+        "state": "present",
+        "value": {
+          "channel_id": "sec-edgar",
+          "description": "SEC EDGAR web archive"
+        },
+        "source": {
+          "repository": {
+            "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+            "path": "benchmarks/auto_exeter_sources.json",
+            "file_sha256": "79ff966c860a2afa5f04462e56d997ed1725ec4fa57fc7dab1847cbf864459b1",
+            "json_pointer": "/2/url"
+          }
+        }
+      },
+      "decision_time": {
+        "state": "not_defined_by_study",
+        "study": {
+          "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+          "path": "reports/auto-exeter.json",
+          "file_sha256": "0261432f05a797f5d44cc91c102f345844cfbf7772294e04f2bf2f86ddc1fe87",
+          "json_pointer": "/evaluations/4"
+        },
+        "explanation": "The report entry gives no decision time."
+      },
+      "score_time": {
+        "state": "not_defined_by_study",
+        "study": {
+          "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+          "path": "benchmarks/auto_holdout.py",
+          "file_sha256": "da7e6eb5e93ce32d9f4cb15cfea8f8c94402c35f72d8acd8d042d5fb7f38ffb8",
+          "lines": {
+            "start": 68,
+            "end": 69
+          }
+        },
+        "explanation": "scored_after repeats the filing day of the anchor file. The cited lines state no time at which a model ran."
+      },
+      "outcome_window": {
+        "state": "present",
+        "value": {
+          "form": "month",
+          "in": {
+            "granularity": "month",
+            "value": "2026-10",
+            "zone": {
+              "kind": "unknown",
+              "detail": {
+                "state": "not_investigated",
+                "open_question": "Which calendar does the servicer use?"
+              }
+            }
+          }
+        },
+        "source": {
+          "repository": {
+            "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+            "path": "reports/auto-exeter.json",
+            "file_sha256": "0261432f05a797f5d44cc91c102f345844cfbf7772294e04f2bf2f86ddc1fe87",
+            "json_pointer": "/evaluations/4/outcome"
+          }
+        }
+      },
+      "label_observation": {
+        "method": {
+          "state": "present",
+          "value": "Positive reported principal charged off in the first full calendar month after the anchor filing. Missing rows, omitted charges and reversals are excluded.",
+          "source": {
+            "repository": {
+              "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+              "path": "docs/auto-exeter.md",
+              "file_sha256": "2e8f0280313a090c545397168f25af6e8672adc9830268b697ea89223b813859",
+              "lines": {
+                "start": 21,
+                "end": 23
+              }
+            }
+          }
+        },
+        "event": "label_published",
+        "time": {
+          "state": "present",
+          "value": {
+            "form": "date_only",
+            "on": {
+              "granularity": "day",
+              "value": "2026-12-01",
+              "zone": {
+                "kind": "unknown",
+                "detail": {
+                  "state": "not_investigated",
+                  "open_question": "Which time zone applies to the recorded filing date?"
+                }
+              }
+            }
+          },
+          "source": {
+            "repository": {
+              "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+              "path": "reports/auto-exeter.json",
+              "file_sha256": "0261432f05a797f5d44cc91c102f345844cfbf7772294e04f2bf2f86ddc1fe87",
+              "json_pointer": "/evaluations/4/labels_filed"
+            }
+          }
+        }
+      },
+      "completeness": "incomplete",
+      "monthly_period": {
+        "scored_after_filing_day": "2026-09-29",
+        "input_month": "2026-08",
+        "result_month": "2026-10",
+        "established_at": {
+          "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+          "path": "reports/auto-exeter.json",
+          "file_sha256": "0261432f05a797f5d44cc91c102f345844cfbf7772294e04f2bf2f86ddc1fe87",
+          "json_pointer": "/evaluations/4"
+        }
+      },
+      "notes": "The strict and the sensitivity rows of the report share these months and filing days (/evaluations/4 and /evaluations/5). The sensitivity rule labels some charges differently. auto_exeter.py line 73 passes the input file as the anchor file. The study takes only loans with a positive ending balance in the input month (auto_panel.py, line 85). Loans without a usable label are left out of the evaluation. The label date is a declared filing date. It is not the moment at which anyone first saw the label. The channel is the one the study takes its files from. It does not show that a lender or a servicer used it."
+    },
+    {
+      "schema_version": "0.1.1",
+      "record_type": "temporal-claim",
+      "record_id": "ftc:temporal-claim:us-sec.abs-ee.bridgecrest-2024-1.2026-06.publication",
+      "record_version": 1,
+      "created_at": "2026-12-27T15:25:00Z",
+      "prepared_by": {
+        "actor_id": "project-owner-003",
+        "actor_type": "person"
+      },
+      "ai_contribution": {
+        "level": "drafted",
+        "system": "Claude",
+        "description": "Claude read the pinned repository files and wrote this record. The named person answers for it and had not reviewed it when it was written."
+      },
+      "subject": {
+        "record_id": "ftc:source-release:us-sec.abs-ee.bridgecrest-2024-1.2026-06",
+        "record_version": 1
+      },
+      "dimension": "publication",
+      "scope": "The filing date declared in the source list of the project. It is not the SEC acceptance time and not the first moment of public access.",
+      "statement": {
+        "state": "present",
+        "value": {
+          "form": "date_only",
+          "on": {
+            "granularity": "day",
+            "value": "2026-07-15",
+            "zone": {
+              "kind": "unknown",
+              "detail": {
+                "state": "not_investigated",
+                "open_question": "Which time zone applies to the recorded filing date?"
+              }
+            }
+          }
+        }
+      },
+      "evidence": [
+        {
+          "record_id": "ftc:evidence-record:us-sec.abs-ee.bridgecrest.declared-filing-dates",
+          "record_version": 1
+        }
+      ],
+      "publication_channel": {
+        "channel_id": "sec-edgar",
+        "description": "SEC EDGAR web archive"
+      },
+      "notes": "The date is declared only. No SEC response that confirms it was found in the committed files. Project documents call such days publication dates or public filings. That wording is a statement of the project and does not show when the exhibit could first be read."
+    },
+    {
+      "schema_version": "0.1.1",
+      "record_type": "temporal-claim",
+      "record_id": "ftc:temporal-claim:us-sec.abs-ee.bridgecrest-2024-1.2026-07.publication",
+      "record_version": 1,
+      "created_at": "2026-12-27T15:25:00Z",
+      "prepared_by": {
+        "actor_id": "project-owner-003",
+        "actor_type": "person"
+      },
+      "ai_contribution": {
+        "level": "drafted",
+        "system": "Claude",
+        "description": "Claude read the pinned repository files and wrote this record. The named person answers for it and had not reviewed it when it was written."
+      },
+      "subject": {
+        "record_id": "ftc:source-release:us-sec.abs-ee.bridgecrest-2024-1.2026-07",
+        "record_version": 1
+      },
+      "dimension": "publication",
+      "scope": "The filing date declared in the source list of the project. It is not the SEC acceptance time and not the first moment of public access.",
+      "statement": {
+        "state": "present",
+        "value": {
+          "form": "date_only",
+          "on": {
+            "granularity": "day",
+            "value": "2026-08-17",
+            "zone": {
+              "kind": "unknown",
+              "detail": {
+                "state": "not_investigated",
+                "open_question": "Which time zone applies to the recorded filing date?"
+              }
+            }
+          }
+        }
+      },
+      "evidence": [
+        {
+          "record_id": "ftc:evidence-record:us-sec.abs-ee.bridgecrest.declared-filing-dates",
+          "record_version": 1
+        }
+      ],
+      "publication_channel": {
+        "channel_id": "sec-edgar",
+        "description": "SEC EDGAR web archive"
+      },
+      "notes": "The date is declared only. No SEC response that confirms it was found in the committed files. Project documents call such days publication dates or public filings. That wording is a statement of the project and does not show when the exhibit could first be read."
+    },
+    {
+      "schema_version": "0.1.1",
+      "record_type": "temporal-claim",
+      "record_id": "ftc:temporal-claim:us-sec.abs-ee.bridgecrest-2024-1.2026-08.publication",
+      "record_version": 1,
+      "created_at": "2026-12-27T15:25:00Z",
+      "prepared_by": {
+        "actor_id": "project-owner-003",
+        "actor_type": "person"
+      },
+      "ai_contribution": {
+        "level": "drafted",
+        "system": "Claude",
+        "description": "Claude read the pinned repository files and wrote this record. The named person answers for it and had not reviewed it when it was written."
+      },
+      "subject": {
+        "record_id": "ftc:source-release:us-sec.abs-ee.bridgecrest-2024-1.2026-08",
+        "record_version": 1
+      },
+      "dimension": "publication",
+      "scope": "The filing date declared in the source list of the project. It is not the SEC acceptance time and not the first moment of public access.",
+      "statement": {
+        "state": "present",
+        "value": {
+          "form": "date_only",
+          "on": {
+            "granularity": "day",
+            "value": "2026-09-15",
+            "zone": {
+              "kind": "unknown",
+              "detail": {
+                "state": "not_investigated",
+                "open_question": "Which time zone applies to the recorded filing date?"
+              }
+            }
+          }
+        }
+      },
+      "evidence": [
+        {
+          "record_id": "ftc:evidence-record:us-sec.abs-ee.bridgecrest.declared-filing-dates",
+          "record_version": 1
+        }
+      ],
+      "publication_channel": {
+        "channel_id": "sec-edgar",
+        "description": "SEC EDGAR web archive"
+      },
+      "notes": "The date is declared only. No SEC response that confirms it was found in the committed files. Project documents call such days publication dates or public filings. That wording is a statement of the project and does not show when the exhibit could first be read."
+    },
+    {
+      "schema_version": "0.1.1",
+      "record_type": "temporal-claim",
+      "record_id": "ftc:temporal-claim:us-sec.abs-ee.bridgecrest-2024-3.2026-06.publication",
+      "record_version": 1,
+      "created_at": "2026-12-27T15:25:00Z",
+      "prepared_by": {
+        "actor_id": "project-owner-003",
+        "actor_type": "person"
+      },
+      "ai_contribution": {
+        "level": "drafted",
+        "system": "Claude",
+        "description": "Claude read the pinned repository files and wrote this record. The named person answers for it and had not reviewed it when it was written."
+      },
+      "subject": {
+        "record_id": "ftc:source-release:us-sec.abs-ee.bridgecrest-2024-3.2026-06",
+        "record_version": 1
+      },
+      "dimension": "publication",
+      "scope": "The filing date declared in the source list of the project. It is not the SEC acceptance time and not the first moment of public access.",
+      "statement": {
+        "state": "present",
+        "value": {
+          "form": "date_only",
+          "on": {
+            "granularity": "day",
+            "value": "2026-07-15",
+            "zone": {
+              "kind": "unknown",
+              "detail": {
+                "state": "not_investigated",
+                "open_question": "Which time zone applies to the recorded filing date?"
+              }
+            }
+          }
+        }
+      },
+      "evidence": [
+        {
+          "record_id": "ftc:evidence-record:us-sec.abs-ee.bridgecrest.declared-filing-dates",
+          "record_version": 1
+        }
+      ],
+      "publication_channel": {
+        "channel_id": "sec-edgar",
+        "description": "SEC EDGAR web archive"
+      },
+      "notes": "The date is declared only. No SEC response that confirms it was found in the committed files. Project documents call such days publication dates or public filings. That wording is a statement of the project and does not show when the exhibit could first be read."
+    },
+    {
+      "schema_version": "0.1.1",
+      "record_type": "temporal-claim",
+      "record_id": "ftc:temporal-claim:us-sec.abs-ee.bridgecrest-2024-3.2026-07.publication",
+      "record_version": 1,
+      "created_at": "2026-12-27T15:25:00Z",
+      "prepared_by": {
+        "actor_id": "project-owner-003",
+        "actor_type": "person"
+      },
+      "ai_contribution": {
+        "level": "drafted",
+        "system": "Claude",
+        "description": "Claude read the pinned repository files and wrote this record. The named person answers for it and had not reviewed it when it was written."
+      },
+      "subject": {
+        "record_id": "ftc:source-release:us-sec.abs-ee.bridgecrest-2024-3.2026-07",
+        "record_version": 1
+      },
+      "dimension": "publication",
+      "scope": "The filing date declared in the source list of the project. It is not the SEC acceptance time and not the first moment of public access.",
+      "statement": {
+        "state": "present",
+        "value": {
+          "form": "date_only",
+          "on": {
+            "granularity": "day",
+            "value": "2026-08-17",
+            "zone": {
+              "kind": "unknown",
+              "detail": {
+                "state": "not_investigated",
+                "open_question": "Which time zone applies to the recorded filing date?"
+              }
+            }
+          }
+        }
+      },
+      "evidence": [
+        {
+          "record_id": "ftc:evidence-record:us-sec.abs-ee.bridgecrest.declared-filing-dates",
+          "record_version": 1
+        }
+      ],
+      "publication_channel": {
+        "channel_id": "sec-edgar",
+        "description": "SEC EDGAR web archive"
+      },
+      "notes": "The date is declared only. No SEC response that confirms it was found in the committed files. Project documents call such days publication dates or public filings. That wording is a statement of the project and does not show when the exhibit could first be read."
+    },
+    {
+      "schema_version": "0.1.1",
+      "record_type": "temporal-claim",
+      "record_id": "ftc:temporal-claim:us-sec.abs-ee.bridgecrest-2024-3.2026-08.publication",
+      "record_version": 1,
+      "created_at": "2026-12-27T15:25:00Z",
+      "prepared_by": {
+        "actor_id": "project-owner-003",
+        "actor_type": "person"
+      },
+      "ai_contribution": {
+        "level": "drafted",
+        "system": "Claude",
+        "description": "Claude read the pinned repository files and wrote this record. The named person answers for it and had not reviewed it when it was written."
+      },
+      "subject": {
+        "record_id": "ftc:source-release:us-sec.abs-ee.bridgecrest-2024-3.2026-08",
+        "record_version": 1
+      },
+      "dimension": "publication",
+      "scope": "The filing date declared in the source list of the project. It is not the SEC acceptance time and not the first moment of public access.",
+      "statement": {
+        "state": "present",
+        "value": {
+          "form": "date_only",
+          "on": {
+            "granularity": "day",
+            "value": "2026-09-15",
+            "zone": {
+              "kind": "unknown",
+              "detail": {
+                "state": "not_investigated",
+                "open_question": "Which time zone applies to the recorded filing date?"
+              }
+            }
+          }
+        }
+      },
+      "evidence": [
+        {
+          "record_id": "ftc:evidence-record:us-sec.abs-ee.bridgecrest.declared-filing-dates",
+          "record_version": 1
+        }
+      ],
+      "publication_channel": {
+        "channel_id": "sec-edgar",
+        "description": "SEC EDGAR web archive"
+      },
+      "notes": "The date is declared only. No SEC response that confirms it was found in the committed files. Project documents call such days publication dates or public filings. That wording is a statement of the project and does not show when the exhibit could first be read."
+    },
+    {
+      "schema_version": "0.1.1",
+      "record_type": "temporal-claim",
+      "record_id": "ftc:temporal-claim:us-sec.abs-ee.bridgecrest-2025-1.2026-06.publication",
+      "record_version": 1,
+      "created_at": "2026-12-27T15:25:00Z",
+      "prepared_by": {
+        "actor_id": "project-owner-003",
+        "actor_type": "person"
+      },
+      "ai_contribution": {
+        "level": "drafted",
+        "system": "Claude",
+        "description": "Claude read the pinned repository files and wrote this record. The named person answers for it and had not reviewed it when it was written."
+      },
+      "subject": {
+        "record_id": "ftc:source-release:us-sec.abs-ee.bridgecrest-2025-1.2026-06",
+        "record_version": 1
+      },
+      "dimension": "publication",
+      "scope": "The filing date declared in the source list of the project. It is not the SEC acceptance time and not the first moment of public access.",
+      "statement": {
+        "state": "present",
+        "value": {
+          "form": "date_only",
+          "on": {
+            "granularity": "day",
+            "value": "2026-07-15",
+            "zone": {
+              "kind": "unknown",
+              "detail": {
+                "state": "not_investigated",
+                "open_question": "Which time zone applies to the recorded filing date?"
+              }
+            }
+          }
+        }
+      },
+      "evidence": [
+        {
+          "record_id": "ftc:evidence-record:us-sec.abs-ee.bridgecrest.declared-filing-dates",
+          "record_version": 1
+        }
+      ],
+      "publication_channel": {
+        "channel_id": "sec-edgar",
+        "description": "SEC EDGAR web archive"
+      },
+      "notes": "The date is declared only. No SEC response that confirms it was found in the committed files. Project documents call such days publication dates or public filings. That wording is a statement of the project and does not show when the exhibit could first be read."
+    },
+    {
+      "schema_version": "0.1.1",
+      "record_type": "temporal-claim",
+      "record_id": "ftc:temporal-claim:us-sec.abs-ee.bridgecrest-2025-1.2026-07.publication",
+      "record_version": 1,
+      "created_at": "2026-12-27T15:25:00Z",
+      "prepared_by": {
+        "actor_id": "project-owner-003",
+        "actor_type": "person"
+      },
+      "ai_contribution": {
+        "level": "drafted",
+        "system": "Claude",
+        "description": "Claude read the pinned repository files and wrote this record. The named person answers for it and had not reviewed it when it was written."
+      },
+      "subject": {
+        "record_id": "ftc:source-release:us-sec.abs-ee.bridgecrest-2025-1.2026-07",
+        "record_version": 1
+      },
+      "dimension": "publication",
+      "scope": "The filing date declared in the source list of the project. It is not the SEC acceptance time and not the first moment of public access.",
+      "statement": {
+        "state": "present",
+        "value": {
+          "form": "date_only",
+          "on": {
+            "granularity": "day",
+            "value": "2026-08-17",
+            "zone": {
+              "kind": "unknown",
+              "detail": {
+                "state": "not_investigated",
+                "open_question": "Which time zone applies to the recorded filing date?"
+              }
+            }
+          }
+        }
+      },
+      "evidence": [
+        {
+          "record_id": "ftc:evidence-record:us-sec.abs-ee.bridgecrest.declared-filing-dates",
+          "record_version": 1
+        }
+      ],
+      "publication_channel": {
+        "channel_id": "sec-edgar",
+        "description": "SEC EDGAR web archive"
+      },
+      "notes": "The date is declared only. No SEC response that confirms it was found in the committed files. Project documents call such days publication dates or public filings. That wording is a statement of the project and does not show when the exhibit could first be read."
+    },
+    {
+      "schema_version": "0.1.1",
+      "record_type": "temporal-claim",
+      "record_id": "ftc:temporal-claim:us-sec.abs-ee.bridgecrest-2025-1.2026-08.publication",
+      "record_version": 1,
+      "created_at": "2026-12-27T15:25:00Z",
+      "prepared_by": {
+        "actor_id": "project-owner-003",
+        "actor_type": "person"
+      },
+      "ai_contribution": {
+        "level": "drafted",
+        "system": "Claude",
+        "description": "Claude read the pinned repository files and wrote this record. The named person answers for it and had not reviewed it when it was written."
+      },
+      "subject": {
+        "record_id": "ftc:source-release:us-sec.abs-ee.bridgecrest-2025-1.2026-08",
+        "record_version": 1
+      },
+      "dimension": "publication",
+      "scope": "The filing date declared in the source list of the project. It is not the SEC acceptance time and not the first moment of public access.",
+      "statement": {
+        "state": "present",
+        "value": {
+          "form": "date_only",
+          "on": {
+            "granularity": "day",
+            "value": "2026-09-15",
+            "zone": {
+              "kind": "unknown",
+              "detail": {
+                "state": "not_investigated",
+                "open_question": "Which time zone applies to the recorded filing date?"
+              }
+            }
+          }
+        }
+      },
+      "evidence": [
+        {
+          "record_id": "ftc:evidence-record:us-sec.abs-ee.bridgecrest.declared-filing-dates",
+          "record_version": 1
+        }
+      ],
+      "publication_channel": {
+        "channel_id": "sec-edgar",
+        "description": "SEC EDGAR web archive"
+      },
+      "notes": "The date is declared only. No SEC response that confirms it was found in the committed files. Project documents call such days publication dates or public filings. That wording is a statement of the project and does not show when the exhibit could first be read."
+    },
+    {
+      "schema_version": "0.1.1",
+      "record_type": "temporal-claim",
+      "record_id": "ftc:temporal-claim:us-sec.abs-ee.exeter-2024-1.2026-06.publication",
+      "record_version": 1,
+      "created_at": "2026-12-27T15:25:00Z",
+      "prepared_by": {
+        "actor_id": "project-owner-003",
+        "actor_type": "person"
+      },
+      "ai_contribution": {
+        "level": "drafted",
+        "system": "Claude",
+        "description": "Claude read the pinned repository files and wrote this record. The named person answers for it and had not reviewed it when it was written."
+      },
+      "subject": {
+        "record_id": "ftc:source-release:us-sec.abs-ee.exeter-2024-1.2026-06",
+        "record_version": 1
+      },
+      "dimension": "publication",
+      "scope": "The filing date declared in the source list of the project. It is not the SEC acceptance time and not the first moment of public access.",
+      "statement": {
+        "state": "present",
+        "value": {
+          "form": "date_only",
+          "on": {
+            "granularity": "day",
+            "value": "2026-07-30",
+            "zone": {
+              "kind": "unknown",
+              "detail": {
+                "state": "not_investigated",
+                "open_question": "Which time zone applies to the recorded filing date?"
+              }
+            }
+          }
+        }
+      },
+      "evidence": [
+        {
+          "record_id": "ftc:evidence-record:us-sec.abs-ee.exeter.declared-filing-dates",
+          "record_version": 1
+        }
+      ],
+      "publication_channel": {
+        "channel_id": "sec-edgar",
+        "description": "SEC EDGAR web archive"
+      },
+      "notes": "The date is declared only. No SEC response that confirms it was found in the committed files. Project documents call such days publication dates or public filings. That wording is a statement of the project and does not show when the exhibit could first be read."
+    },
+    {
+      "schema_version": "0.1.1",
+      "record_type": "temporal-claim",
+      "record_id": "ftc:temporal-claim:us-sec.abs-ee.exeter-2024-1.2026-07.publication",
+      "record_version": 1,
+      "created_at": "2026-12-27T15:25:00Z",
+      "prepared_by": {
+        "actor_id": "project-owner-003",
+        "actor_type": "person"
+      },
+      "ai_contribution": {
+        "level": "drafted",
+        "system": "Claude",
+        "description": "Claude read the pinned repository files and wrote this record. The named person answers for it and had not reviewed it when it was written."
+      },
+      "subject": {
+        "record_id": "ftc:source-release:us-sec.abs-ee.exeter-2024-1.2026-07",
+        "record_version": 1
+      },
+      "dimension": "publication",
+      "scope": "The filing date declared in the source list of the project. It is not the SEC acceptance time and not the first moment of public access.",
+      "statement": {
+        "state": "present",
+        "value": {
+          "form": "date_only",
+          "on": {
+            "granularity": "day",
+            "value": "2026-08-31",
+            "zone": {
+              "kind": "unknown",
+              "detail": {
+                "state": "not_investigated",
+                "open_question": "Which time zone applies to the recorded filing date?"
+              }
+            }
+          }
+        }
+      },
+      "evidence": [
+        {
+          "record_id": "ftc:evidence-record:us-sec.abs-ee.exeter.declared-filing-dates",
+          "record_version": 1
+        }
+      ],
+      "publication_channel": {
+        "channel_id": "sec-edgar",
+        "description": "SEC EDGAR web archive"
+      },
+      "notes": "The date is declared only. No SEC response that confirms it was found in the committed files. Project documents call such days publication dates or public filings. That wording is a statement of the project and does not show when the exhibit could first be read."
+    },
+    {
+      "schema_version": "0.1.1",
+      "record_type": "temporal-claim",
+      "record_id": "ftc:temporal-claim:us-sec.abs-ee.exeter-2024-1.2026-08.publication",
+      "record_version": 1,
+      "created_at": "2026-12-27T15:25:00Z",
+      "prepared_by": {
+        "actor_id": "project-owner-003",
+        "actor_type": "person"
+      },
+      "ai_contribution": {
+        "level": "drafted",
+        "system": "Claude",
+        "description": "Claude read the pinned repository files and wrote this record. The named person answers for it and had not reviewed it when it was written."
+      },
+      "subject": {
+        "record_id": "ftc:source-release:us-sec.abs-ee.exeter-2024-1.2026-08",
+        "record_version": 1
+      },
+      "dimension": "publication",
+      "scope": "The filing date declared in the source list of the project. It is not the SEC acceptance time and not the first moment of public access.",
+      "statement": {
+        "state": "present",
+        "value": {
+          "form": "date_only",
+          "on": {
+            "granularity": "day",
+            "value": "2026-09-29",
+            "zone": {
+              "kind": "unknown",
+              "detail": {
+                "state": "not_investigated",
+                "open_question": "Which time zone applies to the recorded filing date?"
+              }
+            }
+          }
+        }
+      },
+      "evidence": [
+        {
+          "record_id": "ftc:evidence-record:us-sec.abs-ee.exeter.declared-filing-dates",
+          "record_version": 1
+        }
+      ],
+      "publication_channel": {
+        "channel_id": "sec-edgar",
+        "description": "SEC EDGAR web archive"
+      },
+      "notes": "The date is declared only. No SEC response that confirms it was found in the committed files. Project documents call such days publication dates or public filings. That wording is a statement of the project and does not show when the exhibit could first be read."
+    },
+    {
+      "schema_version": "0.1.1",
+      "record_type": "temporal-claim",
+      "record_id": "ftc:temporal-claim:us-sec.abs-ee.bridgecrest.currentdelinquencystatus.observation",
+      "record_version": 1,
+      "created_at": "2026-12-27T15:25:00Z",
+      "prepared_by": {
+        "actor_id": "project-owner-003",
+        "actor_type": "person"
+      },
+      "ai_contribution": {
+        "level": "drafted",
+        "system": "Claude",
+        "description": "Claude read the pinned repository files and wrote this record. The named person answers for it and had not reviewed it when it was written."
+      },
+      "subject": {
+        "record_id": "ftc:source-field:us-sec.abs-ee.bridgecrest.currentdelinquencystatus",
+        "record_version": 1
+      },
+      "dimension": "observation",
+      "scope": "The day or period that the reported status describes.",
+      "statement": {
+        "state": "investigated_unknown",
+        "searched": [
+          "benchmarks/auto_transfer_sources.json",
+          "benchmarks/auto_panel_sources.json",
+          "benchmarks/auto_transfer.py",
+          "benchmarks/auto_panel.py",
+          "docs/auto-transfer.md",
+          "docs/auto-panel.md",
+          "reports/auto-transfer.json",
+          "docs/auto-shift.md"
+        ],
+        "searched_on": "2026-12-27"
+      },
+      "evidence": [
+        {
+          "record_id": "ftc:evidence-record:us-sec.abs-ee.bridgecrest.field-read",
+          "record_version": 1
+        }
+      ],
+      "observation_event": "not_determined",
+      "notes": "The code checks that each row carries the expected reporting period end. This does not show that the status was measured on that day."
+    },
+    {
+      "schema_version": "0.1.1",
+      "record_type": "temporal-claim",
+      "record_id": "ftc:temporal-claim:us-sec.abs-ee.exeter.currentdelinquencystatus.observation",
+      "record_version": 1,
+      "created_at": "2026-12-27T15:25:00Z",
+      "prepared_by": {
+        "actor_id": "project-owner-003",
+        "actor_type": "person"
+      },
+      "ai_contribution": {
+        "level": "drafted",
+        "system": "Claude",
+        "description": "Claude read the pinned repository files and wrote this record. The named person answers for it and had not reviewed it when it was written."
+      },
+      "subject": {
+        "record_id": "ftc:source-field:us-sec.abs-ee.exeter.currentdelinquencystatus",
+        "record_version": 1
+      },
+      "dimension": "observation",
+      "scope": "The day or period that the reported status describes.",
+      "statement": {
+        "state": "investigated_unknown",
+        "searched": [
+          "benchmarks/auto_exeter_sources.json",
+          "benchmarks/auto_exeter_plan.json",
+          "benchmarks/auto_exeter.py",
+          "docs/auto-exeter.md",
+          "reports/auto-exeter.json"
+        ],
+        "searched_on": "2026-12-27"
+      },
+      "evidence": [
+        {
+          "record_id": "ftc:evidence-record:us-sec.abs-ee.exeter.field-read",
+          "record_version": 1
+        }
+      ],
+      "observation_event": "not_determined",
+      "notes": "The code checks that each row carries the expected reporting period end. This does not show that the status was measured on that day."
+    },
+    {
+      "schema_version": "0.1.1",
+      "record_type": "temporal-claim",
+      "record_id": "ftc:temporal-claim:us-sec.abs-ee.bridgecrest.currentdelinquencystatus.availability-input-2026-06",
+      "record_version": 1,
+      "created_at": "2026-12-27T15:25:00Z",
+      "prepared_by": {
+        "actor_id": "project-owner-003",
+        "actor_type": "person"
+      },
+      "ai_contribution": {
+        "level": "drafted",
+        "system": "Claude",
+        "description": "Claude read the pinned repository files and wrote this record. The named person answers for it and had not reviewed it when it was written."
+      },
+      "subject": {
+        "record_id": "ftc:source-field:us-sec.abs-ee.bridgecrest.currentdelinquencystatus",
+        "record_version": 1
+      },
+      "dimension": "actual_availability",
+      "scope": "Whether and when a decision maker could read the June 2026 values before scoring.",
+      "statement": {
+        "state": "investigated_unknown",
+        "searched": [
+          "benchmarks/auto_transfer_sources.json",
+          "benchmarks/auto_panel_sources.json",
+          "benchmarks/auto_transfer.py",
+          "benchmarks/auto_panel.py",
+          "docs/auto-transfer.md",
+          "docs/auto-panel.md",
+          "reports/auto-transfer.json"
+        ],
+        "searched_on": "2026-12-27"
+      },
+      "evidence": [
+        {
+          "record_id": "ftc:evidence-record:us-sec.abs-ee.bridgecrest.field-read",
+          "record_version": 1
+        },
+        {
+          "record_id": "ftc:evidence-record:us-sec.abs-ee.bridgecrest.declared-filing-dates",
+          "record_version": 1
+        }
+      ],
+      "access": {
+        "accessing_party": {
+          "state": "not_defined_by_study",
+          "study": {
+            "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+            "path": "docs/auto-transfer.md",
+            "file_sha256": "a9ec6f3a87d4224f8789d37726f7887566842f2306c894b25c482755144efa1f",
+            "lines": {
+              "start": 5,
+              "end": 19
+            }
+          },
+          "explanation": "The design section names no party that reads the value to make a decision. It says that dates simulate access to public reports and that there was no prospective deployment."
+        },
+        "access_channel": {
+          "state": "present",
+          "value": {
+            "channel_id": "sec-edgar",
+            "description": "SEC EDGAR web archive"
+          },
+          "source": {
+            "repository": {
+              "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+              "path": "benchmarks/auto_transfer_sources.json",
+              "file_sha256": "78dc37f0272fb61910638ad1a1b8bc41612602d10da0af278533dd3891d0239b",
+              "json_pointer": "/2024-1/5/url"
+            }
+          }
+        }
+      }
+    },
+    {
+      "schema_version": "0.1.1",
+      "record_type": "temporal-claim",
+      "record_id": "ftc:temporal-claim:us-sec.abs-ee.bridgecrest.currentdelinquencystatus.availability-input-2026-07",
+      "record_version": 1,
+      "created_at": "2026-12-27T15:25:00Z",
+      "prepared_by": {
+        "actor_id": "project-owner-003",
+        "actor_type": "person"
+      },
+      "ai_contribution": {
+        "level": "drafted",
+        "system": "Claude",
+        "description": "Claude read the pinned repository files and wrote this record. The named person answers for it and had not reviewed it when it was written."
+      },
+      "subject": {
+        "record_id": "ftc:source-field:us-sec.abs-ee.bridgecrest.currentdelinquencystatus",
+        "record_version": 1
+      },
+      "dimension": "actual_availability",
+      "scope": "Whether and when a decision maker could read the July 2026 values before scoring.",
+      "statement": {
+        "state": "investigated_unknown",
+        "searched": [
+          "benchmarks/auto_transfer_sources.json",
+          "benchmarks/auto_panel_sources.json",
+          "benchmarks/auto_transfer.py",
+          "benchmarks/auto_panel.py",
+          "docs/auto-transfer.md",
+          "docs/auto-panel.md",
+          "reports/auto-transfer.json"
+        ],
+        "searched_on": "2026-12-27"
+      },
+      "evidence": [
+        {
+          "record_id": "ftc:evidence-record:us-sec.abs-ee.bridgecrest.field-read",
+          "record_version": 1
+        },
+        {
+          "record_id": "ftc:evidence-record:us-sec.abs-ee.bridgecrest.declared-filing-dates",
+          "record_version": 1
+        }
+      ],
+      "access": {
+        "accessing_party": {
+          "state": "not_defined_by_study",
+          "study": {
+            "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+            "path": "docs/auto-transfer.md",
+            "file_sha256": "a9ec6f3a87d4224f8789d37726f7887566842f2306c894b25c482755144efa1f",
+            "lines": {
+              "start": 5,
+              "end": 19
+            }
+          },
+          "explanation": "The design section names no party that reads the value to make a decision. It says that dates simulate access to public reports and that there was no prospective deployment."
+        },
+        "access_channel": {
+          "state": "present",
+          "value": {
+            "channel_id": "sec-edgar",
+            "description": "SEC EDGAR web archive"
+          },
+          "source": {
+            "repository": {
+              "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+              "path": "benchmarks/auto_transfer_sources.json",
+              "file_sha256": "78dc37f0272fb61910638ad1a1b8bc41612602d10da0af278533dd3891d0239b",
+              "json_pointer": "/2024-1/6/url"
+            }
+          }
+        }
+      }
+    },
+    {
+      "schema_version": "0.1.1",
+      "record_type": "temporal-claim",
+      "record_id": "ftc:temporal-claim:us-sec.abs-ee.bridgecrest.currentdelinquencystatus.availability-input-2026-08",
+      "record_version": 1,
+      "created_at": "2026-12-27T15:25:00Z",
+      "prepared_by": {
+        "actor_id": "project-owner-003",
+        "actor_type": "person"
+      },
+      "ai_contribution": {
+        "level": "drafted",
+        "system": "Claude",
+        "description": "Claude read the pinned repository files and wrote this record. The named person answers for it and had not reviewed it when it was written."
+      },
+      "subject": {
+        "record_id": "ftc:source-field:us-sec.abs-ee.bridgecrest.currentdelinquencystatus",
+        "record_version": 1
+      },
+      "dimension": "actual_availability",
+      "scope": "Whether and when a decision maker could read the August 2026 values before scoring.",
+      "statement": {
+        "state": "investigated_unknown",
+        "searched": [
+          "benchmarks/auto_transfer_sources.json",
+          "benchmarks/auto_panel_sources.json",
+          "benchmarks/auto_transfer.py",
+          "benchmarks/auto_panel.py",
+          "docs/auto-transfer.md",
+          "docs/auto-panel.md",
+          "reports/auto-transfer.json"
+        ],
+        "searched_on": "2026-12-27"
+      },
+      "evidence": [
+        {
+          "record_id": "ftc:evidence-record:us-sec.abs-ee.bridgecrest.field-read",
+          "record_version": 1
+        },
+        {
+          "record_id": "ftc:evidence-record:us-sec.abs-ee.bridgecrest.declared-filing-dates",
+          "record_version": 1
+        }
+      ],
+      "access": {
+        "accessing_party": {
+          "state": "not_defined_by_study",
+          "study": {
+            "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+            "path": "docs/auto-transfer.md",
+            "file_sha256": "a9ec6f3a87d4224f8789d37726f7887566842f2306c894b25c482755144efa1f",
+            "lines": {
+              "start": 5,
+              "end": 19
+            }
+          },
+          "explanation": "The design section names no party that reads the value to make a decision. It says that dates simulate access to public reports and that there was no prospective deployment."
+        },
+        "access_channel": {
+          "state": "present",
+          "value": {
+            "channel_id": "sec-edgar",
+            "description": "SEC EDGAR web archive"
+          },
+          "source": {
+            "repository": {
+              "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+              "path": "benchmarks/auto_transfer_sources.json",
+              "file_sha256": "78dc37f0272fb61910638ad1a1b8bc41612602d10da0af278533dd3891d0239b",
+              "json_pointer": "/2024-1/7/url"
+            }
+          }
+        }
+      }
+    },
+    {
+      "schema_version": "0.1.1",
+      "record_type": "temporal-claim",
+      "record_id": "ftc:temporal-claim:us-sec.abs-ee.exeter.currentdelinquencystatus.availability-input-2026-06",
+      "record_version": 1,
+      "created_at": "2026-12-27T15:25:00Z",
+      "prepared_by": {
+        "actor_id": "project-owner-003",
+        "actor_type": "person"
+      },
+      "ai_contribution": {
+        "level": "drafted",
+        "system": "Claude",
+        "description": "Claude read the pinned repository files and wrote this record. The named person answers for it and had not reviewed it when it was written."
+      },
+      "subject": {
+        "record_id": "ftc:source-field:us-sec.abs-ee.exeter.currentdelinquencystatus",
+        "record_version": 1
+      },
+      "dimension": "actual_availability",
+      "scope": "Whether and when a decision maker could read the June 2026 values before scoring.",
+      "statement": {
+        "state": "investigated_unknown",
+        "searched": [
+          "benchmarks/auto_exeter_sources.json",
+          "benchmarks/auto_exeter_plan.json",
+          "benchmarks/auto_exeter.py",
+          "docs/auto-exeter.md",
+          "reports/auto-exeter.json"
+        ],
+        "searched_on": "2026-12-27"
+      },
+      "evidence": [
+        {
+          "record_id": "ftc:evidence-record:us-sec.abs-ee.exeter.field-read",
+          "record_version": 1
+        },
+        {
+          "record_id": "ftc:evidence-record:us-sec.abs-ee.exeter.declared-filing-dates",
+          "record_version": 1
+        }
+      ],
+      "access": {
+        "accessing_party": {
+          "state": "not_defined_by_study",
+          "study": {
+            "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+            "path": "benchmarks/auto_exeter_plan.json",
+            "file_sha256": "feec101b10c533bedbdfdbdec41db9a2e7ff08be6071ec2be0aacf2c281f4fdb",
+            "lines": {
+              "start": 1,
+              "end": 29
+            }
+          },
+          "explanation": "The plan of the study names no party that reads the value to make a decision."
+        },
+        "access_channel": {
+          "state": "present",
+          "value": {
+            "channel_id": "sec-edgar",
+            "description": "SEC EDGAR web archive"
+          },
+          "source": {
+            "repository": {
+              "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+              "path": "benchmarks/auto_exeter_sources.json",
+              "file_sha256": "79ff966c860a2afa5f04462e56d997ed1725ec4fa57fc7dab1847cbf864459b1",
+              "json_pointer": "/0/url"
+            }
+          }
+        }
+      },
+      "source_release": {
+        "record_id": "ftc:source-release:us-sec.abs-ee.exeter-2024-1.2026-06",
+        "record_version": 1
+      }
+    },
+    {
+      "schema_version": "0.1.1",
+      "record_type": "temporal-claim",
+      "record_id": "ftc:temporal-claim:us-sec.abs-ee.exeter.currentdelinquencystatus.availability-input-2026-07",
+      "record_version": 1,
+      "created_at": "2026-12-27T15:25:00Z",
+      "prepared_by": {
+        "actor_id": "project-owner-003",
+        "actor_type": "person"
+      },
+      "ai_contribution": {
+        "level": "drafted",
+        "system": "Claude",
+        "description": "Claude read the pinned repository files and wrote this record. The named person answers for it and had not reviewed it when it was written."
+      },
+      "subject": {
+        "record_id": "ftc:source-field:us-sec.abs-ee.exeter.currentdelinquencystatus",
+        "record_version": 1
+      },
+      "dimension": "actual_availability",
+      "scope": "Whether and when a decision maker could read the July 2026 values before scoring.",
+      "statement": {
+        "state": "investigated_unknown",
+        "searched": [
+          "benchmarks/auto_exeter_sources.json",
+          "benchmarks/auto_exeter_plan.json",
+          "benchmarks/auto_exeter.py",
+          "docs/auto-exeter.md",
+          "reports/auto-exeter.json"
+        ],
+        "searched_on": "2026-12-27"
+      },
+      "evidence": [
+        {
+          "record_id": "ftc:evidence-record:us-sec.abs-ee.exeter.field-read",
+          "record_version": 1
+        },
+        {
+          "record_id": "ftc:evidence-record:us-sec.abs-ee.exeter.declared-filing-dates",
+          "record_version": 1
+        }
+      ],
+      "access": {
+        "accessing_party": {
+          "state": "not_defined_by_study",
+          "study": {
+            "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+            "path": "benchmarks/auto_exeter_plan.json",
+            "file_sha256": "feec101b10c533bedbdfdbdec41db9a2e7ff08be6071ec2be0aacf2c281f4fdb",
+            "lines": {
+              "start": 1,
+              "end": 29
+            }
+          },
+          "explanation": "The plan of the study names no party that reads the value to make a decision."
+        },
+        "access_channel": {
+          "state": "present",
+          "value": {
+            "channel_id": "sec-edgar",
+            "description": "SEC EDGAR web archive"
+          },
+          "source": {
+            "repository": {
+              "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+              "path": "benchmarks/auto_exeter_sources.json",
+              "file_sha256": "79ff966c860a2afa5f04462e56d997ed1725ec4fa57fc7dab1847cbf864459b1",
+              "json_pointer": "/1/url"
+            }
+          }
+        }
+      },
+      "source_release": {
+        "record_id": "ftc:source-release:us-sec.abs-ee.exeter-2024-1.2026-07",
+        "record_version": 1
+      }
+    },
+    {
+      "schema_version": "0.1.1",
+      "record_type": "temporal-claim",
+      "record_id": "ftc:temporal-claim:us-sec.abs-ee.exeter.currentdelinquencystatus.availability-input-2026-08",
+      "record_version": 1,
+      "created_at": "2026-12-27T15:25:00Z",
+      "prepared_by": {
+        "actor_id": "project-owner-003",
+        "actor_type": "person"
+      },
+      "ai_contribution": {
+        "level": "drafted",
+        "system": "Claude",
+        "description": "Claude read the pinned repository files and wrote this record. The named person answers for it and had not reviewed it when it was written."
+      },
+      "subject": {
+        "record_id": "ftc:source-field:us-sec.abs-ee.exeter.currentdelinquencystatus",
+        "record_version": 1
+      },
+      "dimension": "actual_availability",
+      "scope": "Whether and when a decision maker could read the August 2026 values before scoring.",
+      "statement": {
+        "state": "investigated_unknown",
+        "searched": [
+          "benchmarks/auto_exeter_sources.json",
+          "benchmarks/auto_exeter_plan.json",
+          "benchmarks/auto_exeter.py",
+          "docs/auto-exeter.md",
+          "reports/auto-exeter.json"
+        ],
+        "searched_on": "2026-12-27"
+      },
+      "evidence": [
+        {
+          "record_id": "ftc:evidence-record:us-sec.abs-ee.exeter.field-read",
+          "record_version": 1
+        },
+        {
+          "record_id": "ftc:evidence-record:us-sec.abs-ee.exeter.declared-filing-dates",
+          "record_version": 1
+        }
+      ],
+      "access": {
+        "accessing_party": {
+          "state": "not_defined_by_study",
+          "study": {
+            "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+            "path": "benchmarks/auto_exeter_plan.json",
+            "file_sha256": "feec101b10c533bedbdfdbdec41db9a2e7ff08be6071ec2be0aacf2c281f4fdb",
+            "lines": {
+              "start": 1,
+              "end": 29
+            }
+          },
+          "explanation": "The plan of the study names no party that reads the value to make a decision."
+        },
+        "access_channel": {
+          "state": "present",
+          "value": {
+            "channel_id": "sec-edgar",
+            "description": "SEC EDGAR web archive"
+          },
+          "source": {
+            "repository": {
+              "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+              "path": "benchmarks/auto_exeter_sources.json",
+              "file_sha256": "79ff966c860a2afa5f04462e56d997ed1725ec4fa57fc7dab1847cbf864459b1",
+              "json_pointer": "/2/url"
+            }
+          }
+        }
+      },
+      "source_release": {
+        "record_id": "ftc:source-release:us-sec.abs-ee.exeter-2024-1.2026-08",
+        "record_version": 1
+      }
+    }
+  ]
+}
