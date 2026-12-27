@@ -1,0 +1,19 @@
+{
+  "rule_id": "early-warning-bridgecrest-2024-1",
+  "pool": "Bridgecrest 2024-1",
+  "horizon_months": 2,
+  "history_periods": 3,
+  "delinquency_groups": {
+    "0": [0, 0],
+    "1-30": [1, 30],
+    "31-60": [31, 60],
+    "61-90": [61, 90],
+    "91+": [91, null],
+    "not_reported": null
+  },
+  "recorded_decimals": 6,
+  "warning_ratio": "1.10",
+  "outcome_months": ["2026-12", "2027-01", "2027-02", "2027-03", "2027-04", "2027-05"],
+  "required_wins": 5,
+  "minimum_loans": 50
+}
