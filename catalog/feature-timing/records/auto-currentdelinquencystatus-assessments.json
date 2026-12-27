@@ -1,0 +1,664 @@
+{
+  "records": [
+    {
+      "schema_version": "0.1.1",
+      "record_type": "assessment",
+      "record_id": "ftc:assessment:us-sec.abs-ee.bridgecrest.currentdelinquencystatus.availability-input-2026-06",
+      "record_version": 1,
+      "created_at": "2026-12-27T15:25:00Z",
+      "prepared_by": {
+        "actor_id": "project-owner-003",
+        "actor_type": "person"
+      },
+      "ai_contribution": {
+        "level": "drafted",
+        "system": "Claude",
+        "description": "Claude read the pinned repository files and wrote this record. The named person answers for it and had not reviewed it when it was written."
+      },
+      "family": "point_in_time_availability",
+      "subject": {
+        "record_id": "ftc:source-field:us-sec.abs-ee.bridgecrest.currentdelinquencystatus",
+        "record_version": 1
+      },
+      "authority": "native",
+      "outcome": "not_established",
+      "decision_context": {
+        "record_id": "ftc:decision-context:us-sec.abs-ee.bridgecrest.input-2026-06.outcome-2026-08",
+        "record_version": 1
+      },
+      "scope": "The June 2026 values of Bridgecrest for the trusts 2024-1, 2024-3 and 2025-1, seen from the scoring step of the study.",
+      "rationale": "The source list declares 2026-07-15 as the filing date. The study repeats this day as scored_after and gives no time at which a model ran. The files searched for the availability claim name no decision maker and record no reading of the value before scoring. If scoring took place on the filing day itself, the order of the two events could not be decided from dates alone. This does not show that the value was unavailable.",
+      "evidence_coverage": "partial",
+      "evidence": [
+        {
+          "record_id": "ftc:evidence-record:us-sec.abs-ee.bridgecrest.declared-filing-dates",
+          "record_version": 1
+        },
+        {
+          "record_id": "ftc:evidence-record:us-sec.abs-ee.bridgecrest.field-read",
+          "record_version": 1
+        }
+      ],
+      "temporal_claims": [
+        {
+          "record_id": "ftc:temporal-claim:us-sec.abs-ee.bridgecrest-2024-1.2026-06.publication",
+          "record_version": 1
+        },
+        {
+          "record_id": "ftc:temporal-claim:us-sec.abs-ee.bridgecrest-2024-3.2026-06.publication",
+          "record_version": 1
+        },
+        {
+          "record_id": "ftc:temporal-claim:us-sec.abs-ee.bridgecrest-2025-1.2026-06.publication",
+          "record_version": 1
+        },
+        {
+          "record_id": "ftc:temporal-claim:us-sec.abs-ee.bridgecrest.currentdelinquencystatus.availability-input-2026-06",
+          "record_version": 1
+        }
+      ],
+      "unmet_conditions": [
+        "The filing date is declared and not confirmed by a committed SEC response",
+        "The first moment of public access is not known",
+        "The study gives no time at which a model ran",
+        "The study names no party that reads the value to decide",
+        "No record shows that this party retrieved or saw the value before scoring"
+      ],
+      "limitations": [
+        "The study is retrospective. Its dates simulate access to public reports.",
+        "The two derived inputs have no assessment of their own. They depend on this field.",
+        "Leakage was not assessed.",
+        "The two-person external review is deferred."
+      ],
+      "reassess_when": [
+        "An SEC response with filing date and acceptance time is stored with its hash",
+        "The study defines a scoring time",
+        "A deciding party and its access are documented",
+        "A corrected exhibit is filed"
+      ]
+    },
+    {
+      "schema_version": "0.1.1",
+      "record_type": "assessment",
+      "record_id": "ftc:assessment:us-sec.abs-ee.bridgecrest.currentdelinquencystatus.availability-input-2026-07",
+      "record_version": 1,
+      "created_at": "2026-12-27T15:25:00Z",
+      "prepared_by": {
+        "actor_id": "project-owner-003",
+        "actor_type": "person"
+      },
+      "ai_contribution": {
+        "level": "drafted",
+        "system": "Claude",
+        "description": "Claude read the pinned repository files and wrote this record. The named person answers for it and had not reviewed it when it was written."
+      },
+      "family": "point_in_time_availability",
+      "subject": {
+        "record_id": "ftc:source-field:us-sec.abs-ee.bridgecrest.currentdelinquencystatus",
+        "record_version": 1
+      },
+      "authority": "native",
+      "outcome": "not_established",
+      "decision_context": {
+        "record_id": "ftc:decision-context:us-sec.abs-ee.bridgecrest.input-2026-07.outcome-2026-09",
+        "record_version": 1
+      },
+      "scope": "The July 2026 values of Bridgecrest for the trusts 2024-1, 2024-3 and 2025-1, seen from the scoring step of the study.",
+      "rationale": "The source list declares 2026-08-17 as the filing date. The study repeats this day as scored_after and gives no time at which a model ran. The files searched for the availability claim name no decision maker and record no reading of the value before scoring. If scoring took place on the filing day itself, the order of the two events could not be decided from dates alone. This does not show that the value was unavailable.",
+      "evidence_coverage": "partial",
+      "evidence": [
+        {
+          "record_id": "ftc:evidence-record:us-sec.abs-ee.bridgecrest.declared-filing-dates",
+          "record_version": 1
+        },
+        {
+          "record_id": "ftc:evidence-record:us-sec.abs-ee.bridgecrest.field-read",
+          "record_version": 1
+        }
+      ],
+      "temporal_claims": [
+        {
+          "record_id": "ftc:temporal-claim:us-sec.abs-ee.bridgecrest-2024-1.2026-07.publication",
+          "record_version": 1
+        },
+        {
+          "record_id": "ftc:temporal-claim:us-sec.abs-ee.bridgecrest-2024-3.2026-07.publication",
+          "record_version": 1
+        },
+        {
+          "record_id": "ftc:temporal-claim:us-sec.abs-ee.bridgecrest-2025-1.2026-07.publication",
+          "record_version": 1
+        },
+        {
+          "record_id": "ftc:temporal-claim:us-sec.abs-ee.bridgecrest.currentdelinquencystatus.availability-input-2026-07",
+          "record_version": 1
+        }
+      ],
+      "unmet_conditions": [
+        "The filing date is declared and not confirmed by a committed SEC response",
+        "The first moment of public access is not known",
+        "The study gives no time at which a model ran",
+        "The study names no party that reads the value to decide",
+        "No record shows that this party retrieved or saw the value before scoring"
+      ],
+      "limitations": [
+        "The study is retrospective. Its dates simulate access to public reports.",
+        "The two derived inputs have no assessment of their own. They depend on this field.",
+        "Leakage was not assessed.",
+        "The two-person external review is deferred."
+      ],
+      "reassess_when": [
+        "An SEC response with filing date and acceptance time is stored with its hash",
+        "The study defines a scoring time",
+        "A deciding party and its access are documented",
+        "A corrected exhibit is filed"
+      ]
+    },
+    {
+      "schema_version": "0.1.1",
+      "record_type": "assessment",
+      "record_id": "ftc:assessment:us-sec.abs-ee.bridgecrest.currentdelinquencystatus.availability-input-2026-08",
+      "record_version": 1,
+      "created_at": "2026-12-27T15:25:00Z",
+      "prepared_by": {
+        "actor_id": "project-owner-003",
+        "actor_type": "person"
+      },
+      "ai_contribution": {
+        "level": "drafted",
+        "system": "Claude",
+        "description": "Claude read the pinned repository files and wrote this record. The named person answers for it and had not reviewed it when it was written."
+      },
+      "family": "point_in_time_availability",
+      "subject": {
+        "record_id": "ftc:source-field:us-sec.abs-ee.bridgecrest.currentdelinquencystatus",
+        "record_version": 1
+      },
+      "authority": "native",
+      "outcome": "not_established",
+      "decision_context": {
+        "record_id": "ftc:decision-context:us-sec.abs-ee.bridgecrest.input-2026-08.outcome-2026-10",
+        "record_version": 1
+      },
+      "scope": "The August 2026 values of Bridgecrest for the trusts 2024-1, 2024-3 and 2025-1, seen from the scoring step of the study.",
+      "rationale": "The source list declares 2026-09-15 as the filing date. The study repeats this day as scored_after and gives no time at which a model ran. The files searched for the availability claim name no decision maker and record no reading of the value before scoring. If scoring took place on the filing day itself, the order of the two events could not be decided from dates alone. This does not show that the value was unavailable.",
+      "evidence_coverage": "partial",
+      "evidence": [
+        {
+          "record_id": "ftc:evidence-record:us-sec.abs-ee.bridgecrest.declared-filing-dates",
+          "record_version": 1
+        },
+        {
+          "record_id": "ftc:evidence-record:us-sec.abs-ee.bridgecrest.field-read",
+          "record_version": 1
+        }
+      ],
+      "temporal_claims": [
+        {
+          "record_id": "ftc:temporal-claim:us-sec.abs-ee.bridgecrest-2024-1.2026-08.publication",
+          "record_version": 1
+        },
+        {
+          "record_id": "ftc:temporal-claim:us-sec.abs-ee.bridgecrest-2024-3.2026-08.publication",
+          "record_version": 1
+        },
+        {
+          "record_id": "ftc:temporal-claim:us-sec.abs-ee.bridgecrest-2025-1.2026-08.publication",
+          "record_version": 1
+        },
+        {
+          "record_id": "ftc:temporal-claim:us-sec.abs-ee.bridgecrest.currentdelinquencystatus.availability-input-2026-08",
+          "record_version": 1
+        }
+      ],
+      "unmet_conditions": [
+        "The filing date is declared and not confirmed by a committed SEC response",
+        "The first moment of public access is not known",
+        "The study gives no time at which a model ran",
+        "The study names no party that reads the value to decide",
+        "No record shows that this party retrieved or saw the value before scoring"
+      ],
+      "limitations": [
+        "The study is retrospective. Its dates simulate access to public reports.",
+        "The two derived inputs have no assessment of their own. They depend on this field.",
+        "Leakage was not assessed.",
+        "The two-person external review is deferred."
+      ],
+      "reassess_when": [
+        "An SEC response with filing date and acceptance time is stored with its hash",
+        "The study defines a scoring time",
+        "A deciding party and its access are documented",
+        "A corrected exhibit is filed"
+      ]
+    },
+    {
+      "schema_version": "0.1.1",
+      "record_type": "assessment",
+      "record_id": "ftc:assessment:us-sec.abs-ee.exeter.currentdelinquencystatus.availability-input-2026-06",
+      "record_version": 1,
+      "created_at": "2026-12-27T15:25:00Z",
+      "prepared_by": {
+        "actor_id": "project-owner-003",
+        "actor_type": "person"
+      },
+      "ai_contribution": {
+        "level": "drafted",
+        "system": "Claude",
+        "description": "Claude read the pinned repository files and wrote this record. The named person answers for it and had not reviewed it when it was written."
+      },
+      "family": "point_in_time_availability",
+      "subject": {
+        "record_id": "ftc:source-field:us-sec.abs-ee.exeter.currentdelinquencystatus",
+        "record_version": 1
+      },
+      "authority": "native",
+      "outcome": "not_established",
+      "decision_context": {
+        "record_id": "ftc:decision-context:us-sec.abs-ee.exeter-2024-1.input-2026-06.outcome-2026-08",
+        "record_version": 1
+      },
+      "scope": "The June 2026 values of Exeter 2024-1, seen from the scoring step of the study.",
+      "rationale": "The source list declares 2026-07-30 as the filing date. The study repeats this day as scored_after and gives no time at which a model ran. The files searched for the availability claim name no decision maker and record no reading of the value before scoring. If scoring took place on the filing day itself, the order of the two events could not be decided from dates alone. This does not show that the value was unavailable.",
+      "evidence_coverage": "partial",
+      "evidence": [
+        {
+          "record_id": "ftc:evidence-record:us-sec.abs-ee.exeter.declared-filing-dates",
+          "record_version": 1
+        },
+        {
+          "record_id": "ftc:evidence-record:us-sec.abs-ee.exeter.field-read",
+          "record_version": 1
+        }
+      ],
+      "temporal_claims": [
+        {
+          "record_id": "ftc:temporal-claim:us-sec.abs-ee.exeter-2024-1.2026-06.publication",
+          "record_version": 1
+        },
+        {
+          "record_id": "ftc:temporal-claim:us-sec.abs-ee.exeter.currentdelinquencystatus.availability-input-2026-06",
+          "record_version": 1
+        }
+      ],
+      "unmet_conditions": [
+        "The filing date is declared and not confirmed by a committed SEC response",
+        "The first moment of public access is not known",
+        "The study gives no time at which a model ran",
+        "The study names no party that reads the value to decide",
+        "No record shows that this party retrieved or saw the value before scoring"
+      ],
+      "limitations": [
+        "The study scores past filings with fixed models.",
+        "The two derived inputs have no assessment of their own. They depend on this field.",
+        "Leakage was not assessed.",
+        "The two-person external review is deferred."
+      ],
+      "reassess_when": [
+        "An SEC response with filing date and acceptance time is stored with its hash",
+        "The study defines a scoring time",
+        "A deciding party and its access are documented",
+        "A corrected exhibit is filed"
+      ]
+    },
+    {
+      "schema_version": "0.1.1",
+      "record_type": "assessment",
+      "record_id": "ftc:assessment:us-sec.abs-ee.exeter.currentdelinquencystatus.availability-input-2026-07",
+      "record_version": 1,
+      "created_at": "2026-12-27T15:25:00Z",
+      "prepared_by": {
+        "actor_id": "project-owner-003",
+        "actor_type": "person"
+      },
+      "ai_contribution": {
+        "level": "drafted",
+        "system": "Claude",
+        "description": "Claude read the pinned repository files and wrote this record. The named person answers for it and had not reviewed it when it was written."
+      },
+      "family": "point_in_time_availability",
+      "subject": {
+        "record_id": "ftc:source-field:us-sec.abs-ee.exeter.currentdelinquencystatus",
+        "record_version": 1
+      },
+      "authority": "native",
+      "outcome": "not_established",
+      "decision_context": {
+        "record_id": "ftc:decision-context:us-sec.abs-ee.exeter-2024-1.input-2026-07.outcome-2026-09",
+        "record_version": 1
+      },
+      "scope": "The July 2026 values of Exeter 2024-1, seen from the scoring step of the study.",
+      "rationale": "The source list declares 2026-08-31 as the filing date. The study repeats this day as scored_after and gives no time at which a model ran. The files searched for the availability claim name no decision maker and record no reading of the value before scoring. If scoring took place on the filing day itself, the order of the two events could not be decided from dates alone. This does not show that the value was unavailable.",
+      "evidence_coverage": "partial",
+      "evidence": [
+        {
+          "record_id": "ftc:evidence-record:us-sec.abs-ee.exeter.declared-filing-dates",
+          "record_version": 1
+        },
+        {
+          "record_id": "ftc:evidence-record:us-sec.abs-ee.exeter.field-read",
+          "record_version": 1
+        }
+      ],
+      "temporal_claims": [
+        {
+          "record_id": "ftc:temporal-claim:us-sec.abs-ee.exeter-2024-1.2026-07.publication",
+          "record_version": 1
+        },
+        {
+          "record_id": "ftc:temporal-claim:us-sec.abs-ee.exeter.currentdelinquencystatus.availability-input-2026-07",
+          "record_version": 1
+        }
+      ],
+      "unmet_conditions": [
+        "The filing date is declared and not confirmed by a committed SEC response",
+        "The first moment of public access is not known",
+        "The study gives no time at which a model ran",
+        "The study names no party that reads the value to decide",
+        "No record shows that this party retrieved or saw the value before scoring"
+      ],
+      "limitations": [
+        "The study scores past filings with fixed models.",
+        "The two derived inputs have no assessment of their own. They depend on this field.",
+        "Leakage was not assessed.",
+        "The two-person external review is deferred."
+      ],
+      "reassess_when": [
+        "An SEC response with filing date and acceptance time is stored with its hash",
+        "The study defines a scoring time",
+        "A deciding party and its access are documented",
+        "A corrected exhibit is filed"
+      ]
+    },
+    {
+      "schema_version": "0.1.1",
+      "record_type": "assessment",
+      "record_id": "ftc:assessment:us-sec.abs-ee.exeter.currentdelinquencystatus.availability-input-2026-08",
+      "record_version": 1,
+      "created_at": "2026-12-27T15:25:00Z",
+      "prepared_by": {
+        "actor_id": "project-owner-003",
+        "actor_type": "person"
+      },
+      "ai_contribution": {
+        "level": "drafted",
+        "system": "Claude",
+        "description": "Claude read the pinned repository files and wrote this record. The named person answers for it and had not reviewed it when it was written."
+      },
+      "family": "point_in_time_availability",
+      "subject": {
+        "record_id": "ftc:source-field:us-sec.abs-ee.exeter.currentdelinquencystatus",
+        "record_version": 1
+      },
+      "authority": "native",
+      "outcome": "not_established",
+      "decision_context": {
+        "record_id": "ftc:decision-context:us-sec.abs-ee.exeter-2024-1.input-2026-08.outcome-2026-10",
+        "record_version": 1
+      },
+      "scope": "The August 2026 values of Exeter 2024-1, seen from the scoring step of the study.",
+      "rationale": "The source list declares 2026-09-29 as the filing date. The study repeats this day as scored_after and gives no time at which a model ran. The files searched for the availability claim name no decision maker and record no reading of the value before scoring. If scoring took place on the filing day itself, the order of the two events could not be decided from dates alone. This does not show that the value was unavailable.",
+      "evidence_coverage": "partial",
+      "evidence": [
+        {
+          "record_id": "ftc:evidence-record:us-sec.abs-ee.exeter.declared-filing-dates",
+          "record_version": 1
+        },
+        {
+          "record_id": "ftc:evidence-record:us-sec.abs-ee.exeter.field-read",
+          "record_version": 1
+        }
+      ],
+      "temporal_claims": [
+        {
+          "record_id": "ftc:temporal-claim:us-sec.abs-ee.exeter-2024-1.2026-08.publication",
+          "record_version": 1
+        },
+        {
+          "record_id": "ftc:temporal-claim:us-sec.abs-ee.exeter.currentdelinquencystatus.availability-input-2026-08",
+          "record_version": 1
+        }
+      ],
+      "unmet_conditions": [
+        "The filing date is declared and not confirmed by a committed SEC response",
+        "The first moment of public access is not known",
+        "The study gives no time at which a model ran",
+        "The study names no party that reads the value to decide",
+        "No record shows that this party retrieved or saw the value before scoring"
+      ],
+      "limitations": [
+        "The study scores past filings with fixed models.",
+        "The two derived inputs have no assessment of their own. They depend on this field.",
+        "Leakage was not assessed.",
+        "The two-person external review is deferred."
+      ],
+      "reassess_when": [
+        "An SEC response with filing date and acceptance time is stored with its hash",
+        "The study defines a scoring time",
+        "A deciding party and its access are documented",
+        "A corrected exhibit is filed"
+      ]
+    },
+    {
+      "schema_version": "0.1.1",
+      "record_type": "review-record",
+      "record_id": "ftc:review-record:us-sec.abs-ee.bridgecrest.currentdelinquencystatus.availability-input-2026-06.external-review-deferred",
+      "record_version": 1,
+      "created_at": "2026-12-27T15:25:00Z",
+      "prepared_by": {
+        "actor_id": "project-owner-003",
+        "actor_type": "person"
+      },
+      "ai_contribution": {
+        "level": "drafted",
+        "system": "Claude",
+        "description": "Claude read the pinned repository files and wrote this record. The named person answers for it and had not reviewed it when it was written."
+      },
+      "reviewed_record": {
+        "record_id": "ftc:assessment:us-sec.abs-ee.bridgecrest.currentdelinquencystatus.availability-input-2026-06",
+        "record_version": 1,
+        "record_sha256": "bee939b68cde0e20f99813fcae05e787a7749d3c46d92cb8f4fa8f4322043801"
+      },
+      "status": "external_review_deferred",
+      "deferral": {
+        "reason": "The project owner deferred the external review. No external reviewer is named in the project.",
+        "open_items": [
+          "Independent consistency review by two people"
+        ],
+        "reviewers": {
+          "state": "not_investigated",
+          "open_question": "Which two people will review this record?"
+        }
+      },
+      "visible_notice": "The two-person external review is deferred. Nobody has independently reviewed this assessment.",
+      "review_process": {
+        "process_id": "us-sec.abs-ee.bridgecrest.currentdelinquencystatus.availability-input-2026-06.consistency-1",
+        "kind": "two_person_consistency"
+      }
+    },
+    {
+      "schema_version": "0.1.1",
+      "record_type": "review-record",
+      "record_id": "ftc:review-record:us-sec.abs-ee.bridgecrest.currentdelinquencystatus.availability-input-2026-07.external-review-deferred",
+      "record_version": 1,
+      "created_at": "2026-12-27T15:25:00Z",
+      "prepared_by": {
+        "actor_id": "project-owner-003",
+        "actor_type": "person"
+      },
+      "ai_contribution": {
+        "level": "drafted",
+        "system": "Claude",
+        "description": "Claude read the pinned repository files and wrote this record. The named person answers for it and had not reviewed it when it was written."
+      },
+      "reviewed_record": {
+        "record_id": "ftc:assessment:us-sec.abs-ee.bridgecrest.currentdelinquencystatus.availability-input-2026-07",
+        "record_version": 1,
+        "record_sha256": "fe091c032eceb26f54b50f4b0d61851010017e30917ece04bab228ca5adc2f5e"
+      },
+      "status": "external_review_deferred",
+      "deferral": {
+        "reason": "The project owner deferred the external review. No external reviewer is named in the project.",
+        "open_items": [
+          "Independent consistency review by two people"
+        ],
+        "reviewers": {
+          "state": "not_investigated",
+          "open_question": "Which two people will review this record?"
+        }
+      },
+      "visible_notice": "The two-person external review is deferred. Nobody has independently reviewed this assessment.",
+      "review_process": {
+        "process_id": "us-sec.abs-ee.bridgecrest.currentdelinquencystatus.availability-input-2026-07.consistency-1",
+        "kind": "two_person_consistency"
+      }
+    },
+    {
+      "schema_version": "0.1.1",
+      "record_type": "review-record",
+      "record_id": "ftc:review-record:us-sec.abs-ee.bridgecrest.currentdelinquencystatus.availability-input-2026-08.external-review-deferred",
+      "record_version": 1,
+      "created_at": "2026-12-27T15:25:00Z",
+      "prepared_by": {
+        "actor_id": "project-owner-003",
+        "actor_type": "person"
+      },
+      "ai_contribution": {
+        "level": "drafted",
+        "system": "Claude",
+        "description": "Claude read the pinned repository files and wrote this record. The named person answers for it and had not reviewed it when it was written."
+      },
+      "reviewed_record": {
+        "record_id": "ftc:assessment:us-sec.abs-ee.bridgecrest.currentdelinquencystatus.availability-input-2026-08",
+        "record_version": 1,
+        "record_sha256": "b40bcdd29f0ccb8fcd5dbb52d4298744c32986b9dc591fd56e7ee2df90633abf"
+      },
+      "status": "external_review_deferred",
+      "deferral": {
+        "reason": "The project owner deferred the external review. No external reviewer is named in the project.",
+        "open_items": [
+          "Independent consistency review by two people"
+        ],
+        "reviewers": {
+          "state": "not_investigated",
+          "open_question": "Which two people will review this record?"
+        }
+      },
+      "visible_notice": "The two-person external review is deferred. Nobody has independently reviewed this assessment.",
+      "review_process": {
+        "process_id": "us-sec.abs-ee.bridgecrest.currentdelinquencystatus.availability-input-2026-08.consistency-1",
+        "kind": "two_person_consistency"
+      }
+    },
+    {
+      "schema_version": "0.1.1",
+      "record_type": "review-record",
+      "record_id": "ftc:review-record:us-sec.abs-ee.exeter.currentdelinquencystatus.availability-input-2026-06.external-review-deferred",
+      "record_version": 1,
+      "created_at": "2026-12-27T15:25:00Z",
+      "prepared_by": {
+        "actor_id": "project-owner-003",
+        "actor_type": "person"
+      },
+      "ai_contribution": {
+        "level": "drafted",
+        "system": "Claude",
+        "description": "Claude read the pinned repository files and wrote this record. The named person answers for it and had not reviewed it when it was written."
+      },
+      "reviewed_record": {
+        "record_id": "ftc:assessment:us-sec.abs-ee.exeter.currentdelinquencystatus.availability-input-2026-06",
+        "record_version": 1,
+        "record_sha256": "5d3a0c9f8653a591b41fa3c80eee926a7f442c3ea5329108bba61070593921d6"
+      },
+      "status": "external_review_deferred",
+      "deferral": {
+        "reason": "The project owner deferred the external review. No external reviewer is named in the project.",
+        "open_items": [
+          "Independent consistency review by two people"
+        ],
+        "reviewers": {
+          "state": "not_investigated",
+          "open_question": "Which two people will review this record?"
+        }
+      },
+      "visible_notice": "The two-person external review is deferred. Nobody has independently reviewed this assessment.",
+      "review_process": {
+        "process_id": "us-sec.abs-ee.exeter.currentdelinquencystatus.availability-input-2026-06.consistency-1",
+        "kind": "two_person_consistency"
+      }
+    },
+    {
+      "schema_version": "0.1.1",
+      "record_type": "review-record",
+      "record_id": "ftc:review-record:us-sec.abs-ee.exeter.currentdelinquencystatus.availability-input-2026-07.external-review-deferred",
+      "record_version": 1,
+      "created_at": "2026-12-27T15:25:00Z",
+      "prepared_by": {
+        "actor_id": "project-owner-003",
+        "actor_type": "person"
+      },
+      "ai_contribution": {
+        "level": "drafted",
+        "system": "Claude",
+        "description": "Claude read the pinned repository files and wrote this record. The named person answers for it and had not reviewed it when it was written."
+      },
+      "reviewed_record": {
+        "record_id": "ftc:assessment:us-sec.abs-ee.exeter.currentdelinquencystatus.availability-input-2026-07",
+        "record_version": 1,
+        "record_sha256": "56c2ee05a07740058bb71cf649164baae2ff048d55c9c601ea08194b82c040fd"
+      },
+      "status": "external_review_deferred",
+      "deferral": {
+        "reason": "The project owner deferred the external review. No external reviewer is named in the project.",
+        "open_items": [
+          "Independent consistency review by two people"
+        ],
+        "reviewers": {
+          "state": "not_investigated",
+          "open_question": "Which two people will review this record?"
+        }
+      },
+      "visible_notice": "The two-person external review is deferred. Nobody has independently reviewed this assessment.",
+      "review_process": {
+        "process_id": "us-sec.abs-ee.exeter.currentdelinquencystatus.availability-input-2026-07.consistency-1",
+        "kind": "two_person_consistency"
+      }
+    },
+    {
+      "schema_version": "0.1.1",
+      "record_type": "review-record",
+      "record_id": "ftc:review-record:us-sec.abs-ee.exeter.currentdelinquencystatus.availability-input-2026-08.external-review-deferred",
+      "record_version": 1,
+      "created_at": "2026-12-27T15:25:00Z",
+      "prepared_by": {
+        "actor_id": "project-owner-003",
+        "actor_type": "person"
+      },
+      "ai_contribution": {
+        "level": "drafted",
+        "system": "Claude",
+        "description": "Claude read the pinned repository files and wrote this record. The named person answers for it and had not reviewed it when it was written."
+      },
+      "reviewed_record": {
+        "record_id": "ftc:assessment:us-sec.abs-ee.exeter.currentdelinquencystatus.availability-input-2026-08",
+        "record_version": 1,
+        "record_sha256": "07f82b57c22c817ee49b5615ea1bb0ad2a597d8472f6872a6744dabb12c6f38e"
+      },
+      "status": "external_review_deferred",
+      "deferral": {
+        "reason": "The project owner deferred the external review. No external reviewer is named in the project.",
+        "open_items": [
+          "Independent consistency review by two people"
+        ],
+        "reviewers": {
+          "state": "not_investigated",
+          "open_question": "Which two people will review this record?"
+        }
+      },
+      "visible_notice": "The two-person external review is deferred. Nobody has independently reviewed this assessment.",
+      "review_process": {
+        "process_id": "us-sec.abs-ee.exeter.currentdelinquencystatus.availability-input-2026-08.consistency-1",
+        "kind": "two_person_consistency"
+      }
+    }
+  ]
+}

@@ -1,0 +1,1104 @@
+{
+  "records": [
+    {
+      "schema_version": "0.1.1",
+      "record_type": "assessment",
+      "record_id": "ftc:assessment:us-sba.7a-foia.terminmonths.mutability",
+      "record_version": 1,
+      "created_at": "2026-12-27T12:54:02Z",
+      "prepared_by": {
+        "actor_id": "project-owner-003",
+        "actor_type": "person"
+      },
+      "ai_contribution": {
+        "level": "drafted",
+        "system": "Claude",
+        "description": "Claude read the pinned repository files and wrote this record. The named person answers for it and had not reviewed it when it was written."
+      },
+      "family": "post_origination_mutability",
+      "subject": {
+        "record_id": "ftc:source-field:us-sba.7a-foia.terminmonths",
+        "record_version": 1
+      },
+      "authority": "external_reference",
+      "scope": "Published values in the snapshots of 2026-06-30 and 2026-09-30, for P1 and P2 separately.",
+      "evidence_coverage": "held_by_authoritative_source",
+      "authoritative_source": {
+        "location": {
+          "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+          "path": "reports/sba-term-assessment.json",
+          "file_sha256": "f65adb00c33b06651d8e3c43f8889daa625b98562740c5bfd2205602fdba0148",
+          "json_pointer": "/audit_finding/post_origination_mutability"
+        },
+        "findings_copied": false
+      },
+      "source_terms": [
+        {
+          "vocabulary": "sba.post_origination_mutability",
+          "term": "observed",
+          "location": {
+            "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+            "path": "reports/sba-term-assessment.json",
+            "file_sha256": "f65adb00c33b06651d8e3c43f8889daa625b98562740c5bfd2205602fdba0148",
+            "json_pointer": "/audit_finding/post_origination_mutability"
+          },
+          "mapping": "not_mapped",
+          "mapping_note": "The official term is kept as written and not mapped to a catalog outcome."
+        },
+        {
+          "vocabulary": "sba.plan_classification",
+          "term": "evidence_of_post_origination_change",
+          "location": {
+            "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+            "path": "reports/sba-term-assessment.json",
+            "file_sha256": "f65adb00c33b06651d8e3c43f8889daa625b98562740c5bfd2205602fdba0148",
+            "json_pointer": "/audit_finding/comparisons/0/classification"
+          },
+          "mapping": "not_mapped",
+          "mapping_note": "Classification of comparison P1. The comparisons are never pooled."
+        },
+        {
+          "vocabulary": "sba.plan_classification",
+          "term": "evidence_of_post_origination_change",
+          "location": {
+            "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+            "path": "reports/sba-term-assessment.json",
+            "file_sha256": "f65adb00c33b06651d8e3c43f8889daa625b98562740c5bfd2205602fdba0148",
+            "json_pointer": "/audit_finding/comparisons/1/classification"
+          },
+          "mapping": "not_mapped",
+          "mapping_note": "Classification of comparison P2. The comparisons are never pooled."
+        }
+      ],
+      "limitations": [
+        "A change may be a correction.",
+        "Mutability alone does not show leakage.",
+        "The two-person external review is deferred."
+      ],
+      "reassess_when": [
+        "A new version of the official assessment is committed",
+        "SBA publishes another snapshot"
+      ]
+    },
+    {
+      "schema_version": "0.1.1",
+      "record_type": "assessment",
+      "record_id": "ftc:assessment:us-sba.7a-foia.terminmonths.availability-at-original-approval",
+      "record_version": 1,
+      "created_at": "2026-12-27T12:54:02Z",
+      "prepared_by": {
+        "actor_id": "project-owner-003",
+        "actor_type": "person"
+      },
+      "ai_contribution": {
+        "level": "drafted",
+        "system": "Claude",
+        "description": "Claude read the pinned repository files and wrote this record. The named person answers for it and had not reviewed it when it was written."
+      },
+      "family": "point_in_time_availability",
+      "subject": {
+        "record_id": "ftc:source-field:us-sba.7a-foia.terminmonths",
+        "record_version": 1
+      },
+      "authority": "native",
+      "outcome": "not_established",
+      "decision_context": {
+        "record_id": "ftc:decision-context:us-sba.7a.original-approval",
+        "record_version": 1
+      },
+      "scope": "TermInMonths as later published, seen from original approval.",
+      "rationale": "None of the files searched for the linked temporal claim shows which term was on record at original approval, or who could read it and how. The audit compares two later snapshots, so it answers neither question. This does not show that the value was unavailable.",
+      "evidence_coverage": "partial",
+      "evidence": [
+        {
+          "record_id": "ftc:evidence-record:us-sba.7a-foia.terminmonths.official-availability-status",
+          "record_version": 1
+        },
+        {
+          "record_id": "ftc:evidence-record:us-sba.7a-foia.terminmonths.audit-p1",
+          "record_version": 1
+        },
+        {
+          "record_id": "ftc:evidence-record:us-sba.7a-foia.terminmonths.audit-p2",
+          "record_version": 1
+        }
+      ],
+      "temporal_claims": [
+        {
+          "record_id": "ftc:temporal-claim:us-sba.7a-foia.terminmonths.availability-at-original-approval",
+          "record_version": 1
+        }
+      ],
+      "unmet_conditions": [
+        "The value on record at original approval is not known",
+        "The cited sources do not identify the accessing party",
+        "The cited sources do not identify the access channel"
+      ],
+      "source_terms": [
+        {
+          "vocabulary": "sba.point_in_time_availability",
+          "term": "unverified",
+          "location": {
+            "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+            "path": "reports/sba-term-assessment.json",
+            "file_sha256": "f65adb00c33b06651d8e3c43f8889daa625b98562740c5bfd2205602fdba0148",
+            "json_pointer": "/audit_finding/point_in_time_availability"
+          },
+          "mapping": "manually_related",
+          "mapping_note": "The official term says that availability is not verified. The catalog outcome not_established agrees with it and adds party, channel and decision context."
+        }
+      ],
+      "limitations": [
+        "A later snapshot date or publication is not the time of access.",
+        "The two-person external review is deferred."
+      ],
+      "reassess_when": [
+        "A dated record of the term at original approval appears",
+        "A party and a channel are defined"
+      ]
+    },
+    {
+      "schema_version": "0.1.1",
+      "record_type": "assessment",
+      "record_id": "ftc:assessment:us-sba.7a-foia.terminmonths.availability-at-first-disbursement",
+      "record_version": 1,
+      "created_at": "2026-12-27T12:54:02Z",
+      "prepared_by": {
+        "actor_id": "project-owner-003",
+        "actor_type": "person"
+      },
+      "ai_contribution": {
+        "level": "drafted",
+        "system": "Claude",
+        "description": "Claude read the pinned repository files and wrote this record. The named person answers for it and had not reviewed it when it was written."
+      },
+      "family": "point_in_time_availability",
+      "subject": {
+        "record_id": "ftc:source-field:us-sba.7a-foia.terminmonths",
+        "record_version": 1
+      },
+      "authority": "native",
+      "outcome": "not_established",
+      "decision_context": {
+        "record_id": "ftc:decision-context:us-sba.7a.first-disbursement",
+        "record_version": 1
+      },
+      "scope": "TermInMonths as later published, seen from first disbursement.",
+      "rationale": "None of the files searched for the linked temporal claim shows which term was on record at first disbursement, or who could read it and how. The audit compares two later snapshots, so it answers neither question. This does not show that the value was unavailable.",
+      "evidence_coverage": "partial",
+      "evidence": [
+        {
+          "record_id": "ftc:evidence-record:us-sba.7a-foia.terminmonths.official-availability-status",
+          "record_version": 1
+        },
+        {
+          "record_id": "ftc:evidence-record:us-sba.7a-foia.terminmonths.audit-p1",
+          "record_version": 1
+        },
+        {
+          "record_id": "ftc:evidence-record:us-sba.7a-foia.terminmonths.audit-p2",
+          "record_version": 1
+        }
+      ],
+      "temporal_claims": [
+        {
+          "record_id": "ftc:temporal-claim:us-sba.7a-foia.terminmonths.availability-at-first-disbursement",
+          "record_version": 1
+        }
+      ],
+      "unmet_conditions": [
+        "The value on record at first disbursement is not known",
+        "The cited sources do not identify the accessing party",
+        "The cited sources do not identify the access channel"
+      ],
+      "source_terms": [
+        {
+          "vocabulary": "sba.point_in_time_availability",
+          "term": "unverified",
+          "location": {
+            "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+            "path": "reports/sba-term-assessment.json",
+            "file_sha256": "f65adb00c33b06651d8e3c43f8889daa625b98562740c5bfd2205602fdba0148",
+            "json_pointer": "/audit_finding/point_in_time_availability"
+          },
+          "mapping": "manually_related",
+          "mapping_note": "The official term says that availability is not verified. The catalog outcome not_established agrees with it and adds party, channel and decision context."
+        }
+      ],
+      "limitations": [
+        "A later snapshot date or publication is not the time of access.",
+        "The two-person external review is deferred."
+      ],
+      "reassess_when": [
+        "A dated record of the term at first disbursement appears",
+        "A party and a channel are defined"
+      ]
+    },
+    {
+      "schema_version": "0.1.1",
+      "record_type": "assessment",
+      "record_id": "ftc:assessment:us-sba.7a.sba7a-36m.origination.term-years.leakage",
+      "record_version": 1,
+      "created_at": "2026-12-27T12:54:02Z",
+      "prepared_by": {
+        "actor_id": "project-owner-003",
+        "actor_type": "person"
+      },
+      "ai_contribution": {
+        "level": "drafted",
+        "system": "Claude",
+        "description": "Claude read the pinned repository files and wrote this record. The named person answers for it and had not reviewed it when it was written."
+      },
+      "family": "feature_leakage",
+      "subject": {
+        "record_id": "ftc:feature-usage:us-sba.7a.sba7a-36m.origination.term-years",
+        "record_version": 1
+      },
+      "authority": "external_reference",
+      "scope": "The use of term_years by sba7a-36m/origination, with first disbursement as the date-only study anchor.",
+      "evidence_coverage": "held_by_authoritative_source",
+      "authoritative_source": {
+        "location": {
+          "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+          "path": "reports/sba-term-assessment.json",
+          "file_sha256": "f65adb00c33b06651d8e3c43f8889daa625b98562740c5bfd2205602fdba0148",
+          "json_pointer": "/direct_feature_dependencies/0/leakage_status"
+        },
+        "findings_copied": false
+      },
+      "source_terms": [
+        {
+          "vocabulary": "sba.leakage_status",
+          "term": "potential_not_proven",
+          "location": {
+            "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+            "path": "reports/sba-term-assessment.json",
+            "file_sha256": "f65adb00c33b06651d8e3c43f8889daa625b98562740c5bfd2205602fdba0148",
+            "json_pointer": "/direct_feature_dependencies/0/leakage_status"
+          },
+          "mapping": "not_mapped",
+          "mapping_note": "The official term is kept as written and not mapped to a catalog outcome."
+        },
+        {
+          "vocabulary": "sba.model_input_status",
+          "term": "direct_model_input",
+          "location": {
+            "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+            "path": "reports/sba-term-assessment.json",
+            "file_sha256": "f65adb00c33b06651d8e3c43f8889daa625b98562740c5bfd2205602fdba0148",
+            "json_pointer": "/direct_feature_dependencies/0/model_input_status"
+          },
+          "mapping": "not_mapped",
+          "mapping_note": "The official term is kept as written and not mapped to a catalog outcome."
+        }
+      ],
+      "limitations": [
+        "Leakage is neither shown nor excluded.",
+        "The two-person external review is deferred."
+      ],
+      "reassess_when": [
+        "A new version of the official assessment is committed",
+        "Evidence of the term at first disbursement appears"
+      ],
+      "decision_context": {
+        "record_id": "ftc:decision-context:us-sba.7a.first-disbursement",
+        "record_version": 1
+      }
+    },
+    {
+      "schema_version": "0.1.1",
+      "record_type": "assessment",
+      "record_id": "ftc:assessment:us-sba.7a.sba7a-36m.origination.term-years.performance",
+      "record_version": 1,
+      "created_at": "2026-12-27T12:54:02Z",
+      "prepared_by": {
+        "actor_id": "project-owner-003",
+        "actor_type": "person"
+      },
+      "ai_contribution": {
+        "level": "drafted",
+        "system": "Claude",
+        "description": "Claude read the pinned repository files and wrote this record. The named person answers for it and had not reviewed it when it was written."
+      },
+      "family": "model_performance_impact",
+      "subject": {
+        "record_id": "ftc:feature-usage:us-sba.7a.sba7a-36m.origination.term-years",
+        "record_version": 1
+      },
+      "authority": "external_reference",
+      "scope": "The effect of later term values on the published results of sba7a-36m/origination.",
+      "evidence_coverage": "held_by_authoritative_source",
+      "authoritative_source": {
+        "location": {
+          "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+          "path": "reports/sba-term-assessment.json",
+          "file_sha256": "f65adb00c33b06651d8e3c43f8889daa625b98562740c5bfd2205602fdba0148",
+          "json_pointer": "/unresolved_questions/2/status"
+        },
+        "findings_copied": false
+      },
+      "source_terms": [
+        {
+          "vocabulary": "other",
+          "term": "not_demonstrated",
+          "location": {
+            "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+            "path": "reports/sba-term-assessment.json",
+            "file_sha256": "f65adb00c33b06651d8e3c43f8889daa625b98562740c5bfd2205602fdba0148",
+            "json_pointer": "/unresolved_questions/2/status"
+          },
+          "mapping": "not_mapped",
+          "mapping_note": "Status of the official question whether later term values inflated the four direct-feature models."
+        },
+        {
+          "vocabulary": "sba.reassessment_status",
+          "term": "required",
+          "location": {
+            "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+            "path": "reports/sba-term-assessment.json",
+            "file_sha256": "f65adb00c33b06651d8e3c43f8889daa625b98562740c5bfd2205602fdba0148",
+            "json_pointer": "/direct_feature_dependencies/0/reassessment_status"
+          },
+          "mapping": "not_mapped",
+          "mapping_note": "The official term is kept as written and not mapped to a catalog outcome."
+        }
+      ],
+      "limitations": [
+        "An open question is no evidence of an effect or of its absence.",
+        "The two-person external review is deferred."
+      ],
+      "reassess_when": [
+        "A new version of the official assessment is committed",
+        "A test of the effect is approved and completed"
+      ]
+    },
+    {
+      "schema_version": "0.1.1",
+      "record_type": "assessment",
+      "record_id": "ftc:assessment:us-sba.7a.sba-challengers.logistic.term-years.leakage",
+      "record_version": 1,
+      "created_at": "2026-12-27T12:54:02Z",
+      "prepared_by": {
+        "actor_id": "project-owner-003",
+        "actor_type": "person"
+      },
+      "ai_contribution": {
+        "level": "drafted",
+        "system": "Claude",
+        "description": "Claude read the pinned repository files and wrote this record. The named person answers for it and had not reviewed it when it was written."
+      },
+      "family": "feature_leakage",
+      "subject": {
+        "record_id": "ftc:feature-usage:us-sba.7a.sba-challengers.logistic.term-years",
+        "record_version": 1
+      },
+      "authority": "external_reference",
+      "scope": "The use of term_years by sba-challengers/logistic, with first disbursement as the date-only study anchor.",
+      "evidence_coverage": "held_by_authoritative_source",
+      "authoritative_source": {
+        "location": {
+          "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+          "path": "reports/sba-term-assessment.json",
+          "file_sha256": "f65adb00c33b06651d8e3c43f8889daa625b98562740c5bfd2205602fdba0148",
+          "json_pointer": "/direct_feature_dependencies/1/leakage_status"
+        },
+        "findings_copied": false
+      },
+      "source_terms": [
+        {
+          "vocabulary": "sba.leakage_status",
+          "term": "potential_not_proven",
+          "location": {
+            "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+            "path": "reports/sba-term-assessment.json",
+            "file_sha256": "f65adb00c33b06651d8e3c43f8889daa625b98562740c5bfd2205602fdba0148",
+            "json_pointer": "/direct_feature_dependencies/1/leakage_status"
+          },
+          "mapping": "not_mapped",
+          "mapping_note": "The official term is kept as written and not mapped to a catalog outcome."
+        },
+        {
+          "vocabulary": "sba.model_input_status",
+          "term": "direct_model_input",
+          "location": {
+            "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+            "path": "reports/sba-term-assessment.json",
+            "file_sha256": "f65adb00c33b06651d8e3c43f8889daa625b98562740c5bfd2205602fdba0148",
+            "json_pointer": "/direct_feature_dependencies/1/model_input_status"
+          },
+          "mapping": "not_mapped",
+          "mapping_note": "The official term is kept as written and not mapped to a catalog outcome."
+        }
+      ],
+      "limitations": [
+        "Leakage is neither shown nor excluded.",
+        "The two-person external review is deferred."
+      ],
+      "reassess_when": [
+        "A new version of the official assessment is committed",
+        "Evidence of the term at first disbursement appears"
+      ],
+      "decision_context": {
+        "record_id": "ftc:decision-context:us-sba.7a.first-disbursement",
+        "record_version": 1
+      }
+    },
+    {
+      "schema_version": "0.1.1",
+      "record_type": "assessment",
+      "record_id": "ftc:assessment:us-sba.7a.sba-challengers.logistic.term-years.performance",
+      "record_version": 1,
+      "created_at": "2026-12-27T12:54:02Z",
+      "prepared_by": {
+        "actor_id": "project-owner-003",
+        "actor_type": "person"
+      },
+      "ai_contribution": {
+        "level": "drafted",
+        "system": "Claude",
+        "description": "Claude read the pinned repository files and wrote this record. The named person answers for it and had not reviewed it when it was written."
+      },
+      "family": "model_performance_impact",
+      "subject": {
+        "record_id": "ftc:feature-usage:us-sba.7a.sba-challengers.logistic.term-years",
+        "record_version": 1
+      },
+      "authority": "external_reference",
+      "scope": "The effect of later term values on the published results of sba-challengers/logistic.",
+      "evidence_coverage": "held_by_authoritative_source",
+      "authoritative_source": {
+        "location": {
+          "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+          "path": "reports/sba-term-assessment.json",
+          "file_sha256": "f65adb00c33b06651d8e3c43f8889daa625b98562740c5bfd2205602fdba0148",
+          "json_pointer": "/unresolved_questions/2/status"
+        },
+        "findings_copied": false
+      },
+      "source_terms": [
+        {
+          "vocabulary": "other",
+          "term": "not_demonstrated",
+          "location": {
+            "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+            "path": "reports/sba-term-assessment.json",
+            "file_sha256": "f65adb00c33b06651d8e3c43f8889daa625b98562740c5bfd2205602fdba0148",
+            "json_pointer": "/unresolved_questions/2/status"
+          },
+          "mapping": "not_mapped",
+          "mapping_note": "Status of the official question whether later term values inflated the four direct-feature models."
+        },
+        {
+          "vocabulary": "sba.reassessment_status",
+          "term": "required",
+          "location": {
+            "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+            "path": "reports/sba-term-assessment.json",
+            "file_sha256": "f65adb00c33b06651d8e3c43f8889daa625b98562740c5bfd2205602fdba0148",
+            "json_pointer": "/direct_feature_dependencies/1/reassessment_status"
+          },
+          "mapping": "not_mapped",
+          "mapping_note": "The official term is kept as written and not mapped to a catalog outcome."
+        }
+      ],
+      "limitations": [
+        "An open question is no evidence of an effect or of its absence.",
+        "The two-person external review is deferred."
+      ],
+      "reassess_when": [
+        "A new version of the official assessment is committed",
+        "A test of the effect is approved and completed"
+      ]
+    },
+    {
+      "schema_version": "0.1.1",
+      "record_type": "assessment",
+      "record_id": "ftc:assessment:us-sba.7a.sba-challengers.spline_logistic.term-years.leakage",
+      "record_version": 1,
+      "created_at": "2026-12-27T12:54:02Z",
+      "prepared_by": {
+        "actor_id": "project-owner-003",
+        "actor_type": "person"
+      },
+      "ai_contribution": {
+        "level": "drafted",
+        "system": "Claude",
+        "description": "Claude read the pinned repository files and wrote this record. The named person answers for it and had not reviewed it when it was written."
+      },
+      "family": "feature_leakage",
+      "subject": {
+        "record_id": "ftc:feature-usage:us-sba.7a.sba-challengers.spline_logistic.term-years",
+        "record_version": 1
+      },
+      "authority": "external_reference",
+      "scope": "The use of term_years by sba-challengers/spline_logistic, with first disbursement as the date-only study anchor.",
+      "evidence_coverage": "held_by_authoritative_source",
+      "authoritative_source": {
+        "location": {
+          "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+          "path": "reports/sba-term-assessment.json",
+          "file_sha256": "f65adb00c33b06651d8e3c43f8889daa625b98562740c5bfd2205602fdba0148",
+          "json_pointer": "/direct_feature_dependencies/2/leakage_status"
+        },
+        "findings_copied": false
+      },
+      "source_terms": [
+        {
+          "vocabulary": "sba.leakage_status",
+          "term": "potential_not_proven",
+          "location": {
+            "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+            "path": "reports/sba-term-assessment.json",
+            "file_sha256": "f65adb00c33b06651d8e3c43f8889daa625b98562740c5bfd2205602fdba0148",
+            "json_pointer": "/direct_feature_dependencies/2/leakage_status"
+          },
+          "mapping": "not_mapped",
+          "mapping_note": "The official term is kept as written and not mapped to a catalog outcome."
+        },
+        {
+          "vocabulary": "sba.model_input_status",
+          "term": "direct_model_input",
+          "location": {
+            "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+            "path": "reports/sba-term-assessment.json",
+            "file_sha256": "f65adb00c33b06651d8e3c43f8889daa625b98562740c5bfd2205602fdba0148",
+            "json_pointer": "/direct_feature_dependencies/2/model_input_status"
+          },
+          "mapping": "not_mapped",
+          "mapping_note": "The official term is kept as written and not mapped to a catalog outcome."
+        }
+      ],
+      "limitations": [
+        "Leakage is neither shown nor excluded.",
+        "The two-person external review is deferred."
+      ],
+      "reassess_when": [
+        "A new version of the official assessment is committed",
+        "Evidence of the term at first disbursement appears"
+      ],
+      "decision_context": {
+        "record_id": "ftc:decision-context:us-sba.7a.first-disbursement",
+        "record_version": 1
+      }
+    },
+    {
+      "schema_version": "0.1.1",
+      "record_type": "assessment",
+      "record_id": "ftc:assessment:us-sba.7a.sba-challengers.spline_logistic.term-years.performance",
+      "record_version": 1,
+      "created_at": "2026-12-27T12:54:02Z",
+      "prepared_by": {
+        "actor_id": "project-owner-003",
+        "actor_type": "person"
+      },
+      "ai_contribution": {
+        "level": "drafted",
+        "system": "Claude",
+        "description": "Claude read the pinned repository files and wrote this record. The named person answers for it and had not reviewed it when it was written."
+      },
+      "family": "model_performance_impact",
+      "subject": {
+        "record_id": "ftc:feature-usage:us-sba.7a.sba-challengers.spline_logistic.term-years",
+        "record_version": 1
+      },
+      "authority": "external_reference",
+      "scope": "The effect of later term values on the published results of sba-challengers/spline_logistic.",
+      "evidence_coverage": "held_by_authoritative_source",
+      "authoritative_source": {
+        "location": {
+          "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+          "path": "reports/sba-term-assessment.json",
+          "file_sha256": "f65adb00c33b06651d8e3c43f8889daa625b98562740c5bfd2205602fdba0148",
+          "json_pointer": "/unresolved_questions/2/status"
+        },
+        "findings_copied": false
+      },
+      "source_terms": [
+        {
+          "vocabulary": "other",
+          "term": "not_demonstrated",
+          "location": {
+            "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+            "path": "reports/sba-term-assessment.json",
+            "file_sha256": "f65adb00c33b06651d8e3c43f8889daa625b98562740c5bfd2205602fdba0148",
+            "json_pointer": "/unresolved_questions/2/status"
+          },
+          "mapping": "not_mapped",
+          "mapping_note": "Status of the official question whether later term values inflated the four direct-feature models."
+        },
+        {
+          "vocabulary": "sba.reassessment_status",
+          "term": "required",
+          "location": {
+            "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+            "path": "reports/sba-term-assessment.json",
+            "file_sha256": "f65adb00c33b06651d8e3c43f8889daa625b98562740c5bfd2205602fdba0148",
+            "json_pointer": "/direct_feature_dependencies/2/reassessment_status"
+          },
+          "mapping": "not_mapped",
+          "mapping_note": "The official term is kept as written and not mapped to a catalog outcome."
+        }
+      ],
+      "limitations": [
+        "An open question is no evidence of an effect or of its absence.",
+        "The two-person external review is deferred."
+      ],
+      "reassess_when": [
+        "A new version of the official assessment is committed",
+        "A test of the effect is approved and completed"
+      ]
+    },
+    {
+      "schema_version": "0.1.1",
+      "record_type": "assessment",
+      "record_id": "ftc:assessment:us-sba.7a.sba-challengers.hist_boost.term-years.leakage",
+      "record_version": 1,
+      "created_at": "2026-12-27T12:54:02Z",
+      "prepared_by": {
+        "actor_id": "project-owner-003",
+        "actor_type": "person"
+      },
+      "ai_contribution": {
+        "level": "drafted",
+        "system": "Claude",
+        "description": "Claude read the pinned repository files and wrote this record. The named person answers for it and had not reviewed it when it was written."
+      },
+      "family": "feature_leakage",
+      "subject": {
+        "record_id": "ftc:feature-usage:us-sba.7a.sba-challengers.hist_boost.term-years",
+        "record_version": 1
+      },
+      "authority": "external_reference",
+      "scope": "The use of term_years by sba-challengers/hist_boost, with first disbursement as the date-only study anchor.",
+      "evidence_coverage": "held_by_authoritative_source",
+      "authoritative_source": {
+        "location": {
+          "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+          "path": "reports/sba-term-assessment.json",
+          "file_sha256": "f65adb00c33b06651d8e3c43f8889daa625b98562740c5bfd2205602fdba0148",
+          "json_pointer": "/direct_feature_dependencies/3/leakage_status"
+        },
+        "findings_copied": false
+      },
+      "source_terms": [
+        {
+          "vocabulary": "sba.leakage_status",
+          "term": "potential_not_proven",
+          "location": {
+            "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+            "path": "reports/sba-term-assessment.json",
+            "file_sha256": "f65adb00c33b06651d8e3c43f8889daa625b98562740c5bfd2205602fdba0148",
+            "json_pointer": "/direct_feature_dependencies/3/leakage_status"
+          },
+          "mapping": "not_mapped",
+          "mapping_note": "The official term is kept as written and not mapped to a catalog outcome."
+        },
+        {
+          "vocabulary": "sba.model_input_status",
+          "term": "direct_model_input",
+          "location": {
+            "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+            "path": "reports/sba-term-assessment.json",
+            "file_sha256": "f65adb00c33b06651d8e3c43f8889daa625b98562740c5bfd2205602fdba0148",
+            "json_pointer": "/direct_feature_dependencies/3/model_input_status"
+          },
+          "mapping": "not_mapped",
+          "mapping_note": "The official term is kept as written and not mapped to a catalog outcome."
+        }
+      ],
+      "limitations": [
+        "Leakage is neither shown nor excluded.",
+        "The two-person external review is deferred."
+      ],
+      "reassess_when": [
+        "A new version of the official assessment is committed",
+        "Evidence of the term at first disbursement appears"
+      ],
+      "decision_context": {
+        "record_id": "ftc:decision-context:us-sba.7a.first-disbursement",
+        "record_version": 1
+      }
+    },
+    {
+      "schema_version": "0.1.1",
+      "record_type": "assessment",
+      "record_id": "ftc:assessment:us-sba.7a.sba-challengers.hist_boost.term-years.performance",
+      "record_version": 1,
+      "created_at": "2026-12-27T12:54:02Z",
+      "prepared_by": {
+        "actor_id": "project-owner-003",
+        "actor_type": "person"
+      },
+      "ai_contribution": {
+        "level": "drafted",
+        "system": "Claude",
+        "description": "Claude read the pinned repository files and wrote this record. The named person answers for it and had not reviewed it when it was written."
+      },
+      "family": "model_performance_impact",
+      "subject": {
+        "record_id": "ftc:feature-usage:us-sba.7a.sba-challengers.hist_boost.term-years",
+        "record_version": 1
+      },
+      "authority": "external_reference",
+      "scope": "The effect of later term values on the published results of sba-challengers/hist_boost.",
+      "evidence_coverage": "held_by_authoritative_source",
+      "authoritative_source": {
+        "location": {
+          "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+          "path": "reports/sba-term-assessment.json",
+          "file_sha256": "f65adb00c33b06651d8e3c43f8889daa625b98562740c5bfd2205602fdba0148",
+          "json_pointer": "/unresolved_questions/2/status"
+        },
+        "findings_copied": false
+      },
+      "source_terms": [
+        {
+          "vocabulary": "other",
+          "term": "not_demonstrated",
+          "location": {
+            "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+            "path": "reports/sba-term-assessment.json",
+            "file_sha256": "f65adb00c33b06651d8e3c43f8889daa625b98562740c5bfd2205602fdba0148",
+            "json_pointer": "/unresolved_questions/2/status"
+          },
+          "mapping": "not_mapped",
+          "mapping_note": "Status of the official question whether later term values inflated the four direct-feature models."
+        },
+        {
+          "vocabulary": "sba.reassessment_status",
+          "term": "required",
+          "location": {
+            "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+            "path": "reports/sba-term-assessment.json",
+            "file_sha256": "f65adb00c33b06651d8e3c43f8889daa625b98562740c5bfd2205602fdba0148",
+            "json_pointer": "/direct_feature_dependencies/3/reassessment_status"
+          },
+          "mapping": "not_mapped",
+          "mapping_note": "The official term is kept as written and not mapped to a catalog outcome."
+        }
+      ],
+      "limitations": [
+        "An open question is no evidence of an effect or of its absence.",
+        "The two-person external review is deferred."
+      ],
+      "reassess_when": [
+        "A new version of the official assessment is committed",
+        "A test of the effect is approved and completed"
+      ]
+    },
+    {
+      "schema_version": "0.1.1",
+      "record_type": "assessment",
+      "record_id": "ftc:assessment:us-sba.7a.prepare.positive-term-filter.selection",
+      "record_version": 1,
+      "created_at": "2026-12-27T12:54:02Z",
+      "prepared_by": {
+        "actor_id": "project-owner-003",
+        "actor_type": "person"
+      },
+      "ai_contribution": {
+        "level": "drafted",
+        "system": "Claude",
+        "description": "Claude read the pinned repository files and wrote this record. The named person answers for it and had not reviewed it when it was written."
+      },
+      "family": "post_decision_selection",
+      "subject": {
+        "record_id": "ftc:feature-usage:us-sba.7a.prepare.positive-term-filter",
+        "record_version": 1
+      },
+      "authority": "external_reference",
+      "scope": "The effect of the rule TermInMonths > 0 on which loans the studies use.",
+      "evidence_coverage": "held_by_authoritative_source",
+      "authoritative_source": {
+        "location": {
+          "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+          "path": "reports/sba-term-assessment.json",
+          "file_sha256": "f65adb00c33b06651d8e3c43f8889daa625b98562740c5bfd2205602fdba0148",
+          "json_pointer": "/sample_selection_dependencies"
+        },
+        "findings_copied": false
+      },
+      "source_terms": [
+        {
+          "vocabulary": "sba.model_input_status",
+          "term": "not_a_model_input",
+          "location": {
+            "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+            "path": "reports/sba-term-assessment.json",
+            "file_sha256": "f65adb00c33b06651d8e3c43f8889daa625b98562740c5bfd2205602fdba0148",
+            "json_pointer": "/sample_selection_dependencies/models/0/model_input_status"
+          },
+          "mapping": "not_mapped",
+          "mapping_note": "Stated at this place for sba-holdout-2022/logistic_without_term."
+        },
+        {
+          "vocabulary": "sba.reassessment_status",
+          "term": "not_required",
+          "location": {
+            "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+            "path": "reports/sba-term-assessment.json",
+            "file_sha256": "f65adb00c33b06651d8e3c43f8889daa625b98562740c5bfd2205602fdba0148",
+            "json_pointer": "/sample_selection_dependencies/models/0/reassessment_status"
+          },
+          "mapping": "not_mapped",
+          "mapping_note": "Stated at this place for sba-holdout-2022/logistic_without_term."
+        },
+        {
+          "vocabulary": "sba.reassessment_status",
+          "term": "pending_quantification",
+          "location": {
+            "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+            "path": "reports/sba-term-assessment.json",
+            "file_sha256": "f65adb00c33b06651d8e3c43f8889daa625b98562740c5bfd2205602fdba0148",
+            "json_pointer": "/pending_quantification/0/reassessment_status"
+          },
+          "mapping": "not_mapped",
+          "mapping_note": "Stated at this place for sba7a-36m/amount_only."
+        },
+        {
+          "vocabulary": "sba.reassessment_status",
+          "term": "follows_parent",
+          "location": {
+            "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+            "path": "reports/sba-term-assessment.json",
+            "file_sha256": "f65adb00c33b06651d8e3c43f8889daa625b98562740c5bfd2205602fdba0148",
+            "json_pointer": "/derived_results/1/reassessment_status"
+          },
+          "mapping": "not_mapped",
+          "mapping_note": "Stated at this place for sba-capacity-2022."
+        },
+        {
+          "vocabulary": "sba.model_input_status",
+          "term": "not_a_model_input",
+          "location": {
+            "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+            "path": "reports/sba-term-assessment.json",
+            "file_sha256": "f65adb00c33b06651d8e3c43f8889daa625b98562740c5bfd2205602fdba0148",
+            "json_pointer": "/sample_selection_dependencies/models/1/model_input_status"
+          },
+          "mapping": "not_mapped",
+          "mapping_note": "Stated at this place for sba-holdout-2022/hist_boost_without_term."
+        },
+        {
+          "vocabulary": "sba.model_input_status",
+          "term": "not_a_model_input",
+          "location": {
+            "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+            "path": "reports/sba-term-assessment.json",
+            "file_sha256": "f65adb00c33b06651d8e3c43f8889daa625b98562740c5bfd2205602fdba0148",
+            "json_pointer": "/sample_selection_dependencies/models/2/model_input_status"
+          },
+          "mapping": "not_mapped",
+          "mapping_note": "Stated at this place for sba-calibration-2023/hist_boost_without_term."
+        },
+        {
+          "vocabulary": "sba.model_input_status",
+          "term": "not_a_model_input",
+          "location": {
+            "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+            "path": "reports/sba-term-assessment.json",
+            "file_sha256": "f65adb00c33b06651d8e3c43f8889daa625b98562740c5bfd2205602fdba0148",
+            "json_pointer": "/pending_quantification/0/model_input_status"
+          },
+          "mapping": "not_mapped",
+          "mapping_note": "Stated at this place for sba7a-36m/amount_only."
+        },
+        {
+          "vocabulary": "sba.model_input_status",
+          "term": "not_a_model_input",
+          "location": {
+            "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+            "path": "reports/sba-term-assessment.json",
+            "file_sha256": "f65adb00c33b06651d8e3c43f8889daa625b98562740c5bfd2205602fdba0148",
+            "json_pointer": "/pending_quantification/1/model_input_status"
+          },
+          "mapping": "not_mapped",
+          "mapping_note": "Stated at this place for sba-challengers/hist_boost_without_term."
+        },
+        {
+          "vocabulary": "sba.model_input_status",
+          "term": "not_a_model_input",
+          "location": {
+            "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+            "path": "reports/sba-term-assessment.json",
+            "file_sha256": "f65adb00c33b06651d8e3c43f8889daa625b98562740c5bfd2205602fdba0148",
+            "json_pointer": "/pending_quantification/2/model_input_status"
+          },
+          "mapping": "not_mapped",
+          "mapping_note": "Stated at this place for sba-challengers/logistic_without_term."
+        },
+        {
+          "vocabulary": "sba.reassessment_status",
+          "term": "not_required",
+          "location": {
+            "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+            "path": "reports/sba-term-assessment.json",
+            "file_sha256": "f65adb00c33b06651d8e3c43f8889daa625b98562740c5bfd2205602fdba0148",
+            "json_pointer": "/sample_selection_dependencies/models/1/reassessment_status"
+          },
+          "mapping": "not_mapped",
+          "mapping_note": "Stated at this place for sba-holdout-2022/hist_boost_without_term."
+        },
+        {
+          "vocabulary": "sba.reassessment_status",
+          "term": "not_required",
+          "location": {
+            "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+            "path": "reports/sba-term-assessment.json",
+            "file_sha256": "f65adb00c33b06651d8e3c43f8889daa625b98562740c5bfd2205602fdba0148",
+            "json_pointer": "/sample_selection_dependencies/models/2/reassessment_status"
+          },
+          "mapping": "not_mapped",
+          "mapping_note": "Stated at this place for sba-calibration-2023/hist_boost_without_term."
+        },
+        {
+          "vocabulary": "sba.reassessment_status",
+          "term": "pending_quantification",
+          "location": {
+            "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+            "path": "reports/sba-term-assessment.json",
+            "file_sha256": "f65adb00c33b06651d8e3c43f8889daa625b98562740c5bfd2205602fdba0148",
+            "json_pointer": "/pending_quantification/1/reassessment_status"
+          },
+          "mapping": "not_mapped",
+          "mapping_note": "Stated at this place for sba-challengers/hist_boost_without_term."
+        },
+        {
+          "vocabulary": "sba.reassessment_status",
+          "term": "pending_quantification",
+          "location": {
+            "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+            "path": "reports/sba-term-assessment.json",
+            "file_sha256": "f65adb00c33b06651d8e3c43f8889daa625b98562740c5bfd2205602fdba0148",
+            "json_pointer": "/pending_quantification/2/reassessment_status"
+          },
+          "mapping": "not_mapped",
+          "mapping_note": "Stated at this place for sba-challengers/logistic_without_term."
+        },
+        {
+          "vocabulary": "sba.reassessment_status",
+          "term": "follows_parent",
+          "location": {
+            "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+            "path": "reports/sba-term-assessment.json",
+            "file_sha256": "f65adb00c33b06651d8e3c43f8889daa625b98562740c5bfd2205602fdba0148",
+            "json_pointer": "/derived_results/0/reassessment_status"
+          },
+          "mapping": "not_mapped",
+          "mapping_note": "Stated at this place for sba-temporal-sensitivity."
+        },
+        {
+          "vocabulary": "sba.reassessment_status",
+          "term": "follows_parent",
+          "location": {
+            "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+            "path": "reports/sba-term-assessment.json",
+            "file_sha256": "f65adb00c33b06651d8e3c43f8889daa625b98562740c5bfd2205602fdba0148",
+            "json_pointer": "/derived_results/2/reassessment_status"
+          },
+          "mapping": "not_mapped",
+          "mapping_note": "Stated at this place for sba-intervention-2022."
+        },
+        {
+          "vocabulary": "sba.reassessment_status",
+          "term": "follows_parent",
+          "location": {
+            "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+            "path": "reports/sba-term-assessment.json",
+            "file_sha256": "f65adb00c33b06651d8e3c43f8889daa625b98562740c5bfd2205602fdba0148",
+            "json_pointer": "/derived_results/3/reassessment_status"
+          },
+          "mapping": "not_mapped",
+          "mapping_note": "Stated at this place for sba-snapshot-queues."
+        }
+      ],
+      "limitations": [
+        "Protected counts and their published limits are not repeated.",
+        "The filter reads the later published value.",
+        "The two-person external review is deferred."
+      ],
+      "reassess_when": [
+        "A new version of the official assessment is committed",
+        "The filter or a cohort changes"
+      ],
+      "decision_context": {
+        "record_id": "ftc:decision-context:us-sba.7a.first-disbursement",
+        "record_version": 1
+      }
+    },
+    {
+      "schema_version": "0.1.1",
+      "record_type": "review-record",
+      "record_id": "ftc:review-record:us-sba.7a-foia.terminmonths.availability-at-original-approval.external-review-deferred",
+      "record_version": 1,
+      "created_at": "2026-12-27T12:54:02Z",
+      "prepared_by": {
+        "actor_id": "project-owner-003",
+        "actor_type": "person"
+      },
+      "ai_contribution": {
+        "level": "drafted",
+        "system": "Claude",
+        "description": "Claude read the pinned repository files and wrote this record. The named person answers for it and had not reviewed it when it was written."
+      },
+      "reviewed_record": {
+        "record_id": "ftc:assessment:us-sba.7a-foia.terminmonths.availability-at-original-approval",
+        "record_version": 1,
+        "record_sha256": "c027b7f55de9c806a525212ecfc1a4a24432225bd69a0634cc71528bca9cce83"
+      },
+      "status": "external_review_deferred",
+      "deferral": {
+        "reason": "The project owner deferred the external review. No external reviewer is named in the project.",
+        "open_items": [
+          "Independent consistency review by two people"
+        ],
+        "reviewers": {
+          "state": "not_investigated",
+          "open_question": "Which two people will review this record?"
+        }
+      },
+      "visible_notice": "The two-person external review is deferred. Nobody has independently reviewed this assessment.",
+      "review_process": {
+        "process_id": "us-sba.7a-foia.terminmonths.availability-at-original-approval.consistency-1",
+        "kind": "two_person_consistency"
+      }
+    },
+    {
+      "schema_version": "0.1.1",
+      "record_type": "review-record",
+      "record_id": "ftc:review-record:us-sba.7a-foia.terminmonths.availability-at-first-disbursement.external-review-deferred",
+      "record_version": 1,
+      "created_at": "2026-12-27T12:54:02Z",
+      "prepared_by": {
+        "actor_id": "project-owner-003",
+        "actor_type": "person"
+      },
+      "ai_contribution": {
+        "level": "drafted",
+        "system": "Claude",
+        "description": "Claude read the pinned repository files and wrote this record. The named person answers for it and had not reviewed it when it was written."
+      },
+      "reviewed_record": {
+        "record_id": "ftc:assessment:us-sba.7a-foia.terminmonths.availability-at-first-disbursement",
+        "record_version": 1,
+        "record_sha256": "3a24d540104e945ed2e96d5d781eecf16cc67957ff9746b5730126d917820940"
+      },
+      "status": "external_review_deferred",
+      "deferral": {
+        "reason": "The project owner deferred the external review. No external reviewer is named in the project.",
+        "open_items": [
+          "Independent consistency review by two people"
+        ],
+        "reviewers": {
+          "state": "not_investigated",
+          "open_question": "Which two people will review this record?"
+        }
+      },
+      "visible_notice": "The two-person external review is deferred. Nobody has independently reviewed this assessment.",
+      "review_process": {
+        "process_id": "us-sba.7a-foia.terminmonths.availability-at-first-disbursement.consistency-1",
+        "kind": "two_person_consistency"
+      }
+    }
+  ]
+}

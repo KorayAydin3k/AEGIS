@@ -1,0 +1,2621 @@
+{
+  "records": [
+    {
+      "schema_version": "0.1.1",
+      "record_type": "derivation",
+      "record_id": "ftc:derivation:us-sec.abs-ee.bridgecrest.delinquency-zero-filled",
+      "record_version": 1,
+      "created_at": "2026-12-27T15:25:00Z",
+      "prepared_by": {
+        "actor_id": "project-owner-003",
+        "actor_type": "person"
+      },
+      "ai_contribution": {
+        "level": "drafted",
+        "system": "Claude",
+        "description": "Claude read the pinned repository files and wrote this record. The named person answers for it and had not reviewed it when it was written."
+      },
+      "pipeline": "cohort() in auto_panel.py, reused by auto-transfer and auto-exeter",
+      "kind": "fixed_rule",
+      "inputs": [
+        {
+          "input": {
+            "record_id": "ftc:source-field:us-sec.abs-ee.bridgecrest.currentdelinquencystatus",
+            "record_version": 1
+          },
+          "requirement": "optional_with_fallback",
+          "fallback": "An absent value becomes 0."
+        }
+      ],
+      "rule": "The reported status, or zero when it is absent.",
+      "established_at": [
+        {
+          "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+          "path": "benchmarks/auto_panel.py",
+          "file_sha256": "d47a764ad870e3e066718a2c32597778e73b694974dc3a1804086ecb4dd0eec9",
+          "lines": {
+            "start": 93,
+            "end": 93
+          }
+        }
+      ],
+      "missing_value_behavior": {
+        "state": "present",
+        "value": "An absent status becomes 0.",
+        "source": {
+          "repository": {
+            "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+            "path": "benchmarks/auto_panel.py",
+            "file_sha256": "d47a764ad870e3e066718a2c32597778e73b694974dc3a1804086ecb4dd0eec9",
+            "lines": {
+              "start": 93,
+              "end": 93
+            }
+          }
+        }
+      },
+      "temporal_effect": {
+        "state": "present",
+        "value": "Fixed rule on one field. The expression uses no date.",
+        "source": {
+          "repository": {
+            "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+            "path": "benchmarks/auto_panel.py",
+            "file_sha256": "d47a764ad870e3e066718a2c32597778e73b694974dc3a1804086ecb4dd0eec9",
+            "lines": {
+              "start": 93,
+              "end": 93
+            }
+          }
+        }
+      },
+      "notes": "Catalog interpretation, not a statement of the code: a fixed rule on one value does not change when that value became known. After this step an absent status and a reported zero look the same. Only the separate indicator tells them apart."
+    },
+    {
+      "schema_version": "0.1.1",
+      "record_type": "derived-feature",
+      "record_id": "ftc:derived-feature:us-sec.abs-ee.bridgecrest.delinquency-zero-filled",
+      "record_version": 1,
+      "created_at": "2026-12-27T15:25:00Z",
+      "prepared_by": {
+        "actor_id": "project-owner-003",
+        "actor_type": "person"
+      },
+      "ai_contribution": {
+        "level": "drafted",
+        "system": "Claude",
+        "description": "Claude read the pinned repository files and wrote this record. The named person answers for it and had not reviewed it when it was written."
+      },
+      "feature_name": "delinquency_zero_filled",
+      "pipeline": "cohort() in auto_panel.py, reused by auto-transfer and auto-exeter",
+      "derivation": {
+        "record_id": "ftc:derivation:us-sec.abs-ee.bridgecrest.delinquency-zero-filled",
+        "record_version": 1
+      },
+      "meaning": {
+        "state": "present",
+        "value": "The reported status, with 0 where it is absent.",
+        "source": {
+          "repository": {
+            "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+            "path": "benchmarks/auto_panel.py",
+            "file_sha256": "d47a764ad870e3e066718a2c32597778e73b694974dc3a1804086ecb4dd0eec9",
+            "lines": {
+              "start": 93,
+              "end": 93
+            }
+          }
+        }
+      }
+    },
+    {
+      "schema_version": "0.1.1",
+      "record_type": "derivation",
+      "record_id": "ftc:derivation:us-sec.abs-ee.bridgecrest.missing-indicator",
+      "record_version": 1,
+      "created_at": "2026-12-27T15:25:00Z",
+      "prepared_by": {
+        "actor_id": "project-owner-003",
+        "actor_type": "person"
+      },
+      "ai_contribution": {
+        "level": "drafted",
+        "system": "Claude",
+        "description": "Claude read the pinned repository files and wrote this record. The named person answers for it and had not reviewed it when it was written."
+      },
+      "pipeline": "cohort() in auto_panel.py, reused by auto-transfer and auto-exeter",
+      "kind": "fixed_rule",
+      "inputs": [
+        {
+          "input": {
+            "record_id": "ftc:source-field:us-sec.abs-ee.bridgecrest.currentdelinquencystatus",
+            "record_version": 1
+          },
+          "requirement": "optional_with_fallback",
+          "fallback": "An absent value gives 1."
+        }
+      ],
+      "rule": "One when the status is absent, otherwise zero.",
+      "established_at": [
+        {
+          "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+          "path": "benchmarks/auto_panel.py",
+          "file_sha256": "d47a764ad870e3e066718a2c32597778e73b694974dc3a1804086ecb4dd0eec9",
+          "lines": {
+            "start": 93,
+            "end": 93
+          }
+        }
+      ],
+      "missing_value_behavior": {
+        "state": "present",
+        "value": "An absent status gives 1.",
+        "source": {
+          "repository": {
+            "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+            "path": "benchmarks/auto_panel.py",
+            "file_sha256": "d47a764ad870e3e066718a2c32597778e73b694974dc3a1804086ecb4dd0eec9",
+            "lines": {
+              "start": 93,
+              "end": 93
+            }
+          }
+        }
+      },
+      "temporal_effect": {
+        "state": "present",
+        "value": "Fixed rule on one field. The expression uses no date.",
+        "source": {
+          "repository": {
+            "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+            "path": "benchmarks/auto_panel.py",
+            "file_sha256": "d47a764ad870e3e066718a2c32597778e73b694974dc3a1804086ecb4dd0eec9",
+            "lines": {
+              "start": 93,
+              "end": 93
+            }
+          }
+        }
+      },
+      "notes": "Catalog interpretation, not a statement of the code: a fixed rule on one value does not change when that value became known."
+    },
+    {
+      "schema_version": "0.1.1",
+      "record_type": "derived-feature",
+      "record_id": "ftc:derived-feature:us-sec.abs-ee.bridgecrest.missing-indicator",
+      "record_version": 1,
+      "created_at": "2026-12-27T15:25:00Z",
+      "prepared_by": {
+        "actor_id": "project-owner-003",
+        "actor_type": "person"
+      },
+      "ai_contribution": {
+        "level": "drafted",
+        "system": "Claude",
+        "description": "Claude read the pinned repository files and wrote this record. The named person answers for it and had not reviewed it when it was written."
+      },
+      "feature_name": "missing_indicator",
+      "pipeline": "cohort() in auto_panel.py, reused by auto-transfer and auto-exeter",
+      "derivation": {
+        "record_id": "ftc:derivation:us-sec.abs-ee.bridgecrest.missing-indicator",
+        "record_version": 1
+      },
+      "meaning": {
+        "state": "present",
+        "value": "1 where the status is absent, otherwise 0.",
+        "source": {
+          "repository": {
+            "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+            "path": "benchmarks/auto_panel.py",
+            "file_sha256": "d47a764ad870e3e066718a2c32597778e73b694974dc3a1804086ecb4dd0eec9",
+            "lines": {
+              "start": 93,
+              "end": 93
+            }
+          }
+        }
+      }
+    },
+    {
+      "schema_version": "0.1.1",
+      "record_type": "derivation",
+      "record_id": "ftc:derivation:us-sec.abs-ee.exeter.delinquency-zero-filled",
+      "record_version": 1,
+      "created_at": "2026-12-27T15:25:00Z",
+      "prepared_by": {
+        "actor_id": "project-owner-003",
+        "actor_type": "person"
+      },
+      "ai_contribution": {
+        "level": "drafted",
+        "system": "Claude",
+        "description": "Claude read the pinned repository files and wrote this record. The named person answers for it and had not reviewed it when it was written."
+      },
+      "pipeline": "cohort() in auto_panel.py, reused by auto-transfer and auto-exeter",
+      "kind": "fixed_rule",
+      "inputs": [
+        {
+          "input": {
+            "record_id": "ftc:source-field:us-sec.abs-ee.exeter.currentdelinquencystatus",
+            "record_version": 1
+          },
+          "requirement": "optional_with_fallback",
+          "fallback": "An absent value becomes 0."
+        }
+      ],
+      "rule": "The reported status, or zero when it is absent.",
+      "established_at": [
+        {
+          "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+          "path": "benchmarks/auto_panel.py",
+          "file_sha256": "d47a764ad870e3e066718a2c32597778e73b694974dc3a1804086ecb4dd0eec9",
+          "lines": {
+            "start": 93,
+            "end": 93
+          }
+        }
+      ],
+      "missing_value_behavior": {
+        "state": "present",
+        "value": "An absent status becomes 0.",
+        "source": {
+          "repository": {
+            "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+            "path": "benchmarks/auto_panel.py",
+            "file_sha256": "d47a764ad870e3e066718a2c32597778e73b694974dc3a1804086ecb4dd0eec9",
+            "lines": {
+              "start": 93,
+              "end": 93
+            }
+          }
+        }
+      },
+      "temporal_effect": {
+        "state": "present",
+        "value": "Fixed rule on one field. The expression uses no date.",
+        "source": {
+          "repository": {
+            "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+            "path": "benchmarks/auto_panel.py",
+            "file_sha256": "d47a764ad870e3e066718a2c32597778e73b694974dc3a1804086ecb4dd0eec9",
+            "lines": {
+              "start": 93,
+              "end": 93
+            }
+          }
+        }
+      },
+      "notes": "Catalog interpretation, not a statement of the code: a fixed rule on one value does not change when that value became known. After this step an absent status and a reported zero look the same. Only the separate indicator tells them apart."
+    },
+    {
+      "schema_version": "0.1.1",
+      "record_type": "derived-feature",
+      "record_id": "ftc:derived-feature:us-sec.abs-ee.exeter.delinquency-zero-filled",
+      "record_version": 1,
+      "created_at": "2026-12-27T15:25:00Z",
+      "prepared_by": {
+        "actor_id": "project-owner-003",
+        "actor_type": "person"
+      },
+      "ai_contribution": {
+        "level": "drafted",
+        "system": "Claude",
+        "description": "Claude read the pinned repository files and wrote this record. The named person answers for it and had not reviewed it when it was written."
+      },
+      "feature_name": "delinquency_zero_filled",
+      "pipeline": "cohort() in auto_panel.py, reused by auto-transfer and auto-exeter",
+      "derivation": {
+        "record_id": "ftc:derivation:us-sec.abs-ee.exeter.delinquency-zero-filled",
+        "record_version": 1
+      },
+      "meaning": {
+        "state": "present",
+        "value": "The reported status, with 0 where it is absent.",
+        "source": {
+          "repository": {
+            "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+            "path": "benchmarks/auto_panel.py",
+            "file_sha256": "d47a764ad870e3e066718a2c32597778e73b694974dc3a1804086ecb4dd0eec9",
+            "lines": {
+              "start": 93,
+              "end": 93
+            }
+          }
+        }
+      }
+    },
+    {
+      "schema_version": "0.1.1",
+      "record_type": "derivation",
+      "record_id": "ftc:derivation:us-sec.abs-ee.exeter.missing-indicator",
+      "record_version": 1,
+      "created_at": "2026-12-27T15:25:00Z",
+      "prepared_by": {
+        "actor_id": "project-owner-003",
+        "actor_type": "person"
+      },
+      "ai_contribution": {
+        "level": "drafted",
+        "system": "Claude",
+        "description": "Claude read the pinned repository files and wrote this record. The named person answers for it and had not reviewed it when it was written."
+      },
+      "pipeline": "cohort() in auto_panel.py, reused by auto-transfer and auto-exeter",
+      "kind": "fixed_rule",
+      "inputs": [
+        {
+          "input": {
+            "record_id": "ftc:source-field:us-sec.abs-ee.exeter.currentdelinquencystatus",
+            "record_version": 1
+          },
+          "requirement": "optional_with_fallback",
+          "fallback": "An absent value gives 1."
+        }
+      ],
+      "rule": "One when the status is absent, otherwise zero.",
+      "established_at": [
+        {
+          "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+          "path": "benchmarks/auto_panel.py",
+          "file_sha256": "d47a764ad870e3e066718a2c32597778e73b694974dc3a1804086ecb4dd0eec9",
+          "lines": {
+            "start": 93,
+            "end": 93
+          }
+        }
+      ],
+      "missing_value_behavior": {
+        "state": "present",
+        "value": "An absent status gives 1.",
+        "source": {
+          "repository": {
+            "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+            "path": "benchmarks/auto_panel.py",
+            "file_sha256": "d47a764ad870e3e066718a2c32597778e73b694974dc3a1804086ecb4dd0eec9",
+            "lines": {
+              "start": 93,
+              "end": 93
+            }
+          }
+        }
+      },
+      "temporal_effect": {
+        "state": "present",
+        "value": "Fixed rule on one field. The expression uses no date.",
+        "source": {
+          "repository": {
+            "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+            "path": "benchmarks/auto_panel.py",
+            "file_sha256": "d47a764ad870e3e066718a2c32597778e73b694974dc3a1804086ecb4dd0eec9",
+            "lines": {
+              "start": 93,
+              "end": 93
+            }
+          }
+        }
+      },
+      "notes": "Catalog interpretation, not a statement of the code: a fixed rule on one value does not change when that value became known."
+    },
+    {
+      "schema_version": "0.1.1",
+      "record_type": "derived-feature",
+      "record_id": "ftc:derived-feature:us-sec.abs-ee.exeter.missing-indicator",
+      "record_version": 1,
+      "created_at": "2026-12-27T15:25:00Z",
+      "prepared_by": {
+        "actor_id": "project-owner-003",
+        "actor_type": "person"
+      },
+      "ai_contribution": {
+        "level": "drafted",
+        "system": "Claude",
+        "description": "Claude read the pinned repository files and wrote this record. The named person answers for it and had not reviewed it when it was written."
+      },
+      "feature_name": "missing_indicator",
+      "pipeline": "cohort() in auto_panel.py, reused by auto-transfer and auto-exeter",
+      "derivation": {
+        "record_id": "ftc:derivation:us-sec.abs-ee.exeter.missing-indicator",
+        "record_version": 1
+      },
+      "meaning": {
+        "state": "present",
+        "value": "1 where the status is absent, otherwise 0.",
+        "source": {
+          "repository": {
+            "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+            "path": "benchmarks/auto_panel.py",
+            "file_sha256": "d47a764ad870e3e066718a2c32597778e73b694974dc3a1804086ecb4dd0eec9",
+            "lines": {
+              "start": 93,
+              "end": 93
+            }
+          }
+        }
+      }
+    },
+    {
+      "schema_version": "0.1.1",
+      "record_type": "feature-usage",
+      "record_id": "ftc:feature-usage:us-sec.abs-ee.auto-transfer.logistic.delinquency-zero-filled",
+      "record_version": 1,
+      "created_at": "2026-12-27T15:25:00Z",
+      "prepared_by": {
+        "actor_id": "project-owner-003",
+        "actor_type": "person"
+      },
+      "ai_contribution": {
+        "level": "drafted",
+        "system": "Claude",
+        "description": "Claude read the pinned repository files and wrote this record. The named person answers for it and had not reviewed it when it was written."
+      },
+      "subject": {
+        "record_id": "ftc:derived-feature:us-sec.abs-ee.bridgecrest.delinquency-zero-filled",
+        "record_version": 1
+      },
+      "role": "derived_input",
+      "target": {
+        "kind": "model",
+        "identity_status": "code_location_only",
+        "description": "auto-transfer: logistic",
+        "definition": {
+          "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+          "path": "benchmarks/auto_transfer.py",
+          "file_sha256": "deea48fd169a293fa3df23f26e70f44887260b1d53c26dfa3ba29376a039f04c",
+          "lines": {
+            "start": 94,
+            "end": 94
+          }
+        }
+      },
+      "rule": "delinquency_zero_filled is the first input column of the logistic model, in training and in scoring.",
+      "established_at": [
+        {
+          "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+          "path": "benchmarks/auto_panel.py",
+          "file_sha256": "d47a764ad870e3e066718a2c32597778e73b694974dc3a1804086ecb4dd0eec9",
+          "lines": {
+            "start": 93,
+            "end": 95
+          }
+        },
+        {
+          "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+          "path": "benchmarks/auto_transfer.py",
+          "file_sha256": "deea48fd169a293fa3df23f26e70f44887260b1d53c26dfa3ba29376a039f04c",
+          "lines": {
+            "start": 17,
+            "end": 17
+          }
+        },
+        {
+          "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+          "path": "benchmarks/auto_transfer.py",
+          "file_sha256": "deea48fd169a293fa3df23f26e70f44887260b1d53c26dfa3ba29376a039f04c",
+          "lines": {
+            "start": 84,
+            "end": 85
+          }
+        },
+        {
+          "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+          "path": "benchmarks/auto_transfer.py",
+          "file_sha256": "deea48fd169a293fa3df23f26e70f44887260b1d53c26dfa3ba29376a039f04c",
+          "lines": {
+            "start": 87,
+            "end": 99
+          }
+        },
+        {
+          "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+          "path": "reports/auto-transfer.json",
+          "file_sha256": "9e75abe0f2ac422f8d68e6d053ca5b3b6ef67cb9b1c7342037c7d5e73c2a880c",
+          "json_pointer": "/features"
+        }
+      ],
+      "mapping_method": "manual",
+      "notes": "The model scores all three monthly contexts of this provider. The schema has room for one context, so none is named here. The logistic pipelines also standardize their inputs with means and scales learned from the training loans. This record treats that step as part of the model."
+    },
+    {
+      "schema_version": "0.1.1",
+      "record_type": "feature-usage",
+      "record_id": "ftc:feature-usage:us-sec.abs-ee.auto-transfer.boosting.delinquency-zero-filled",
+      "record_version": 1,
+      "created_at": "2026-12-27T15:25:00Z",
+      "prepared_by": {
+        "actor_id": "project-owner-003",
+        "actor_type": "person"
+      },
+      "ai_contribution": {
+        "level": "drafted",
+        "system": "Claude",
+        "description": "Claude read the pinned repository files and wrote this record. The named person answers for it and had not reviewed it when it was written."
+      },
+      "subject": {
+        "record_id": "ftc:derived-feature:us-sec.abs-ee.bridgecrest.delinquency-zero-filled",
+        "record_version": 1
+      },
+      "role": "derived_input",
+      "target": {
+        "kind": "model",
+        "identity_status": "code_location_only",
+        "description": "auto-transfer: boosting",
+        "definition": {
+          "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+          "path": "benchmarks/auto_transfer.py",
+          "file_sha256": "deea48fd169a293fa3df23f26e70f44887260b1d53c26dfa3ba29376a039f04c",
+          "lines": {
+            "start": 95,
+            "end": 95
+          }
+        }
+      },
+      "rule": "delinquency_zero_filled is the first input column of the boosting model, in training and in scoring.",
+      "established_at": [
+        {
+          "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+          "path": "benchmarks/auto_panel.py",
+          "file_sha256": "d47a764ad870e3e066718a2c32597778e73b694974dc3a1804086ecb4dd0eec9",
+          "lines": {
+            "start": 93,
+            "end": 95
+          }
+        },
+        {
+          "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+          "path": "benchmarks/auto_transfer.py",
+          "file_sha256": "deea48fd169a293fa3df23f26e70f44887260b1d53c26dfa3ba29376a039f04c",
+          "lines": {
+            "start": 17,
+            "end": 17
+          }
+        },
+        {
+          "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+          "path": "benchmarks/auto_transfer.py",
+          "file_sha256": "deea48fd169a293fa3df23f26e70f44887260b1d53c26dfa3ba29376a039f04c",
+          "lines": {
+            "start": 84,
+            "end": 85
+          }
+        },
+        {
+          "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+          "path": "benchmarks/auto_transfer.py",
+          "file_sha256": "deea48fd169a293fa3df23f26e70f44887260b1d53c26dfa3ba29376a039f04c",
+          "lines": {
+            "start": 87,
+            "end": 99
+          }
+        },
+        {
+          "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+          "path": "reports/auto-transfer.json",
+          "file_sha256": "9e75abe0f2ac422f8d68e6d053ca5b3b6ef67cb9b1c7342037c7d5e73c2a880c",
+          "json_pointer": "/features"
+        }
+      ],
+      "mapping_method": "manual",
+      "notes": "The model scores all three monthly contexts of this provider. The schema has room for one context, so none is named here."
+    },
+    {
+      "schema_version": "0.1.1",
+      "record_type": "feature-usage",
+      "record_id": "ftc:feature-usage:us-sec.abs-ee.bridgecrest-2024-1-pilot.status.delinquency-zero-filled",
+      "record_version": 1,
+      "created_at": "2026-12-27T15:25:00Z",
+      "prepared_by": {
+        "actor_id": "project-owner-003",
+        "actor_type": "person"
+      },
+      "ai_contribution": {
+        "level": "drafted",
+        "system": "Claude",
+        "description": "Claude read the pinned repository files and wrote this record. The named person answers for it and had not reviewed it when it was written."
+      },
+      "subject": {
+        "record_id": "ftc:derived-feature:us-sec.abs-ee.bridgecrest.delinquency-zero-filled",
+        "record_version": 1
+      },
+      "role": "derived_input",
+      "target": {
+        "kind": "model",
+        "identity_status": "code_location_only",
+        "description": "bridgecrest-2024-1-pilot: status",
+        "definition": {
+          "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+          "path": "benchmarks/auto_panel.py",
+          "file_sha256": "d47a764ad870e3e066718a2c32597778e73b694974dc3a1804086ecb4dd0eec9",
+          "lines": {
+            "start": 130,
+            "end": 132
+          }
+        }
+      },
+      "rule": "delinquency_zero_filled is the first input column of the status model, in training and in scoring.",
+      "established_at": [
+        {
+          "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+          "path": "benchmarks/auto_panel.py",
+          "file_sha256": "d47a764ad870e3e066718a2c32597778e73b694974dc3a1804086ecb4dd0eec9",
+          "lines": {
+            "start": 93,
+            "end": 95
+          }
+        },
+        {
+          "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+          "path": "benchmarks/auto_panel.py",
+          "file_sha256": "d47a764ad870e3e066718a2c32597778e73b694974dc3a1804086ecb4dd0eec9",
+          "lines": {
+            "start": 127,
+            "end": 133
+          }
+        },
+        {
+          "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+          "path": "docs/auto-panel.md",
+          "file_sha256": "8644493ce2977ce338b626e5438000b7450623c950464df319ef5a1bfb382b21",
+          "lines": {
+            "start": 30,
+            "end": 30
+          }
+        }
+      ],
+      "mapping_method": "manual",
+      "decision_context": {
+        "record_id": "ftc:decision-context:us-sec.abs-ee.bridgecrest.input-2026-08.outcome-2026-10",
+        "record_version": 1
+      },
+      "notes": "The pilot trains on the May 2026 file and scores the August 2026 file. The logistic pipelines also standardize their inputs with means and scales learned from the training loans. This record treats that step as part of the model."
+    },
+    {
+      "schema_version": "0.1.1",
+      "record_type": "feature-usage",
+      "record_id": "ftc:feature-usage:us-sec.abs-ee.bridgecrest-2024-1-pilot.status_balance.delinquency-zero-filled",
+      "record_version": 1,
+      "created_at": "2026-12-27T15:25:00Z",
+      "prepared_by": {
+        "actor_id": "project-owner-003",
+        "actor_type": "person"
+      },
+      "ai_contribution": {
+        "level": "drafted",
+        "system": "Claude",
+        "description": "Claude read the pinned repository files and wrote this record. The named person answers for it and had not reviewed it when it was written."
+      },
+      "subject": {
+        "record_id": "ftc:derived-feature:us-sec.abs-ee.bridgecrest.delinquency-zero-filled",
+        "record_version": 1
+      },
+      "role": "derived_input",
+      "target": {
+        "kind": "model",
+        "identity_status": "code_location_only",
+        "description": "bridgecrest-2024-1-pilot: status_balance",
+        "definition": {
+          "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+          "path": "benchmarks/auto_panel.py",
+          "file_sha256": "d47a764ad870e3e066718a2c32597778e73b694974dc3a1804086ecb4dd0eec9",
+          "lines": {
+            "start": 130,
+            "end": 132
+          }
+        }
+      },
+      "rule": "delinquency_zero_filled is the first input column of the status_balance model, in training and in scoring.",
+      "established_at": [
+        {
+          "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+          "path": "benchmarks/auto_panel.py",
+          "file_sha256": "d47a764ad870e3e066718a2c32597778e73b694974dc3a1804086ecb4dd0eec9",
+          "lines": {
+            "start": 93,
+            "end": 95
+          }
+        },
+        {
+          "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+          "path": "benchmarks/auto_panel.py",
+          "file_sha256": "d47a764ad870e3e066718a2c32597778e73b694974dc3a1804086ecb4dd0eec9",
+          "lines": {
+            "start": 127,
+            "end": 133
+          }
+        },
+        {
+          "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+          "path": "docs/auto-panel.md",
+          "file_sha256": "8644493ce2977ce338b626e5438000b7450623c950464df319ef5a1bfb382b21",
+          "lines": {
+            "start": 30,
+            "end": 30
+          }
+        }
+      ],
+      "mapping_method": "manual",
+      "decision_context": {
+        "record_id": "ftc:decision-context:us-sec.abs-ee.bridgecrest.input-2026-08.outcome-2026-10",
+        "record_version": 1
+      },
+      "notes": "The pilot trains on the May 2026 file and scores the August 2026 file. The logistic pipelines also standardize their inputs with means and scales learned from the training loans. This record treats that step as part of the model."
+    },
+    {
+      "schema_version": "0.1.1",
+      "record_type": "feature-usage",
+      "record_id": "ftc:feature-usage:us-sec.abs-ee.auto-exeter.logistic.delinquency-zero-filled",
+      "record_version": 1,
+      "created_at": "2026-12-27T15:25:00Z",
+      "prepared_by": {
+        "actor_id": "project-owner-003",
+        "actor_type": "person"
+      },
+      "ai_contribution": {
+        "level": "drafted",
+        "system": "Claude",
+        "description": "Claude read the pinned repository files and wrote this record. The named person answers for it and had not reviewed it when it was written."
+      },
+      "subject": {
+        "record_id": "ftc:derived-feature:us-sec.abs-ee.exeter.delinquency-zero-filled",
+        "record_version": 1
+      },
+      "role": "derived_input",
+      "target": {
+        "kind": "model",
+        "identity_status": "code_location_only",
+        "description": "auto-exeter: logistic",
+        "definition": {
+          "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+          "path": "benchmarks/auto_external.py",
+          "file_sha256": "9d038a2b2fa751abeb955b337a7791f30aa8342059a79de4d5b3d8c85c403596",
+          "lines": {
+            "start": 57,
+            "end": 57
+          }
+        }
+      },
+      "rule": "delinquency_zero_filled, taken from the Exeter file, is the first input column when the logistic model scores Exeter loans.",
+      "established_at": [
+        {
+          "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+          "path": "benchmarks/auto_panel.py",
+          "file_sha256": "d47a764ad870e3e066718a2c32597778e73b694974dc3a1804086ecb4dd0eec9",
+          "lines": {
+            "start": 93,
+            "end": 95
+          }
+        },
+        {
+          "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+          "path": "benchmarks/auto_exeter.py",
+          "file_sha256": "9c31bff9fdbb3744068277cddc370c675016d458767ca3f3ce7cb7b93aa0fb66",
+          "lines": {
+            "start": 13,
+            "end": 14
+          }
+        },
+        {
+          "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+          "path": "benchmarks/auto_exeter.py",
+          "file_sha256": "9c31bff9fdbb3744068277cddc370c675016d458767ca3f3ce7cb7b93aa0fb66",
+          "lines": {
+            "start": 18,
+            "end": 18
+          }
+        },
+        {
+          "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+          "path": "benchmarks/auto_exeter.py",
+          "file_sha256": "9c31bff9fdbb3744068277cddc370c675016d458767ca3f3ce7cb7b93aa0fb66",
+          "lines": {
+            "start": 58,
+            "end": 58
+          }
+        },
+        {
+          "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+          "path": "benchmarks/auto_exeter.py",
+          "file_sha256": "9c31bff9fdbb3744068277cddc370c675016d458767ca3f3ce7cb7b93aa0fb66",
+          "lines": {
+            "start": 60,
+            "end": 60
+          }
+        },
+        {
+          "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+          "path": "benchmarks/auto_exeter.py",
+          "file_sha256": "9c31bff9fdbb3744068277cddc370c675016d458767ca3f3ce7cb7b93aa0fb66",
+          "lines": {
+            "start": 67,
+            "end": 73
+          }
+        },
+        {
+          "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+          "path": "benchmarks/auto_holdout.py",
+          "file_sha256": "da7e6eb5e93ce32d9f4cb15cfea8f8c94402c35f72d8acd8d042d5fb7f38ffb8",
+          "lines": {
+            "start": 49,
+            "end": 62
+          }
+        },
+        {
+          "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+          "path": "benchmarks/auto_holdout.py",
+          "file_sha256": "da7e6eb5e93ce32d9f4cb15cfea8f8c94402c35f72d8acd8d042d5fb7f38ffb8",
+          "lines": {
+            "start": 65,
+            "end": 66
+          }
+        },
+        {
+          "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+          "path": "reports/auto-exeter.json",
+          "file_sha256": "0261432f05a797f5d44cc91c102f345844cfbf7772294e04f2bf2f86ddc1fe87",
+          "json_pointer": "/features"
+        }
+      ],
+      "mapping_method": "manual",
+      "dependencies": [
+        {
+          "relation": "trains",
+          "source": {
+            "record": {
+              "record_id": "ftc:derived-feature:us-sec.abs-ee.bridgecrest.delinquency-zero-filled",
+              "record_version": 1
+            }
+          },
+          "target": {
+            "study_target": {
+              "kind": "model",
+              "identity_status": "code_location_only",
+              "description": "auto-exeter: logistic",
+              "definition": {
+                "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+                "path": "benchmarks/auto_external.py",
+                "file_sha256": "9d038a2b2fa751abeb955b337a7791f30aa8342059a79de4d5b3d8c85c403596",
+                "lines": {
+                  "start": 57,
+                  "end": 57
+                }
+              }
+            }
+          },
+          "effect": "model_input",
+          "established_at": [
+            {
+              "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+              "path": "benchmarks/auto_panel.py",
+              "file_sha256": "d47a764ad870e3e066718a2c32597778e73b694974dc3a1804086ecb4dd0eec9",
+              "lines": {
+                "start": 93,
+                "end": 95
+              }
+            },
+            {
+              "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+              "path": "benchmarks/auto_exeter_plan.json",
+              "file_sha256": "feec101b10c533bedbdfdbdec41db9a2e7ff08be6071ec2be0aacf2c281f4fdb",
+              "lines": {
+                "start": 15,
+                "end": 15
+              }
+            },
+            {
+              "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+              "path": "benchmarks/auto_exeter.py",
+              "file_sha256": "9c31bff9fdbb3744068277cddc370c675016d458767ca3f3ce7cb7b93aa0fb66",
+              "lines": {
+                "start": 18,
+                "end": 18
+              }
+            },
+            {
+              "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+              "path": "benchmarks/auto_exeter.py",
+              "file_sha256": "9c31bff9fdbb3744068277cddc370c675016d458767ca3f3ce7cb7b93aa0fb66",
+              "lines": {
+                "start": 58,
+                "end": 58
+              }
+            },
+            {
+              "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+              "path": "benchmarks/auto_exeter.py",
+              "file_sha256": "9c31bff9fdbb3744068277cddc370c675016d458767ca3f3ce7cb7b93aa0fb66",
+              "lines": {
+                "start": 60,
+                "end": 60
+              }
+            },
+            {
+              "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+              "path": "benchmarks/auto_exeter.py",
+              "file_sha256": "9c31bff9fdbb3744068277cddc370c675016d458767ca3f3ce7cb7b93aa0fb66",
+              "lines": {
+                "start": 67,
+                "end": 73
+              }
+            },
+            {
+              "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+              "path": "benchmarks/auto_external.py",
+              "file_sha256": "9d038a2b2fa751abeb955b337a7791f30aa8342059a79de4d5b3d8c85c403596",
+              "lines": {
+                "start": 12,
+                "end": 13
+              }
+            },
+            {
+              "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+              "path": "benchmarks/auto_external.py",
+              "file_sha256": "9d038a2b2fa751abeb955b337a7791f30aa8342059a79de4d5b3d8c85c403596",
+              "lines": {
+                "start": 35,
+                "end": 40
+              }
+            },
+            {
+              "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+              "path": "benchmarks/auto_external.py",
+              "file_sha256": "9d038a2b2fa751abeb955b337a7791f30aa8342059a79de4d5b3d8c85c403596",
+              "lines": {
+                "start": 45,
+                "end": 60
+              }
+            },
+            {
+              "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+              "path": "benchmarks/auto_holdout.py",
+              "file_sha256": "da7e6eb5e93ce32d9f4cb15cfea8f8c94402c35f72d8acd8d042d5fb7f38ffb8",
+              "lines": {
+                "start": 12,
+                "end": 13
+              }
+            },
+            {
+              "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+              "path": "benchmarks/auto_holdout.py",
+              "file_sha256": "da7e6eb5e93ce32d9f4cb15cfea8f8c94402c35f72d8acd8d042d5fb7f38ffb8",
+              "lines": {
+                "start": 49,
+                "end": 62
+              }
+            }
+          ]
+        }
+      ],
+      "notes": "The model scores all three monthly contexts of this provider. The schema has room for one context, so none is named here. The logistic pipelines also standardize their inputs with means and scales learned from the training loans. This record treats that step as part of the model. The model was fitted on Bridgecrest values and scores Exeter values. It is not established that the two fields mean the same. The usage records of this pilot are not a complete list. The recalibration study (auto_recalibration.py) also uses the field for Exeter 2024-1 and has no record here."
+    },
+    {
+      "schema_version": "0.1.1",
+      "record_type": "feature-usage",
+      "record_id": "ftc:feature-usage:us-sec.abs-ee.auto-exeter.boosting.delinquency-zero-filled",
+      "record_version": 1,
+      "created_at": "2026-12-27T15:25:00Z",
+      "prepared_by": {
+        "actor_id": "project-owner-003",
+        "actor_type": "person"
+      },
+      "ai_contribution": {
+        "level": "drafted",
+        "system": "Claude",
+        "description": "Claude read the pinned repository files and wrote this record. The named person answers for it and had not reviewed it when it was written."
+      },
+      "subject": {
+        "record_id": "ftc:derived-feature:us-sec.abs-ee.exeter.delinquency-zero-filled",
+        "record_version": 1
+      },
+      "role": "derived_input",
+      "target": {
+        "kind": "model",
+        "identity_status": "code_location_only",
+        "description": "auto-exeter: boosting",
+        "definition": {
+          "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+          "path": "benchmarks/auto_external.py",
+          "file_sha256": "9d038a2b2fa751abeb955b337a7791f30aa8342059a79de4d5b3d8c85c403596",
+          "lines": {
+            "start": 58,
+            "end": 58
+          }
+        }
+      },
+      "rule": "delinquency_zero_filled, taken from the Exeter file, is the first input column when the boosting model scores Exeter loans.",
+      "established_at": [
+        {
+          "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+          "path": "benchmarks/auto_panel.py",
+          "file_sha256": "d47a764ad870e3e066718a2c32597778e73b694974dc3a1804086ecb4dd0eec9",
+          "lines": {
+            "start": 93,
+            "end": 95
+          }
+        },
+        {
+          "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+          "path": "benchmarks/auto_exeter.py",
+          "file_sha256": "9c31bff9fdbb3744068277cddc370c675016d458767ca3f3ce7cb7b93aa0fb66",
+          "lines": {
+            "start": 13,
+            "end": 14
+          }
+        },
+        {
+          "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+          "path": "benchmarks/auto_exeter.py",
+          "file_sha256": "9c31bff9fdbb3744068277cddc370c675016d458767ca3f3ce7cb7b93aa0fb66",
+          "lines": {
+            "start": 18,
+            "end": 18
+          }
+        },
+        {
+          "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+          "path": "benchmarks/auto_exeter.py",
+          "file_sha256": "9c31bff9fdbb3744068277cddc370c675016d458767ca3f3ce7cb7b93aa0fb66",
+          "lines": {
+            "start": 58,
+            "end": 58
+          }
+        },
+        {
+          "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+          "path": "benchmarks/auto_exeter.py",
+          "file_sha256": "9c31bff9fdbb3744068277cddc370c675016d458767ca3f3ce7cb7b93aa0fb66",
+          "lines": {
+            "start": 60,
+            "end": 60
+          }
+        },
+        {
+          "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+          "path": "benchmarks/auto_exeter.py",
+          "file_sha256": "9c31bff9fdbb3744068277cddc370c675016d458767ca3f3ce7cb7b93aa0fb66",
+          "lines": {
+            "start": 67,
+            "end": 73
+          }
+        },
+        {
+          "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+          "path": "benchmarks/auto_holdout.py",
+          "file_sha256": "da7e6eb5e93ce32d9f4cb15cfea8f8c94402c35f72d8acd8d042d5fb7f38ffb8",
+          "lines": {
+            "start": 49,
+            "end": 62
+          }
+        },
+        {
+          "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+          "path": "benchmarks/auto_holdout.py",
+          "file_sha256": "da7e6eb5e93ce32d9f4cb15cfea8f8c94402c35f72d8acd8d042d5fb7f38ffb8",
+          "lines": {
+            "start": 65,
+            "end": 66
+          }
+        },
+        {
+          "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+          "path": "reports/auto-exeter.json",
+          "file_sha256": "0261432f05a797f5d44cc91c102f345844cfbf7772294e04f2bf2f86ddc1fe87",
+          "json_pointer": "/features"
+        }
+      ],
+      "mapping_method": "manual",
+      "dependencies": [
+        {
+          "relation": "trains",
+          "source": {
+            "record": {
+              "record_id": "ftc:derived-feature:us-sec.abs-ee.bridgecrest.delinquency-zero-filled",
+              "record_version": 1
+            }
+          },
+          "target": {
+            "study_target": {
+              "kind": "model",
+              "identity_status": "code_location_only",
+              "description": "auto-exeter: boosting",
+              "definition": {
+                "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+                "path": "benchmarks/auto_external.py",
+                "file_sha256": "9d038a2b2fa751abeb955b337a7791f30aa8342059a79de4d5b3d8c85c403596",
+                "lines": {
+                  "start": 58,
+                  "end": 58
+                }
+              }
+            }
+          },
+          "effect": "model_input",
+          "established_at": [
+            {
+              "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+              "path": "benchmarks/auto_panel.py",
+              "file_sha256": "d47a764ad870e3e066718a2c32597778e73b694974dc3a1804086ecb4dd0eec9",
+              "lines": {
+                "start": 93,
+                "end": 95
+              }
+            },
+            {
+              "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+              "path": "benchmarks/auto_exeter_plan.json",
+              "file_sha256": "feec101b10c533bedbdfdbdec41db9a2e7ff08be6071ec2be0aacf2c281f4fdb",
+              "lines": {
+                "start": 15,
+                "end": 15
+              }
+            },
+            {
+              "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+              "path": "benchmarks/auto_exeter.py",
+              "file_sha256": "9c31bff9fdbb3744068277cddc370c675016d458767ca3f3ce7cb7b93aa0fb66",
+              "lines": {
+                "start": 18,
+                "end": 18
+              }
+            },
+            {
+              "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+              "path": "benchmarks/auto_exeter.py",
+              "file_sha256": "9c31bff9fdbb3744068277cddc370c675016d458767ca3f3ce7cb7b93aa0fb66",
+              "lines": {
+                "start": 58,
+                "end": 58
+              }
+            },
+            {
+              "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+              "path": "benchmarks/auto_exeter.py",
+              "file_sha256": "9c31bff9fdbb3744068277cddc370c675016d458767ca3f3ce7cb7b93aa0fb66",
+              "lines": {
+                "start": 60,
+                "end": 60
+              }
+            },
+            {
+              "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+              "path": "benchmarks/auto_exeter.py",
+              "file_sha256": "9c31bff9fdbb3744068277cddc370c675016d458767ca3f3ce7cb7b93aa0fb66",
+              "lines": {
+                "start": 67,
+                "end": 73
+              }
+            },
+            {
+              "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+              "path": "benchmarks/auto_external.py",
+              "file_sha256": "9d038a2b2fa751abeb955b337a7791f30aa8342059a79de4d5b3d8c85c403596",
+              "lines": {
+                "start": 12,
+                "end": 13
+              }
+            },
+            {
+              "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+              "path": "benchmarks/auto_external.py",
+              "file_sha256": "9d038a2b2fa751abeb955b337a7791f30aa8342059a79de4d5b3d8c85c403596",
+              "lines": {
+                "start": 35,
+                "end": 40
+              }
+            },
+            {
+              "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+              "path": "benchmarks/auto_external.py",
+              "file_sha256": "9d038a2b2fa751abeb955b337a7791f30aa8342059a79de4d5b3d8c85c403596",
+              "lines": {
+                "start": 45,
+                "end": 60
+              }
+            },
+            {
+              "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+              "path": "benchmarks/auto_holdout.py",
+              "file_sha256": "da7e6eb5e93ce32d9f4cb15cfea8f8c94402c35f72d8acd8d042d5fb7f38ffb8",
+              "lines": {
+                "start": 12,
+                "end": 13
+              }
+            },
+            {
+              "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+              "path": "benchmarks/auto_holdout.py",
+              "file_sha256": "da7e6eb5e93ce32d9f4cb15cfea8f8c94402c35f72d8acd8d042d5fb7f38ffb8",
+              "lines": {
+                "start": 49,
+                "end": 62
+              }
+            }
+          ]
+        }
+      ],
+      "notes": "The model scores all three monthly contexts of this provider. The schema has room for one context, so none is named here. The model was fitted on Bridgecrest values and scores Exeter values. It is not established that the two fields mean the same. The usage records of this pilot are not a complete list. The recalibration study (auto_recalibration.py) also uses the field for Exeter 2024-1 and has no record here."
+    },
+    {
+      "schema_version": "0.1.1",
+      "record_type": "feature-usage",
+      "record_id": "ftc:feature-usage:us-sec.abs-ee.auto-exeter.monotone.delinquency-zero-filled",
+      "record_version": 1,
+      "created_at": "2026-12-27T15:25:00Z",
+      "prepared_by": {
+        "actor_id": "project-owner-003",
+        "actor_type": "person"
+      },
+      "ai_contribution": {
+        "level": "drafted",
+        "system": "Claude",
+        "description": "Claude read the pinned repository files and wrote this record. The named person answers for it and had not reviewed it when it was written."
+      },
+      "subject": {
+        "record_id": "ftc:derived-feature:us-sec.abs-ee.exeter.delinquency-zero-filled",
+        "record_version": 1
+      },
+      "role": "derived_input",
+      "target": {
+        "kind": "model",
+        "identity_status": "code_location_only",
+        "description": "auto-exeter: monotone",
+        "definition": {
+          "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+          "path": "benchmarks/auto_monotone.py",
+          "file_sha256": "11d4c9293b9a758773e192523681c85e8d8d6d5eb00e27f1e5cb6d8278fb00c6",
+          "lines": {
+            "start": 14,
+            "end": 18
+          }
+        }
+      },
+      "rule": "delinquency_zero_filled, taken from the Exeter file, is the first input column when the monotone model scores Exeter loans.",
+      "established_at": [
+        {
+          "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+          "path": "benchmarks/auto_panel.py",
+          "file_sha256": "d47a764ad870e3e066718a2c32597778e73b694974dc3a1804086ecb4dd0eec9",
+          "lines": {
+            "start": 93,
+            "end": 95
+          }
+        },
+        {
+          "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+          "path": "benchmarks/auto_exeter.py",
+          "file_sha256": "9c31bff9fdbb3744068277cddc370c675016d458767ca3f3ce7cb7b93aa0fb66",
+          "lines": {
+            "start": 13,
+            "end": 14
+          }
+        },
+        {
+          "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+          "path": "benchmarks/auto_exeter.py",
+          "file_sha256": "9c31bff9fdbb3744068277cddc370c675016d458767ca3f3ce7cb7b93aa0fb66",
+          "lines": {
+            "start": 18,
+            "end": 18
+          }
+        },
+        {
+          "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+          "path": "benchmarks/auto_exeter.py",
+          "file_sha256": "9c31bff9fdbb3744068277cddc370c675016d458767ca3f3ce7cb7b93aa0fb66",
+          "lines": {
+            "start": 58,
+            "end": 58
+          }
+        },
+        {
+          "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+          "path": "benchmarks/auto_exeter.py",
+          "file_sha256": "9c31bff9fdbb3744068277cddc370c675016d458767ca3f3ce7cb7b93aa0fb66",
+          "lines": {
+            "start": 60,
+            "end": 60
+          }
+        },
+        {
+          "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+          "path": "benchmarks/auto_exeter.py",
+          "file_sha256": "9c31bff9fdbb3744068277cddc370c675016d458767ca3f3ce7cb7b93aa0fb66",
+          "lines": {
+            "start": 67,
+            "end": 73
+          }
+        },
+        {
+          "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+          "path": "benchmarks/auto_holdout.py",
+          "file_sha256": "da7e6eb5e93ce32d9f4cb15cfea8f8c94402c35f72d8acd8d042d5fb7f38ffb8",
+          "lines": {
+            "start": 49,
+            "end": 62
+          }
+        },
+        {
+          "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+          "path": "benchmarks/auto_holdout.py",
+          "file_sha256": "da7e6eb5e93ce32d9f4cb15cfea8f8c94402c35f72d8acd8d042d5fb7f38ffb8",
+          "lines": {
+            "start": 65,
+            "end": 66
+          }
+        },
+        {
+          "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+          "path": "reports/auto-exeter.json",
+          "file_sha256": "0261432f05a797f5d44cc91c102f345844cfbf7772294e04f2bf2f86ddc1fe87",
+          "json_pointer": "/features"
+        }
+      ],
+      "mapping_method": "manual",
+      "dependencies": [
+        {
+          "relation": "trains",
+          "source": {
+            "record": {
+              "record_id": "ftc:derived-feature:us-sec.abs-ee.bridgecrest.delinquency-zero-filled",
+              "record_version": 1
+            }
+          },
+          "target": {
+            "study_target": {
+              "kind": "model",
+              "identity_status": "code_location_only",
+              "description": "auto-exeter: monotone",
+              "definition": {
+                "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+                "path": "benchmarks/auto_monotone.py",
+                "file_sha256": "11d4c9293b9a758773e192523681c85e8d8d6d5eb00e27f1e5cb6d8278fb00c6",
+                "lines": {
+                  "start": 14,
+                  "end": 18
+                }
+              }
+            }
+          },
+          "effect": "model_input",
+          "established_at": [
+            {
+              "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+              "path": "benchmarks/auto_panel.py",
+              "file_sha256": "d47a764ad870e3e066718a2c32597778e73b694974dc3a1804086ecb4dd0eec9",
+              "lines": {
+                "start": 93,
+                "end": 95
+              }
+            },
+            {
+              "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+              "path": "benchmarks/auto_exeter_plan.json",
+              "file_sha256": "feec101b10c533bedbdfdbdec41db9a2e7ff08be6071ec2be0aacf2c281f4fdb",
+              "lines": {
+                "start": 15,
+                "end": 15
+              }
+            },
+            {
+              "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+              "path": "benchmarks/auto_exeter.py",
+              "file_sha256": "9c31bff9fdbb3744068277cddc370c675016d458767ca3f3ce7cb7b93aa0fb66",
+              "lines": {
+                "start": 18,
+                "end": 18
+              }
+            },
+            {
+              "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+              "path": "benchmarks/auto_exeter.py",
+              "file_sha256": "9c31bff9fdbb3744068277cddc370c675016d458767ca3f3ce7cb7b93aa0fb66",
+              "lines": {
+                "start": 58,
+                "end": 58
+              }
+            },
+            {
+              "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+              "path": "benchmarks/auto_exeter.py",
+              "file_sha256": "9c31bff9fdbb3744068277cddc370c675016d458767ca3f3ce7cb7b93aa0fb66",
+              "lines": {
+                "start": 60,
+                "end": 60
+              }
+            },
+            {
+              "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+              "path": "benchmarks/auto_exeter.py",
+              "file_sha256": "9c31bff9fdbb3744068277cddc370c675016d458767ca3f3ce7cb7b93aa0fb66",
+              "lines": {
+                "start": 67,
+                "end": 73
+              }
+            },
+            {
+              "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+              "path": "benchmarks/auto_external.py",
+              "file_sha256": "9d038a2b2fa751abeb955b337a7791f30aa8342059a79de4d5b3d8c85c403596",
+              "lines": {
+                "start": 12,
+                "end": 13
+              }
+            },
+            {
+              "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+              "path": "benchmarks/auto_external.py",
+              "file_sha256": "9d038a2b2fa751abeb955b337a7791f30aa8342059a79de4d5b3d8c85c403596",
+              "lines": {
+                "start": 35,
+                "end": 40
+              }
+            },
+            {
+              "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+              "path": "benchmarks/auto_external.py",
+              "file_sha256": "9d038a2b2fa751abeb955b337a7791f30aa8342059a79de4d5b3d8c85c403596",
+              "lines": {
+                "start": 45,
+                "end": 60
+              }
+            },
+            {
+              "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+              "path": "benchmarks/auto_holdout.py",
+              "file_sha256": "da7e6eb5e93ce32d9f4cb15cfea8f8c94402c35f72d8acd8d042d5fb7f38ffb8",
+              "lines": {
+                "start": 12,
+                "end": 13
+              }
+            },
+            {
+              "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+              "path": "benchmarks/auto_holdout.py",
+              "file_sha256": "da7e6eb5e93ce32d9f4cb15cfea8f8c94402c35f72d8acd8d042d5fb7f38ffb8",
+              "lines": {
+                "start": 49,
+                "end": 62
+              }
+            },
+            {
+              "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+              "path": "benchmarks/auto_monotone.py",
+              "file_sha256": "11d4c9293b9a758773e192523681c85e8d8d6d5eb00e27f1e5cb6d8278fb00c6",
+              "lines": {
+                "start": 14,
+                "end": 18
+              }
+            }
+          ]
+        }
+      ],
+      "notes": "The model scores all three monthly contexts of this provider. The schema has room for one context, so none is named here. The model was fitted on Bridgecrest values and scores Exeter values. It is not established that the two fields mean the same. The usage records of this pilot are not a complete list. The recalibration study (auto_recalibration.py) also uses the field for Exeter 2024-1 and has no record here."
+    },
+    {
+      "schema_version": "0.1.1",
+      "record_type": "feature-usage",
+      "record_id": "ftc:feature-usage:us-sec.abs-ee.auto-transfer.logistic.missing-indicator",
+      "record_version": 1,
+      "created_at": "2026-12-27T15:25:00Z",
+      "prepared_by": {
+        "actor_id": "project-owner-003",
+        "actor_type": "person"
+      },
+      "ai_contribution": {
+        "level": "drafted",
+        "system": "Claude",
+        "description": "Claude read the pinned repository files and wrote this record. The named person answers for it and had not reviewed it when it was written."
+      },
+      "subject": {
+        "record_id": "ftc:derived-feature:us-sec.abs-ee.bridgecrest.missing-indicator",
+        "record_version": 1
+      },
+      "role": "derived_input",
+      "target": {
+        "kind": "model",
+        "identity_status": "code_location_only",
+        "description": "auto-transfer: logistic",
+        "definition": {
+          "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+          "path": "benchmarks/auto_transfer.py",
+          "file_sha256": "deea48fd169a293fa3df23f26e70f44887260b1d53c26dfa3ba29376a039f04c",
+          "lines": {
+            "start": 94,
+            "end": 94
+          }
+        }
+      },
+      "rule": "missing_indicator is the second input column of the logistic model, in training and in scoring.",
+      "established_at": [
+        {
+          "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+          "path": "benchmarks/auto_panel.py",
+          "file_sha256": "d47a764ad870e3e066718a2c32597778e73b694974dc3a1804086ecb4dd0eec9",
+          "lines": {
+            "start": 93,
+            "end": 95
+          }
+        },
+        {
+          "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+          "path": "benchmarks/auto_transfer.py",
+          "file_sha256": "deea48fd169a293fa3df23f26e70f44887260b1d53c26dfa3ba29376a039f04c",
+          "lines": {
+            "start": 17,
+            "end": 17
+          }
+        },
+        {
+          "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+          "path": "benchmarks/auto_transfer.py",
+          "file_sha256": "deea48fd169a293fa3df23f26e70f44887260b1d53c26dfa3ba29376a039f04c",
+          "lines": {
+            "start": 84,
+            "end": 85
+          }
+        },
+        {
+          "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+          "path": "benchmarks/auto_transfer.py",
+          "file_sha256": "deea48fd169a293fa3df23f26e70f44887260b1d53c26dfa3ba29376a039f04c",
+          "lines": {
+            "start": 87,
+            "end": 99
+          }
+        },
+        {
+          "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+          "path": "reports/auto-transfer.json",
+          "file_sha256": "9e75abe0f2ac422f8d68e6d053ca5b3b6ef67cb9b1c7342037c7d5e73c2a880c",
+          "json_pointer": "/features"
+        }
+      ],
+      "mapping_method": "manual",
+      "notes": "The model scores all three monthly contexts of this provider. The schema has room for one context, so none is named here. The logistic pipelines also standardize their inputs with means and scales learned from the training loans. This record treats that step as part of the model."
+    },
+    {
+      "schema_version": "0.1.1",
+      "record_type": "feature-usage",
+      "record_id": "ftc:feature-usage:us-sec.abs-ee.auto-transfer.boosting.missing-indicator",
+      "record_version": 1,
+      "created_at": "2026-12-27T15:25:00Z",
+      "prepared_by": {
+        "actor_id": "project-owner-003",
+        "actor_type": "person"
+      },
+      "ai_contribution": {
+        "level": "drafted",
+        "system": "Claude",
+        "description": "Claude read the pinned repository files and wrote this record. The named person answers for it and had not reviewed it when it was written."
+      },
+      "subject": {
+        "record_id": "ftc:derived-feature:us-sec.abs-ee.bridgecrest.missing-indicator",
+        "record_version": 1
+      },
+      "role": "derived_input",
+      "target": {
+        "kind": "model",
+        "identity_status": "code_location_only",
+        "description": "auto-transfer: boosting",
+        "definition": {
+          "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+          "path": "benchmarks/auto_transfer.py",
+          "file_sha256": "deea48fd169a293fa3df23f26e70f44887260b1d53c26dfa3ba29376a039f04c",
+          "lines": {
+            "start": 95,
+            "end": 95
+          }
+        }
+      },
+      "rule": "missing_indicator is the second input column of the boosting model, in training and in scoring.",
+      "established_at": [
+        {
+          "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+          "path": "benchmarks/auto_panel.py",
+          "file_sha256": "d47a764ad870e3e066718a2c32597778e73b694974dc3a1804086ecb4dd0eec9",
+          "lines": {
+            "start": 93,
+            "end": 95
+          }
+        },
+        {
+          "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+          "path": "benchmarks/auto_transfer.py",
+          "file_sha256": "deea48fd169a293fa3df23f26e70f44887260b1d53c26dfa3ba29376a039f04c",
+          "lines": {
+            "start": 17,
+            "end": 17
+          }
+        },
+        {
+          "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+          "path": "benchmarks/auto_transfer.py",
+          "file_sha256": "deea48fd169a293fa3df23f26e70f44887260b1d53c26dfa3ba29376a039f04c",
+          "lines": {
+            "start": 84,
+            "end": 85
+          }
+        },
+        {
+          "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+          "path": "benchmarks/auto_transfer.py",
+          "file_sha256": "deea48fd169a293fa3df23f26e70f44887260b1d53c26dfa3ba29376a039f04c",
+          "lines": {
+            "start": 87,
+            "end": 99
+          }
+        },
+        {
+          "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+          "path": "reports/auto-transfer.json",
+          "file_sha256": "9e75abe0f2ac422f8d68e6d053ca5b3b6ef67cb9b1c7342037c7d5e73c2a880c",
+          "json_pointer": "/features"
+        }
+      ],
+      "mapping_method": "manual",
+      "notes": "The model scores all three monthly contexts of this provider. The schema has room for one context, so none is named here."
+    },
+    {
+      "schema_version": "0.1.1",
+      "record_type": "feature-usage",
+      "record_id": "ftc:feature-usage:us-sec.abs-ee.bridgecrest-2024-1-pilot.status.missing-indicator",
+      "record_version": 1,
+      "created_at": "2026-12-27T15:25:00Z",
+      "prepared_by": {
+        "actor_id": "project-owner-003",
+        "actor_type": "person"
+      },
+      "ai_contribution": {
+        "level": "drafted",
+        "system": "Claude",
+        "description": "Claude read the pinned repository files and wrote this record. The named person answers for it and had not reviewed it when it was written."
+      },
+      "subject": {
+        "record_id": "ftc:derived-feature:us-sec.abs-ee.bridgecrest.missing-indicator",
+        "record_version": 1
+      },
+      "role": "derived_input",
+      "target": {
+        "kind": "model",
+        "identity_status": "code_location_only",
+        "description": "bridgecrest-2024-1-pilot: status",
+        "definition": {
+          "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+          "path": "benchmarks/auto_panel.py",
+          "file_sha256": "d47a764ad870e3e066718a2c32597778e73b694974dc3a1804086ecb4dd0eec9",
+          "lines": {
+            "start": 130,
+            "end": 132
+          }
+        }
+      },
+      "rule": "missing_indicator is the second input column of the status model, in training and in scoring.",
+      "established_at": [
+        {
+          "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+          "path": "benchmarks/auto_panel.py",
+          "file_sha256": "d47a764ad870e3e066718a2c32597778e73b694974dc3a1804086ecb4dd0eec9",
+          "lines": {
+            "start": 93,
+            "end": 95
+          }
+        },
+        {
+          "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+          "path": "benchmarks/auto_panel.py",
+          "file_sha256": "d47a764ad870e3e066718a2c32597778e73b694974dc3a1804086ecb4dd0eec9",
+          "lines": {
+            "start": 127,
+            "end": 133
+          }
+        },
+        {
+          "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+          "path": "docs/auto-panel.md",
+          "file_sha256": "8644493ce2977ce338b626e5438000b7450623c950464df319ef5a1bfb382b21",
+          "lines": {
+            "start": 30,
+            "end": 30
+          }
+        }
+      ],
+      "mapping_method": "manual",
+      "decision_context": {
+        "record_id": "ftc:decision-context:us-sec.abs-ee.bridgecrest.input-2026-08.outcome-2026-10",
+        "record_version": 1
+      },
+      "notes": "The pilot trains on the May 2026 file and scores the August 2026 file. The logistic pipelines also standardize their inputs with means and scales learned from the training loans. This record treats that step as part of the model."
+    },
+    {
+      "schema_version": "0.1.1",
+      "record_type": "feature-usage",
+      "record_id": "ftc:feature-usage:us-sec.abs-ee.bridgecrest-2024-1-pilot.status_balance.missing-indicator",
+      "record_version": 1,
+      "created_at": "2026-12-27T15:25:00Z",
+      "prepared_by": {
+        "actor_id": "project-owner-003",
+        "actor_type": "person"
+      },
+      "ai_contribution": {
+        "level": "drafted",
+        "system": "Claude",
+        "description": "Claude read the pinned repository files and wrote this record. The named person answers for it and had not reviewed it when it was written."
+      },
+      "subject": {
+        "record_id": "ftc:derived-feature:us-sec.abs-ee.bridgecrest.missing-indicator",
+        "record_version": 1
+      },
+      "role": "derived_input",
+      "target": {
+        "kind": "model",
+        "identity_status": "code_location_only",
+        "description": "bridgecrest-2024-1-pilot: status_balance",
+        "definition": {
+          "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+          "path": "benchmarks/auto_panel.py",
+          "file_sha256": "d47a764ad870e3e066718a2c32597778e73b694974dc3a1804086ecb4dd0eec9",
+          "lines": {
+            "start": 130,
+            "end": 132
+          }
+        }
+      },
+      "rule": "missing_indicator is the second input column of the status_balance model, in training and in scoring.",
+      "established_at": [
+        {
+          "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+          "path": "benchmarks/auto_panel.py",
+          "file_sha256": "d47a764ad870e3e066718a2c32597778e73b694974dc3a1804086ecb4dd0eec9",
+          "lines": {
+            "start": 93,
+            "end": 95
+          }
+        },
+        {
+          "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+          "path": "benchmarks/auto_panel.py",
+          "file_sha256": "d47a764ad870e3e066718a2c32597778e73b694974dc3a1804086ecb4dd0eec9",
+          "lines": {
+            "start": 127,
+            "end": 133
+          }
+        },
+        {
+          "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+          "path": "docs/auto-panel.md",
+          "file_sha256": "8644493ce2977ce338b626e5438000b7450623c950464df319ef5a1bfb382b21",
+          "lines": {
+            "start": 30,
+            "end": 30
+          }
+        }
+      ],
+      "mapping_method": "manual",
+      "decision_context": {
+        "record_id": "ftc:decision-context:us-sec.abs-ee.bridgecrest.input-2026-08.outcome-2026-10",
+        "record_version": 1
+      },
+      "notes": "The pilot trains on the May 2026 file and scores the August 2026 file. The logistic pipelines also standardize their inputs with means and scales learned from the training loans. This record treats that step as part of the model."
+    },
+    {
+      "schema_version": "0.1.1",
+      "record_type": "feature-usage",
+      "record_id": "ftc:feature-usage:us-sec.abs-ee.auto-exeter.logistic.missing-indicator",
+      "record_version": 1,
+      "created_at": "2026-12-27T15:25:00Z",
+      "prepared_by": {
+        "actor_id": "project-owner-003",
+        "actor_type": "person"
+      },
+      "ai_contribution": {
+        "level": "drafted",
+        "system": "Claude",
+        "description": "Claude read the pinned repository files and wrote this record. The named person answers for it and had not reviewed it when it was written."
+      },
+      "subject": {
+        "record_id": "ftc:derived-feature:us-sec.abs-ee.exeter.missing-indicator",
+        "record_version": 1
+      },
+      "role": "derived_input",
+      "target": {
+        "kind": "model",
+        "identity_status": "code_location_only",
+        "description": "auto-exeter: logistic",
+        "definition": {
+          "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+          "path": "benchmarks/auto_external.py",
+          "file_sha256": "9d038a2b2fa751abeb955b337a7791f30aa8342059a79de4d5b3d8c85c403596",
+          "lines": {
+            "start": 57,
+            "end": 57
+          }
+        }
+      },
+      "rule": "missing_indicator, taken from the Exeter file, is the second input column when the logistic model scores Exeter loans.",
+      "established_at": [
+        {
+          "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+          "path": "benchmarks/auto_panel.py",
+          "file_sha256": "d47a764ad870e3e066718a2c32597778e73b694974dc3a1804086ecb4dd0eec9",
+          "lines": {
+            "start": 93,
+            "end": 95
+          }
+        },
+        {
+          "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+          "path": "benchmarks/auto_exeter.py",
+          "file_sha256": "9c31bff9fdbb3744068277cddc370c675016d458767ca3f3ce7cb7b93aa0fb66",
+          "lines": {
+            "start": 13,
+            "end": 14
+          }
+        },
+        {
+          "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+          "path": "benchmarks/auto_exeter.py",
+          "file_sha256": "9c31bff9fdbb3744068277cddc370c675016d458767ca3f3ce7cb7b93aa0fb66",
+          "lines": {
+            "start": 18,
+            "end": 18
+          }
+        },
+        {
+          "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+          "path": "benchmarks/auto_exeter.py",
+          "file_sha256": "9c31bff9fdbb3744068277cddc370c675016d458767ca3f3ce7cb7b93aa0fb66",
+          "lines": {
+            "start": 58,
+            "end": 58
+          }
+        },
+        {
+          "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+          "path": "benchmarks/auto_exeter.py",
+          "file_sha256": "9c31bff9fdbb3744068277cddc370c675016d458767ca3f3ce7cb7b93aa0fb66",
+          "lines": {
+            "start": 60,
+            "end": 60
+          }
+        },
+        {
+          "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+          "path": "benchmarks/auto_exeter.py",
+          "file_sha256": "9c31bff9fdbb3744068277cddc370c675016d458767ca3f3ce7cb7b93aa0fb66",
+          "lines": {
+            "start": 67,
+            "end": 73
+          }
+        },
+        {
+          "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+          "path": "benchmarks/auto_holdout.py",
+          "file_sha256": "da7e6eb5e93ce32d9f4cb15cfea8f8c94402c35f72d8acd8d042d5fb7f38ffb8",
+          "lines": {
+            "start": 49,
+            "end": 62
+          }
+        },
+        {
+          "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+          "path": "benchmarks/auto_holdout.py",
+          "file_sha256": "da7e6eb5e93ce32d9f4cb15cfea8f8c94402c35f72d8acd8d042d5fb7f38ffb8",
+          "lines": {
+            "start": 65,
+            "end": 66
+          }
+        },
+        {
+          "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+          "path": "reports/auto-exeter.json",
+          "file_sha256": "0261432f05a797f5d44cc91c102f345844cfbf7772294e04f2bf2f86ddc1fe87",
+          "json_pointer": "/features"
+        }
+      ],
+      "mapping_method": "manual",
+      "dependencies": [
+        {
+          "relation": "trains",
+          "source": {
+            "record": {
+              "record_id": "ftc:derived-feature:us-sec.abs-ee.bridgecrest.missing-indicator",
+              "record_version": 1
+            }
+          },
+          "target": {
+            "study_target": {
+              "kind": "model",
+              "identity_status": "code_location_only",
+              "description": "auto-exeter: logistic",
+              "definition": {
+                "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+                "path": "benchmarks/auto_external.py",
+                "file_sha256": "9d038a2b2fa751abeb955b337a7791f30aa8342059a79de4d5b3d8c85c403596",
+                "lines": {
+                  "start": 57,
+                  "end": 57
+                }
+              }
+            }
+          },
+          "effect": "model_input",
+          "established_at": [
+            {
+              "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+              "path": "benchmarks/auto_panel.py",
+              "file_sha256": "d47a764ad870e3e066718a2c32597778e73b694974dc3a1804086ecb4dd0eec9",
+              "lines": {
+                "start": 93,
+                "end": 95
+              }
+            },
+            {
+              "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+              "path": "benchmarks/auto_exeter_plan.json",
+              "file_sha256": "feec101b10c533bedbdfdbdec41db9a2e7ff08be6071ec2be0aacf2c281f4fdb",
+              "lines": {
+                "start": 15,
+                "end": 15
+              }
+            },
+            {
+              "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+              "path": "benchmarks/auto_exeter.py",
+              "file_sha256": "9c31bff9fdbb3744068277cddc370c675016d458767ca3f3ce7cb7b93aa0fb66",
+              "lines": {
+                "start": 18,
+                "end": 18
+              }
+            },
+            {
+              "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+              "path": "benchmarks/auto_exeter.py",
+              "file_sha256": "9c31bff9fdbb3744068277cddc370c675016d458767ca3f3ce7cb7b93aa0fb66",
+              "lines": {
+                "start": 58,
+                "end": 58
+              }
+            },
+            {
+              "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+              "path": "benchmarks/auto_exeter.py",
+              "file_sha256": "9c31bff9fdbb3744068277cddc370c675016d458767ca3f3ce7cb7b93aa0fb66",
+              "lines": {
+                "start": 60,
+                "end": 60
+              }
+            },
+            {
+              "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+              "path": "benchmarks/auto_exeter.py",
+              "file_sha256": "9c31bff9fdbb3744068277cddc370c675016d458767ca3f3ce7cb7b93aa0fb66",
+              "lines": {
+                "start": 67,
+                "end": 73
+              }
+            },
+            {
+              "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+              "path": "benchmarks/auto_external.py",
+              "file_sha256": "9d038a2b2fa751abeb955b337a7791f30aa8342059a79de4d5b3d8c85c403596",
+              "lines": {
+                "start": 12,
+                "end": 13
+              }
+            },
+            {
+              "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+              "path": "benchmarks/auto_external.py",
+              "file_sha256": "9d038a2b2fa751abeb955b337a7791f30aa8342059a79de4d5b3d8c85c403596",
+              "lines": {
+                "start": 35,
+                "end": 40
+              }
+            },
+            {
+              "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+              "path": "benchmarks/auto_external.py",
+              "file_sha256": "9d038a2b2fa751abeb955b337a7791f30aa8342059a79de4d5b3d8c85c403596",
+              "lines": {
+                "start": 45,
+                "end": 60
+              }
+            },
+            {
+              "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+              "path": "benchmarks/auto_holdout.py",
+              "file_sha256": "da7e6eb5e93ce32d9f4cb15cfea8f8c94402c35f72d8acd8d042d5fb7f38ffb8",
+              "lines": {
+                "start": 12,
+                "end": 13
+              }
+            },
+            {
+              "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+              "path": "benchmarks/auto_holdout.py",
+              "file_sha256": "da7e6eb5e93ce32d9f4cb15cfea8f8c94402c35f72d8acd8d042d5fb7f38ffb8",
+              "lines": {
+                "start": 49,
+                "end": 62
+              }
+            }
+          ]
+        }
+      ],
+      "notes": "The model scores all three monthly contexts of this provider. The schema has room for one context, so none is named here. The logistic pipelines also standardize their inputs with means and scales learned from the training loans. This record treats that step as part of the model. The model was fitted on Bridgecrest values and scores Exeter values. It is not established that the two fields mean the same. No labeled Exeter loan in the report lacks a status, so this column is always 0 there. The usage records of this pilot are not a complete list. The recalibration study (auto_recalibration.py) also uses the field for Exeter 2024-1 and has no record here."
+    },
+    {
+      "schema_version": "0.1.1",
+      "record_type": "feature-usage",
+      "record_id": "ftc:feature-usage:us-sec.abs-ee.auto-exeter.boosting.missing-indicator",
+      "record_version": 1,
+      "created_at": "2026-12-27T15:25:00Z",
+      "prepared_by": {
+        "actor_id": "project-owner-003",
+        "actor_type": "person"
+      },
+      "ai_contribution": {
+        "level": "drafted",
+        "system": "Claude",
+        "description": "Claude read the pinned repository files and wrote this record. The named person answers for it and had not reviewed it when it was written."
+      },
+      "subject": {
+        "record_id": "ftc:derived-feature:us-sec.abs-ee.exeter.missing-indicator",
+        "record_version": 1
+      },
+      "role": "derived_input",
+      "target": {
+        "kind": "model",
+        "identity_status": "code_location_only",
+        "description": "auto-exeter: boosting",
+        "definition": {
+          "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+          "path": "benchmarks/auto_external.py",
+          "file_sha256": "9d038a2b2fa751abeb955b337a7791f30aa8342059a79de4d5b3d8c85c403596",
+          "lines": {
+            "start": 58,
+            "end": 58
+          }
+        }
+      },
+      "rule": "missing_indicator, taken from the Exeter file, is the second input column when the boosting model scores Exeter loans.",
+      "established_at": [
+        {
+          "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+          "path": "benchmarks/auto_panel.py",
+          "file_sha256": "d47a764ad870e3e066718a2c32597778e73b694974dc3a1804086ecb4dd0eec9",
+          "lines": {
+            "start": 93,
+            "end": 95
+          }
+        },
+        {
+          "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+          "path": "benchmarks/auto_exeter.py",
+          "file_sha256": "9c31bff9fdbb3744068277cddc370c675016d458767ca3f3ce7cb7b93aa0fb66",
+          "lines": {
+            "start": 13,
+            "end": 14
+          }
+        },
+        {
+          "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+          "path": "benchmarks/auto_exeter.py",
+          "file_sha256": "9c31bff9fdbb3744068277cddc370c675016d458767ca3f3ce7cb7b93aa0fb66",
+          "lines": {
+            "start": 18,
+            "end": 18
+          }
+        },
+        {
+          "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+          "path": "benchmarks/auto_exeter.py",
+          "file_sha256": "9c31bff9fdbb3744068277cddc370c675016d458767ca3f3ce7cb7b93aa0fb66",
+          "lines": {
+            "start": 58,
+            "end": 58
+          }
+        },
+        {
+          "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+          "path": "benchmarks/auto_exeter.py",
+          "file_sha256": "9c31bff9fdbb3744068277cddc370c675016d458767ca3f3ce7cb7b93aa0fb66",
+          "lines": {
+            "start": 60,
+            "end": 60
+          }
+        },
+        {
+          "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+          "path": "benchmarks/auto_exeter.py",
+          "file_sha256": "9c31bff9fdbb3744068277cddc370c675016d458767ca3f3ce7cb7b93aa0fb66",
+          "lines": {
+            "start": 67,
+            "end": 73
+          }
+        },
+        {
+          "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+          "path": "benchmarks/auto_holdout.py",
+          "file_sha256": "da7e6eb5e93ce32d9f4cb15cfea8f8c94402c35f72d8acd8d042d5fb7f38ffb8",
+          "lines": {
+            "start": 49,
+            "end": 62
+          }
+        },
+        {
+          "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+          "path": "benchmarks/auto_holdout.py",
+          "file_sha256": "da7e6eb5e93ce32d9f4cb15cfea8f8c94402c35f72d8acd8d042d5fb7f38ffb8",
+          "lines": {
+            "start": 65,
+            "end": 66
+          }
+        },
+        {
+          "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+          "path": "reports/auto-exeter.json",
+          "file_sha256": "0261432f05a797f5d44cc91c102f345844cfbf7772294e04f2bf2f86ddc1fe87",
+          "json_pointer": "/features"
+        }
+      ],
+      "mapping_method": "manual",
+      "dependencies": [
+        {
+          "relation": "trains",
+          "source": {
+            "record": {
+              "record_id": "ftc:derived-feature:us-sec.abs-ee.bridgecrest.missing-indicator",
+              "record_version": 1
+            }
+          },
+          "target": {
+            "study_target": {
+              "kind": "model",
+              "identity_status": "code_location_only",
+              "description": "auto-exeter: boosting",
+              "definition": {
+                "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+                "path": "benchmarks/auto_external.py",
+                "file_sha256": "9d038a2b2fa751abeb955b337a7791f30aa8342059a79de4d5b3d8c85c403596",
+                "lines": {
+                  "start": 58,
+                  "end": 58
+                }
+              }
+            }
+          },
+          "effect": "model_input",
+          "established_at": [
+            {
+              "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+              "path": "benchmarks/auto_panel.py",
+              "file_sha256": "d47a764ad870e3e066718a2c32597778e73b694974dc3a1804086ecb4dd0eec9",
+              "lines": {
+                "start": 93,
+                "end": 95
+              }
+            },
+            {
+              "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+              "path": "benchmarks/auto_exeter_plan.json",
+              "file_sha256": "feec101b10c533bedbdfdbdec41db9a2e7ff08be6071ec2be0aacf2c281f4fdb",
+              "lines": {
+                "start": 15,
+                "end": 15
+              }
+            },
+            {
+              "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+              "path": "benchmarks/auto_exeter.py",
+              "file_sha256": "9c31bff9fdbb3744068277cddc370c675016d458767ca3f3ce7cb7b93aa0fb66",
+              "lines": {
+                "start": 18,
+                "end": 18
+              }
+            },
+            {
+              "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+              "path": "benchmarks/auto_exeter.py",
+              "file_sha256": "9c31bff9fdbb3744068277cddc370c675016d458767ca3f3ce7cb7b93aa0fb66",
+              "lines": {
+                "start": 58,
+                "end": 58
+              }
+            },
+            {
+              "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+              "path": "benchmarks/auto_exeter.py",
+              "file_sha256": "9c31bff9fdbb3744068277cddc370c675016d458767ca3f3ce7cb7b93aa0fb66",
+              "lines": {
+                "start": 60,
+                "end": 60
+              }
+            },
+            {
+              "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+              "path": "benchmarks/auto_exeter.py",
+              "file_sha256": "9c31bff9fdbb3744068277cddc370c675016d458767ca3f3ce7cb7b93aa0fb66",
+              "lines": {
+                "start": 67,
+                "end": 73
+              }
+            },
+            {
+              "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+              "path": "benchmarks/auto_external.py",
+              "file_sha256": "9d038a2b2fa751abeb955b337a7791f30aa8342059a79de4d5b3d8c85c403596",
+              "lines": {
+                "start": 12,
+                "end": 13
+              }
+            },
+            {
+              "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+              "path": "benchmarks/auto_external.py",
+              "file_sha256": "9d038a2b2fa751abeb955b337a7791f30aa8342059a79de4d5b3d8c85c403596",
+              "lines": {
+                "start": 35,
+                "end": 40
+              }
+            },
+            {
+              "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+              "path": "benchmarks/auto_external.py",
+              "file_sha256": "9d038a2b2fa751abeb955b337a7791f30aa8342059a79de4d5b3d8c85c403596",
+              "lines": {
+                "start": 45,
+                "end": 60
+              }
+            },
+            {
+              "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+              "path": "benchmarks/auto_holdout.py",
+              "file_sha256": "da7e6eb5e93ce32d9f4cb15cfea8f8c94402c35f72d8acd8d042d5fb7f38ffb8",
+              "lines": {
+                "start": 12,
+                "end": 13
+              }
+            },
+            {
+              "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+              "path": "benchmarks/auto_holdout.py",
+              "file_sha256": "da7e6eb5e93ce32d9f4cb15cfea8f8c94402c35f72d8acd8d042d5fb7f38ffb8",
+              "lines": {
+                "start": 49,
+                "end": 62
+              }
+            }
+          ]
+        }
+      ],
+      "notes": "The model scores all three monthly contexts of this provider. The schema has room for one context, so none is named here. The model was fitted on Bridgecrest values and scores Exeter values. It is not established that the two fields mean the same. No labeled Exeter loan in the report lacks a status, so this column is always 0 there. The usage records of this pilot are not a complete list. The recalibration study (auto_recalibration.py) also uses the field for Exeter 2024-1 and has no record here."
+    },
+    {
+      "schema_version": "0.1.1",
+      "record_type": "feature-usage",
+      "record_id": "ftc:feature-usage:us-sec.abs-ee.auto-exeter.monotone.missing-indicator",
+      "record_version": 1,
+      "created_at": "2026-12-27T15:25:00Z",
+      "prepared_by": {
+        "actor_id": "project-owner-003",
+        "actor_type": "person"
+      },
+      "ai_contribution": {
+        "level": "drafted",
+        "system": "Claude",
+        "description": "Claude read the pinned repository files and wrote this record. The named person answers for it and had not reviewed it when it was written."
+      },
+      "subject": {
+        "record_id": "ftc:derived-feature:us-sec.abs-ee.exeter.missing-indicator",
+        "record_version": 1
+      },
+      "role": "derived_input",
+      "target": {
+        "kind": "model",
+        "identity_status": "code_location_only",
+        "description": "auto-exeter: monotone",
+        "definition": {
+          "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+          "path": "benchmarks/auto_monotone.py",
+          "file_sha256": "11d4c9293b9a758773e192523681c85e8d8d6d5eb00e27f1e5cb6d8278fb00c6",
+          "lines": {
+            "start": 14,
+            "end": 18
+          }
+        }
+      },
+      "rule": "missing_indicator, taken from the Exeter file, is the second input column when the monotone model scores Exeter loans.",
+      "established_at": [
+        {
+          "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+          "path": "benchmarks/auto_panel.py",
+          "file_sha256": "d47a764ad870e3e066718a2c32597778e73b694974dc3a1804086ecb4dd0eec9",
+          "lines": {
+            "start": 93,
+            "end": 95
+          }
+        },
+        {
+          "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+          "path": "benchmarks/auto_exeter.py",
+          "file_sha256": "9c31bff9fdbb3744068277cddc370c675016d458767ca3f3ce7cb7b93aa0fb66",
+          "lines": {
+            "start": 13,
+            "end": 14
+          }
+        },
+        {
+          "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+          "path": "benchmarks/auto_exeter.py",
+          "file_sha256": "9c31bff9fdbb3744068277cddc370c675016d458767ca3f3ce7cb7b93aa0fb66",
+          "lines": {
+            "start": 18,
+            "end": 18
+          }
+        },
+        {
+          "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+          "path": "benchmarks/auto_exeter.py",
+          "file_sha256": "9c31bff9fdbb3744068277cddc370c675016d458767ca3f3ce7cb7b93aa0fb66",
+          "lines": {
+            "start": 58,
+            "end": 58
+          }
+        },
+        {
+          "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+          "path": "benchmarks/auto_exeter.py",
+          "file_sha256": "9c31bff9fdbb3744068277cddc370c675016d458767ca3f3ce7cb7b93aa0fb66",
+          "lines": {
+            "start": 60,
+            "end": 60
+          }
+        },
+        {
+          "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+          "path": "benchmarks/auto_exeter.py",
+          "file_sha256": "9c31bff9fdbb3744068277cddc370c675016d458767ca3f3ce7cb7b93aa0fb66",
+          "lines": {
+            "start": 67,
+            "end": 73
+          }
+        },
+        {
+          "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+          "path": "benchmarks/auto_holdout.py",
+          "file_sha256": "da7e6eb5e93ce32d9f4cb15cfea8f8c94402c35f72d8acd8d042d5fb7f38ffb8",
+          "lines": {
+            "start": 49,
+            "end": 62
+          }
+        },
+        {
+          "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+          "path": "benchmarks/auto_holdout.py",
+          "file_sha256": "da7e6eb5e93ce32d9f4cb15cfea8f8c94402c35f72d8acd8d042d5fb7f38ffb8",
+          "lines": {
+            "start": 65,
+            "end": 66
+          }
+        },
+        {
+          "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+          "path": "reports/auto-exeter.json",
+          "file_sha256": "0261432f05a797f5d44cc91c102f345844cfbf7772294e04f2bf2f86ddc1fe87",
+          "json_pointer": "/features"
+        }
+      ],
+      "mapping_method": "manual",
+      "dependencies": [
+        {
+          "relation": "trains",
+          "source": {
+            "record": {
+              "record_id": "ftc:derived-feature:us-sec.abs-ee.bridgecrest.missing-indicator",
+              "record_version": 1
+            }
+          },
+          "target": {
+            "study_target": {
+              "kind": "model",
+              "identity_status": "code_location_only",
+              "description": "auto-exeter: monotone",
+              "definition": {
+                "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+                "path": "benchmarks/auto_monotone.py",
+                "file_sha256": "11d4c9293b9a758773e192523681c85e8d8d6d5eb00e27f1e5cb6d8278fb00c6",
+                "lines": {
+                  "start": 14,
+                  "end": 18
+                }
+              }
+            }
+          },
+          "effect": "model_input",
+          "established_at": [
+            {
+              "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+              "path": "benchmarks/auto_panel.py",
+              "file_sha256": "d47a764ad870e3e066718a2c32597778e73b694974dc3a1804086ecb4dd0eec9",
+              "lines": {
+                "start": 93,
+                "end": 95
+              }
+            },
+            {
+              "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+              "path": "benchmarks/auto_exeter_plan.json",
+              "file_sha256": "feec101b10c533bedbdfdbdec41db9a2e7ff08be6071ec2be0aacf2c281f4fdb",
+              "lines": {
+                "start": 15,
+                "end": 15
+              }
+            },
+            {
+              "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+              "path": "benchmarks/auto_exeter.py",
+              "file_sha256": "9c31bff9fdbb3744068277cddc370c675016d458767ca3f3ce7cb7b93aa0fb66",
+              "lines": {
+                "start": 18,
+                "end": 18
+              }
+            },
+            {
+              "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+              "path": "benchmarks/auto_exeter.py",
+              "file_sha256": "9c31bff9fdbb3744068277cddc370c675016d458767ca3f3ce7cb7b93aa0fb66",
+              "lines": {
+                "start": 58,
+                "end": 58
+              }
+            },
+            {
+              "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+              "path": "benchmarks/auto_exeter.py",
+              "file_sha256": "9c31bff9fdbb3744068277cddc370c675016d458767ca3f3ce7cb7b93aa0fb66",
+              "lines": {
+                "start": 60,
+                "end": 60
+              }
+            },
+            {
+              "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+              "path": "benchmarks/auto_exeter.py",
+              "file_sha256": "9c31bff9fdbb3744068277cddc370c675016d458767ca3f3ce7cb7b93aa0fb66",
+              "lines": {
+                "start": 67,
+                "end": 73
+              }
+            },
+            {
+              "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+              "path": "benchmarks/auto_external.py",
+              "file_sha256": "9d038a2b2fa751abeb955b337a7791f30aa8342059a79de4d5b3d8c85c403596",
+              "lines": {
+                "start": 12,
+                "end": 13
+              }
+            },
+            {
+              "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+              "path": "benchmarks/auto_external.py",
+              "file_sha256": "9d038a2b2fa751abeb955b337a7791f30aa8342059a79de4d5b3d8c85c403596",
+              "lines": {
+                "start": 35,
+                "end": 40
+              }
+            },
+            {
+              "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+              "path": "benchmarks/auto_external.py",
+              "file_sha256": "9d038a2b2fa751abeb955b337a7791f30aa8342059a79de4d5b3d8c85c403596",
+              "lines": {
+                "start": 45,
+                "end": 60
+              }
+            },
+            {
+              "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+              "path": "benchmarks/auto_holdout.py",
+              "file_sha256": "da7e6eb5e93ce32d9f4cb15cfea8f8c94402c35f72d8acd8d042d5fb7f38ffb8",
+              "lines": {
+                "start": 12,
+                "end": 13
+              }
+            },
+            {
+              "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+              "path": "benchmarks/auto_holdout.py",
+              "file_sha256": "da7e6eb5e93ce32d9f4cb15cfea8f8c94402c35f72d8acd8d042d5fb7f38ffb8",
+              "lines": {
+                "start": 49,
+                "end": 62
+              }
+            },
+            {
+              "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+              "path": "benchmarks/auto_monotone.py",
+              "file_sha256": "11d4c9293b9a758773e192523681c85e8d8d6d5eb00e27f1e5cb6d8278fb00c6",
+              "lines": {
+                "start": 14,
+                "end": 18
+              }
+            }
+          ]
+        }
+      ],
+      "notes": "The model scores all three monthly contexts of this provider. The schema has room for one context, so none is named here. The model was fitted on Bridgecrest values and scores Exeter values. It is not established that the two fields mean the same. No labeled Exeter loan in the report lacks a status, so this column is always 0 there. The usage records of this pilot are not a complete list. The recalibration study (auto_recalibration.py) also uses the field for Exeter 2024-1 and has no record here."
+    },
+    {
+      "schema_version": "0.1.1",
+      "record_type": "feature-usage",
+      "record_id": "ftc:feature-usage:us-sec.abs-ee.auto-exeter.band-60-89.report-only",
+      "record_version": 1,
+      "created_at": "2026-12-27T15:25:00Z",
+      "prepared_by": {
+        "actor_id": "project-owner-003",
+        "actor_type": "person"
+      },
+      "ai_contribution": {
+        "level": "drafted",
+        "system": "Claude",
+        "description": "Claude read the pinned repository files and wrote this record. The named person answers for it and had not reviewed it when it was written."
+      },
+      "subject": {
+        "record_id": "ftc:source-field:us-sec.abs-ee.exeter.currentdelinquencystatus",
+        "record_version": 1
+      },
+      "role": "report_only",
+      "target": {
+        "kind": "report",
+        "identity_status": "existing_id",
+        "existing_id": "auto-exeter",
+        "definition": {
+          "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+          "path": "reports/auto-exeter.json",
+          "file_sha256": "0261432f05a797f5d44cc91c102f345844cfbf7772294e04f2bf2f86ddc1fe87",
+          "json_pointer": "/research_id"
+        }
+      },
+      "rule": "The report counts events and captures among loans with a reported status of at least 60 and below 90. Loans without a status are left out of this group.",
+      "established_at": [
+        {
+          "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+          "path": "benchmarks/auto_panel.py",
+          "file_sha256": "d47a764ad870e3e066718a2c32597778e73b694974dc3a1804086ecb4dd0eec9",
+          "lines": {
+            "start": 93,
+            "end": 93
+          }
+        },
+        {
+          "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+          "path": "benchmarks/auto_exeter.py",
+          "file_sha256": "9c31bff9fdbb3744068277cddc370c675016d458767ca3f3ce7cb7b93aa0fb66",
+          "lines": {
+            "start": 13,
+            "end": 14
+          }
+        },
+        {
+          "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+          "path": "benchmarks/auto_exeter.py",
+          "file_sha256": "9c31bff9fdbb3744068277cddc370c675016d458767ca3f3ce7cb7b93aa0fb66",
+          "lines": {
+            "start": 69,
+            "end": 73
+          }
+        },
+        {
+          "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+          "path": "benchmarks/auto_holdout.py",
+          "file_sha256": "da7e6eb5e93ce32d9f4cb15cfea8f8c94402c35f72d8acd8d042d5fb7f38ffb8",
+          "lines": {
+            "start": 65,
+            "end": 73
+          }
+        }
+      ],
+      "mapping_method": "manual",
+      "notes": "The group is computed after scoring. It changes no score."
+    }
+  ]
+}

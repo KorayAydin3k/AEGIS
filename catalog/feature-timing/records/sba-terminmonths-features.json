@@ -1,0 +1,2043 @@
+{
+  "records": [
+    {
+      "schema_version": "0.1.1",
+      "record_type": "derivation",
+      "record_id": "ftc:derivation:us-sba.7a-foia.term-years",
+      "record_version": 1,
+      "created_at": "2026-12-27T12:54:02Z",
+      "prepared_by": {
+        "actor_id": "project-owner-003",
+        "actor_type": "person"
+      },
+      "ai_contribution": {
+        "level": "drafted",
+        "system": "Claude",
+        "description": "Claude read the pinned repository files and wrote this record. The named person answers for it and had not reviewed it when it was written."
+      },
+      "pipeline": "sba7a-36m, reused by sba-challengers through prepare()",
+      "kind": "fixed_rule",
+      "inputs": [
+        {
+          "input": {
+            "record_id": "ftc:source-field:us-sba.7a-foia.terminmonths",
+            "record_version": 1
+          },
+          "requirement": "required"
+        }
+      ],
+      "rule": "term_years = TermInMonths / 12",
+      "established_at": [
+        {
+          "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+          "path": "benchmarks/aegis_sba_batch.py",
+          "file_sha256": "5303fc5d74cf0e32c4b28bff46ed9dcf20afeb1cef3435be7858df498820db85",
+          "lines": {
+            "start": 72,
+            "end": 72
+          }
+        },
+        {
+          "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+          "path": "benchmarks/sba_term_availability_plan.json",
+          "file_sha256": "291dd6c1d0cdaf5234919d102752fdfdd78be877bada75933627edde56c294fc",
+          "lines": {
+            "start": 78,
+            "end": 79
+          }
+        },
+        {
+          "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+          "path": "docs/sba-term-availability.md",
+          "file_sha256": "79407df74d3c9904de6931ac411115bf14adb7a8782c07e3722b08b23e79c2ad",
+          "lines": {
+            "start": 7,
+            "end": 7
+          }
+        }
+      ],
+      "missing_value_behavior": {
+        "state": "present",
+        "value": "prepare() fills in no value for TermInMonths.",
+        "source": {
+          "repository": {
+            "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+            "path": "benchmarks/aegis_sba_batch.py",
+            "file_sha256": "5303fc5d74cf0e32c4b28bff46ed9dcf20afeb1cef3435be7858df498820db85",
+            "lines": {
+              "start": 55,
+              "end": 77
+            }
+          }
+        }
+      },
+      "temporal_effect": {
+        "state": "present",
+        "value": "Fixed arithmetic on one field. The expression uses no date.",
+        "source": {
+          "repository": {
+            "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+            "path": "benchmarks/aegis_sba_batch.py",
+            "file_sha256": "5303fc5d74cf0e32c4b28bff46ed9dcf20afeb1cef3435be7858df498820db85",
+            "lines": {
+              "start": 72,
+              "end": 72
+            }
+          }
+        }
+      },
+      "notes": "Catalog interpretation, not a statement of the cited sources: dividing by a constant does not change when the value of TermInMonths became known. The audit plan and protocol lines are cited for the unit and the meaning of TermInMonths, not for the formula."
+    },
+    {
+      "schema_version": "0.1.1",
+      "record_type": "derived-feature",
+      "record_id": "ftc:derived-feature:us-sba.7a-foia.term-years",
+      "record_version": 1,
+      "created_at": "2026-12-27T12:54:02Z",
+      "prepared_by": {
+        "actor_id": "project-owner-003",
+        "actor_type": "person"
+      },
+      "ai_contribution": {
+        "level": "drafted",
+        "system": "Claude",
+        "description": "Claude read the pinned repository files and wrote this record. The named person answers for it and had not reviewed it when it was written."
+      },
+      "feature_name": "term_years",
+      "pipeline": "sba7a-36m, reused by sba-challengers through prepare()",
+      "derivation": {
+        "record_id": "ftc:derivation:us-sba.7a-foia.term-years",
+        "record_version": 1
+      },
+      "meaning": {
+        "state": "present",
+        "value": "term_years is TermInMonths divided by 12.",
+        "source": {
+          "repository": {
+            "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+            "path": "benchmarks/aegis_sba_batch.py",
+            "file_sha256": "5303fc5d74cf0e32c4b28bff46ed9dcf20afeb1cef3435be7858df498820db85",
+            "lines": {
+              "start": 72,
+              "end": 72
+            }
+          }
+        }
+      },
+      "unit": {
+        "state": "present",
+        "value": "years",
+        "source": {
+          "repository": {
+            "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+            "path": "benchmarks/aegis_sba_batch.py",
+            "file_sha256": "5303fc5d74cf0e32c4b28bff46ed9dcf20afeb1cef3435be7858df498820db85",
+            "lines": {
+              "start": 72,
+              "end": 72
+            }
+          }
+        }
+      },
+      "notes": "Catalog interpretation: none of the cited sources states that term_years is in years. This record reads the unit from the division by 12 and from the audit plan (lines 78-79), which calls an informative term a whole number of months above zero. The meaning of TermInMonths rests on the SBA data dictionary as quoted in the audit protocol (line 7). That definition does not mention term_years or its unit. The dictionary file is not committed in the repository, so it is neither pinned nor verified here."
+    },
+    {
+      "schema_version": "0.1.1",
+      "record_type": "feature-usage",
+      "record_id": "ftc:feature-usage:us-sba.7a.sba7a-36m.origination.term-years",
+      "record_version": 1,
+      "created_at": "2026-12-27T12:54:02Z",
+      "prepared_by": {
+        "actor_id": "project-owner-003",
+        "actor_type": "person"
+      },
+      "ai_contribution": {
+        "level": "drafted",
+        "system": "Claude",
+        "description": "Claude read the pinned repository files and wrote this record. The named person answers for it and had not reviewed it when it was written."
+      },
+      "subject": {
+        "record_id": "ftc:derived-feature:us-sba.7a-foia.term-years",
+        "record_version": 1
+      },
+      "role": "derived_input",
+      "target": {
+        "kind": "model",
+        "identity_status": "existing_id",
+        "existing_id": "sba7a-36m/origination",
+        "definition": {
+          "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+          "path": "benchmarks/aegis_sba_batch.py",
+          "file_sha256": "5303fc5d74cf0e32c4b28bff46ed9dcf20afeb1cef3435be7858df498820db85",
+          "lines": {
+            "start": 101,
+            "end": 106
+          }
+        }
+      },
+      "rule": "term_years is one of the two numeric inputs in NUM, which this model receives.",
+      "established_at": [
+        {
+          "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+          "path": "benchmarks/aegis_sba_batch.py",
+          "file_sha256": "5303fc5d74cf0e32c4b28bff46ed9dcf20afeb1cef3435be7858df498820db85",
+          "lines": {
+            "start": 28,
+            "end": 28
+          }
+        },
+        {
+          "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+          "path": "benchmarks/aegis_sba_batch.py",
+          "file_sha256": "5303fc5d74cf0e32c4b28bff46ed9dcf20afeb1cef3435be7858df498820db85",
+          "lines": {
+            "start": 101,
+            "end": 106
+          }
+        },
+        {
+          "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+          "path": "reports/sba-term-assessment.json",
+          "file_sha256": "f65adb00c33b06651d8e3c43f8889daa625b98562740c5bfd2205602fdba0148",
+          "json_pointer": "/direct_feature_dependencies/0"
+        }
+      ],
+      "mapping_method": "manual",
+      "decision_context": {
+        "record_id": "ftc:decision-context:us-sba.7a.first-disbursement",
+        "record_version": 1
+      }
+    },
+    {
+      "schema_version": "0.1.1",
+      "record_type": "feature-usage",
+      "record_id": "ftc:feature-usage:us-sba.7a.sba-challengers.logistic.term-years",
+      "record_version": 1,
+      "created_at": "2026-12-27T12:54:02Z",
+      "prepared_by": {
+        "actor_id": "project-owner-003",
+        "actor_type": "person"
+      },
+      "ai_contribution": {
+        "level": "drafted",
+        "system": "Claude",
+        "description": "Claude read the pinned repository files and wrote this record. The named person answers for it and had not reviewed it when it was written."
+      },
+      "subject": {
+        "record_id": "ftc:derived-feature:us-sba.7a-foia.term-years",
+        "record_version": 1
+      },
+      "role": "derived_input",
+      "target": {
+        "kind": "model",
+        "identity_status": "existing_id",
+        "existing_id": "sba-challengers/logistic",
+        "definition": {
+          "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+          "path": "benchmarks/sba_challengers.py",
+          "file_sha256": "f63a420475d1643d53d32cc2d4c752e3e75fda067b55ab0f7d101f9add3d0d28",
+          "lines": {
+            "start": 18,
+            "end": 23
+          }
+        }
+      },
+      "rule": "term_years is one of the two numeric inputs in NUM, which this model receives.",
+      "established_at": [
+        {
+          "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+          "path": "benchmarks/aegis_sba_batch.py",
+          "file_sha256": "5303fc5d74cf0e32c4b28bff46ed9dcf20afeb1cef3435be7858df498820db85",
+          "lines": {
+            "start": 28,
+            "end": 28
+          }
+        },
+        {
+          "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+          "path": "benchmarks/sba_challengers.py",
+          "file_sha256": "f63a420475d1643d53d32cc2d4c752e3e75fda067b55ab0f7d101f9add3d0d28",
+          "lines": {
+            "start": 18,
+            "end": 23
+          }
+        },
+        {
+          "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+          "path": "reports/sba-term-assessment.json",
+          "file_sha256": "f65adb00c33b06651d8e3c43f8889daa625b98562740c5bfd2205602fdba0148",
+          "json_pointer": "/direct_feature_dependencies/1"
+        }
+      ],
+      "mapping_method": "manual",
+      "decision_context": {
+        "record_id": "ftc:decision-context:us-sba.7a.first-disbursement",
+        "record_version": 1
+      }
+    },
+    {
+      "schema_version": "0.1.1",
+      "record_type": "feature-usage",
+      "record_id": "ftc:feature-usage:us-sba.7a.sba-challengers.spline_logistic.term-years",
+      "record_version": 1,
+      "created_at": "2026-12-27T12:54:02Z",
+      "prepared_by": {
+        "actor_id": "project-owner-003",
+        "actor_type": "person"
+      },
+      "ai_contribution": {
+        "level": "drafted",
+        "system": "Claude",
+        "description": "Claude read the pinned repository files and wrote this record. The named person answers for it and had not reviewed it when it was written."
+      },
+      "subject": {
+        "record_id": "ftc:derived-feature:us-sba.7a-foia.term-years",
+        "record_version": 1
+      },
+      "role": "derived_input",
+      "target": {
+        "kind": "model",
+        "identity_status": "existing_id",
+        "existing_id": "sba-challengers/spline_logistic",
+        "definition": {
+          "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+          "path": "benchmarks/sba_challengers.py",
+          "file_sha256": "f63a420475d1643d53d32cc2d4c752e3e75fda067b55ab0f7d101f9add3d0d28",
+          "lines": {
+            "start": 18,
+            "end": 23
+          }
+        }
+      },
+      "rule": "term_years is one of the two numeric inputs in NUM, which this model receives.",
+      "established_at": [
+        {
+          "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+          "path": "benchmarks/aegis_sba_batch.py",
+          "file_sha256": "5303fc5d74cf0e32c4b28bff46ed9dcf20afeb1cef3435be7858df498820db85",
+          "lines": {
+            "start": 28,
+            "end": 28
+          }
+        },
+        {
+          "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+          "path": "benchmarks/sba_challengers.py",
+          "file_sha256": "f63a420475d1643d53d32cc2d4c752e3e75fda067b55ab0f7d101f9add3d0d28",
+          "lines": {
+            "start": 18,
+            "end": 23
+          }
+        },
+        {
+          "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+          "path": "reports/sba-term-assessment.json",
+          "file_sha256": "f65adb00c33b06651d8e3c43f8889daa625b98562740c5bfd2205602fdba0148",
+          "json_pointer": "/direct_feature_dependencies/2"
+        }
+      ],
+      "mapping_method": "manual",
+      "decision_context": {
+        "record_id": "ftc:decision-context:us-sba.7a.first-disbursement",
+        "record_version": 1
+      }
+    },
+    {
+      "schema_version": "0.1.1",
+      "record_type": "feature-usage",
+      "record_id": "ftc:feature-usage:us-sba.7a.sba-challengers.hist_boost.term-years",
+      "record_version": 1,
+      "created_at": "2026-12-27T12:54:02Z",
+      "prepared_by": {
+        "actor_id": "project-owner-003",
+        "actor_type": "person"
+      },
+      "ai_contribution": {
+        "level": "drafted",
+        "system": "Claude",
+        "description": "Claude read the pinned repository files and wrote this record. The named person answers for it and had not reviewed it when it was written."
+      },
+      "subject": {
+        "record_id": "ftc:derived-feature:us-sba.7a-foia.term-years",
+        "record_version": 1
+      },
+      "role": "derived_input",
+      "target": {
+        "kind": "model",
+        "identity_status": "existing_id",
+        "existing_id": "sba-challengers/hist_boost",
+        "definition": {
+          "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+          "path": "benchmarks/sba_challengers.py",
+          "file_sha256": "f63a420475d1643d53d32cc2d4c752e3e75fda067b55ab0f7d101f9add3d0d28",
+          "lines": {
+            "start": 24,
+            "end": 30
+          }
+        }
+      },
+      "rule": "term_years is one of the two numeric inputs in NUM, which this model receives.",
+      "established_at": [
+        {
+          "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+          "path": "benchmarks/aegis_sba_batch.py",
+          "file_sha256": "5303fc5d74cf0e32c4b28bff46ed9dcf20afeb1cef3435be7858df498820db85",
+          "lines": {
+            "start": 28,
+            "end": 28
+          }
+        },
+        {
+          "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+          "path": "benchmarks/sba_challengers.py",
+          "file_sha256": "f63a420475d1643d53d32cc2d4c752e3e75fda067b55ab0f7d101f9add3d0d28",
+          "lines": {
+            "start": 24,
+            "end": 30
+          }
+        },
+        {
+          "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+          "path": "reports/sba-term-assessment.json",
+          "file_sha256": "f65adb00c33b06651d8e3c43f8889daa625b98562740c5bfd2205602fdba0148",
+          "json_pointer": "/direct_feature_dependencies/3"
+        }
+      ],
+      "mapping_method": "manual",
+      "decision_context": {
+        "record_id": "ftc:decision-context:us-sba.7a.first-disbursement",
+        "record_version": 1
+      }
+    },
+    {
+      "schema_version": "0.1.1",
+      "record_type": "feature-usage",
+      "record_id": "ftc:feature-usage:us-sba.7a.prepare.positive-term-filter",
+      "record_version": 1,
+      "created_at": "2026-12-27T12:54:02Z",
+      "prepared_by": {
+        "actor_id": "project-owner-003",
+        "actor_type": "person"
+      },
+      "ai_contribution": {
+        "level": "drafted",
+        "system": "Claude",
+        "description": "Claude read the pinned repository files and wrote this record. The named person answers for it and had not reviewed it when it was written."
+      },
+      "subject": {
+        "record_id": "ftc:source-field:us-sba.7a-foia.terminmonths",
+        "record_version": 1
+      },
+      "role": "cohort_eligibility",
+      "target": {
+        "kind": "cohort",
+        "identity_status": "code_location_only",
+        "description": "Loans that pass every eligibility rule of prepare(), including TermInMonths > 0",
+        "definition": {
+          "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+          "path": "benchmarks/aegis_sba_batch.py",
+          "file_sha256": "5303fc5d74cf0e32c4b28bff46ed9dcf20afeb1cef3435be7858df498820db85",
+          "lines": {
+            "start": 64,
+            "end": 68
+          }
+        }
+      },
+      "rule": "A loan is kept only when TermInMonths > 0.",
+      "established_at": [
+        {
+          "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+          "path": "benchmarks/aegis_sba_batch.py",
+          "file_sha256": "5303fc5d74cf0e32c4b28bff46ed9dcf20afeb1cef3435be7858df498820db85",
+          "lines": {
+            "start": 64,
+            "end": 68
+          }
+        },
+        {
+          "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+          "path": "reports/sba-term-assessment.json",
+          "file_sha256": "f65adb00c33b06651d8e3c43f8889daa625b98562740c5bfd2205602fdba0148",
+          "json_pointer": "/sample_selection_dependencies/filters/0"
+        }
+      ],
+      "mapping_method": "manual",
+      "decision_context": {
+        "record_id": "ftc:decision-context:us-sba.7a.first-disbursement",
+        "record_version": 1
+      },
+      "dependencies": [
+        {
+          "relation": "trains",
+          "source": {
+            "study_target": {
+              "kind": "cohort",
+              "identity_status": "code_location_only",
+              "description": "Loans that pass every eligibility rule of prepare(), including TermInMonths > 0",
+              "definition": {
+                "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+                "path": "benchmarks/aegis_sba_batch.py",
+                "file_sha256": "5303fc5d74cf0e32c4b28bff46ed9dcf20afeb1cef3435be7858df498820db85",
+                "lines": {
+                  "start": 64,
+                  "end": 68
+                }
+              }
+            }
+          },
+          "target": {
+            "study_target": {
+              "kind": "model",
+              "identity_status": "existing_id",
+              "existing_id": "sba7a-36m/origination",
+              "definition": {
+                "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+                "path": "benchmarks/aegis_sba_batch.py",
+                "file_sha256": "5303fc5d74cf0e32c4b28bff46ed9dcf20afeb1cef3435be7858df498820db85",
+                "lines": {
+                  "start": 101,
+                  "end": 106
+                }
+              }
+            }
+          },
+          "effect": "indirect_through_cohort",
+          "established_at": [
+            {
+              "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+              "path": "benchmarks/aegis_sba_batch.py",
+              "file_sha256": "5303fc5d74cf0e32c4b28bff46ed9dcf20afeb1cef3435be7858df498820db85",
+              "lines": {
+                "start": 91,
+                "end": 108
+              }
+            },
+            {
+              "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+              "path": "benchmarks/aegis_sba_batch.py",
+              "file_sha256": "5303fc5d74cf0e32c4b28bff46ed9dcf20afeb1cef3435be7858df498820db85",
+              "lines": {
+                "start": 123,
+                "end": 126
+              }
+            },
+            {
+              "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+              "path": "benchmarks/aegis_sba_batch.py",
+              "file_sha256": "5303fc5d74cf0e32c4b28bff46ed9dcf20afeb1cef3435be7858df498820db85",
+              "lines": {
+                "start": 63,
+                "end": 70
+              }
+            },
+            {
+              "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+              "path": "benchmarks/aegis_sba_batch.py",
+              "file_sha256": "5303fc5d74cf0e32c4b28bff46ed9dcf20afeb1cef3435be7858df498820db85",
+              "lines": {
+                "start": 75,
+                "end": 75
+              }
+            }
+          ]
+        },
+        {
+          "relation": "evaluates",
+          "source": {
+            "study_target": {
+              "kind": "cohort",
+              "identity_status": "code_location_only",
+              "description": "Loans that pass every eligibility rule of prepare(), including TermInMonths > 0",
+              "definition": {
+                "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+                "path": "benchmarks/aegis_sba_batch.py",
+                "file_sha256": "5303fc5d74cf0e32c4b28bff46ed9dcf20afeb1cef3435be7858df498820db85",
+                "lines": {
+                  "start": 64,
+                  "end": 68
+                }
+              }
+            }
+          },
+          "target": {
+            "study_target": {
+              "kind": "model",
+              "identity_status": "existing_id",
+              "existing_id": "sba7a-36m/origination",
+              "definition": {
+                "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+                "path": "benchmarks/aegis_sba_batch.py",
+                "file_sha256": "5303fc5d74cf0e32c4b28bff46ed9dcf20afeb1cef3435be7858df498820db85",
+                "lines": {
+                  "start": 101,
+                  "end": 106
+                }
+              }
+            }
+          },
+          "effect": "indirect_through_cohort",
+          "established_at": [
+            {
+              "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+              "path": "benchmarks/aegis_sba_batch.py",
+              "file_sha256": "5303fc5d74cf0e32c4b28bff46ed9dcf20afeb1cef3435be7858df498820db85",
+              "lines": {
+                "start": 91,
+                "end": 108
+              }
+            },
+            {
+              "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+              "path": "benchmarks/aegis_sba_batch.py",
+              "file_sha256": "5303fc5d74cf0e32c4b28bff46ed9dcf20afeb1cef3435be7858df498820db85",
+              "lines": {
+                "start": 123,
+                "end": 126
+              }
+            },
+            {
+              "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+              "path": "benchmarks/aegis_sba_batch.py",
+              "file_sha256": "5303fc5d74cf0e32c4b28bff46ed9dcf20afeb1cef3435be7858df498820db85",
+              "lines": {
+                "start": 75,
+                "end": 75
+              }
+            }
+          ]
+        },
+        {
+          "relation": "trains",
+          "source": {
+            "study_target": {
+              "kind": "cohort",
+              "identity_status": "code_location_only",
+              "description": "Loans that pass every eligibility rule of prepare(), including TermInMonths > 0",
+              "definition": {
+                "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+                "path": "benchmarks/aegis_sba_batch.py",
+                "file_sha256": "5303fc5d74cf0e32c4b28bff46ed9dcf20afeb1cef3435be7858df498820db85",
+                "lines": {
+                  "start": 64,
+                  "end": 68
+                }
+              }
+            }
+          },
+          "target": {
+            "study_target": {
+              "kind": "model",
+              "identity_status": "existing_id",
+              "existing_id": "sba-challengers/logistic",
+              "definition": {
+                "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+                "path": "benchmarks/sba_challengers.py",
+                "file_sha256": "f63a420475d1643d53d32cc2d4c752e3e75fda067b55ab0f7d101f9add3d0d28",
+                "lines": {
+                  "start": 18,
+                  "end": 23
+                }
+              }
+            }
+          },
+          "effect": "indirect_through_cohort",
+          "established_at": [
+            {
+              "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+              "path": "benchmarks/sba_challengers.py",
+              "file_sha256": "f63a420475d1643d53d32cc2d4c752e3e75fda067b55ab0f7d101f9add3d0d28",
+              "lines": {
+                "start": 42,
+                "end": 56
+              }
+            },
+            {
+              "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+              "path": "benchmarks/sba_challengers.py",
+              "file_sha256": "f63a420475d1643d53d32cc2d4c752e3e75fda067b55ab0f7d101f9add3d0d28",
+              "lines": {
+                "start": 14,
+                "end": 14
+              }
+            },
+            {
+              "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+              "path": "benchmarks/aegis_sba_batch.py",
+              "file_sha256": "5303fc5d74cf0e32c4b28bff46ed9dcf20afeb1cef3435be7858df498820db85",
+              "lines": {
+                "start": 64,
+                "end": 68
+              }
+            },
+            {
+              "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+              "path": "benchmarks/aegis_sba_batch.py",
+              "file_sha256": "5303fc5d74cf0e32c4b28bff46ed9dcf20afeb1cef3435be7858df498820db85",
+              "lines": {
+                "start": 75,
+                "end": 75
+              }
+            }
+          ]
+        },
+        {
+          "relation": "evaluates",
+          "source": {
+            "study_target": {
+              "kind": "cohort",
+              "identity_status": "code_location_only",
+              "description": "Loans that pass every eligibility rule of prepare(), including TermInMonths > 0",
+              "definition": {
+                "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+                "path": "benchmarks/aegis_sba_batch.py",
+                "file_sha256": "5303fc5d74cf0e32c4b28bff46ed9dcf20afeb1cef3435be7858df498820db85",
+                "lines": {
+                  "start": 64,
+                  "end": 68
+                }
+              }
+            }
+          },
+          "target": {
+            "study_target": {
+              "kind": "model",
+              "identity_status": "existing_id",
+              "existing_id": "sba-challengers/logistic",
+              "definition": {
+                "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+                "path": "benchmarks/sba_challengers.py",
+                "file_sha256": "f63a420475d1643d53d32cc2d4c752e3e75fda067b55ab0f7d101f9add3d0d28",
+                "lines": {
+                  "start": 18,
+                  "end": 23
+                }
+              }
+            }
+          },
+          "effect": "indirect_through_cohort",
+          "established_at": [
+            {
+              "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+              "path": "benchmarks/sba_challengers.py",
+              "file_sha256": "f63a420475d1643d53d32cc2d4c752e3e75fda067b55ab0f7d101f9add3d0d28",
+              "lines": {
+                "start": 42,
+                "end": 56
+              }
+            },
+            {
+              "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+              "path": "benchmarks/sba_challengers.py",
+              "file_sha256": "f63a420475d1643d53d32cc2d4c752e3e75fda067b55ab0f7d101f9add3d0d28",
+              "lines": {
+                "start": 14,
+                "end": 14
+              }
+            },
+            {
+              "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+              "path": "benchmarks/aegis_sba_batch.py",
+              "file_sha256": "5303fc5d74cf0e32c4b28bff46ed9dcf20afeb1cef3435be7858df498820db85",
+              "lines": {
+                "start": 64,
+                "end": 68
+              }
+            },
+            {
+              "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+              "path": "benchmarks/aegis_sba_batch.py",
+              "file_sha256": "5303fc5d74cf0e32c4b28bff46ed9dcf20afeb1cef3435be7858df498820db85",
+              "lines": {
+                "start": 75,
+                "end": 75
+              }
+            }
+          ]
+        },
+        {
+          "relation": "trains",
+          "source": {
+            "study_target": {
+              "kind": "cohort",
+              "identity_status": "code_location_only",
+              "description": "Loans that pass every eligibility rule of prepare(), including TermInMonths > 0",
+              "definition": {
+                "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+                "path": "benchmarks/aegis_sba_batch.py",
+                "file_sha256": "5303fc5d74cf0e32c4b28bff46ed9dcf20afeb1cef3435be7858df498820db85",
+                "lines": {
+                  "start": 64,
+                  "end": 68
+                }
+              }
+            }
+          },
+          "target": {
+            "study_target": {
+              "kind": "model",
+              "identity_status": "existing_id",
+              "existing_id": "sba-challengers/spline_logistic",
+              "definition": {
+                "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+                "path": "benchmarks/sba_challengers.py",
+                "file_sha256": "f63a420475d1643d53d32cc2d4c752e3e75fda067b55ab0f7d101f9add3d0d28",
+                "lines": {
+                  "start": 18,
+                  "end": 23
+                }
+              }
+            }
+          },
+          "effect": "indirect_through_cohort",
+          "established_at": [
+            {
+              "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+              "path": "benchmarks/sba_challengers.py",
+              "file_sha256": "f63a420475d1643d53d32cc2d4c752e3e75fda067b55ab0f7d101f9add3d0d28",
+              "lines": {
+                "start": 42,
+                "end": 56
+              }
+            },
+            {
+              "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+              "path": "benchmarks/sba_challengers.py",
+              "file_sha256": "f63a420475d1643d53d32cc2d4c752e3e75fda067b55ab0f7d101f9add3d0d28",
+              "lines": {
+                "start": 14,
+                "end": 14
+              }
+            },
+            {
+              "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+              "path": "benchmarks/aegis_sba_batch.py",
+              "file_sha256": "5303fc5d74cf0e32c4b28bff46ed9dcf20afeb1cef3435be7858df498820db85",
+              "lines": {
+                "start": 64,
+                "end": 68
+              }
+            },
+            {
+              "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+              "path": "benchmarks/aegis_sba_batch.py",
+              "file_sha256": "5303fc5d74cf0e32c4b28bff46ed9dcf20afeb1cef3435be7858df498820db85",
+              "lines": {
+                "start": 75,
+                "end": 75
+              }
+            }
+          ]
+        },
+        {
+          "relation": "evaluates",
+          "source": {
+            "study_target": {
+              "kind": "cohort",
+              "identity_status": "code_location_only",
+              "description": "Loans that pass every eligibility rule of prepare(), including TermInMonths > 0",
+              "definition": {
+                "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+                "path": "benchmarks/aegis_sba_batch.py",
+                "file_sha256": "5303fc5d74cf0e32c4b28bff46ed9dcf20afeb1cef3435be7858df498820db85",
+                "lines": {
+                  "start": 64,
+                  "end": 68
+                }
+              }
+            }
+          },
+          "target": {
+            "study_target": {
+              "kind": "model",
+              "identity_status": "existing_id",
+              "existing_id": "sba-challengers/spline_logistic",
+              "definition": {
+                "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+                "path": "benchmarks/sba_challengers.py",
+                "file_sha256": "f63a420475d1643d53d32cc2d4c752e3e75fda067b55ab0f7d101f9add3d0d28",
+                "lines": {
+                  "start": 18,
+                  "end": 23
+                }
+              }
+            }
+          },
+          "effect": "indirect_through_cohort",
+          "established_at": [
+            {
+              "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+              "path": "benchmarks/sba_challengers.py",
+              "file_sha256": "f63a420475d1643d53d32cc2d4c752e3e75fda067b55ab0f7d101f9add3d0d28",
+              "lines": {
+                "start": 42,
+                "end": 56
+              }
+            },
+            {
+              "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+              "path": "benchmarks/sba_challengers.py",
+              "file_sha256": "f63a420475d1643d53d32cc2d4c752e3e75fda067b55ab0f7d101f9add3d0d28",
+              "lines": {
+                "start": 14,
+                "end": 14
+              }
+            },
+            {
+              "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+              "path": "benchmarks/aegis_sba_batch.py",
+              "file_sha256": "5303fc5d74cf0e32c4b28bff46ed9dcf20afeb1cef3435be7858df498820db85",
+              "lines": {
+                "start": 64,
+                "end": 68
+              }
+            },
+            {
+              "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+              "path": "benchmarks/aegis_sba_batch.py",
+              "file_sha256": "5303fc5d74cf0e32c4b28bff46ed9dcf20afeb1cef3435be7858df498820db85",
+              "lines": {
+                "start": 75,
+                "end": 75
+              }
+            }
+          ]
+        },
+        {
+          "relation": "trains",
+          "source": {
+            "study_target": {
+              "kind": "cohort",
+              "identity_status": "code_location_only",
+              "description": "Loans that pass every eligibility rule of prepare(), including TermInMonths > 0",
+              "definition": {
+                "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+                "path": "benchmarks/aegis_sba_batch.py",
+                "file_sha256": "5303fc5d74cf0e32c4b28bff46ed9dcf20afeb1cef3435be7858df498820db85",
+                "lines": {
+                  "start": 64,
+                  "end": 68
+                }
+              }
+            }
+          },
+          "target": {
+            "study_target": {
+              "kind": "model",
+              "identity_status": "existing_id",
+              "existing_id": "sba-challengers/hist_boost",
+              "definition": {
+                "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+                "path": "benchmarks/sba_challengers.py",
+                "file_sha256": "f63a420475d1643d53d32cc2d4c752e3e75fda067b55ab0f7d101f9add3d0d28",
+                "lines": {
+                  "start": 24,
+                  "end": 30
+                }
+              }
+            }
+          },
+          "effect": "indirect_through_cohort",
+          "established_at": [
+            {
+              "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+              "path": "benchmarks/sba_challengers.py",
+              "file_sha256": "f63a420475d1643d53d32cc2d4c752e3e75fda067b55ab0f7d101f9add3d0d28",
+              "lines": {
+                "start": 42,
+                "end": 56
+              }
+            },
+            {
+              "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+              "path": "benchmarks/sba_challengers.py",
+              "file_sha256": "f63a420475d1643d53d32cc2d4c752e3e75fda067b55ab0f7d101f9add3d0d28",
+              "lines": {
+                "start": 14,
+                "end": 14
+              }
+            },
+            {
+              "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+              "path": "benchmarks/aegis_sba_batch.py",
+              "file_sha256": "5303fc5d74cf0e32c4b28bff46ed9dcf20afeb1cef3435be7858df498820db85",
+              "lines": {
+                "start": 64,
+                "end": 68
+              }
+            },
+            {
+              "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+              "path": "benchmarks/aegis_sba_batch.py",
+              "file_sha256": "5303fc5d74cf0e32c4b28bff46ed9dcf20afeb1cef3435be7858df498820db85",
+              "lines": {
+                "start": 75,
+                "end": 75
+              }
+            }
+          ]
+        },
+        {
+          "relation": "evaluates",
+          "source": {
+            "study_target": {
+              "kind": "cohort",
+              "identity_status": "code_location_only",
+              "description": "Loans that pass every eligibility rule of prepare(), including TermInMonths > 0",
+              "definition": {
+                "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+                "path": "benchmarks/aegis_sba_batch.py",
+                "file_sha256": "5303fc5d74cf0e32c4b28bff46ed9dcf20afeb1cef3435be7858df498820db85",
+                "lines": {
+                  "start": 64,
+                  "end": 68
+                }
+              }
+            }
+          },
+          "target": {
+            "study_target": {
+              "kind": "model",
+              "identity_status": "existing_id",
+              "existing_id": "sba-challengers/hist_boost",
+              "definition": {
+                "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+                "path": "benchmarks/sba_challengers.py",
+                "file_sha256": "f63a420475d1643d53d32cc2d4c752e3e75fda067b55ab0f7d101f9add3d0d28",
+                "lines": {
+                  "start": 24,
+                  "end": 30
+                }
+              }
+            }
+          },
+          "effect": "indirect_through_cohort",
+          "established_at": [
+            {
+              "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+              "path": "benchmarks/sba_challengers.py",
+              "file_sha256": "f63a420475d1643d53d32cc2d4c752e3e75fda067b55ab0f7d101f9add3d0d28",
+              "lines": {
+                "start": 42,
+                "end": 56
+              }
+            },
+            {
+              "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+              "path": "benchmarks/sba_challengers.py",
+              "file_sha256": "f63a420475d1643d53d32cc2d4c752e3e75fda067b55ab0f7d101f9add3d0d28",
+              "lines": {
+                "start": 14,
+                "end": 14
+              }
+            },
+            {
+              "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+              "path": "benchmarks/aegis_sba_batch.py",
+              "file_sha256": "5303fc5d74cf0e32c4b28bff46ed9dcf20afeb1cef3435be7858df498820db85",
+              "lines": {
+                "start": 64,
+                "end": 68
+              }
+            },
+            {
+              "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+              "path": "benchmarks/aegis_sba_batch.py",
+              "file_sha256": "5303fc5d74cf0e32c4b28bff46ed9dcf20afeb1cef3435be7858df498820db85",
+              "lines": {
+                "start": 75,
+                "end": 75
+              }
+            }
+          ]
+        },
+        {
+          "relation": "trains",
+          "source": {
+            "study_target": {
+              "kind": "cohort",
+              "identity_status": "code_location_only",
+              "description": "Loans that pass every eligibility rule of prepare(), including TermInMonths > 0",
+              "definition": {
+                "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+                "path": "benchmarks/aegis_sba_batch.py",
+                "file_sha256": "5303fc5d74cf0e32c4b28bff46ed9dcf20afeb1cef3435be7858df498820db85",
+                "lines": {
+                  "start": 64,
+                  "end": 68
+                }
+              }
+            }
+          },
+          "target": {
+            "study_target": {
+              "kind": "model",
+              "identity_status": "existing_id",
+              "existing_id": "sba7a-36m/amount_only",
+              "definition": {
+                "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+                "path": "benchmarks/aegis_sba_batch.py",
+                "file_sha256": "5303fc5d74cf0e32c4b28bff46ed9dcf20afeb1cef3435be7858df498820db85",
+                "lines": {
+                  "start": 101,
+                  "end": 106
+                }
+              }
+            }
+          },
+          "effect": "indirect_through_cohort",
+          "established_at": [
+            {
+              "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+              "path": "benchmarks/aegis_sba_batch.py",
+              "file_sha256": "5303fc5d74cf0e32c4b28bff46ed9dcf20afeb1cef3435be7858df498820db85",
+              "lines": {
+                "start": 91,
+                "end": 108
+              }
+            },
+            {
+              "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+              "path": "benchmarks/aegis_sba_batch.py",
+              "file_sha256": "5303fc5d74cf0e32c4b28bff46ed9dcf20afeb1cef3435be7858df498820db85",
+              "lines": {
+                "start": 123,
+                "end": 126
+              }
+            },
+            {
+              "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+              "path": "benchmarks/aegis_sba_batch.py",
+              "file_sha256": "5303fc5d74cf0e32c4b28bff46ed9dcf20afeb1cef3435be7858df498820db85",
+              "lines": {
+                "start": 63,
+                "end": 70
+              }
+            },
+            {
+              "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+              "path": "benchmarks/aegis_sba_batch.py",
+              "file_sha256": "5303fc5d74cf0e32c4b28bff46ed9dcf20afeb1cef3435be7858df498820db85",
+              "lines": {
+                "start": 75,
+                "end": 75
+              }
+            }
+          ]
+        },
+        {
+          "relation": "evaluates",
+          "source": {
+            "study_target": {
+              "kind": "cohort",
+              "identity_status": "code_location_only",
+              "description": "Loans that pass every eligibility rule of prepare(), including TermInMonths > 0",
+              "definition": {
+                "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+                "path": "benchmarks/aegis_sba_batch.py",
+                "file_sha256": "5303fc5d74cf0e32c4b28bff46ed9dcf20afeb1cef3435be7858df498820db85",
+                "lines": {
+                  "start": 64,
+                  "end": 68
+                }
+              }
+            }
+          },
+          "target": {
+            "study_target": {
+              "kind": "model",
+              "identity_status": "existing_id",
+              "existing_id": "sba7a-36m/amount_only",
+              "definition": {
+                "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+                "path": "benchmarks/aegis_sba_batch.py",
+                "file_sha256": "5303fc5d74cf0e32c4b28bff46ed9dcf20afeb1cef3435be7858df498820db85",
+                "lines": {
+                  "start": 101,
+                  "end": 106
+                }
+              }
+            }
+          },
+          "effect": "indirect_through_cohort",
+          "established_at": [
+            {
+              "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+              "path": "benchmarks/aegis_sba_batch.py",
+              "file_sha256": "5303fc5d74cf0e32c4b28bff46ed9dcf20afeb1cef3435be7858df498820db85",
+              "lines": {
+                "start": 91,
+                "end": 108
+              }
+            },
+            {
+              "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+              "path": "benchmarks/aegis_sba_batch.py",
+              "file_sha256": "5303fc5d74cf0e32c4b28bff46ed9dcf20afeb1cef3435be7858df498820db85",
+              "lines": {
+                "start": 123,
+                "end": 126
+              }
+            },
+            {
+              "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+              "path": "benchmarks/aegis_sba_batch.py",
+              "file_sha256": "5303fc5d74cf0e32c4b28bff46ed9dcf20afeb1cef3435be7858df498820db85",
+              "lines": {
+                "start": 75,
+                "end": 75
+              }
+            }
+          ]
+        },
+        {
+          "relation": "trains",
+          "source": {
+            "study_target": {
+              "kind": "cohort",
+              "identity_status": "code_location_only",
+              "description": "Loans that pass every eligibility rule of prepare(), including TermInMonths > 0",
+              "definition": {
+                "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+                "path": "benchmarks/aegis_sba_batch.py",
+                "file_sha256": "5303fc5d74cf0e32c4b28bff46ed9dcf20afeb1cef3435be7858df498820db85",
+                "lines": {
+                  "start": 64,
+                  "end": 68
+                }
+              }
+            }
+          },
+          "target": {
+            "study_target": {
+              "kind": "model",
+              "identity_status": "existing_id",
+              "existing_id": "sba-challengers/logistic_without_term",
+              "definition": {
+                "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+                "path": "benchmarks/sba_challengers.py",
+                "file_sha256": "f63a420475d1643d53d32cc2d4c752e3e75fda067b55ab0f7d101f9add3d0d28",
+                "lines": {
+                  "start": 18,
+                  "end": 23
+                }
+              }
+            }
+          },
+          "effect": "indirect_through_cohort",
+          "established_at": [
+            {
+              "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+              "path": "benchmarks/sba_challengers.py",
+              "file_sha256": "f63a420475d1643d53d32cc2d4c752e3e75fda067b55ab0f7d101f9add3d0d28",
+              "lines": {
+                "start": 42,
+                "end": 56
+              }
+            },
+            {
+              "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+              "path": "benchmarks/sba_challengers.py",
+              "file_sha256": "f63a420475d1643d53d32cc2d4c752e3e75fda067b55ab0f7d101f9add3d0d28",
+              "lines": {
+                "start": 14,
+                "end": 14
+              }
+            },
+            {
+              "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+              "path": "benchmarks/aegis_sba_batch.py",
+              "file_sha256": "5303fc5d74cf0e32c4b28bff46ed9dcf20afeb1cef3435be7858df498820db85",
+              "lines": {
+                "start": 64,
+                "end": 68
+              }
+            },
+            {
+              "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+              "path": "benchmarks/aegis_sba_batch.py",
+              "file_sha256": "5303fc5d74cf0e32c4b28bff46ed9dcf20afeb1cef3435be7858df498820db85",
+              "lines": {
+                "start": 75,
+                "end": 75
+              }
+            }
+          ]
+        },
+        {
+          "relation": "evaluates",
+          "source": {
+            "study_target": {
+              "kind": "cohort",
+              "identity_status": "code_location_only",
+              "description": "Loans that pass every eligibility rule of prepare(), including TermInMonths > 0",
+              "definition": {
+                "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+                "path": "benchmarks/aegis_sba_batch.py",
+                "file_sha256": "5303fc5d74cf0e32c4b28bff46ed9dcf20afeb1cef3435be7858df498820db85",
+                "lines": {
+                  "start": 64,
+                  "end": 68
+                }
+              }
+            }
+          },
+          "target": {
+            "study_target": {
+              "kind": "model",
+              "identity_status": "existing_id",
+              "existing_id": "sba-challengers/logistic_without_term",
+              "definition": {
+                "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+                "path": "benchmarks/sba_challengers.py",
+                "file_sha256": "f63a420475d1643d53d32cc2d4c752e3e75fda067b55ab0f7d101f9add3d0d28",
+                "lines": {
+                  "start": 18,
+                  "end": 23
+                }
+              }
+            }
+          },
+          "effect": "indirect_through_cohort",
+          "established_at": [
+            {
+              "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+              "path": "benchmarks/sba_challengers.py",
+              "file_sha256": "f63a420475d1643d53d32cc2d4c752e3e75fda067b55ab0f7d101f9add3d0d28",
+              "lines": {
+                "start": 42,
+                "end": 56
+              }
+            },
+            {
+              "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+              "path": "benchmarks/sba_challengers.py",
+              "file_sha256": "f63a420475d1643d53d32cc2d4c752e3e75fda067b55ab0f7d101f9add3d0d28",
+              "lines": {
+                "start": 14,
+                "end": 14
+              }
+            },
+            {
+              "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+              "path": "benchmarks/aegis_sba_batch.py",
+              "file_sha256": "5303fc5d74cf0e32c4b28bff46ed9dcf20afeb1cef3435be7858df498820db85",
+              "lines": {
+                "start": 64,
+                "end": 68
+              }
+            },
+            {
+              "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+              "path": "benchmarks/aegis_sba_batch.py",
+              "file_sha256": "5303fc5d74cf0e32c4b28bff46ed9dcf20afeb1cef3435be7858df498820db85",
+              "lines": {
+                "start": 75,
+                "end": 75
+              }
+            }
+          ]
+        },
+        {
+          "relation": "trains",
+          "source": {
+            "study_target": {
+              "kind": "cohort",
+              "identity_status": "code_location_only",
+              "description": "Loans that pass every eligibility rule of prepare(), including TermInMonths > 0",
+              "definition": {
+                "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+                "path": "benchmarks/aegis_sba_batch.py",
+                "file_sha256": "5303fc5d74cf0e32c4b28bff46ed9dcf20afeb1cef3435be7858df498820db85",
+                "lines": {
+                  "start": 64,
+                  "end": 68
+                }
+              }
+            }
+          },
+          "target": {
+            "study_target": {
+              "kind": "model",
+              "identity_status": "existing_id",
+              "existing_id": "sba-challengers/hist_boost_without_term",
+              "definition": {
+                "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+                "path": "benchmarks/sba_challengers.py",
+                "file_sha256": "f63a420475d1643d53d32cc2d4c752e3e75fda067b55ab0f7d101f9add3d0d28",
+                "lines": {
+                  "start": 24,
+                  "end": 30
+                }
+              }
+            }
+          },
+          "effect": "indirect_through_cohort",
+          "established_at": [
+            {
+              "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+              "path": "benchmarks/sba_challengers.py",
+              "file_sha256": "f63a420475d1643d53d32cc2d4c752e3e75fda067b55ab0f7d101f9add3d0d28",
+              "lines": {
+                "start": 42,
+                "end": 56
+              }
+            },
+            {
+              "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+              "path": "benchmarks/sba_challengers.py",
+              "file_sha256": "f63a420475d1643d53d32cc2d4c752e3e75fda067b55ab0f7d101f9add3d0d28",
+              "lines": {
+                "start": 14,
+                "end": 14
+              }
+            },
+            {
+              "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+              "path": "benchmarks/aegis_sba_batch.py",
+              "file_sha256": "5303fc5d74cf0e32c4b28bff46ed9dcf20afeb1cef3435be7858df498820db85",
+              "lines": {
+                "start": 64,
+                "end": 68
+              }
+            },
+            {
+              "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+              "path": "benchmarks/aegis_sba_batch.py",
+              "file_sha256": "5303fc5d74cf0e32c4b28bff46ed9dcf20afeb1cef3435be7858df498820db85",
+              "lines": {
+                "start": 75,
+                "end": 75
+              }
+            }
+          ]
+        },
+        {
+          "relation": "evaluates",
+          "source": {
+            "study_target": {
+              "kind": "cohort",
+              "identity_status": "code_location_only",
+              "description": "Loans that pass every eligibility rule of prepare(), including TermInMonths > 0",
+              "definition": {
+                "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+                "path": "benchmarks/aegis_sba_batch.py",
+                "file_sha256": "5303fc5d74cf0e32c4b28bff46ed9dcf20afeb1cef3435be7858df498820db85",
+                "lines": {
+                  "start": 64,
+                  "end": 68
+                }
+              }
+            }
+          },
+          "target": {
+            "study_target": {
+              "kind": "model",
+              "identity_status": "existing_id",
+              "existing_id": "sba-challengers/hist_boost_without_term",
+              "definition": {
+                "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+                "path": "benchmarks/sba_challengers.py",
+                "file_sha256": "f63a420475d1643d53d32cc2d4c752e3e75fda067b55ab0f7d101f9add3d0d28",
+                "lines": {
+                  "start": 24,
+                  "end": 30
+                }
+              }
+            }
+          },
+          "effect": "indirect_through_cohort",
+          "established_at": [
+            {
+              "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+              "path": "benchmarks/sba_challengers.py",
+              "file_sha256": "f63a420475d1643d53d32cc2d4c752e3e75fda067b55ab0f7d101f9add3d0d28",
+              "lines": {
+                "start": 42,
+                "end": 56
+              }
+            },
+            {
+              "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+              "path": "benchmarks/sba_challengers.py",
+              "file_sha256": "f63a420475d1643d53d32cc2d4c752e3e75fda067b55ab0f7d101f9add3d0d28",
+              "lines": {
+                "start": 14,
+                "end": 14
+              }
+            },
+            {
+              "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+              "path": "benchmarks/aegis_sba_batch.py",
+              "file_sha256": "5303fc5d74cf0e32c4b28bff46ed9dcf20afeb1cef3435be7858df498820db85",
+              "lines": {
+                "start": 64,
+                "end": 68
+              }
+            },
+            {
+              "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+              "path": "benchmarks/aegis_sba_batch.py",
+              "file_sha256": "5303fc5d74cf0e32c4b28bff46ed9dcf20afeb1cef3435be7858df498820db85",
+              "lines": {
+                "start": 75,
+                "end": 75
+              }
+            }
+          ]
+        },
+        {
+          "relation": "trains",
+          "source": {
+            "study_target": {
+              "kind": "cohort",
+              "identity_status": "code_location_only",
+              "description": "Loans that pass every eligibility rule of prepare(), including TermInMonths > 0",
+              "definition": {
+                "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+                "path": "benchmarks/aegis_sba_batch.py",
+                "file_sha256": "5303fc5d74cf0e32c4b28bff46ed9dcf20afeb1cef3435be7858df498820db85",
+                "lines": {
+                  "start": 64,
+                  "end": 68
+                }
+              }
+            }
+          },
+          "target": {
+            "study_target": {
+              "kind": "model",
+              "identity_status": "existing_id",
+              "existing_id": "sba-holdout-2022/logistic_without_term",
+              "definition": {
+                "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+                "path": "benchmarks/sba_challengers.py",
+                "file_sha256": "f63a420475d1643d53d32cc2d4c752e3e75fda067b55ab0f7d101f9add3d0d28",
+                "lines": {
+                  "start": 18,
+                  "end": 23
+                }
+              }
+            }
+          },
+          "effect": "indirect_through_cohort",
+          "established_at": [
+            {
+              "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+              "path": "benchmarks/sba_holdout_2022.py",
+              "file_sha256": "b08f8ffe9d4bb768f2dad130fe6526d8cc63ee5577bd4787be078353c9b3d5bf",
+              "lines": {
+                "start": 62,
+                "end": 69
+              }
+            },
+            {
+              "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+              "path": "benchmarks/sba_holdout_2022.py",
+              "file_sha256": "b08f8ffe9d4bb768f2dad130fe6526d8cc63ee5577bd4787be078353c9b3d5bf",
+              "lines": {
+                "start": 12,
+                "end": 12
+              }
+            },
+            {
+              "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+              "path": "benchmarks/sba_challengers.py",
+              "file_sha256": "f63a420475d1643d53d32cc2d4c752e3e75fda067b55ab0f7d101f9add3d0d28",
+              "lines": {
+                "start": 14,
+                "end": 14
+              }
+            },
+            {
+              "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+              "path": "benchmarks/aegis_sba_batch.py",
+              "file_sha256": "5303fc5d74cf0e32c4b28bff46ed9dcf20afeb1cef3435be7858df498820db85",
+              "lines": {
+                "start": 64,
+                "end": 68
+              }
+            },
+            {
+              "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+              "path": "benchmarks/aegis_sba_batch.py",
+              "file_sha256": "5303fc5d74cf0e32c4b28bff46ed9dcf20afeb1cef3435be7858df498820db85",
+              "lines": {
+                "start": 75,
+                "end": 75
+              }
+            },
+            {
+              "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+              "path": "benchmarks/sba_holdout_2022.py",
+              "file_sha256": "b08f8ffe9d4bb768f2dad130fe6526d8cc63ee5577bd4787be078353c9b3d5bf",
+              "lines": {
+                "start": 66,
+                "end": 69
+              }
+            }
+          ]
+        },
+        {
+          "relation": "evaluates",
+          "source": {
+            "study_target": {
+              "kind": "cohort",
+              "identity_status": "code_location_only",
+              "description": "Loans that pass every eligibility rule of prepare(), including TermInMonths > 0",
+              "definition": {
+                "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+                "path": "benchmarks/aegis_sba_batch.py",
+                "file_sha256": "5303fc5d74cf0e32c4b28bff46ed9dcf20afeb1cef3435be7858df498820db85",
+                "lines": {
+                  "start": 64,
+                  "end": 68
+                }
+              }
+            }
+          },
+          "target": {
+            "study_target": {
+              "kind": "model",
+              "identity_status": "existing_id",
+              "existing_id": "sba-holdout-2022/logistic_without_term",
+              "definition": {
+                "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+                "path": "benchmarks/sba_challengers.py",
+                "file_sha256": "f63a420475d1643d53d32cc2d4c752e3e75fda067b55ab0f7d101f9add3d0d28",
+                "lines": {
+                  "start": 18,
+                  "end": 23
+                }
+              }
+            }
+          },
+          "effect": "indirect_through_cohort",
+          "established_at": [
+            {
+              "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+              "path": "benchmarks/sba_holdout_2022.py",
+              "file_sha256": "b08f8ffe9d4bb768f2dad130fe6526d8cc63ee5577bd4787be078353c9b3d5bf",
+              "lines": {
+                "start": 62,
+                "end": 76
+              }
+            },
+            {
+              "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+              "path": "benchmarks/sba_holdout_2022.py",
+              "file_sha256": "b08f8ffe9d4bb768f2dad130fe6526d8cc63ee5577bd4787be078353c9b3d5bf",
+              "lines": {
+                "start": 12,
+                "end": 12
+              }
+            },
+            {
+              "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+              "path": "benchmarks/sba_challengers.py",
+              "file_sha256": "f63a420475d1643d53d32cc2d4c752e3e75fda067b55ab0f7d101f9add3d0d28",
+              "lines": {
+                "start": 14,
+                "end": 14
+              }
+            },
+            {
+              "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+              "path": "benchmarks/aegis_sba_batch.py",
+              "file_sha256": "5303fc5d74cf0e32c4b28bff46ed9dcf20afeb1cef3435be7858df498820db85",
+              "lines": {
+                "start": 64,
+                "end": 68
+              }
+            },
+            {
+              "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+              "path": "benchmarks/aegis_sba_batch.py",
+              "file_sha256": "5303fc5d74cf0e32c4b28bff46ed9dcf20afeb1cef3435be7858df498820db85",
+              "lines": {
+                "start": 75,
+                "end": 75
+              }
+            },
+            {
+              "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+              "path": "benchmarks/sba_holdout_2022.py",
+              "file_sha256": "b08f8ffe9d4bb768f2dad130fe6526d8cc63ee5577bd4787be078353c9b3d5bf",
+              "lines": {
+                "start": 66,
+                "end": 69
+              }
+            }
+          ]
+        },
+        {
+          "relation": "trains",
+          "source": {
+            "study_target": {
+              "kind": "cohort",
+              "identity_status": "code_location_only",
+              "description": "Loans that pass every eligibility rule of prepare(), including TermInMonths > 0",
+              "definition": {
+                "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+                "path": "benchmarks/aegis_sba_batch.py",
+                "file_sha256": "5303fc5d74cf0e32c4b28bff46ed9dcf20afeb1cef3435be7858df498820db85",
+                "lines": {
+                  "start": 64,
+                  "end": 68
+                }
+              }
+            }
+          },
+          "target": {
+            "study_target": {
+              "kind": "model",
+              "identity_status": "existing_id",
+              "existing_id": "sba-holdout-2022/hist_boost_without_term",
+              "definition": {
+                "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+                "path": "benchmarks/sba_challengers.py",
+                "file_sha256": "f63a420475d1643d53d32cc2d4c752e3e75fda067b55ab0f7d101f9add3d0d28",
+                "lines": {
+                  "start": 24,
+                  "end": 30
+                }
+              }
+            }
+          },
+          "effect": "indirect_through_cohort",
+          "established_at": [
+            {
+              "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+              "path": "benchmarks/sba_holdout_2022.py",
+              "file_sha256": "b08f8ffe9d4bb768f2dad130fe6526d8cc63ee5577bd4787be078353c9b3d5bf",
+              "lines": {
+                "start": 62,
+                "end": 69
+              }
+            },
+            {
+              "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+              "path": "benchmarks/sba_holdout_2022.py",
+              "file_sha256": "b08f8ffe9d4bb768f2dad130fe6526d8cc63ee5577bd4787be078353c9b3d5bf",
+              "lines": {
+                "start": 12,
+                "end": 12
+              }
+            },
+            {
+              "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+              "path": "benchmarks/sba_challengers.py",
+              "file_sha256": "f63a420475d1643d53d32cc2d4c752e3e75fda067b55ab0f7d101f9add3d0d28",
+              "lines": {
+                "start": 14,
+                "end": 14
+              }
+            },
+            {
+              "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+              "path": "benchmarks/aegis_sba_batch.py",
+              "file_sha256": "5303fc5d74cf0e32c4b28bff46ed9dcf20afeb1cef3435be7858df498820db85",
+              "lines": {
+                "start": 64,
+                "end": 68
+              }
+            },
+            {
+              "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+              "path": "benchmarks/aegis_sba_batch.py",
+              "file_sha256": "5303fc5d74cf0e32c4b28bff46ed9dcf20afeb1cef3435be7858df498820db85",
+              "lines": {
+                "start": 75,
+                "end": 75
+              }
+            },
+            {
+              "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+              "path": "benchmarks/sba_holdout_2022.py",
+              "file_sha256": "b08f8ffe9d4bb768f2dad130fe6526d8cc63ee5577bd4787be078353c9b3d5bf",
+              "lines": {
+                "start": 66,
+                "end": 69
+              }
+            }
+          ]
+        },
+        {
+          "relation": "evaluates",
+          "source": {
+            "study_target": {
+              "kind": "cohort",
+              "identity_status": "code_location_only",
+              "description": "Loans that pass every eligibility rule of prepare(), including TermInMonths > 0",
+              "definition": {
+                "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+                "path": "benchmarks/aegis_sba_batch.py",
+                "file_sha256": "5303fc5d74cf0e32c4b28bff46ed9dcf20afeb1cef3435be7858df498820db85",
+                "lines": {
+                  "start": 64,
+                  "end": 68
+                }
+              }
+            }
+          },
+          "target": {
+            "study_target": {
+              "kind": "model",
+              "identity_status": "existing_id",
+              "existing_id": "sba-holdout-2022/hist_boost_without_term",
+              "definition": {
+                "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+                "path": "benchmarks/sba_challengers.py",
+                "file_sha256": "f63a420475d1643d53d32cc2d4c752e3e75fda067b55ab0f7d101f9add3d0d28",
+                "lines": {
+                  "start": 24,
+                  "end": 30
+                }
+              }
+            }
+          },
+          "effect": "indirect_through_cohort",
+          "established_at": [
+            {
+              "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+              "path": "benchmarks/sba_holdout_2022.py",
+              "file_sha256": "b08f8ffe9d4bb768f2dad130fe6526d8cc63ee5577bd4787be078353c9b3d5bf",
+              "lines": {
+                "start": 62,
+                "end": 76
+              }
+            },
+            {
+              "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+              "path": "benchmarks/sba_holdout_2022.py",
+              "file_sha256": "b08f8ffe9d4bb768f2dad130fe6526d8cc63ee5577bd4787be078353c9b3d5bf",
+              "lines": {
+                "start": 12,
+                "end": 12
+              }
+            },
+            {
+              "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+              "path": "benchmarks/sba_challengers.py",
+              "file_sha256": "f63a420475d1643d53d32cc2d4c752e3e75fda067b55ab0f7d101f9add3d0d28",
+              "lines": {
+                "start": 14,
+                "end": 14
+              }
+            },
+            {
+              "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+              "path": "benchmarks/aegis_sba_batch.py",
+              "file_sha256": "5303fc5d74cf0e32c4b28bff46ed9dcf20afeb1cef3435be7858df498820db85",
+              "lines": {
+                "start": 64,
+                "end": 68
+              }
+            },
+            {
+              "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+              "path": "benchmarks/aegis_sba_batch.py",
+              "file_sha256": "5303fc5d74cf0e32c4b28bff46ed9dcf20afeb1cef3435be7858df498820db85",
+              "lines": {
+                "start": 75,
+                "end": 75
+              }
+            },
+            {
+              "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+              "path": "benchmarks/sba_holdout_2022.py",
+              "file_sha256": "b08f8ffe9d4bb768f2dad130fe6526d8cc63ee5577bd4787be078353c9b3d5bf",
+              "lines": {
+                "start": 66,
+                "end": 69
+              }
+            }
+          ]
+        },
+        {
+          "relation": "trains",
+          "source": {
+            "study_target": {
+              "kind": "cohort",
+              "identity_status": "code_location_only",
+              "description": "Loans that pass every eligibility rule of prepare(), including TermInMonths > 0",
+              "definition": {
+                "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+                "path": "benchmarks/aegis_sba_batch.py",
+                "file_sha256": "5303fc5d74cf0e32c4b28bff46ed9dcf20afeb1cef3435be7858df498820db85",
+                "lines": {
+                  "start": 64,
+                  "end": 68
+                }
+              }
+            }
+          },
+          "target": {
+            "study_target": {
+              "kind": "model",
+              "identity_status": "existing_id",
+              "existing_id": "sba-calibration-2023/hist_boost_without_term",
+              "definition": {
+                "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+                "path": "benchmarks/sba_challengers.py",
+                "file_sha256": "f63a420475d1643d53d32cc2d4c752e3e75fda067b55ab0f7d101f9add3d0d28",
+                "lines": {
+                  "start": 24,
+                  "end": 30
+                }
+              }
+            }
+          },
+          "effect": "indirect_through_cohort",
+          "established_at": [
+            {
+              "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+              "path": "benchmarks/sba_calibration_2023.py",
+              "file_sha256": "3dd4bcd6e60c3ab1f19ddd293ce8396c0d0b106bf08af06d3f79c1e9607e57ea",
+              "lines": {
+                "start": 20,
+                "end": 29
+              }
+            },
+            {
+              "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+              "path": "benchmarks/sba_calibration_2023.py",
+              "file_sha256": "3dd4bcd6e60c3ab1f19ddd293ce8396c0d0b106bf08af06d3f79c1e9607e57ea",
+              "lines": {
+                "start": 11,
+                "end": 11
+              }
+            },
+            {
+              "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+              "path": "benchmarks/sba_calibration_2023.py",
+              "file_sha256": "3dd4bcd6e60c3ab1f19ddd293ce8396c0d0b106bf08af06d3f79c1e9607e57ea",
+              "lines": {
+                "start": 10,
+                "end": 10
+              }
+            },
+            {
+              "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+              "path": "benchmarks/aegis_sba_batch.py",
+              "file_sha256": "5303fc5d74cf0e32c4b28bff46ed9dcf20afeb1cef3435be7858df498820db85",
+              "lines": {
+                "start": 64,
+                "end": 68
+              }
+            },
+            {
+              "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+              "path": "benchmarks/aegis_sba_batch.py",
+              "file_sha256": "5303fc5d74cf0e32c4b28bff46ed9dcf20afeb1cef3435be7858df498820db85",
+              "lines": {
+                "start": 75,
+                "end": 75
+              }
+            },
+            {
+              "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+              "path": "benchmarks/sba_calibration_2023.py",
+              "file_sha256": "3dd4bcd6e60c3ab1f19ddd293ce8396c0d0b106bf08af06d3f79c1e9607e57ea",
+              "lines": {
+                "start": 26,
+                "end": 26
+              }
+            }
+          ]
+        },
+        {
+          "relation": "evaluates",
+          "source": {
+            "study_target": {
+              "kind": "cohort",
+              "identity_status": "code_location_only",
+              "description": "Loans that pass every eligibility rule of prepare(), including TermInMonths > 0",
+              "definition": {
+                "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+                "path": "benchmarks/aegis_sba_batch.py",
+                "file_sha256": "5303fc5d74cf0e32c4b28bff46ed9dcf20afeb1cef3435be7858df498820db85",
+                "lines": {
+                  "start": 64,
+                  "end": 68
+                }
+              }
+            }
+          },
+          "target": {
+            "study_target": {
+              "kind": "model",
+              "identity_status": "existing_id",
+              "existing_id": "sba-calibration-2023/hist_boost_without_term",
+              "definition": {
+                "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+                "path": "benchmarks/sba_challengers.py",
+                "file_sha256": "f63a420475d1643d53d32cc2d4c752e3e75fda067b55ab0f7d101f9add3d0d28",
+                "lines": {
+                  "start": 24,
+                  "end": 30
+                }
+              }
+            }
+          },
+          "effect": "indirect_through_cohort",
+          "established_at": [
+            {
+              "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+              "path": "benchmarks/sba_calibration_2023.py",
+              "file_sha256": "3dd4bcd6e60c3ab1f19ddd293ce8396c0d0b106bf08af06d3f79c1e9607e57ea",
+              "lines": {
+                "start": 20,
+                "end": 42
+              }
+            },
+            {
+              "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+              "path": "benchmarks/sba_calibration_2023.py",
+              "file_sha256": "3dd4bcd6e60c3ab1f19ddd293ce8396c0d0b106bf08af06d3f79c1e9607e57ea",
+              "lines": {
+                "start": 11,
+                "end": 11
+              }
+            },
+            {
+              "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+              "path": "benchmarks/sba_calibration_2023.py",
+              "file_sha256": "3dd4bcd6e60c3ab1f19ddd293ce8396c0d0b106bf08af06d3f79c1e9607e57ea",
+              "lines": {
+                "start": 10,
+                "end": 10
+              }
+            },
+            {
+              "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+              "path": "benchmarks/aegis_sba_batch.py",
+              "file_sha256": "5303fc5d74cf0e32c4b28bff46ed9dcf20afeb1cef3435be7858df498820db85",
+              "lines": {
+                "start": 64,
+                "end": 68
+              }
+            },
+            {
+              "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+              "path": "benchmarks/aegis_sba_batch.py",
+              "file_sha256": "5303fc5d74cf0e32c4b28bff46ed9dcf20afeb1cef3435be7858df498820db85",
+              "lines": {
+                "start": 75,
+                "end": 75
+              }
+            },
+            {
+              "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+              "path": "benchmarks/sba_calibration_2023.py",
+              "file_sha256": "3dd4bcd6e60c3ab1f19ddd293ce8396c0d0b106bf08af06d3f79c1e9607e57ea",
+              "lines": {
+                "start": 26,
+                "end": 26
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,543 @@
+{
+  "records": [
+    {
+      "schema_version": "0.1.1",
+      "record_type": "data-source",
+      "record_id": "ftc:data-source:us-sba.7a-foia",
+      "record_version": 1,
+      "created_at": "2026-12-27T12:54:02Z",
+      "prepared_by": {
+        "actor_id": "project-owner-003",
+        "actor_type": "person"
+      },
+      "ai_contribution": {
+        "level": "drafted",
+        "system": "Claude",
+        "description": "Claude read the pinned repository files and wrote this record. The named person answers for it and had not reviewed it when it was written."
+      },
+      "publisher": "U.S. Small Business Administration",
+      "dataset_name": "SBA 7(a) FOIA loan data"
+    },
+    {
+      "schema_version": "0.1.1",
+      "record_type": "source-release",
+      "record_id": "ftc:source-release:us-sba.7a-foia.fy2010-2019-2026-06-30",
+      "record_version": 1,
+      "created_at": "2026-12-27T12:54:02Z",
+      "prepared_by": {
+        "actor_id": "project-owner-003",
+        "actor_type": "person"
+      },
+      "ai_contribution": {
+        "level": "drafted",
+        "system": "Claude",
+        "description": "Claude read the pinned repository files and wrote this record. The named person answers for it and had not reviewed it when it was written."
+      },
+      "data_source": {
+        "record_id": "ftc:data-source:us-sba.7a-foia",
+        "record_version": 1
+      },
+      "sha256": "01a3e2c7988a6f4052e53f218a309feb2ec2fe42887bebdc0fa94ac8b1024ade",
+      "sha256_scope": "complete_file_bytes",
+      "file_name": "FOIA_7a_FY2010_FY2019_asof_260630.csv",
+      "source_url": {
+        "state": "present",
+        "value": "https://data.sba.gov/sites/default/files/uploaded_resources/FOIA_7a_FY2010_FY2019_asof_260630.csv",
+        "source": {
+          "repository": {
+            "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+            "path": "benchmarks/sba_term_availability_plan.json",
+            "file_sha256": "291dd6c1d0cdaf5234919d102752fdfdd78be877bada75933627edde56c294fc",
+            "lines": {
+              "start": 32,
+              "end": 37
+            }
+          }
+        }
+      },
+      "pinned_at": [
+        {
+          "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+          "path": "reports/sba-term-assessment.json",
+          "file_sha256": "f65adb00c33b06651d8e3c43f8889daa625b98562740c5bfd2205602fdba0148",
+          "json_pointer": "/provenance/source_snapshots/fy2010-2019-2026-06-30/sha256"
+        },
+        {
+          "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+          "path": "benchmarks/sba_term_availability_sources.json",
+          "file_sha256": "3fb3acb6a5977841be2008723e1c7ba82f26b31da29caa06abdcde3456280967",
+          "json_pointer": "/FOIA_7a_FY2010_FY2019_asof_260630.csv"
+        }
+      ],
+      "existing_release_id": "fy2010-2019-2026-06-30",
+      "declared_marker": {
+        "state": "present",
+        "kind": "snapshot_date",
+        "value": "2026-06-30",
+        "source": {
+          "repository": {
+            "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+            "path": "benchmarks/sba_term_availability_plan.json",
+            "file_sha256": "291dd6c1d0cdaf5234919d102752fdfdd78be877bada75933627edde56c294fc",
+            "json_pointer": "/comparisons/0/earlier/as_of"
+          }
+        }
+      },
+      "notes": "The snapshot date is the date the file gives for itself. It is not the time of publication, which the sources cited in this record do not state. The audit plan lists source_base and the source file name separately. It does not state the complete address. The address in this record was formed by joining the two, which is a step of this record. This does not establish who publishes the file or when it was published."
+    },
+    {
+      "schema_version": "0.1.1",
+      "record_type": "source-release",
+      "record_id": "ftc:source-release:us-sba.7a-foia.fy2010-2019-2026-09-30",
+      "record_version": 1,
+      "created_at": "2026-12-27T12:54:02Z",
+      "prepared_by": {
+        "actor_id": "project-owner-003",
+        "actor_type": "person"
+      },
+      "ai_contribution": {
+        "level": "drafted",
+        "system": "Claude",
+        "description": "Claude read the pinned repository files and wrote this record. The named person answers for it and had not reviewed it when it was written."
+      },
+      "data_source": {
+        "record_id": "ftc:data-source:us-sba.7a-foia",
+        "record_version": 1
+      },
+      "sha256": "39aa32b71fb5dbb4bfb178c9b3d597c92bb6903622027c2f8360d13e57d0abb2",
+      "sha256_scope": "complete_file_bytes",
+      "file_name": "FOIA_7a_FY2010_FY2019_asof_260930.csv",
+      "source_url": {
+        "state": "present",
+        "value": "https://data.sba.gov/sites/default/files/uploaded_resources/FOIA_7a_FY2010_FY2019_asof_260930.csv",
+        "source": {
+          "repository": {
+            "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+            "path": "reports/sba7a-36m.json",
+            "file_sha256": "65bb1979ba9e07829f65832dea2920f3bc5091d3e61e35ef68c600711741f07d",
+            "json_pointer": "/source"
+          }
+        }
+      },
+      "pinned_at": [
+        {
+          "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+          "path": "reports/sba-term-assessment.json",
+          "file_sha256": "f65adb00c33b06651d8e3c43f8889daa625b98562740c5bfd2205602fdba0148",
+          "json_pointer": "/provenance/source_snapshots/fy2010-2019-2026-09-30/sha256"
+        },
+        {
+          "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+          "path": "benchmarks/sba_term_availability_plan.json",
+          "file_sha256": "291dd6c1d0cdaf5234919d102752fdfdd78be877bada75933627edde56c294fc",
+          "json_pointer": "/comparisons/0/later/sha256"
+        }
+      ],
+      "existing_release_id": "fy2010-2019-2026-09-30",
+      "declared_marker": {
+        "state": "present",
+        "kind": "snapshot_date",
+        "value": "2026-09-30",
+        "source": {
+          "repository": {
+            "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+            "path": "benchmarks/sba_term_availability_plan.json",
+            "file_sha256": "291dd6c1d0cdaf5234919d102752fdfdd78be877bada75933627edde56c294fc",
+            "json_pointer": "/comparisons/0/later/as_of"
+          }
+        }
+      },
+      "notes": "The snapshot date is the date the file gives for itself. It is not the time of publication, which the sources cited in this record do not state."
+    },
+    {
+      "schema_version": "0.1.1",
+      "record_type": "source-release",
+      "record_id": "ftc:source-release:us-sba.7a-foia.fy2020-present-2026-06-30",
+      "record_version": 1,
+      "created_at": "2026-12-27T12:54:02Z",
+      "prepared_by": {
+        "actor_id": "project-owner-003",
+        "actor_type": "person"
+      },
+      "ai_contribution": {
+        "level": "drafted",
+        "system": "Claude",
+        "description": "Claude read the pinned repository files and wrote this record. The named person answers for it and had not reviewed it when it was written."
+      },
+      "data_source": {
+        "record_id": "ftc:data-source:us-sba.7a-foia",
+        "record_version": 1
+      },
+      "sha256": "6c1e9132b5141a19f82bdc8ccafb86c9a01662461cad41ddb36a3cf409d8a4fe",
+      "sha256_scope": "complete_file_bytes",
+      "file_name": "FOIA_7a_FY2020_Present_asof_260630.csv",
+      "source_url": {
+        "state": "present",
+        "value": "https://data.sba.gov/sites/default/files/uploaded_resources/FOIA_7a_FY2020_Present_asof_260630.csv",
+        "source": {
+          "repository": {
+            "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+            "path": "reports/sba-snapshot-revisions.json",
+            "file_sha256": "905b90f9cb18ca5c01af7a846e72c8aa2995158b9459f3dd736866aa6059c5f6",
+            "json_pointer": "/source_urls/0"
+          }
+        }
+      },
+      "pinned_at": [
+        {
+          "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+          "path": "reports/sba-term-assessment.json",
+          "file_sha256": "f65adb00c33b06651d8e3c43f8889daa625b98562740c5bfd2205602fdba0148",
+          "json_pointer": "/provenance/source_snapshots/fy2020-present-2026-06-30/sha256"
+        },
+        {
+          "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+          "path": "benchmarks/sba_term_availability_plan.json",
+          "file_sha256": "291dd6c1d0cdaf5234919d102752fdfdd78be877bada75933627edde56c294fc",
+          "json_pointer": "/comparisons/1/earlier/sha256"
+        }
+      ],
+      "existing_release_id": "fy2020-present-2026-06-30",
+      "declared_marker": {
+        "state": "present",
+        "kind": "snapshot_date",
+        "value": "2026-06-30",
+        "source": {
+          "repository": {
+            "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+            "path": "benchmarks/sba_term_availability_plan.json",
+            "file_sha256": "291dd6c1d0cdaf5234919d102752fdfdd78be877bada75933627edde56c294fc",
+            "json_pointer": "/comparisons/1/earlier/as_of"
+          }
+        }
+      },
+      "notes": "The snapshot date is the date the file gives for itself. It is not the time of publication, which the sources cited in this record do not state."
+    },
+    {
+      "schema_version": "0.1.1",
+      "record_type": "source-release",
+      "record_id": "ftc:source-release:us-sba.7a-foia.fy2020-present-2026-09-30",
+      "record_version": 1,
+      "created_at": "2026-12-27T12:54:02Z",
+      "prepared_by": {
+        "actor_id": "project-owner-003",
+        "actor_type": "person"
+      },
+      "ai_contribution": {
+        "level": "drafted",
+        "system": "Claude",
+        "description": "Claude read the pinned repository files and wrote this record. The named person answers for it and had not reviewed it when it was written."
+      },
+      "data_source": {
+        "record_id": "ftc:data-source:us-sba.7a-foia",
+        "record_version": 1
+      },
+      "sha256": "b56194df6da2c22c318fcfc9f8f087152bc54e2be391c4cc70316514c37ef8e6",
+      "sha256_scope": "complete_file_bytes",
+      "file_name": "FOIA_7a_FY2020_Present_asof_260930.csv",
+      "source_url": {
+        "state": "present",
+        "value": "https://data.sba.gov/sites/default/files/uploaded_resources/FOIA_7a_FY2020_Present_asof_260930.csv",
+        "source": {
+          "repository": {
+            "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+            "path": "reports/sba-snapshot-revisions.json",
+            "file_sha256": "905b90f9cb18ca5c01af7a846e72c8aa2995158b9459f3dd736866aa6059c5f6",
+            "json_pointer": "/source_urls/1"
+          }
+        }
+      },
+      "pinned_at": [
+        {
+          "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+          "path": "reports/sba-term-assessment.json",
+          "file_sha256": "f65adb00c33b06651d8e3c43f8889daa625b98562740c5bfd2205602fdba0148",
+          "json_pointer": "/provenance/source_snapshots/fy2020-present-2026-09-30/sha256"
+        },
+        {
+          "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+          "path": "benchmarks/sba_term_availability_plan.json",
+          "file_sha256": "291dd6c1d0cdaf5234919d102752fdfdd78be877bada75933627edde56c294fc",
+          "json_pointer": "/comparisons/1/later/sha256"
+        }
+      ],
+      "existing_release_id": "fy2020-present-2026-09-30",
+      "declared_marker": {
+        "state": "present",
+        "kind": "snapshot_date",
+        "value": "2026-09-30",
+        "source": {
+          "repository": {
+            "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+            "path": "benchmarks/sba_term_availability_plan.json",
+            "file_sha256": "291dd6c1d0cdaf5234919d102752fdfdd78be877bada75933627edde56c294fc",
+            "json_pointer": "/comparisons/1/later/as_of"
+          }
+        }
+      },
+      "notes": "The snapshot date is the date the file gives for itself. It is not the time of publication, which the sources cited in this record do not state."
+    },
+    {
+      "schema_version": "0.1.1",
+      "record_type": "source-field",
+      "record_id": "ftc:source-field:us-sba.7a-foia.terminmonths",
+      "record_version": 1,
+      "created_at": "2026-12-27T12:54:02Z",
+      "prepared_by": {
+        "actor_id": "project-owner-003",
+        "actor_type": "person"
+      },
+      "ai_contribution": {
+        "level": "drafted",
+        "system": "Claude",
+        "description": "Claude read the pinned repository files and wrote this record. The named person answers for it and had not reviewed it when it was written."
+      },
+      "data_source": {
+        "record_id": "ftc:data-source:us-sba.7a-foia",
+        "record_version": 1
+      },
+      "original_name": "TermInMonths",
+      "provider": "U.S. Small Business Administration",
+      "schema_context": {
+        "name": "SBA 7(a) FOIA CSV",
+        "version": {
+          "state": "not_investigated",
+          "open_question": "Does SBA publish a version for this file layout?"
+        }
+      },
+      "observed_in": [
+        {
+          "record_id": "ftc:source-release:us-sba.7a-foia.fy2010-2019-2026-06-30",
+          "record_version": 1
+        },
+        {
+          "record_id": "ftc:source-release:us-sba.7a-foia.fy2010-2019-2026-09-30",
+          "record_version": 1
+        },
+        {
+          "record_id": "ftc:source-release:us-sba.7a-foia.fy2020-present-2026-06-30",
+          "record_version": 1
+        },
+        {
+          "record_id": "ftc:source-release:us-sba.7a-foia.fy2020-present-2026-09-30",
+          "record_version": 1
+        }
+      ]
+    },
+    {
+      "schema_version": "0.1.1",
+      "record_type": "source-field",
+      "record_id": "ftc:source-field:us-sba.7a-foia.approvaldate",
+      "record_version": 1,
+      "created_at": "2026-12-27T12:54:02Z",
+      "prepared_by": {
+        "actor_id": "project-owner-003",
+        "actor_type": "person"
+      },
+      "ai_contribution": {
+        "level": "drafted",
+        "system": "Claude",
+        "description": "Claude read the pinned repository files and wrote this record. The named person answers for it and had not reviewed it when it was written."
+      },
+      "data_source": {
+        "record_id": "ftc:data-source:us-sba.7a-foia",
+        "record_version": 1
+      },
+      "original_name": "ApprovalDate",
+      "provider": "U.S. Small Business Administration",
+      "schema_context": {
+        "name": "SBA 7(a) FOIA CSV",
+        "version": {
+          "state": "not_investigated",
+          "open_question": "Does SBA publish a version for this file layout?"
+        }
+      },
+      "observed_in": [
+        {
+          "record_id": "ftc:source-release:us-sba.7a-foia.fy2010-2019-2026-06-30",
+          "record_version": 1
+        },
+        {
+          "record_id": "ftc:source-release:us-sba.7a-foia.fy2010-2019-2026-09-30",
+          "record_version": 1
+        },
+        {
+          "record_id": "ftc:source-release:us-sba.7a-foia.fy2020-present-2026-06-30",
+          "record_version": 1
+        },
+        {
+          "record_id": "ftc:source-release:us-sba.7a-foia.fy2020-present-2026-09-30",
+          "record_version": 1
+        }
+      ]
+    },
+    {
+      "schema_version": "0.1.1",
+      "record_type": "source-field",
+      "record_id": "ftc:source-field:us-sba.7a-foia.firstdisbursementdate",
+      "record_version": 1,
+      "created_at": "2026-12-27T12:54:02Z",
+      "prepared_by": {
+        "actor_id": "project-owner-003",
+        "actor_type": "person"
+      },
+      "ai_contribution": {
+        "level": "drafted",
+        "system": "Claude",
+        "description": "Claude read the pinned repository files and wrote this record. The named person answers for it and had not reviewed it when it was written."
+      },
+      "data_source": {
+        "record_id": "ftc:data-source:us-sba.7a-foia",
+        "record_version": 1
+      },
+      "original_name": "FirstDisbursementDate",
+      "provider": "U.S. Small Business Administration",
+      "schema_context": {
+        "name": "SBA 7(a) FOIA CSV",
+        "version": {
+          "state": "not_investigated",
+          "open_question": "Does SBA publish a version for this file layout?"
+        }
+      },
+      "observed_in": [
+        {
+          "record_id": "ftc:source-release:us-sba.7a-foia.fy2010-2019-2026-06-30",
+          "record_version": 1
+        },
+        {
+          "record_id": "ftc:source-release:us-sba.7a-foia.fy2010-2019-2026-09-30",
+          "record_version": 1
+        },
+        {
+          "record_id": "ftc:source-release:us-sba.7a-foia.fy2020-present-2026-06-30",
+          "record_version": 1
+        },
+        {
+          "record_id": "ftc:source-release:us-sba.7a-foia.fy2020-present-2026-09-30",
+          "record_version": 1
+        }
+      ]
+    },
+    {
+      "schema_version": "0.1.1",
+      "record_type": "evidence-record",
+      "record_id": "ftc:evidence-record:us-sba.7a-foia.terminmonths.dictionary-definition",
+      "record_version": 1,
+      "created_at": "2026-12-27T12:54:02Z",
+      "prepared_by": {
+        "actor_id": "project-owner-003",
+        "actor_type": "person"
+      },
+      "ai_contribution": {
+        "level": "drafted",
+        "system": "Claude",
+        "description": "Claude read the pinned repository files and wrote this record. The named person answers for it and had not reviewed it when it was written."
+      },
+      "collected_at": {
+        "state": "not_applicable",
+        "reason": "Read from the committed file at the pinned commit, which fixes the content."
+      },
+      "access_channel": {
+        "state": "not_applicable",
+        "reason": "The source is a file in the repository."
+      },
+      "exclusions": {
+        "state": "not_applicable",
+        "reason": "The scope names exact file locations."
+      },
+      "collection_method": "Direct reading of the pinned repository files.",
+      "currency_when_recorded": "current",
+      "evidence_type": "source_declaration",
+      "observation": "The locked audit protocol quotes the SBA data dictionary, which defines TermInMonths as \"Length of loan term\". The protocol adds that the dictionary does not say whether the value is fixed at approval or kept current.",
+      "sources": [
+        {
+          "repository": {
+            "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+            "path": "docs/sba-term-availability.md",
+            "file_sha256": "79407df74d3c9904de6931ac411115bf14adb7a8782c07e3722b08b23e79c2ad",
+            "lines": {
+              "start": 7,
+              "end": 7
+            }
+          }
+        }
+      ],
+      "scope": "The definition of TermInMonths as quoted in the protocol.",
+      "content_sha256": {
+        "state": "present",
+        "value": "79407df74d3c9904de6931ac411115bf14adb7a8782c07e3722b08b23e79c2ad",
+        "source": {
+          "repository": {
+            "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+            "path": "docs/sba-term-availability.md",
+            "file_sha256": "79407df74d3c9904de6931ac411115bf14adb7a8782c07e3722b08b23e79c2ad",
+            "lines": {
+              "start": 7,
+              "end": 7
+            }
+          }
+        }
+      },
+      "basis": "declared",
+      "coverage": "partial",
+      "consistency": "single_source",
+      "limitations": [
+        "The dictionary file is not pinned in the repository and was not opened for this record.",
+        "The version and the date of the dictionary are not stated."
+      ]
+    },
+    {
+      "schema_version": "0.1.1",
+      "record_type": "semantic-claim",
+      "record_id": "ftc:semantic-claim:us-sba.7a-foia.terminmonths.definition",
+      "record_version": 1,
+      "created_at": "2026-12-27T12:54:02Z",
+      "prepared_by": {
+        "actor_id": "project-owner-003",
+        "actor_type": "person"
+      },
+      "ai_contribution": {
+        "level": "drafted",
+        "system": "Claude",
+        "description": "Claude read the pinned repository files and wrote this record. The named person answers for it and had not reviewed it when it was written."
+      },
+      "source_field": {
+        "record_id": "ftc:source-field:us-sba.7a-foia.terminmonths",
+        "record_version": 1
+      },
+      "provider": "U.S. Small Business Administration",
+      "topic": "definition",
+      "statement": "SBA defines the field as \"Length of loan term\". The definition does not say whether the value is fixed at approval or kept current.",
+      "scope": {
+        "releases": [
+          {
+            "record_id": "ftc:source-release:us-sba.7a-foia.fy2010-2019-2026-06-30",
+            "record_version": 1
+          },
+          {
+            "record_id": "ftc:source-release:us-sba.7a-foia.fy2010-2019-2026-09-30",
+            "record_version": 1
+          },
+          {
+            "record_id": "ftc:source-release:us-sba.7a-foia.fy2020-present-2026-06-30",
+            "record_version": 1
+          },
+          {
+            "record_id": "ftc:source-release:us-sba.7a-foia.fy2020-present-2026-09-30",
+            "record_version": 1
+          }
+        ],
+        "exclusions": [
+          "Other SBA programs and other providers",
+          "Whether the dictionary was in force on each snapshot date"
+        ]
+      },
+      "evidence": [
+        {
+          "record_id": "ftc:evidence-record:us-sba.7a-foia.terminmonths.dictionary-definition",
+          "record_version": 1
+        }
+      ]
+    }
+  ]
+}
