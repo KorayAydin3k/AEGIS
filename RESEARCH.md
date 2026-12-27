@@ -38,7 +38,7 @@ The study ranks funded loans by the risk of a recorded charge-off within 36 mont
 | 2017 | 5,838 | 1,157 | 218 | 331 |
 | 2018 | 5,352 | 932 | 166 | 248 |
 
-At the same review capacity, the five-field model identified 195 additional cases across both years. Absolute risk was underestimated in 2018 (1.11% predicted on average versus 1.74% observed). The retrospective snapshot cannot reconstruct historical field revisions or reporting delays. [SBA study](benchmarks/aegis_sba_batch.py) · [Results](reports/sba7a-36m.json)
+At the same review capacity, the five-field model identified 195 additional cases across both years. By the published counts of nested models, 67 of these were already gained without loan term and 128 came when it was added. The split depends on the order in which fields are added and is not a causal estimate. The term value at scoring time is unverified and results that use it need re-evaluation, so read this gain as provisional ([term assessment](reports/sba-term-assessment.json)). Absolute risk was underestimated in 2018 (1.11% predicted on average versus 1.74% observed). The retrospective snapshot cannot reconstruct historical field revisions or reporting delays. [SBA study](benchmarks/aegis_sba_batch.py) · [Results](reports/sba7a-36m.json)
 
 #### SBA challenger results
 
@@ -89,7 +89,7 @@ These disclosures describe the card market at the institution level. Evaluating 
 ## Explore the implementation
 
 - **Model research:** [source audit](#what-the-source-audit-found), [model comparison](#xgboost-comparison), [calibration](#xgboost-probability-calibration) and [local explanations](#explaining-the-selected-xgboost-model).
-- **Risk analysis:** [portfolio summary](#portfolio-risk-summary), [review capacity](#review-capacity-sensitivity) and [hypothetical loss scenarios](#hypothetical-one-month-loss-scenario). Monetary scenario results depend on supplied PD, LGD and EAD assumptions.
+- **Risk analysis:** [portfolio summary](#portfolio-risk-summary), [review capacity](#review-capacity-sensitivity), the [monthly auto portfolio report](docs/portfolio-auto.md) and [hypothetical loss scenarios](#hypothetical-one-month-loss-scenario). Monetary scenario results depend on supplied PD, LGD and EAD assumptions.
 - **Monitoring:** [batch score comparisons](#batch-monitoring), [optional PostgreSQL ledger](#recorded-predictions-in-postgresql) and [outcome reconciliation](#performance-after-outcomes-arrive). Monthly performance metrics require complete finalized labels.
 - **Reproducibility:** [rebuild the research cohort](#freeze-the-modelling-cohort) or [verify the published release](#verify-the-published-model-release).
 

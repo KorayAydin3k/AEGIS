@@ -103,7 +103,7 @@ Boosting led in all four independently ranked quarterly queues. Its mean predict
 
 | Experiment | What changed | Finding |
 | --- | --- | --- |
-| [2017–2018](reports/sba7a-36m.json) | Amount alone versus five origination fields | 195 additional cases across two years at 10% review capacity |
+| [2017–2018](reports/sba7a-36m.json) | Amount alone versus five origination fields | 195 additional cases across two years at 10% review capacity. By published counts, 67 were already gained without loan term and 128 came when it was added. The term value at scoring time is unverified, so read this as provisional. See the [term assessment](reports/sba-term-assessment.json). |
 | [2017–Sep 2019](reports/sba-challengers.json) | Logistic regression versus boosting with four common inputs | 587 versus 619 cases. Removing loan term after inspecting results makes this exploratory. |
 | [2022](reports/sba-holdout-2022.json) | Same four inputs on a separately selected cohort | Boosting led by 27 cases at the same annual workload. |
 | [Jan–Sep 2023](reports/sba-calibration-2023.json) | Intercept adjustment fitted on mature 2019 outcomes | Log loss worsened from 0.13208 to 0.13255. Both scores captured 275 cases. Mean risk fell from 1.65% to 1.60% against 3.07% observed. |
@@ -130,6 +130,8 @@ Because the sample overrepresents bad credits, the probabilities and review yiel
 **Can probabilities improve while the review queue stays the same?** On Santander Drive 2024-3, an adjustment fitted on Santander Drive 2024-1 lowered log loss in **three of three months** and Brier score in **two of three**. Within each month, both methods selected exactly the same loans.
 
 The study uses SEC ABS-EE filings. Loans may recur across months. The comparison excludes unknown outcomes and covers August–October 2026, the same months studied in other trusts. [Study design](docs/auto-confirmation.md) · [Monthly results](reports/auto-confirmation.json) · [Sponsor calibration](docs/auto-sponsor.md)
+
+The [monthly portfolio report](docs/portfolio-auto.md) follows delinquency, charge-offs and recoveries of Bridgecrest 2024-1 over ten months. It is descriptive and adds no experiment.
 
 <details>
 <summary><strong>Inspect probability calibration and ranking across sponsors</strong></summary>

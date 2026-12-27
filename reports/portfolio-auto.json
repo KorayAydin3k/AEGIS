@@ -1,0 +1,362 @@
+{
+  "report_id": "portfolio-auto",
+  "pool": "Bridgecrest 2024-1",
+  "currency": "USD",
+  "source_manifest_sha256": "78dc37f0272fb61910638ad1a1b8bc41612602d10da0af278533dd3891d0239b",
+  "minimum_loans": 50,
+  "notes": [
+    "Amounts are net of reversals. Rates divide a month's amount by the active balance at the end of the month before. They are not annualized.",
+    "Net loss subtracts every recovery of the month, including recoveries on older charge-offs. It gives neither a recovery rate nor a loss given default.",
+    "Delinquency shares cover active loans with a stated status. The share of active balance without one is listed separately and is high in 2026-07.",
+    "The number of loans with a recovery in 2026-06 is more than twice that of any other month. The files do not explain it.",
+    "One trust and ten months. Months overlap with earlier AEGIS studies, so this is a description and not a new model test."
+  ],
+  "monthly": [
+    {
+      "month": "2026-01",
+      "filed": "2026-02-17",
+      "loans_in_file": 30070,
+      "active_loans": 16228,
+      "active_balance": 317661568,
+      "delinquency": {
+        "percent": {
+          "0": 45.4,
+          "1-30": 28.9,
+          "31-60": 11.2,
+          "61-90": 7.4,
+          "91+": 7.1
+        },
+        "combined": null
+      },
+      "balance_not_given_rounded": 0,
+      "status_not_given": 1.4,
+      "charged_off": 8697395,
+      "charged_off_loans": 430,
+      "recovered": 2527409,
+      "recovered_loans": 1199,
+      "charge_off_rate_percent": null,
+      "net_loss_rate_percent": null
+    },
+    {
+      "month": "2026-02",
+      "filed": "2026-03-16",
+      "loans_in_file": 30070,
+      "active_loans": 15810,
+      "active_balance": 306327800,
+      "delinquency": {
+        "percent": {
+          "0": 48.3,
+          "1-30": 28.5,
+          "31-60": 10.0,
+          "61-90": 7.1,
+          "91+": 6.2
+        },
+        "combined": null
+      },
+      "balance_not_given_rounded": 0,
+      "status_not_given": 2.3,
+      "charged_off": 6759038,
+      "charged_off_loans": 347,
+      "recovered": 2360857,
+      "recovered_loans": 1219,
+      "charge_off_rate_percent": 2.13,
+      "net_loss_rate_percent": 1.38
+    },
+    {
+      "month": "2026-03",
+      "filed": "2026-04-15",
+      "loans_in_file": 30070,
+      "active_loans": 15375,
+      "active_balance": 294802847,
+      "delinquency": {
+        "percent": {
+          "0": 48.5,
+          "1-30": 27.5,
+          "31-60": 10.4,
+          "61-90": 7.5,
+          "91+": 6.1
+        },
+        "combined": null
+      },
+      "balance_not_given_rounded": 150,
+      "status_not_given": "below 50 loans",
+      "charged_off": 6426286,
+      "charged_off_loans": 332,
+      "recovered": 2653808,
+      "recovered_loans": 1222,
+      "charge_off_rate_percent": 2.1,
+      "net_loss_rate_percent": 1.23
+    },
+    {
+      "month": "2026-04",
+      "filed": "2026-05-15",
+      "loans_in_file": 30070,
+      "active_loans": 14942,
+      "active_balance": 283330489,
+      "delinquency": {
+        "percent": {
+          "0": 48.5,
+          "1-30": 27.5,
+          "31-60": 10.2,
+          "61-90": 7.2,
+          "91+": 6.6
+        },
+        "combined": null
+      },
+      "balance_not_given_rounded": 150,
+      "status_not_given": 0.8,
+      "charged_off": 6844107,
+      "charged_off_loans": 343,
+      "recovered": 2241075,
+      "recovered_loans": 1155,
+      "charge_off_rate_percent": 2.32,
+      "net_loss_rate_percent": 1.56
+    },
+    {
+      "month": "2026-05",
+      "filed": "2026-06-15",
+      "loans_in_file": 30070,
+      "active_loans": 14479,
+      "active_balance": 271583183,
+      "delinquency": {
+        "percent": {
+          "0": 44.4,
+          "1-30": 29.4,
+          "31-60": 12.6,
+          "61-90": 6.7,
+          "91+": 6.9
+        },
+        "combined": null
+      },
+      "balance_not_given_rounded": 200,
+      "status_not_given": "below 50 loans",
+      "charged_off": 7199980,
+      "charged_off_loans": 367,
+      "recovered": 1792898,
+      "recovered_loans": 1106,
+      "charge_off_rate_percent": 2.54,
+      "net_loss_rate_percent": 1.91
+    },
+    {
+      "month": "2026-06",
+      "filed": "2026-07-15",
+      "loans_in_file": 30070,
+      "active_loans": 14098,
+      "active_balance": 261507210,
+      "delinquency": {
+        "percent": {
+          "0": 44.8,
+          "1-30": 28.6,
+          "31-60": 11.5,
+          "61-90": 7.8,
+          "91+": 7.4
+        },
+        "combined": null
+      },
+      "balance_not_given_rounded": 200,
+      "status_not_given": "below 50 loans",
+      "charged_off": 6131773,
+      "charged_off_loans": 308,
+      "recovered": 2267492,
+      "recovered_loans": 2842,
+      "charge_off_rate_percent": 2.26,
+      "net_loss_rate_percent": 1.42
+    },
+    {
+      "month": "2026-07",
+      "filed": "2026-08-17",
+      "loans_in_file": 30070,
+      "active_loans": 13659,
+      "active_balance": 250160870,
+      "delinquency": {
+        "percent": {
+          "0": 45.3,
+          "1-30": 26.5,
+          "31-60": 12.5,
+          "61-90": 7.1,
+          "91+": 8.6
+        },
+        "combined": null
+      },
+      "balance_not_given_rounded": 200,
+      "status_not_given": 4.7,
+      "charged_off": 6742903,
+      "charged_off_loans": 352,
+      "recovered": 1736471,
+      "recovered_loans": 1294,
+      "charge_off_rate_percent": 2.58,
+      "net_loss_rate_percent": 1.91
+    },
+    {
+      "month": "2026-08",
+      "filed": "2026-09-15",
+      "loans_in_file": 30070,
+      "active_loans": 13257,
+      "active_balance": 239829137,
+      "delinquency": {
+        "percent": {
+          "0": 44.1,
+          "1-30": 26.9,
+          "31-60": 13.7,
+          "61-90": 7.0,
+          "91+": 8.3
+        },
+        "combined": null
+      },
+      "balance_not_given_rounded": 200,
+      "status_not_given": "below 50 loans",
+      "charged_off": 6051333,
+      "charged_off_loans": 315,
+      "recovered": 1755750,
+      "recovered_loans": 1102,
+      "charge_off_rate_percent": 2.42,
+      "net_loss_rate_percent": 1.72
+    },
+    {
+      "month": "2026-09",
+      "filed": "2026-10-15",
+      "loans_in_file": 30070,
+      "active_loans": 12824,
+      "active_balance": 229117308,
+      "delinquency": {
+        "percent": {
+          "0": 44.9,
+          "1-30": 27.0,
+          "31-60": 11.5,
+          "61-90": 8.1,
+          "91+": 8.5
+        },
+        "combined": null
+      },
+      "balance_not_given_rounded": 200,
+      "status_not_given": 0.4,
+      "charged_off": 6572163,
+      "charged_off_loans": 343,
+      "recovered": 1693636,
+      "recovered_loans": 1165,
+      "charge_off_rate_percent": 2.74,
+      "net_loss_rate_percent": 2.03
+    },
+    {
+      "month": "2026-10",
+      "filed": "2026-11-16",
+      "loans_in_file": 30070,
+      "active_loans": 12414,
+      "active_balance": 218783158,
+      "delinquency": {
+        "percent": {
+          "0": 42.8,
+          "1-30": 29.6,
+          "31-60": 11.3,
+          "61-90": 7.4,
+          "91+": 8.8
+        },
+        "combined": null
+      },
+      "balance_not_given_rounded": 200,
+      "status_not_given": 1.6,
+      "charged_off": 6273944,
+      "charged_off_loans": 338,
+      "recovered": 1556646,
+      "recovered_loans": 1119,
+      "charge_off_rate_percent": 2.74,
+      "net_loss_rate_percent": 2.06
+    }
+  ],
+  "transitions": {
+    "0": {
+      "loan_months_rounded": 64200,
+      "shares": {
+        "percent": {
+          "improved": 0.0,
+          "same": 83.3,
+          "one_bucket_worse": 14.1,
+          "two_or_more_worse": 0.5,
+          "charged_off": 0.2,
+          "closed": 0.6,
+          "not_given": 1.3
+        },
+        "combined": null
+      }
+    },
+    "1-30": {
+      "loan_months_rounded": 35100,
+      "shares": {
+        "percent": {
+          "improved": 16.8,
+          "same": 61.6,
+          "one_bucket_worse": 18.8,
+          "two_or_more_worse": 0.5,
+          "charged_off": 0.7,
+          "closed": 0.4,
+          "not_given": 1.3
+        },
+        "combined": null
+      }
+    },
+    "31-60": {
+      "loan_months_rounded": 13500,
+      "shares": {
+        "percent": {
+          "improved": 25.8,
+          "same": 40.0,
+          "one_bucket_worse": 31.5,
+          "two_or_more_worse": null,
+          "charged_off": 1.5,
+          "closed": 0.4,
+          "not_given": null
+        },
+        "combined": {
+          "members": [
+            "two_or_more_worse",
+            "not_given"
+          ],
+          "percent": 0.8
+        }
+      }
+    },
+    "61-90": {
+      "loan_months_rounded": 8400,
+      "shares": {
+        "percent": {
+          "improved": 20.4,
+          "same": 37.1,
+          "one_bucket_worse": 28.5,
+          "two_or_more_worse": 0.0,
+          "charged_off": 13.4,
+          "closed": null,
+          "not_given": null
+        },
+        "combined": {
+          "members": [
+            "closed",
+            "not_given"
+          ],
+          "percent": 0.6
+        }
+      }
+    },
+    "91+": {
+      "loan_months_rounded": 7900,
+      "shares": {
+        "percent": {
+          "improved": null,
+          "same": 68.7,
+          "one_bucket_worse": 0.0,
+          "two_or_more_worse": 0.0,
+          "charged_off": 14.0,
+          "closed": null,
+          "not_given": null
+        },
+        "combined": {
+          "members": [
+            "improved",
+            "closed",
+            "not_given"
+          ],
+          "percent": 17.3
+        }
+      }
+    }
+  }
+}
