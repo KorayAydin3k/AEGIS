@@ -16,6 +16,8 @@ jobs:
         options: --health-cmd pg_isready --health-interval 2s --health-timeout 3s --health-retries 30
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0  # the feature timing records and the SBA term assessment cite files at older commits
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
