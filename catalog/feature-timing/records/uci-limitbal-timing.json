@@ -1,0 +1,297 @@
+{
+  "records": [
+    {
+      "schema_version": "0.1.1",
+      "record_type": "decision-context",
+      "record_id": "ftc:decision-context:uci.350.september-2005-close",
+      "record_version": 1,
+      "created_at": "2026-12-27T16:00:00Z",
+      "prepared_by": {
+        "actor_id": "project-owner-003",
+        "actor_type": "person"
+      },
+      "ai_contribution": {
+        "level": "drafted",
+        "system": "Claude",
+        "description": "Claude read the pinned repository files and wrote this record. The named person answers for it and had not reviewed it when it was written."
+      },
+      "question": "What is the probability that an existing card client receives the positive payment-default label of the provider in October 2005?",
+      "decision_unit": "Existing credit card client",
+      "accessing_party": {
+        "state": "not_defined_by_study",
+        "study": {
+          "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+          "path": "docs/dataset.md",
+          "file_sha256": "621e5ae8a32c1b16ab1c1cdc2997934eee1b3f444fc9c89f552ab248e5e2f0e3",
+          "lines": {
+            "start": 3,
+            "end": 5
+          }
+        },
+        "explanation": "The study asks its question at the September 2005 close. The cited lines name no party that reads the limit to decide."
+      },
+      "access_channel": {
+        "state": "not_defined_by_study",
+        "study": {
+          "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+          "path": "docs/dataset.md",
+          "file_sha256": "621e5ae8a32c1b16ab1c1cdc2997934eee1b3f444fc9c89f552ab248e5e2f0e3",
+          "lines": {
+            "start": 3,
+            "end": 5
+          }
+        },
+        "explanation": "The cited lines name no channel through which a scorer would have read the limit at the September 2005 close."
+      },
+      "decision_time": {
+        "state": "present",
+        "value": {
+          "form": "month",
+          "in": {
+            "granularity": "month",
+            "value": "2005-09",
+            "zone": {
+              "kind": "unknown",
+              "detail": {
+                "state": "not_investigated",
+                "open_question": "Which calendar and time zone close the month?"
+              }
+            }
+          }
+        },
+        "source": {
+          "repository": {
+            "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+            "path": "docs/model-card.md",
+            "file_sha256": "673f6d6e6e3765aa7abbf3e0fb51d071a611ef09176a18727fd51a96efe07b23",
+            "lines": {
+              "start": 3,
+              "end": 3
+            }
+          }
+        }
+      },
+      "score_time": {
+        "state": "present",
+        "value": {
+          "form": "month",
+          "in": {
+            "granularity": "month",
+            "value": "2005-09",
+            "zone": {
+              "kind": "unknown",
+              "detail": {
+                "state": "not_investigated",
+                "open_question": "Which calendar and time zone close the month?"
+              }
+            }
+          }
+        },
+        "source": {
+          "repository": {
+            "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+            "path": "docs/dataset.md",
+            "file_sha256": "621e5ae8a32c1b16ab1c1cdc2997934eee1b3f444fc9c89f552ab248e5e2f0e3",
+            "lines": {
+              "start": 3,
+              "end": 3
+            }
+          }
+        }
+      },
+      "outcome_window": {
+        "state": "present",
+        "value": {
+          "form": "month",
+          "in": {
+            "granularity": "month",
+            "value": "2005-10",
+            "zone": {
+              "kind": "unknown",
+              "detail": {
+                "state": "not_investigated",
+                "open_question": "Which calendar and time zone close the month?"
+              }
+            }
+          }
+        },
+        "source": {
+          "repository": {
+            "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+            "path": "docs/dataset.md",
+            "file_sha256": "621e5ae8a32c1b16ab1c1cdc2997934eee1b3f444fc9c89f552ab248e5e2f0e3",
+            "lines": {
+              "start": 3,
+              "end": 3
+            }
+          }
+        }
+      },
+      "label_observation": {
+        "method": {
+          "state": "present",
+          "value": "Binary outcome column of the provider. 1 stands for the recorded event.",
+          "source": {
+            "repository": {
+              "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+              "path": "docs/dataset.md",
+              "file_sha256": "621e5ae8a32c1b16ab1c1cdc2997934eee1b3f444fc9c89f552ab248e5e2f0e3",
+              "lines": {
+                "start": 17,
+                "end": 17
+              }
+            }
+          }
+        },
+        "time": {
+          "state": "investigated_unknown",
+          "searched": [
+            "docs/temporal-validation.md",
+            "docs/dataset.md",
+            "docs/model-card.md",
+            "src/aegis/audit.py"
+          ],
+          "searched_on": "2026-12-27"
+        }
+      },
+      "completeness": "incomplete",
+      "notes": "The review is hypothetical. The study gives the month close and no exact day or hour. The days-past-due rule behind the label is not known."
+    },
+    {
+      "schema_version": "0.1.1",
+      "record_type": "temporal-claim",
+      "record_id": "ftc:temporal-claim:uci.350.limit-bal.observation",
+      "record_version": 1,
+      "created_at": "2026-12-27T16:00:00Z",
+      "prepared_by": {
+        "actor_id": "project-owner-003",
+        "actor_type": "person"
+      },
+      "ai_contribution": {
+        "level": "drafted",
+        "system": "Claude",
+        "description": "Claude read the pinned repository files and wrote this record. The named person answers for it and had not reviewed it when it was written."
+      },
+      "subject": {
+        "record_id": "ftc:source-field:uci.350.limit-bal",
+        "record_version": 1
+      },
+      "dimension": "observation",
+      "source_release": {
+        "record_id": "ftc:source-release:uci.350.archive",
+        "record_version": 1
+      },
+      "scope": "The day or period in which the published limit applied.",
+      "statement": {
+        "state": "investigated_unknown",
+        "searched": [
+          "docs/temporal-validation.md",
+          "docs/dataset.md",
+          "docs/model-card.md",
+          "docs/temporal-data-sources.md",
+          "src/aegis/audit.py"
+        ],
+        "searched_on": "2026-12-27"
+      },
+      "evidence": [
+        {
+          "record_id": "ftc:evidence-record:uci.350.limit-time-unknown",
+          "record_version": 1
+        },
+        {
+          "record_id": "ftc:evidence-record:uci.350.limit-definition",
+          "record_version": 1
+        },
+        {
+          "record_id": "ftc:evidence-record:uci.350.dictionary-months",
+          "record_version": 1
+        }
+      ],
+      "observation_event": "not_determined",
+      "notes": "The repayment, statement and payment fields run from September back to April in the project dictionary. LIMIT_BAL carries no month."
+    },
+    {
+      "schema_version": "0.1.1",
+      "record_type": "temporal-claim",
+      "record_id": "ftc:temporal-claim:uci.350.limit-bal.availability",
+      "record_version": 1,
+      "created_at": "2026-12-27T16:00:00Z",
+      "prepared_by": {
+        "actor_id": "project-owner-003",
+        "actor_type": "person"
+      },
+      "ai_contribution": {
+        "level": "drafted",
+        "system": "Claude",
+        "description": "Claude read the pinned repository files and wrote this record. The named person answers for it and had not reviewed it when it was written."
+      },
+      "subject": {
+        "record_id": "ftc:source-field:uci.350.limit-bal",
+        "record_version": 1
+      },
+      "dimension": "actual_availability",
+      "source_release": {
+        "record_id": "ftc:source-release:uci.350.archive",
+        "record_version": 1
+      },
+      "scope": "Whether and when a decision maker could read the limit before the September 2005 close.",
+      "statement": {
+        "state": "investigated_unknown",
+        "searched": [
+          "docs/temporal-validation.md",
+          "docs/dataset.md",
+          "docs/model-card.md",
+          "docs/temporal-data-sources.md",
+          "RESEARCH.md",
+          "reports/uci350-split.json",
+          "src/aegis/baseline.py",
+          "src/aegis/audit.py",
+          "src/aegis/api.py"
+        ],
+        "searched_on": "2026-12-27"
+      },
+      "evidence": [
+        {
+          "record_id": "ftc:evidence-record:uci.350.limit-time-unknown",
+          "record_version": 1
+        },
+        {
+          "record_id": "ftc:evidence-record:uci.350.field-read",
+          "record_version": 1
+        },
+        {
+          "record_id": "ftc:evidence-record:uci.350.september-input-list",
+          "record_version": 1
+        }
+      ],
+      "access": {
+        "accessing_party": {
+          "state": "not_defined_by_study",
+          "study": {
+            "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+            "path": "docs/dataset.md",
+            "file_sha256": "621e5ae8a32c1b16ab1c1cdc2997934eee1b3f444fc9c89f552ab248e5e2f0e3",
+            "lines": {
+              "start": 3,
+              "end": 5
+            }
+          },
+          "explanation": "The study asks its question at the September 2005 close. The cited lines name no party that reads the limit to decide."
+        },
+        "access_channel": {
+          "state": "not_defined_by_study",
+          "study": {
+            "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+            "path": "docs/dataset.md",
+            "file_sha256": "621e5ae8a32c1b16ab1c1cdc2997934eee1b3f444fc9c89f552ab248e5e2f0e3",
+            "lines": {
+              "start": 3,
+              "end": 5
+            }
+          },
+          "explanation": "The cited lines name no channel through which a scorer would have read the limit at the September 2005 close."
+        }
+      }
+    }
+  ]
+}

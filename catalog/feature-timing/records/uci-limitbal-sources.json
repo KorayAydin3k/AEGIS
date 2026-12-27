@@ -1,0 +1,1309 @@
+{
+  "records": [
+    {
+      "schema_version": "0.1.1",
+      "record_type": "data-source",
+      "record_id": "ftc:data-source:uci.350.credit-card-clients",
+      "record_version": 1,
+      "created_at": "2026-12-27T16:00:00Z",
+      "prepared_by": {
+        "actor_id": "project-owner-003",
+        "actor_type": "person"
+      },
+      "ai_contribution": {
+        "level": "drafted",
+        "system": "Claude",
+        "description": "Claude read the pinned repository files and wrote this record. The named person answers for it and had not reviewed it when it was written."
+      },
+      "publisher": "UCI Machine Learning Repository",
+      "dataset_name": "Default of Credit Card Clients"
+    },
+    {
+      "schema_version": "0.1.1",
+      "record_type": "source-release",
+      "record_id": "ftc:source-release:uci.350.archive",
+      "record_version": 1,
+      "created_at": "2026-12-27T16:00:00Z",
+      "prepared_by": {
+        "actor_id": "project-owner-003",
+        "actor_type": "person"
+      },
+      "ai_contribution": {
+        "level": "drafted",
+        "system": "Claude",
+        "description": "Claude read the pinned repository files and wrote this record. The named person answers for it and had not reviewed it when it was written."
+      },
+      "data_source": {
+        "record_id": "ftc:data-source:uci.350.credit-card-clients",
+        "record_version": 1
+      },
+      "sha256": "56c885f84457f6680f8438f02bfcdac9579323d8a94465ee5f26e32baa727602",
+      "sha256_scope": "complete_file_bytes",
+      "file_name": "default+of+credit+card+clients.zip",
+      "source_url": {
+        "state": "present",
+        "value": "https://archive.ics.uci.edu/static/public/350/default+of+credit+card+clients.zip",
+        "source": {
+          "repository": {
+            "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+            "path": "reports/uci350-audit.json",
+            "file_sha256": "7af542c34955fdf43f00d444ed39695adef35c24bc3f79ddf1f627ddf909027d",
+            "json_pointer": "/source_url"
+          }
+        }
+      },
+      "pinned_at": [
+        {
+          "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+          "path": "src/aegis/audit.py",
+          "file_sha256": "0d363422008d133f8abd0ab436c17b6005287bf769aa4b9480d07b02c03fdd35",
+          "lines": {
+            "start": 18,
+            "end": 18
+          }
+        },
+        {
+          "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+          "path": "reports/uci350-audit.json",
+          "file_sha256": "7af542c34955fdf43f00d444ed39695adef35c24bc3f79ddf1f627ddf909027d",
+          "json_pointer": "/archive_sha256"
+        }
+      ],
+      "declared_marker": {
+        "state": "not_investigated",
+        "open_question": "Does the archive declare a version or a date?"
+      },
+      "notes": "The archive was not opened for this record. The study reads the workbook \"default of credit card clients.xls\" from it."
+    },
+    {
+      "schema_version": "0.1.1",
+      "record_type": "source-field",
+      "record_id": "ftc:source-field:uci.350.limit-bal",
+      "record_version": 1,
+      "created_at": "2026-12-27T16:00:00Z",
+      "prepared_by": {
+        "actor_id": "project-owner-003",
+        "actor_type": "person"
+      },
+      "ai_contribution": {
+        "level": "drafted",
+        "system": "Claude",
+        "description": "Claude read the pinned repository files and wrote this record. The named person answers for it and had not reviewed it when it was written."
+      },
+      "data_source": {
+        "record_id": "ftc:data-source:uci.350.credit-card-clients",
+        "record_version": 1
+      },
+      "original_name": "LIMIT_BAL",
+      "provider": "UCI Machine Learning Repository",
+      "schema_context": {
+        "name": "default of credit card clients.xls, sheet Data",
+        "version": {
+          "state": "not_investigated",
+          "open_question": "Does the workbook declare a version?"
+        }
+      },
+      "observed_in": [
+        {
+          "record_id": "ftc:source-release:uci.350.archive",
+          "record_version": 1
+        }
+      ],
+      "notes": "UCI is the place of access. The bank that set the limits is not named in the cited files."
+    },
+    {
+      "schema_version": "0.1.1",
+      "record_type": "evidence-record",
+      "record_id": "ftc:evidence-record:uci.350.limit-time-unknown",
+      "record_version": 1,
+      "created_at": "2026-12-27T16:00:00Z",
+      "prepared_by": {
+        "actor_id": "project-owner-003",
+        "actor_type": "person"
+      },
+      "ai_contribution": {
+        "level": "drafted",
+        "system": "Claude",
+        "description": "Claude read the pinned repository files and wrote this record. The named person answers for it and had not reviewed it when it was written."
+      },
+      "evidence_type": "source_declaration",
+      "observation": "The project states that the historical timestamp of the credit limit is unknown, and that an August scoring simulation would require knowing when the limit was available.",
+      "sources": [
+        {
+          "repository": {
+            "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+            "path": "docs/temporal-validation.md",
+            "file_sha256": "0958e2087f98fb3122b1058ccc88bf636040ca591d642d707ab8355689b3ad39",
+            "lines": {
+              "start": 5,
+              "end": 5
+            }
+          }
+        },
+        {
+          "repository": {
+            "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+            "path": "docs/temporal-validation.md",
+            "file_sha256": "0958e2087f98fb3122b1058ccc88bf636040ca591d642d707ab8355689b3ad39",
+            "lines": {
+              "start": 7,
+              "end": 7
+            }
+          }
+        }
+      ],
+      "scope": "The credit limit in the UCI workbook.",
+      "content_sha256": {
+        "state": "present",
+        "value": "0958e2087f98fb3122b1058ccc88bf636040ca591d642d707ab8355689b3ad39",
+        "source": {
+          "repository": {
+            "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+            "path": "docs/temporal-validation.md",
+            "file_sha256": "0958e2087f98fb3122b1058ccc88bf636040ca591d642d707ab8355689b3ad39",
+            "lines": {
+              "start": 5,
+              "end": 5
+            }
+          }
+        }
+      },
+      "basis": "declared",
+      "coverage": "partial",
+      "limitations": [
+        "This is a statement of the project. The UCI page was not opened for this record.",
+        "No provider record of the date of a limit was found in the pinned files."
+      ],
+      "currency_when_recorded": "current",
+      "collection_method": "Direct reading of the pinned repository files.",
+      "collected_at": {
+        "state": "not_applicable",
+        "reason": "Read from the committed file at the pinned commit, which fixes the content."
+      },
+      "access_channel": {
+        "state": "not_applicable",
+        "reason": "The source is a file in the repository."
+      },
+      "exclusions": {
+        "state": "not_applicable",
+        "reason": "The scope names exact file locations."
+      },
+      "consistency": "single_source"
+    },
+    {
+      "schema_version": "0.1.1",
+      "record_type": "evidence-record",
+      "record_id": "ftc:evidence-record:uci.350.limit-definition",
+      "record_version": 1,
+      "created_at": "2026-12-27T16:00:00Z",
+      "prepared_by": {
+        "actor_id": "project-owner-003",
+        "actor_type": "person"
+      },
+      "ai_contribution": {
+        "level": "drafted",
+        "system": "Claude",
+        "description": "Claude read the pinned repository files and wrote this record. The named person answers for it and had not reviewed it when it was written."
+      },
+      "evidence_type": "source_declaration",
+      "observation": "The project data dictionary describes LIMIT_BAL as the credit limit in New Taiwan dollars, including supplementary credit. Another project page says that UCI defines the amounts in NT dollars and includes supplementary credit in its limit.",
+      "sources": [
+        {
+          "repository": {
+            "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+            "path": "docs/dataset.md",
+            "file_sha256": "621e5ae8a32c1b16ab1c1cdc2997934eee1b3f444fc9c89f552ab248e5e2f0e3",
+            "lines": {
+              "start": 12,
+              "end": 12
+            }
+          }
+        },
+        {
+          "repository": {
+            "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+            "path": "docs/temporal-data-sources.md",
+            "file_sha256": "39ac040ff8b0333189580a1445c92c7eba13210a9ba8bdafa34351c7bcf738c2",
+            "lines": {
+              "start": 7,
+              "end": 7
+            }
+          }
+        }
+      ],
+      "scope": "The meaning of LIMIT_BAL as given in two project pages.",
+      "content_sha256": {
+        "state": "present",
+        "value": "621e5ae8a32c1b16ab1c1cdc2997934eee1b3f444fc9c89f552ab248e5e2f0e3",
+        "source": {
+          "repository": {
+            "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+            "path": "docs/dataset.md",
+            "file_sha256": "621e5ae8a32c1b16ab1c1cdc2997934eee1b3f444fc9c89f552ab248e5e2f0e3",
+            "lines": {
+              "start": 12,
+              "end": 12
+            }
+          }
+        }
+      },
+      "basis": "declared",
+      "coverage": "partial",
+      "limitations": [
+        "The dictionary of the provider was not opened for this record.",
+        "The cited lines do not say on which day the limit applied."
+      ],
+      "currency_when_recorded": "current",
+      "collection_method": "Direct reading of the pinned repository files.",
+      "collected_at": {
+        "state": "not_applicable",
+        "reason": "Read from the committed file at the pinned commit, which fixes the content."
+      },
+      "access_channel": {
+        "state": "not_applicable",
+        "reason": "The source is a file in the repository."
+      },
+      "exclusions": {
+        "state": "not_applicable",
+        "reason": "The scope names exact file locations."
+      },
+      "consistency": "single_source"
+    },
+    {
+      "schema_version": "0.1.1",
+      "record_type": "evidence-record",
+      "record_id": "ftc:evidence-record:uci.350.field-read",
+      "record_version": 1,
+      "created_at": "2026-12-27T16:00:00Z",
+      "prepared_by": {
+        "actor_id": "project-owner-003",
+        "actor_type": "person"
+      },
+      "ai_contribution": {
+        "level": "drafted",
+        "system": "Claude",
+        "description": "Claude read the pinned repository files and wrote this record. The named person answers for it and had not reviewed it when it was written."
+      },
+      "evidence_type": "repository_observation",
+      "observation": "The code reads the column LIMIT_BAL from the sheet Data. The audit report counts 30,000 customers, none with a missing and none with a nonpositive limit.",
+      "sources": [
+        {
+          "repository": {
+            "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+            "path": "src/aegis/audit.py",
+            "file_sha256": "0d363422008d133f8abd0ab436c17b6005287bf769aa4b9480d07b02c03fdd35",
+            "lines": {
+              "start": 123,
+              "end": 129
+            }
+          }
+        },
+        {
+          "repository": {
+            "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+            "path": "src/aegis/audit.py",
+            "file_sha256": "0d363422008d133f8abd0ab436c17b6005287bf769aa4b9480d07b02c03fdd35",
+            "lines": {
+              "start": 27,
+              "end": 28
+            }
+          }
+        },
+        {
+          "repository": {
+            "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+            "path": "reports/uci350-audit.json",
+            "file_sha256": "7af542c34955fdf43f00d444ed39695adef35c24bc3f79ddf1f627ddf909027d",
+            "json_pointer": "/records"
+          }
+        },
+        {
+          "repository": {
+            "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+            "path": "reports/uci350-audit.json",
+            "file_sha256": "7af542c34955fdf43f00d444ed39695adef35c24bc3f79ddf1f627ddf909027d",
+            "json_pointer": "/missing_by_column/LIMIT_BAL"
+          }
+        },
+        {
+          "repository": {
+            "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+            "path": "reports/uci350-audit.json",
+            "file_sha256": "7af542c34955fdf43f00d444ed39695adef35c24bc3f79ddf1f627ddf909027d",
+            "json_pointer": "/customers_with_nonpositive_limit"
+          }
+        }
+      ],
+      "scope": "Reading of the field by the study code, and three counts of the committed audit report.",
+      "content_sha256": {
+        "state": "present",
+        "value": "0d363422008d133f8abd0ab436c17b6005287bf769aa4b9480d07b02c03fdd35",
+        "source": {
+          "repository": {
+            "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+            "path": "src/aegis/audit.py",
+            "file_sha256": "0d363422008d133f8abd0ab436c17b6005287bf769aa4b9480d07b02c03fdd35",
+            "lines": {
+              "start": 123,
+              "end": 129
+            }
+          }
+        }
+      },
+      "basis": "repository_reproducible",
+      "coverage": "partial",
+      "limitations": [
+        "The workbook was not opened for this record.",
+        "It does not show when a bank or anyone else first knew a limit."
+      ],
+      "currency_when_recorded": "current",
+      "collection_method": "Direct reading of the pinned repository files.",
+      "collected_at": {
+        "state": "not_applicable",
+        "reason": "Read from the committed file at the pinned commit, which fixes the content."
+      },
+      "access_channel": {
+        "state": "not_applicable",
+        "reason": "The source is a file in the repository."
+      },
+      "exclusions": {
+        "state": "not_applicable",
+        "reason": "The scope names exact file locations."
+      },
+      "consistency": "single_source"
+    },
+    {
+      "schema_version": "0.1.1",
+      "record_type": "evidence-record",
+      "record_id": "ftc:evidence-record:uci.350.september-input-list",
+      "record_version": 1,
+      "created_at": "2026-12-27T16:00:00Z",
+      "prepared_by": {
+        "actor_id": "project-owner-003",
+        "actor_type": "person"
+      },
+      "ai_contribution": {
+        "level": "drafted",
+        "system": "Claude",
+        "description": "Claude read the pinned repository files and wrote this record. The named person answers for it and had not reviewed it when it was written."
+      },
+      "evidence_type": "source_declaration",
+      "observation": "The project lists LIMIT_BAL among the candidate inputs at the September close, and its code refuses another list. The sentence of the data page that assumes information to be available before scoring names statements, payments and status, not the limit.",
+      "sources": [
+        {
+          "repository": {
+            "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+            "path": "reports/uci350-split.json",
+            "file_sha256": "c8187edb45eafa5a3f56aea035e25cbe8c1d9a9d635682293098022dddcba5db",
+            "json_pointer": "/candidate_inputs_at_september_close/0"
+          }
+        },
+        {
+          "repository": {
+            "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+            "path": "src/aegis/baseline.py",
+            "file_sha256": "4db6a9f10d1bbe2957d01a683374197cac4a77bb822be813494371f146e5e205",
+            "lines": {
+              "start": 24,
+              "end": 28
+            }
+          }
+        },
+        {
+          "repository": {
+            "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+            "path": "RESEARCH.md",
+            "file_sha256": "a9f31fd6d2c24c9a3a0abf32bd9a7452b128e5a9170cde6e982780d2e92d3b51",
+            "lines": {
+              "start": 123,
+              "end": 123
+            }
+          }
+        },
+        {
+          "repository": {
+            "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+            "path": "docs/dataset.md",
+            "file_sha256": "621e5ae8a32c1b16ab1c1cdc2997934eee1b3f444fc9c89f552ab248e5e2f0e3",
+            "lines": {
+              "start": 5,
+              "end": 5
+            }
+          }
+        }
+      ],
+      "scope": "How the project treats the limit at the September 2005 close.",
+      "content_sha256": {
+        "state": "present",
+        "value": "c8187edb45eafa5a3f56aea035e25cbe8c1d9a9d635682293098022dddcba5db",
+        "source": {
+          "repository": {
+            "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+            "path": "reports/uci350-split.json",
+            "file_sha256": "c8187edb45eafa5a3f56aea035e25cbe8c1d9a9d635682293098022dddcba5db",
+            "json_pointer": "/candidate_inputs_at_september_close/0"
+          }
+        }
+      },
+      "basis": "declared",
+      "coverage": "partial",
+      "limitations": [
+        "This is a choice of the study design. It does not show that anyone had the value at that moment."
+      ],
+      "currency_when_recorded": "current",
+      "collection_method": "Direct reading of the pinned repository files.",
+      "collected_at": {
+        "state": "not_applicable",
+        "reason": "Read from the committed file at the pinned commit, which fixes the content."
+      },
+      "access_channel": {
+        "state": "not_applicable",
+        "reason": "The source is a file in the repository."
+      },
+      "exclusions": {
+        "state": "not_applicable",
+        "reason": "The scope names exact file locations."
+      },
+      "consistency": "single_source"
+    },
+    {
+      "schema_version": "0.1.1",
+      "record_type": "evidence-record",
+      "record_id": "ftc:evidence-record:uci.350.dictionary-months",
+      "record_version": 1,
+      "created_at": "2026-12-27T16:00:00Z",
+      "prepared_by": {
+        "actor_id": "project-owner-003",
+        "actor_type": "person"
+      },
+      "ai_contribution": {
+        "level": "drafted",
+        "system": "Claude",
+        "description": "Claude read the pinned repository files and wrote this record. The named person answers for it and had not reviewed it when it was written."
+      },
+      "evidence_type": "source_declaration",
+      "observation": "The repayment, statement and payment fields run from September backwards to April in the project dictionary. The line for LIMIT_BAL names no month.",
+      "sources": [
+        {
+          "repository": {
+            "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+            "path": "docs/dataset.md",
+            "file_sha256": "621e5ae8a32c1b16ab1c1cdc2997934eee1b3f444fc9c89f552ab248e5e2f0e3",
+            "lines": {
+              "start": 12,
+              "end": 12
+            }
+          }
+        },
+        {
+          "repository": {
+            "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+            "path": "docs/dataset.md",
+            "file_sha256": "621e5ae8a32c1b16ab1c1cdc2997934eee1b3f444fc9c89f552ab248e5e2f0e3",
+            "lines": {
+              "start": 14,
+              "end": 16
+            }
+          }
+        }
+      ],
+      "scope": "Months stated in the project data dictionary.",
+      "content_sha256": {
+        "state": "present",
+        "value": "621e5ae8a32c1b16ab1c1cdc2997934eee1b3f444fc9c89f552ab248e5e2f0e3",
+        "source": {
+          "repository": {
+            "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+            "path": "docs/dataset.md",
+            "file_sha256": "621e5ae8a32c1b16ab1c1cdc2997934eee1b3f444fc9c89f552ab248e5e2f0e3",
+            "lines": {
+              "start": 12,
+              "end": 12
+            }
+          }
+        }
+      },
+      "basis": "declared",
+      "coverage": "partial",
+      "limitations": [
+        "The dictionary of the provider was not opened for this record."
+      ],
+      "currency_when_recorded": "current",
+      "collection_method": "Direct reading of the pinned repository files.",
+      "collected_at": {
+        "state": "not_applicable",
+        "reason": "Read from the committed file at the pinned commit, which fixes the content."
+      },
+      "access_channel": {
+        "state": "not_applicable",
+        "reason": "The source is a file in the repository."
+      },
+      "exclusions": {
+        "state": "not_applicable",
+        "reason": "The scope names exact file locations."
+      },
+      "consistency": "single_source"
+    },
+    {
+      "schema_version": "0.1.1",
+      "record_type": "evidence-record",
+      "record_id": "ftc:evidence-record:uci.350.scaler-fit",
+      "record_version": 1,
+      "created_at": "2026-12-27T16:00:00Z",
+      "prepared_by": {
+        "actor_id": "project-owner-003",
+        "actor_type": "person"
+      },
+      "ai_contribution": {
+        "level": "drafted",
+        "system": "Claude",
+        "description": "Claude read the pinned repository files and wrote this record. The named person answers for it and had not reviewed it when it was written."
+      },
+      "evidence_type": "repository_observation",
+      "observation": "The scaler learns from the input columns of the training customers. The fit gives it no rule that uses the outcome.",
+      "sources": [
+        {
+          "repository": {
+            "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+            "path": "src/aegis/baseline.py",
+            "file_sha256": "4db6a9f10d1bbe2957d01a683374197cac4a77bb822be813494371f146e5e205",
+            "lines": {
+              "start": 62,
+              "end": 68
+            }
+          }
+        }
+      ],
+      "scope": "The scaling step that the logistic and XGBoost pipelines share.",
+      "content_sha256": {
+        "state": "present",
+        "value": "4db6a9f10d1bbe2957d01a683374197cac4a77bb822be813494371f146e5e205",
+        "source": {
+          "repository": {
+            "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+            "path": "src/aegis/baseline.py",
+            "file_sha256": "4db6a9f10d1bbe2957d01a683374197cac4a77bb822be813494371f146e5e205",
+            "lines": {
+              "start": 62,
+              "end": 68
+            }
+          }
+        }
+      },
+      "basis": "repository_reproducible",
+      "coverage": "full_for_stated_scope",
+      "limitations": [
+        "Shows the scaling step only. How the training customers are chosen is a separate record."
+      ],
+      "currency_when_recorded": "current",
+      "collection_method": "Direct reading of the pinned repository files.",
+      "collected_at": {
+        "state": "not_applicable",
+        "reason": "Read from the committed file at the pinned commit, which fixes the content."
+      },
+      "access_channel": {
+        "state": "not_applicable",
+        "reason": "The source is a file in the repository."
+      },
+      "exclusions": {
+        "state": "not_applicable",
+        "reason": "The scope names exact file locations."
+      },
+      "consistency": "single_source"
+    },
+    {
+      "schema_version": "0.1.1",
+      "record_type": "evidence-record",
+      "record_id": "ftc:evidence-record:uci.350.evaluation-partitions",
+      "record_version": 1,
+      "created_at": "2026-12-27T16:00:00Z",
+      "prepared_by": {
+        "actor_id": "project-owner-003",
+        "actor_type": "person"
+      },
+      "ai_contribution": {
+        "level": "drafted",
+        "system": "Claude",
+        "description": "Claude read the pinned repository files and wrote this record. The named person answers for it and had not reviewed it when it was written."
+      },
+      "evidence_type": "repository_observation",
+      "observation": "The committed reports place the logistic baseline and the CatBoost study on validation customers and the raw XGBoost model on the test partition of the October 2005 cohort.",
+      "sources": [
+        {
+          "repository": {
+            "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+            "path": "reports/uci350-baseline.json",
+            "file_sha256": "6fcf5b71c7cf794927eb7b8d8ed2d3679fbed656bba13673d039b2b57a03d3e7",
+            "json_pointer": "/validation_customers"
+          }
+        },
+        {
+          "repository": {
+            "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+            "path": "src/aegis/baseline.py",
+            "file_sha256": "4db6a9f10d1bbe2957d01a683374197cac4a77bb822be813494371f146e5e205",
+            "lines": {
+              "start": 108,
+              "end": 127
+            }
+          }
+        },
+        {
+          "repository": {
+            "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+            "path": "reports/uci350-catboost-study.json",
+            "file_sha256": "1a58262daf098f0f397d521bb82873f68ef3bc2bb30b202051b2438436e931ae",
+            "json_pointer": "/partition"
+          }
+        },
+        {
+          "repository": {
+            "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+            "path": "reports/uci350-holdout.json",
+            "file_sha256": "0a96b827428e128cc8925638da9c06b53a2bdee040a7ebfcc7c08d3ce455771e",
+            "json_pointer": "/partition"
+          }
+        },
+        {
+          "repository": {
+            "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+            "path": "reports/uci350-holdout.json",
+            "file_sha256": "0a96b827428e128cc8925638da9c06b53a2bdee040a7ebfcc7c08d3ce455771e",
+            "json_pointer": "/model"
+          }
+        },
+        {
+          "repository": {
+            "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+            "path": "reports/uci350-holdout.json",
+            "file_sha256": "0a96b827428e128cc8925638da9c06b53a2bdee040a7ebfcc7c08d3ce455771e",
+            "json_pointer": "/cohort"
+          }
+        }
+      ],
+      "scope": "The customers on which the three models are evaluated.",
+      "content_sha256": {
+        "state": "present",
+        "value": "6fcf5b71c7cf794927eb7b8d8ed2d3679fbed656bba13673d039b2b57a03d3e7",
+        "source": {
+          "repository": {
+            "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+            "path": "reports/uci350-baseline.json",
+            "file_sha256": "6fcf5b71c7cf794927eb7b8d8ed2d3679fbed656bba13673d039b2b57a03d3e7",
+            "json_pointer": "/validation_customers"
+          }
+        }
+      },
+      "basis": "repository_reproducible",
+      "coverage": "full_for_stated_scope",
+      "limitations": [
+        "Shows the partitions only. The results were not recomputed."
+      ],
+      "currency_when_recorded": "current",
+      "collection_method": "Direct reading of the pinned repository files.",
+      "collected_at": {
+        "state": "not_applicable",
+        "reason": "Read from the committed file at the pinned commit, which fixes the content."
+      },
+      "access_channel": {
+        "state": "not_applicable",
+        "reason": "The source is a file in the repository."
+      },
+      "exclusions": {
+        "state": "not_applicable",
+        "reason": "The scope names exact file locations."
+      },
+      "consistency": "single_source"
+    },
+    {
+      "schema_version": "0.1.1",
+      "record_type": "evidence-record",
+      "record_id": "ftc:evidence-record:uci.350.split-uses-label",
+      "record_version": 1,
+      "created_at": "2026-12-27T16:00:00Z",
+      "prepared_by": {
+        "actor_id": "project-owner-003",
+        "actor_type": "person"
+      },
+      "ai_contribution": {
+        "level": "drafted",
+        "system": "Claude",
+        "description": "Claude read the pinned repository files and wrote this record. The named person answers for it and had not reviewed it when it was written."
+      },
+      "evidence_type": "repository_observation",
+      "observation": "The split sorts customers into two label groups by the October 2005 outcome column and takes 20% of each group for validation and 20% for test. The rest of each group is the training partition, so the label takes part in deciding who is in it.",
+      "sources": [
+        {
+          "repository": {
+            "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+            "path": "src/aegis/split.py",
+            "file_sha256": "49a1141bcddd2402bfcdf5d53af11095a2f94214652364d41c391731a790284d",
+            "lines": {
+              "start": 16,
+              "end": 49
+            }
+          }
+        },
+        {
+          "repository": {
+            "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+            "path": "src/aegis/audit.py",
+            "file_sha256": "0d363422008d133f8abd0ab436c17b6005287bf769aa4b9480d07b02c03fdd35",
+            "lines": {
+              "start": 20,
+              "end": 20
+            }
+          }
+        },
+        {
+          "repository": {
+            "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+            "path": "docs/dataset.md",
+            "file_sha256": "621e5ae8a32c1b16ab1c1cdc2997934eee1b3f444fc9c89f552ab248e5e2f0e3",
+            "lines": {
+              "start": 3,
+              "end": 3
+            }
+          }
+        },
+        {
+          "repository": {
+            "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+            "path": "docs/dataset.md",
+            "file_sha256": "621e5ae8a32c1b16ab1c1cdc2997934eee1b3f444fc9c89f552ab248e5e2f0e3",
+            "lines": {
+              "start": 17,
+              "end": 17
+            }
+          }
+        }
+      ],
+      "scope": "How the training partition is formed.",
+      "content_sha256": {
+        "state": "present",
+        "value": "49a1141bcddd2402bfcdf5d53af11095a2f94214652364d41c391731a790284d",
+        "source": {
+          "repository": {
+            "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+            "path": "src/aegis/split.py",
+            "file_sha256": "49a1141bcddd2402bfcdf5d53af11095a2f94214652364d41c391731a790284d",
+            "lines": {
+              "start": 16,
+              "end": 49
+            }
+          }
+        }
+      },
+      "basis": "repository_reproducible",
+      "coverage": "full_for_stated_scope",
+      "limitations": [
+        "Shows how the partition is formed. It says nothing about a later refit on another sample."
+      ],
+      "currency_when_recorded": "current",
+      "collection_method": "Direct reading of the pinned repository files.",
+      "collected_at": {
+        "state": "not_applicable",
+        "reason": "Read from the committed file at the pinned commit, which fixes the content."
+      },
+      "access_channel": {
+        "state": "not_applicable",
+        "reason": "The source is a file in the repository."
+      },
+      "exclusions": {
+        "state": "not_applicable",
+        "reason": "The scope names exact file locations."
+      },
+      "consistency": "single_source"
+    },
+    {
+      "schema_version": "0.1.1",
+      "record_type": "evidence-record",
+      "record_id": "ftc:evidence-record:uci.350.logistic.training-uses-label",
+      "record_version": 1,
+      "created_at": "2026-12-27T16:00:00Z",
+      "prepared_by": {
+        "actor_id": "project-owner-003",
+        "actor_type": "person"
+      },
+      "ai_contribution": {
+        "level": "drafted",
+        "system": "Claude",
+        "description": "Claude read the pinned repository files and wrote this record. The named person answers for it and had not reviewed it when it was written."
+      },
+      "evidence_type": "repository_observation",
+      "observation": "The model is fitted on the training customers together with their October 2005 outcome. The provider column is called \"default payment next month\" and the project reads it as the outcome of October 2005.",
+      "sources": [
+        {
+          "repository": {
+            "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+            "path": "src/aegis/baseline.py",
+            "file_sha256": "4db6a9f10d1bbe2957d01a683374197cac4a77bb822be813494371f146e5e205",
+            "lines": {
+              "start": 39,
+              "end": 55
+            }
+          }
+        },
+        {
+          "repository": {
+            "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+            "path": "src/aegis/baseline.py",
+            "file_sha256": "4db6a9f10d1bbe2957d01a683374197cac4a77bb822be813494371f146e5e205",
+            "lines": {
+              "start": 100,
+              "end": 109
+            }
+          }
+        },
+        {
+          "repository": {
+            "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+            "path": "src/aegis/baseline.py",
+            "file_sha256": "4db6a9f10d1bbe2957d01a683374197cac4a77bb822be813494371f146e5e205",
+            "lines": {
+              "start": 112,
+              "end": 119
+            }
+          }
+        },
+        {
+          "repository": {
+            "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+            "path": "src/aegis/audit.py",
+            "file_sha256": "0d363422008d133f8abd0ab436c17b6005287bf769aa4b9480d07b02c03fdd35",
+            "lines": {
+              "start": 20,
+              "end": 20
+            }
+          }
+        },
+        {
+          "repository": {
+            "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+            "path": "docs/dataset.md",
+            "file_sha256": "621e5ae8a32c1b16ab1c1cdc2997934eee1b3f444fc9c89f552ab248e5e2f0e3",
+            "lines": {
+              "start": 3,
+              "end": 3
+            }
+          }
+        },
+        {
+          "repository": {
+            "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+            "path": "docs/dataset.md",
+            "file_sha256": "621e5ae8a32c1b16ab1c1cdc2997934eee1b3f444fc9c89f552ab248e5e2f0e3",
+            "lines": {
+              "start": 17,
+              "end": 17
+            }
+          }
+        }
+      ],
+      "scope": "The fitting step of UCI logistic regression baseline.",
+      "content_sha256": {
+        "state": "present",
+        "value": "4db6a9f10d1bbe2957d01a683374197cac4a77bb822be813494371f146e5e205",
+        "source": {
+          "repository": {
+            "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+            "path": "src/aegis/baseline.py",
+            "file_sha256": "4db6a9f10d1bbe2957d01a683374197cac4a77bb822be813494371f146e5e205",
+            "lines": {
+              "start": 39,
+              "end": 55
+            }
+          }
+        }
+      },
+      "basis": "repository_reproducible",
+      "coverage": "full_for_stated_scope",
+      "limitations": [
+        "Shows the fitting step only."
+      ],
+      "currency_when_recorded": "current",
+      "collection_method": "Direct reading of the pinned repository files.",
+      "collected_at": {
+        "state": "not_applicable",
+        "reason": "Read from the committed file at the pinned commit, which fixes the content."
+      },
+      "access_channel": {
+        "state": "not_applicable",
+        "reason": "The source is a file in the repository."
+      },
+      "exclusions": {
+        "state": "not_applicable",
+        "reason": "The scope names exact file locations."
+      },
+      "consistency": "single_source"
+    },
+    {
+      "schema_version": "0.1.1",
+      "record_type": "evidence-record",
+      "record_id": "ftc:evidence-record:uci.350.xgboost.training-uses-label",
+      "record_version": 1,
+      "created_at": "2026-12-27T16:00:00Z",
+      "prepared_by": {
+        "actor_id": "project-owner-003",
+        "actor_type": "person"
+      },
+      "ai_contribution": {
+        "level": "drafted",
+        "system": "Claude",
+        "description": "Claude read the pinned repository files and wrote this record. The named person answers for it and had not reviewed it when it was written."
+      },
+      "evidence_type": "repository_observation",
+      "observation": "The model is fitted on the training customers together with their October 2005 outcome. The provider column is called \"default payment next month\" and the project reads it as the outcome of October 2005.",
+      "sources": [
+        {
+          "repository": {
+            "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+            "path": "src/aegis/baseline.py",
+            "file_sha256": "4db6a9f10d1bbe2957d01a683374197cac4a77bb822be813494371f146e5e205",
+            "lines": {
+              "start": 39,
+              "end": 55
+            }
+          }
+        },
+        {
+          "repository": {
+            "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+            "path": "src/aegis/baseline.py",
+            "file_sha256": "4db6a9f10d1bbe2957d01a683374197cac4a77bb822be813494371f146e5e205",
+            "lines": {
+              "start": 100,
+              "end": 109
+            }
+          }
+        },
+        {
+          "repository": {
+            "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+            "path": "src/aegis/xgb_calibration.py",
+            "file_sha256": "2edb380cd9ab5644da743506d395db9ac95e39c943bbe1f872ebc0f647954824",
+            "lines": {
+              "start": 37,
+              "end": 42
+            }
+          }
+        },
+        {
+          "repository": {
+            "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+            "path": "src/aegis/xgb_calibration.py",
+            "file_sha256": "2edb380cd9ab5644da743506d395db9ac95e39c943bbe1f872ebc0f647954824",
+            "lines": {
+              "start": 57,
+              "end": 63
+            }
+          }
+        },
+        {
+          "repository": {
+            "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+            "path": "src/aegis/xgb_calibration.py",
+            "file_sha256": "2edb380cd9ab5644da743506d395db9ac95e39c943bbe1f872ebc0f647954824",
+            "lines": {
+              "start": 71,
+              "end": 71
+            }
+          }
+        },
+        {
+          "repository": {
+            "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+            "path": "src/aegis/xgb_calibration.py",
+            "file_sha256": "2edb380cd9ab5644da743506d395db9ac95e39c943bbe1f872ebc0f647954824",
+            "lines": {
+              "start": 82,
+              "end": 83
+            }
+          }
+        },
+        {
+          "repository": {
+            "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+            "path": "reports/uci350-xgb-calibration.json",
+            "file_sha256": "fea0609fdcd47ed3ed3b548bdcf42c540963c89ce608f9f30123f0f782cdea6c",
+            "json_pointer": "/validation_selection"
+          }
+        },
+        {
+          "repository": {
+            "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+            "path": "src/aegis/audit.py",
+            "file_sha256": "0d363422008d133f8abd0ab436c17b6005287bf769aa4b9480d07b02c03fdd35",
+            "lines": {
+              "start": 20,
+              "end": 20
+            }
+          }
+        },
+        {
+          "repository": {
+            "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+            "path": "docs/dataset.md",
+            "file_sha256": "621e5ae8a32c1b16ab1c1cdc2997934eee1b3f444fc9c89f552ab248e5e2f0e3",
+            "lines": {
+              "start": 3,
+              "end": 3
+            }
+          }
+        },
+        {
+          "repository": {
+            "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+            "path": "docs/dataset.md",
+            "file_sha256": "621e5ae8a32c1b16ab1c1cdc2997934eee1b3f444fc9c89f552ab248e5e2f0e3",
+            "lines": {
+              "start": 17,
+              "end": 17
+            }
+          }
+        }
+      ],
+      "scope": "The fitting step of UCI XGBoost model uci350-xgb-raw-v1.",
+      "content_sha256": {
+        "state": "present",
+        "value": "4db6a9f10d1bbe2957d01a683374197cac4a77bb822be813494371f146e5e205",
+        "source": {
+          "repository": {
+            "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+            "path": "src/aegis/baseline.py",
+            "file_sha256": "4db6a9f10d1bbe2957d01a683374197cac4a77bb822be813494371f146e5e205",
+            "lines": {
+              "start": 39,
+              "end": 55
+            }
+          }
+        }
+      },
+      "basis": "repository_reproducible",
+      "coverage": "full_for_stated_scope",
+      "limitations": [
+        "Shows the fitting step only."
+      ],
+      "currency_when_recorded": "current",
+      "collection_method": "Direct reading of the pinned repository files.",
+      "collected_at": {
+        "state": "not_applicable",
+        "reason": "Read from the committed file at the pinned commit, which fixes the content."
+      },
+      "access_channel": {
+        "state": "not_applicable",
+        "reason": "The source is a file in the repository."
+      },
+      "exclusions": {
+        "state": "not_applicable",
+        "reason": "The scope names exact file locations."
+      },
+      "consistency": "single_source"
+    },
+    {
+      "schema_version": "0.1.1",
+      "record_type": "evidence-record",
+      "record_id": "ftc:evidence-record:uci.350.catboost.training-uses-label",
+      "record_version": 1,
+      "created_at": "2026-12-27T16:00:00Z",
+      "prepared_by": {
+        "actor_id": "project-owner-003",
+        "actor_type": "person"
+      },
+      "ai_contribution": {
+        "level": "drafted",
+        "system": "Claude",
+        "description": "Claude read the pinned repository files and wrote this record. The named person answers for it and had not reviewed it when it was written."
+      },
+      "evidence_type": "repository_observation",
+      "observation": "The model is fitted on the training customers together with their October 2005 outcome. The provider column is called \"default payment next month\" and the project reads it as the outcome of October 2005.",
+      "sources": [
+        {
+          "repository": {
+            "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+            "path": "src/aegis/baseline.py",
+            "file_sha256": "4db6a9f10d1bbe2957d01a683374197cac4a77bb822be813494371f146e5e205",
+            "lines": {
+              "start": 39,
+              "end": 55
+            }
+          }
+        },
+        {
+          "repository": {
+            "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+            "path": "src/aegis/baseline.py",
+            "file_sha256": "4db6a9f10d1bbe2957d01a683374197cac4a77bb822be813494371f146e5e205",
+            "lines": {
+              "start": 100,
+              "end": 109
+            }
+          }
+        },
+        {
+          "repository": {
+            "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+            "path": "src/aegis/catboost_study.py",
+            "file_sha256": "8cc4cca511160b18c84fac908ab3fa629e950d7431762ac2e75ba02c85931261",
+            "lines": {
+              "start": 36,
+              "end": 57
+            }
+          }
+        },
+        {
+          "repository": {
+            "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+            "path": "src/aegis/audit.py",
+            "file_sha256": "0d363422008d133f8abd0ab436c17b6005287bf769aa4b9480d07b02c03fdd35",
+            "lines": {
+              "start": 20,
+              "end": 20
+            }
+          }
+        },
+        {
+          "repository": {
+            "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+            "path": "docs/dataset.md",
+            "file_sha256": "621e5ae8a32c1b16ab1c1cdc2997934eee1b3f444fc9c89f552ab248e5e2f0e3",
+            "lines": {
+              "start": 3,
+              "end": 3
+            }
+          }
+        },
+        {
+          "repository": {
+            "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+            "path": "docs/dataset.md",
+            "file_sha256": "621e5ae8a32c1b16ab1c1cdc2997934eee1b3f444fc9c89f552ab248e5e2f0e3",
+            "lines": {
+              "start": 17,
+              "end": 17
+            }
+          }
+        }
+      ],
+      "scope": "The fitting step of UCI CatBoost study model.",
+      "content_sha256": {
+        "state": "present",
+        "value": "4db6a9f10d1bbe2957d01a683374197cac4a77bb822be813494371f146e5e205",
+        "source": {
+          "repository": {
+            "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+            "path": "src/aegis/baseline.py",
+            "file_sha256": "4db6a9f10d1bbe2957d01a683374197cac4a77bb822be813494371f146e5e205",
+            "lines": {
+              "start": 39,
+              "end": 55
+            }
+          }
+        }
+      },
+      "basis": "repository_reproducible",
+      "coverage": "full_for_stated_scope",
+      "limitations": [
+        "Shows the fitting step only."
+      ],
+      "currency_when_recorded": "current",
+      "collection_method": "Direct reading of the pinned repository files.",
+      "collected_at": {
+        "state": "not_applicable",
+        "reason": "Read from the committed file at the pinned commit, which fixes the content."
+      },
+      "access_channel": {
+        "state": "not_applicable",
+        "reason": "The source is a file in the repository."
+      },
+      "exclusions": {
+        "state": "not_applicable",
+        "reason": "The scope names exact file locations."
+      },
+      "consistency": "single_source"
+    },
+    {
+      "schema_version": "0.1.1",
+      "record_type": "semantic-claim",
+      "record_id": "ftc:semantic-claim:uci.350.limit-bal.unit",
+      "record_version": 1,
+      "created_at": "2026-12-27T16:00:00Z",
+      "prepared_by": {
+        "actor_id": "project-owner-003",
+        "actor_type": "person"
+      },
+      "ai_contribution": {
+        "level": "drafted",
+        "system": "Claude",
+        "description": "Claude read the pinned repository files and wrote this record. The named person answers for it and had not reviewed it when it was written."
+      },
+      "source_field": {
+        "record_id": "ftc:source-field:uci.350.limit-bal",
+        "record_version": 1
+      },
+      "provider": "UCI Machine Learning Repository",
+      "topic": "unit",
+      "statement": "The limit is given in New Taiwan dollars.",
+      "scope": {
+        "releases": [
+          {
+            "record_id": "ftc:source-release:uci.350.archive",
+            "record_version": 1
+          }
+        ],
+        "exclusions": [
+          "The day on which the limit applied"
+        ]
+      },
+      "evidence": [
+        {
+          "record_id": "ftc:evidence-record:uci.350.limit-definition",
+          "record_version": 1
+        }
+      ],
+      "notes": "Taken from two pages of the project. The dictionary of the provider was not opened for this record."
+    },
+    {
+      "schema_version": "0.1.1",
+      "record_type": "semantic-claim",
+      "record_id": "ftc:semantic-claim:uci.350.limit-bal.definition",
+      "record_version": 1,
+      "created_at": "2026-12-27T16:00:00Z",
+      "prepared_by": {
+        "actor_id": "project-owner-003",
+        "actor_type": "person"
+      },
+      "ai_contribution": {
+        "level": "drafted",
+        "system": "Claude",
+        "description": "Claude read the pinned repository files and wrote this record. The named person answers for it and had not reviewed it when it was written."
+      },
+      "source_field": {
+        "record_id": "ftc:source-field:uci.350.limit-bal",
+        "record_version": 1
+      },
+      "provider": "UCI Machine Learning Repository",
+      "topic": "definition",
+      "statement": "The credit limit includes supplementary credit.",
+      "scope": {
+        "releases": [
+          {
+            "record_id": "ftc:source-release:uci.350.archive",
+            "record_version": 1
+          }
+        ],
+        "exclusions": [
+          "Which supplementary cards or persons are counted",
+          "The day on which the limit applied"
+        ]
+      },
+      "evidence": [
+        {
+          "record_id": "ftc:evidence-record:uci.350.limit-definition",
+          "record_version": 1
+        }
+      ],
+      "notes": "Taken from two pages of the project. The dictionary of the provider was not opened for this record."
+    }
+  ]
+}
