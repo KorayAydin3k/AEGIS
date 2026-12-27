@@ -1,0 +1,849 @@
+{
+  "records": [
+    {
+      "schema_version": "0.1.1",
+      "record_type": "decision-context",
+      "record_id": "ftc:decision-context:us-sba.7a.original-approval",
+      "record_version": 1,
+      "created_at": "2026-12-27T12:54:02Z",
+      "prepared_by": {
+        "actor_id": "project-owner-003",
+        "actor_type": "person"
+      },
+      "ai_contribution": {
+        "level": "drafted",
+        "system": "Claude",
+        "description": "Claude read the pinned repository files and wrote this record. The named person answers for it and had not reviewed it when it was written."
+      },
+      "question": "Is the loan approved under the SBA 7(a) program?",
+      "decision_unit": "Loan",
+      "accessing_party": {
+        "state": "not_defined_by_study",
+        "study": {
+          "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+          "path": "benchmarks/sba_term_availability_plan.json",
+          "file_sha256": "291dd6c1d0cdaf5234919d102752fdfdd78be877bada75933627edde56c294fc",
+          "json_pointer": "/timestamps"
+        },
+        "explanation": "The timestamps section of the audit plan does not identify a party with access to the value."
+      },
+      "access_channel": {
+        "state": "not_defined_by_study",
+        "study": {
+          "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+          "path": "benchmarks/sba_term_availability_plan.json",
+          "file_sha256": "291dd6c1d0cdaf5234919d102752fdfdd78be877bada75933627edde56c294fc",
+          "json_pointer": "/timestamps"
+        },
+        "explanation": "The timestamps section of the audit plan does not identify a channel through which an accessing party would read the value."
+      },
+      "decision_time": {
+        "state": "present",
+        "value": {
+          "form": "rule_derived",
+          "at": {
+            "granularity": "rule",
+            "base_field": {
+              "record_id": "ftc:source-field:us-sba.7a-foia.approvaldate",
+              "record_version": 1
+            },
+            "shift": {
+              "amount": 0,
+              "unit": "calendar_month",
+              "month_end_rule": "not_used"
+            },
+            "result_granularity": "day",
+            "zone": {
+              "kind": "unknown",
+              "detail": {
+                "state": "not_investigated",
+                "open_question": "Which time zone does SBA use for this date?"
+              }
+            },
+            "rule": "The recorded approval day. prepare() calls pd.to_datetime on ApprovalDate with format=\"%Y-%m-%d\" and errors=\"raise\". The format contains no time or timezone. This does not show how SBA records the time internally.",
+            "established_at": {
+              "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+              "path": "benchmarks/aegis_sba_batch.py",
+              "file_sha256": "5303fc5d74cf0e32c4b28bff46ed9dcf20afeb1cef3435be7858df498820db85",
+              "lines": {
+                "start": 27,
+                "end": 60
+              }
+            }
+          }
+        },
+        "source": {
+          "repository": {
+            "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+            "path": "benchmarks/sba_term_availability_plan.json",
+            "file_sha256": "291dd6c1d0cdaf5234919d102752fdfdd78be877bada75933627edde56c294fc",
+            "json_pointer": "/timestamps/credit_decision"
+          }
+        }
+      },
+      "score_time": {
+        "state": "not_defined_by_study",
+        "study": {
+          "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+          "path": "benchmarks/sba_term_availability_plan.json",
+          "file_sha256": "291dd6c1d0cdaf5234919d102752fdfdd78be877bada75933627edde56c294fc",
+          "json_pointer": "/timestamps"
+        },
+        "explanation": "The timestamps section of the audit plan names ApprovalDate as the credit decision and FirstDisbursementDate as the pipeline score date. It names no score date for approval."
+      },
+      "outcome_window": {
+        "state": "not_defined_by_study",
+        "study": {
+          "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+          "path": "benchmarks/sba_term_availability_plan.json",
+          "file_sha256": "291dd6c1d0cdaf5234919d102752fdfdd78be877bada75933627edde56c294fc",
+          "json_pointer": "/timestamps"
+        },
+        "explanation": "The timestamps section of the audit plan defines no outcome window that starts at approval."
+      },
+      "label_observation": {
+        "method": {
+          "state": "not_defined_by_study",
+          "study": {
+            "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+            "path": "benchmarks/sba_term_availability_plan.json",
+            "file_sha256": "291dd6c1d0cdaf5234919d102752fdfdd78be877bada75933627edde56c294fc",
+            "json_pointer": "/timestamps"
+          },
+          "explanation": "The timestamps section of the audit plan defines no label for a decision at approval."
+        },
+        "time": {
+          "state": "not_defined_by_study",
+          "study": {
+            "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+            "path": "benchmarks/sba_term_availability_plan.json",
+            "file_sha256": "291dd6c1d0cdaf5234919d102752fdfdd78be877bada75933627edde56c294fc",
+            "json_pointer": "/timestamps"
+          },
+          "explanation": "The timestamps section of the audit plan defines no label for a decision at approval."
+        }
+      },
+      "temporal_anchors": [
+        {
+          "anchors": [
+            "decision_time"
+          ],
+          "source_field": {
+            "record_id": "ftc:source-field:us-sba.7a-foia.approvaldate",
+            "record_version": 1
+          },
+          "anchor_claims": [
+            {
+              "record_id": "ftc:temporal-claim:us-sba.7a-foia.approvaldate.availability",
+              "record_version": 1
+            }
+          ],
+          "established_at": {
+            "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+            "path": "benchmarks/sba_term_availability_plan.json",
+            "file_sha256": "291dd6c1d0cdaf5234919d102752fdfdd78be877bada75933627edde56c294fc",
+            "json_pointer": "/timestamps/credit_decision"
+          }
+        }
+      ],
+      "completeness": "incomplete",
+      "notes": "Catalog interpretation, not a statement of the audit plan: this record reads FirstDisbursementDate as a date-only study anchor. Whether every input that does not match this format is rejected is not established: pandas may read text such as NA as missing before this step. This was not tested with pandas 3.1.2, the version the study pins."
+    },
+    {
+      "schema_version": "0.1.1",
+      "record_type": "decision-context",
+      "record_id": "ftc:decision-context:us-sba.7a.first-disbursement",
+      "record_version": 1,
+      "created_at": "2026-12-27T12:54:02Z",
+      "prepared_by": {
+        "actor_id": "project-owner-003",
+        "actor_type": "person"
+      },
+      "ai_contribution": {
+        "level": "drafted",
+        "system": "Claude",
+        "description": "Claude read the pinned repository files and wrote this record. The named person answers for it and had not reviewed it when it was written."
+      },
+      "question": "Will the loan be charged off within 36 calendar months of first disbursement?",
+      "decision_unit": "Loan",
+      "accessing_party": {
+        "state": "not_defined_by_study",
+        "study": {
+          "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+          "path": "benchmarks/aegis_sba_batch.py",
+          "file_sha256": "5303fc5d74cf0e32c4b28bff46ed9dcf20afeb1cef3435be7858df498820db85",
+          "lines": {
+            "start": 55,
+            "end": 77
+          }
+        },
+        "explanation": "prepare() does not identify a party with access to the value."
+      },
+      "access_channel": {
+        "state": "not_defined_by_study",
+        "study": {
+          "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+          "path": "benchmarks/aegis_sba_batch.py",
+          "file_sha256": "5303fc5d74cf0e32c4b28bff46ed9dcf20afeb1cef3435be7858df498820db85",
+          "lines": {
+            "start": 55,
+            "end": 77
+          }
+        },
+        "explanation": "prepare() reads the value from a CSV file. It does not identify the channel through which an accessing party would read it."
+      },
+      "decision_time": {
+        "state": "not_defined_by_study",
+        "study": {
+          "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+          "path": "benchmarks/sba_term_availability_plan.json",
+          "file_sha256": "291dd6c1d0cdaf5234919d102752fdfdd78be877bada75933627edde56c294fc",
+          "json_pointer": "/timestamps"
+        },
+        "explanation": "The timestamps section of the audit plan names ApprovalDate as the credit decision and FirstDisbursementDate as the pipeline score date. It names no separate decision at first disbursement."
+      },
+      "score_time": {
+        "state": "present",
+        "value": {
+          "form": "rule_derived",
+          "at": {
+            "granularity": "rule",
+            "base_field": {
+              "record_id": "ftc:source-field:us-sba.7a-foia.firstdisbursementdate",
+              "record_version": 1
+            },
+            "shift": {
+              "amount": 0,
+              "unit": "calendar_month",
+              "month_end_rule": "not_used"
+            },
+            "result_granularity": "day",
+            "zone": {
+              "kind": "unknown",
+              "detail": {
+                "state": "not_investigated",
+                "open_question": "Which time zone does SBA use for this date?"
+              }
+            },
+            "rule": "The recorded first disbursement day. prepare() calls pd.to_datetime on FirstDisbursementDate with format=\"%Y-%m-%d\" and errors=\"raise\". The format contains no time or timezone. This does not show how SBA records the time internally.",
+            "established_at": {
+              "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+              "path": "benchmarks/aegis_sba_batch.py",
+              "file_sha256": "5303fc5d74cf0e32c4b28bff46ed9dcf20afeb1cef3435be7858df498820db85",
+              "lines": {
+                "start": 27,
+                "end": 61
+              }
+            }
+          }
+        },
+        "source": {
+          "repository": {
+            "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+            "path": "benchmarks/aegis_sba_batch.py",
+            "file_sha256": "5303fc5d74cf0e32c4b28bff46ed9dcf20afeb1cef3435be7858df498820db85",
+            "lines": {
+              "start": 61,
+              "end": 61
+            }
+          }
+        }
+      },
+      "outcome_window": {
+        "state": "present",
+        "value": {
+          "form": "interval",
+          "start": {
+            "limit": {
+              "granularity": "rule",
+              "base_field": {
+                "record_id": "ftc:source-field:us-sba.7a-foia.firstdisbursementdate",
+                "record_version": 1
+              },
+              "shift": {
+                "amount": 0,
+                "unit": "calendar_month",
+                "month_end_rule": "not_used"
+              },
+              "result_granularity": "day",
+              "zone": {
+                "kind": "unknown",
+                "detail": {
+                  "state": "not_investigated",
+                  "open_question": "Which time zone does SBA use for this date?"
+                }
+              },
+              "rule": "The recorded first disbursement day.",
+              "established_at": {
+                "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+                "path": "benchmarks/aegis_sba_batch.py",
+                "file_sha256": "5303fc5d74cf0e32c4b28bff46ed9dcf20afeb1cef3435be7858df498820db85",
+                "lines": {
+                  "start": 61,
+                  "end": 69
+                }
+              }
+            },
+            "inclusive": true
+          },
+          "end": {
+            "limit": {
+              "granularity": "rule",
+              "base_field": {
+                "record_id": "ftc:source-field:us-sba.7a-foia.firstdisbursementdate",
+                "record_version": 1
+              },
+              "shift": {
+                "amount": 36,
+                "unit": "calendar_month",
+                "month_end_rule": "last_valid_day"
+              },
+              "result_granularity": "day",
+              "zone": {
+                "kind": "unknown",
+                "detail": {
+                  "state": "not_investigated",
+                  "open_question": "Which time zone does SBA use for this date?"
+                }
+              },
+              "rule": "First disbursement plus 36 calendar months.",
+              "established_at": {
+                "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+                "path": "benchmarks/aegis_sba_batch.py",
+                "file_sha256": "5303fc5d74cf0e32c4b28bff46ed9dcf20afeb1cef3435be7858df498820db85",
+                "lines": {
+                  "start": 61,
+                  "end": 69
+                }
+              }
+            },
+            "inclusive": true
+          }
+        },
+        "source": {
+          "repository": {
+            "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+            "path": "benchmarks/aegis_sba_batch.py",
+            "file_sha256": "5303fc5d74cf0e32c4b28bff46ed9dcf20afeb1cef3435be7858df498820db85",
+            "lines": {
+              "start": 61,
+              "end": 69
+            }
+          }
+        }
+      },
+      "label_observation": {
+        "method": {
+          "state": "present",
+          "value": "The label compares ChargeOffDate with the window end, 36 calendar months after FirstDisbursementDate. Loans with status CHGOFF and no ChargeOffDate are excluded.",
+          "source": {
+            "repository": {
+              "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+              "path": "benchmarks/aegis_sba_batch.py",
+              "file_sha256": "5303fc5d74cf0e32c4b28bff46ed9dcf20afeb1cef3435be7858df498820db85",
+              "lines": {
+                "start": 61,
+                "end": 69
+              }
+            }
+          }
+        },
+        "time": {
+          "state": "investigated_unknown",
+          "searched": [
+            "benchmarks/aegis_sba_batch.py",
+            "reports/sba7a-36m.json"
+          ],
+          "searched_on": "2026-12-27"
+        }
+      },
+      "temporal_anchors": [
+        {
+          "anchors": [
+            "score_time",
+            "outcome_window_start",
+            "outcome_window_end"
+          ],
+          "source_field": {
+            "record_id": "ftc:source-field:us-sba.7a-foia.firstdisbursementdate",
+            "record_version": 1
+          },
+          "anchor_claims": [
+            {
+              "record_id": "ftc:temporal-claim:us-sba.7a-foia.firstdisbursementdate.availability",
+              "record_version": 1
+            }
+          ],
+          "established_at": {
+            "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+            "path": "benchmarks/aegis_sba_batch.py",
+            "file_sha256": "5303fc5d74cf0e32c4b28bff46ed9dcf20afeb1cef3435be7858df498820db85",
+            "lines": {
+              "start": 61,
+              "end": 61
+            }
+          }
+        }
+      ],
+      "completeness": "incomplete",
+      "notes": "Catalog interpretation, not a statement of the cited sources: this record uses FirstDisbursementDate as a date-only study anchor. It does not record an operational scoring event. Whether every input that does not match this format is rejected is not established: pandas may read text such as NA as missing before this step. This was not tested with pandas 3.1.2, the version the study pins."
+    },
+    {
+      "schema_version": "0.1.1",
+      "record_type": "temporal-claim",
+      "record_id": "ftc:temporal-claim:us-sba.7a-foia.approvaldate.availability",
+      "record_version": 1,
+      "created_at": "2026-12-27T12:54:02Z",
+      "prepared_by": {
+        "actor_id": "project-owner-003",
+        "actor_type": "person"
+      },
+      "ai_contribution": {
+        "level": "drafted",
+        "system": "Claude",
+        "description": "Claude read the pinned repository files and wrote this record. The named person answers for it and had not reviewed it when it was written."
+      },
+      "subject": {
+        "record_id": "ftc:source-field:us-sba.7a-foia.approvaldate",
+        "record_version": 1
+      },
+      "dimension": "actual_availability",
+      "scope": "When the recorded approval date could first be read.",
+      "statement": {
+        "state": "not_investigated",
+        "open_question": "When could the recorded approval date first be read, by whom and through which channel?"
+      },
+      "access": {
+        "accessing_party": {
+          "state": "not_defined_by_study",
+          "study": {
+            "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+            "path": "benchmarks/sba_term_availability_plan.json",
+            "file_sha256": "291dd6c1d0cdaf5234919d102752fdfdd78be877bada75933627edde56c294fc",
+            "json_pointer": "/timestamps"
+          },
+          "explanation": "The timestamps section of the audit plan does not identify a party with access to the value."
+        },
+        "access_channel": {
+          "state": "not_defined_by_study",
+          "study": {
+            "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+            "path": "benchmarks/sba_term_availability_plan.json",
+            "file_sha256": "291dd6c1d0cdaf5234919d102752fdfdd78be877bada75933627edde56c294fc",
+            "json_pointer": "/timestamps"
+          },
+          "explanation": "The timestamps section of the audit plan does not identify a channel through which an accessing party would read the value."
+        }
+      }
+    },
+    {
+      "schema_version": "0.1.1",
+      "record_type": "temporal-claim",
+      "record_id": "ftc:temporal-claim:us-sba.7a-foia.firstdisbursementdate.availability",
+      "record_version": 1,
+      "created_at": "2026-12-27T12:54:02Z",
+      "prepared_by": {
+        "actor_id": "project-owner-003",
+        "actor_type": "person"
+      },
+      "ai_contribution": {
+        "level": "drafted",
+        "system": "Claude",
+        "description": "Claude read the pinned repository files and wrote this record. The named person answers for it and had not reviewed it when it was written."
+      },
+      "subject": {
+        "record_id": "ftc:source-field:us-sba.7a-foia.firstdisbursementdate",
+        "record_version": 1
+      },
+      "dimension": "actual_availability",
+      "scope": "When the recorded first disbursement date could first be read.",
+      "statement": {
+        "state": "not_investigated",
+        "open_question": "When could the recorded first disbursement date first be read, by whom and through which channel?"
+      },
+      "access": {
+        "accessing_party": {
+          "state": "not_defined_by_study",
+          "study": {
+            "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+            "path": "benchmarks/aegis_sba_batch.py",
+            "file_sha256": "5303fc5d74cf0e32c4b28bff46ed9dcf20afeb1cef3435be7858df498820db85",
+            "lines": {
+              "start": 55,
+              "end": 77
+            }
+          },
+          "explanation": "prepare() does not identify a party with access to the value."
+        },
+        "access_channel": {
+          "state": "not_defined_by_study",
+          "study": {
+            "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+            "path": "benchmarks/aegis_sba_batch.py",
+            "file_sha256": "5303fc5d74cf0e32c4b28bff46ed9dcf20afeb1cef3435be7858df498820db85",
+            "lines": {
+              "start": 55,
+              "end": 77
+            }
+          },
+          "explanation": "prepare() reads the value from a CSV file. It does not identify the channel through which an accessing party would read it."
+        }
+      }
+    },
+    {
+      "schema_version": "0.1.1",
+      "record_type": "evidence-record",
+      "record_id": "ftc:evidence-record:us-sba.7a-foia.terminmonths.audit-p1",
+      "record_version": 1,
+      "created_at": "2026-12-27T12:54:02Z",
+      "prepared_by": {
+        "actor_id": "project-owner-003",
+        "actor_type": "person"
+      },
+      "ai_contribution": {
+        "level": "drafted",
+        "system": "Claude",
+        "description": "Claude read the pinned repository files and wrote this record. The named person answers for it and had not reviewed it when it was written."
+      },
+      "collected_at": {
+        "state": "not_applicable",
+        "reason": "Read from the committed file at the pinned commit, which fixes the content."
+      },
+      "access_channel": {
+        "state": "not_applicable",
+        "reason": "The source is a file in the repository."
+      },
+      "exclusions": {
+        "state": "not_applicable",
+        "reason": "The scope names exact file locations."
+      },
+      "collection_method": "Direct reading of the pinned repository files.",
+      "currency_when_recorded": "current",
+      "evidence_type": "repository_observation",
+      "observation": "The official audit compared the FY2010-FY2019 snapshots of 2026-06-30 and 2026-09-30 and classified comparison P1 as evidence_of_post_origination_change.",
+      "sources": [
+        {
+          "repository": {
+            "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+            "path": "reports/sba-term-assessment.json",
+            "file_sha256": "f65adb00c33b06651d8e3c43f8889daa625b98562740c5bfd2205602fdba0148",
+            "json_pointer": "/audit_finding/comparisons/0"
+          }
+        },
+        {
+          "repository": {
+            "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+            "path": "benchmarks/sba_term_attempt_records/P1-1.end.json",
+            "file_sha256": "8c565a177e9924f22a5ff9e39273f6922da8abcfe8fe06c6a41107a20340900a",
+            "json_pointer": "/publication/classification"
+          }
+        }
+      ],
+      "scope": "The classification of comparison P1 in the committed audit record.",
+      "content_sha256": {
+        "state": "present",
+        "value": "f65adb00c33b06651d8e3c43f8889daa625b98562740c5bfd2205602fdba0148",
+        "source": {
+          "repository": {
+            "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+            "path": "reports/sba-term-assessment.json",
+            "file_sha256": "f65adb00c33b06651d8e3c43f8889daa625b98562740c5bfd2205602fdba0148",
+            "json_pointer": "/audit_finding/comparisons/0"
+          }
+        }
+      },
+      "basis": "repository_reproducible",
+      "coverage": "full_for_stated_scope",
+      "consistency": "single_source",
+      "limitations": [
+        "A change may be a correction. Its nature is unresolved.",
+        "It does not show the value at approval or at first disbursement.",
+        "Changes before 2026-06-30 are invisible.",
+        "Counts are not repeated here. The committed audit record holds the sanitized publication."
+      ]
+    },
+    {
+      "schema_version": "0.1.1",
+      "record_type": "evidence-record",
+      "record_id": "ftc:evidence-record:us-sba.7a-foia.terminmonths.audit-p2",
+      "record_version": 1,
+      "created_at": "2026-12-27T12:54:02Z",
+      "prepared_by": {
+        "actor_id": "project-owner-003",
+        "actor_type": "person"
+      },
+      "ai_contribution": {
+        "level": "drafted",
+        "system": "Claude",
+        "description": "Claude read the pinned repository files and wrote this record. The named person answers for it and had not reviewed it when it was written."
+      },
+      "collected_at": {
+        "state": "not_applicable",
+        "reason": "Read from the committed file at the pinned commit, which fixes the content."
+      },
+      "access_channel": {
+        "state": "not_applicable",
+        "reason": "The source is a file in the repository."
+      },
+      "exclusions": {
+        "state": "not_applicable",
+        "reason": "The scope names exact file locations."
+      },
+      "collection_method": "Direct reading of the pinned repository files.",
+      "currency_when_recorded": "current",
+      "evidence_type": "repository_observation",
+      "observation": "The official audit compared the FY2020-present snapshots of 2026-06-30 and 2026-09-30 and classified comparison P2 as evidence_of_post_origination_change.",
+      "sources": [
+        {
+          "repository": {
+            "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+            "path": "reports/sba-term-assessment.json",
+            "file_sha256": "f65adb00c33b06651d8e3c43f8889daa625b98562740c5bfd2205602fdba0148",
+            "json_pointer": "/audit_finding/comparisons/1"
+          }
+        },
+        {
+          "repository": {
+            "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+            "path": "benchmarks/sba_term_attempt_records/P2-1.end.json",
+            "file_sha256": "c56a0a337069c1a3bd788cd5789880c04bc32a84f5baf26faeee6676b02fb34c",
+            "json_pointer": "/publication/classification"
+          }
+        }
+      ],
+      "scope": "The classification of comparison P2 in the committed audit record.",
+      "content_sha256": {
+        "state": "present",
+        "value": "f65adb00c33b06651d8e3c43f8889daa625b98562740c5bfd2205602fdba0148",
+        "source": {
+          "repository": {
+            "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+            "path": "reports/sba-term-assessment.json",
+            "file_sha256": "f65adb00c33b06651d8e3c43f8889daa625b98562740c5bfd2205602fdba0148",
+            "json_pointer": "/audit_finding/comparisons/1"
+          }
+        }
+      },
+      "basis": "repository_reproducible",
+      "coverage": "full_for_stated_scope",
+      "consistency": "single_source",
+      "limitations": [
+        "A change may be a correction. Its nature is unresolved.",
+        "It does not show the value at approval or at first disbursement.",
+        "Changes before 2026-06-30 are invisible.",
+        "Counts are not repeated here. The committed audit record holds the sanitized publication."
+      ]
+    },
+    {
+      "schema_version": "0.1.1",
+      "record_type": "evidence-record",
+      "record_id": "ftc:evidence-record:us-sba.7a-foia.terminmonths.official-availability-status",
+      "record_version": 1,
+      "created_at": "2026-12-27T12:54:02Z",
+      "prepared_by": {
+        "actor_id": "project-owner-003",
+        "actor_type": "person"
+      },
+      "ai_contribution": {
+        "level": "drafted",
+        "system": "Claude",
+        "description": "Claude read the pinned repository files and wrote this record. The named person answers for it and had not reviewed it when it was written."
+      },
+      "collected_at": {
+        "state": "not_applicable",
+        "reason": "Read from the committed file at the pinned commit, which fixes the content."
+      },
+      "access_channel": {
+        "state": "not_applicable",
+        "reason": "The source is a file in the repository."
+      },
+      "exclusions": {
+        "state": "not_applicable",
+        "reason": "The scope names exact file locations."
+      },
+      "collection_method": "Direct reading of the pinned repository files.",
+      "currency_when_recorded": "current",
+      "evidence_type": "repository_observation",
+      "observation": "The official assessment states the point-in-time availability of TermInMonths as unverified and leaves open which term was on record at approval and at first disbursement.",
+      "sources": [
+        {
+          "repository": {
+            "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+            "path": "reports/sba-term-assessment.json",
+            "file_sha256": "f65adb00c33b06651d8e3c43f8889daa625b98562740c5bfd2205602fdba0148",
+            "json_pointer": "/audit_finding/point_in_time_availability"
+          }
+        },
+        {
+          "repository": {
+            "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+            "path": "reports/sba-term-assessment.json",
+            "file_sha256": "f65adb00c33b06651d8e3c43f8889daa625b98562740c5bfd2205602fdba0148",
+            "json_pointer": "/unresolved_questions/0"
+          }
+        }
+      ],
+      "scope": "These two statements of the committed official assessment.",
+      "content_sha256": {
+        "state": "present",
+        "value": "f65adb00c33b06651d8e3c43f8889daa625b98562740c5bfd2205602fdba0148",
+        "source": {
+          "repository": {
+            "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+            "path": "reports/sba-term-assessment.json",
+            "file_sha256": "f65adb00c33b06651d8e3c43f8889daa625b98562740c5bfd2205602fdba0148",
+            "json_pointer": "/audit_finding/point_in_time_availability"
+          }
+        }
+      },
+      "basis": "repository_reproducible",
+      "coverage": "full_for_stated_scope",
+      "consistency": "single_source",
+      "limitations": [
+        "An open question is no evidence that the value was available or unavailable."
+      ]
+    },
+    {
+      "schema_version": "0.1.1",
+      "record_type": "temporal-claim",
+      "record_id": "ftc:temporal-claim:us-sba.7a-foia.terminmonths.availability-at-original-approval",
+      "record_version": 1,
+      "created_at": "2026-12-27T12:54:02Z",
+      "prepared_by": {
+        "actor_id": "project-owner-003",
+        "actor_type": "person"
+      },
+      "ai_contribution": {
+        "level": "drafted",
+        "system": "Claude",
+        "description": "Claude read the pinned repository files and wrote this record. The named person answers for it and had not reviewed it when it was written."
+      },
+      "subject": {
+        "record_id": "ftc:source-field:us-sba.7a-foia.terminmonths",
+        "record_version": 1
+      },
+      "dimension": "actual_availability",
+      "scope": "Whether the later published TermInMonths value could be read at original approval.",
+      "statement": {
+        "state": "investigated_unknown",
+        "searched": [
+          "reports/sba-term-assessment.json",
+          "docs/sba-term-availability.md",
+          "benchmarks/sba_term_availability_plan.json",
+          "benchmarks/aegis_sba_batch.py"
+        ],
+        "searched_on": "2026-12-27"
+      },
+      "evidence": [
+        {
+          "record_id": "ftc:evidence-record:us-sba.7a-foia.terminmonths.official-availability-status",
+          "record_version": 1
+        },
+        {
+          "record_id": "ftc:evidence-record:us-sba.7a-foia.terminmonths.audit-p1",
+          "record_version": 1
+        },
+        {
+          "record_id": "ftc:evidence-record:us-sba.7a-foia.terminmonths.audit-p2",
+          "record_version": 1
+        }
+      ],
+      "access": {
+        "accessing_party": {
+          "state": "not_defined_by_study",
+          "study": {
+            "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+            "path": "benchmarks/sba_term_availability_plan.json",
+            "file_sha256": "291dd6c1d0cdaf5234919d102752fdfdd78be877bada75933627edde56c294fc",
+            "json_pointer": "/timestamps"
+          },
+          "explanation": "The timestamps section of the audit plan does not identify a party with access to the value."
+        },
+        "access_channel": {
+          "state": "not_defined_by_study",
+          "study": {
+            "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+            "path": "benchmarks/sba_term_availability_plan.json",
+            "file_sha256": "291dd6c1d0cdaf5234919d102752fdfdd78be877bada75933627edde56c294fc",
+            "json_pointer": "/timestamps"
+          },
+          "explanation": "The timestamps section of the audit plan does not identify a channel through which an accessing party would read the value."
+        }
+      }
+    },
+    {
+      "schema_version": "0.1.1",
+      "record_type": "temporal-claim",
+      "record_id": "ftc:temporal-claim:us-sba.7a-foia.terminmonths.availability-at-first-disbursement",
+      "record_version": 1,
+      "created_at": "2026-12-27T12:54:02Z",
+      "prepared_by": {
+        "actor_id": "project-owner-003",
+        "actor_type": "person"
+      },
+      "ai_contribution": {
+        "level": "drafted",
+        "system": "Claude",
+        "description": "Claude read the pinned repository files and wrote this record. The named person answers for it and had not reviewed it when it was written."
+      },
+      "subject": {
+        "record_id": "ftc:source-field:us-sba.7a-foia.terminmonths",
+        "record_version": 1
+      },
+      "dimension": "actual_availability",
+      "scope": "Whether the later published TermInMonths value could be read at first disbursement.",
+      "statement": {
+        "state": "investigated_unknown",
+        "searched": [
+          "reports/sba-term-assessment.json",
+          "docs/sba-term-availability.md",
+          "benchmarks/sba_term_availability_plan.json",
+          "benchmarks/aegis_sba_batch.py"
+        ],
+        "searched_on": "2026-12-27"
+      },
+      "evidence": [
+        {
+          "record_id": "ftc:evidence-record:us-sba.7a-foia.terminmonths.official-availability-status",
+          "record_version": 1
+        },
+        {
+          "record_id": "ftc:evidence-record:us-sba.7a-foia.terminmonths.audit-p1",
+          "record_version": 1
+        },
+        {
+          "record_id": "ftc:evidence-record:us-sba.7a-foia.terminmonths.audit-p2",
+          "record_version": 1
+        }
+      ],
+      "access": {
+        "accessing_party": {
+          "state": "not_defined_by_study",
+          "study": {
+            "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+            "path": "benchmarks/aegis_sba_batch.py",
+            "file_sha256": "5303fc5d74cf0e32c4b28bff46ed9dcf20afeb1cef3435be7858df498820db85",
+            "lines": {
+              "start": 55,
+              "end": 77
+            }
+          },
+          "explanation": "prepare() does not identify a party with access to the value."
+        },
+        "access_channel": {
+          "state": "not_defined_by_study",
+          "study": {
+            "commit": "3548e062930bf0a5432386a03136ee3b4e8703bf",
+            "path": "benchmarks/aegis_sba_batch.py",
+            "file_sha256": "5303fc5d74cf0e32c4b28bff46ed9dcf20afeb1cef3435be7858df498820db85",
+            "lines": {
+              "start": 55,
+              "end": 77
+            }
+          },
+          "explanation": "prepare() reads the value from a CSV file. It does not identify the channel through which an accessing party would read it."
+        }
+      }
+    }
+  ]
+}
