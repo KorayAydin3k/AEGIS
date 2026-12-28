@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Auto Portfolio Risk · AEGIS</title>
+  <link rel="stylesheet" href="/dashboard/assets/dashboard.css">
+  <link rel="stylesheet" href="/dashboard/assets/overview.css">
+  <link rel="stylesheet" href="/dashboard/assets/portfolio.css">
+  <script type="module" src="/dashboard/assets/portfolio.js"></script>
+</head>
+<body>
+  <a class="skip" href="#workspace">Skip to content</a>
+  <header><div class="mast"><a class="brand" href="/dashboard"><img src="/dashboard/shield.png" alt="">AEGIS</a>
+    <span class="descriptor">Credit Risk Research &amp; Model Governance</span><a class="docs" href="/docs">API documentation ↗</a></div></header>
+  <script type="module" src="/dashboard/assets/workspace.js"></script>
+  <nav class="rail" aria-label="Research workspace">
+    <a href="/dashboard/benchmarks">Benchmark Explorer</a>
+    <a href="/dashboard">Overview</a>
+    <a href="/dashboard#risk-bands">Portfolio analytics</a>
+    <a href="/dashboard#model-evidence">Model evidence</a>
+    <a href="/dashboard/validation?theme=2">Model validation</a>
+    <a href="/dashboard#monthly-outcomes">Monthly outcomes</a>
+    <a href="/dashboard/taiwan-cards">Taiwan card market</a>
+    <a href="/dashboard/governance">Governance</a>
+    <a href="/dashboard/portfolio" aria-current="page">Auto Portfolio Risk</a>
+  </nav>
+  <main id="workspace" tabindex="-1">
+    <div class="heading"><div><h1>Auto Portfolio Risk</h1>
+      <p>One securitized U.S. auto loan trust, summarized from its monthly SEC filings. No model, forecast or scenario.</p></div></div>
+    <p id="status" role="status">Loading the published report…</p>
+    <button id="retry" type="button" hidden>Retry</button>
+    <div id="report" hidden>
+      <section class="panel" aria-labelledby="overview-title">
+        <div class="section-title"><h2 id="overview-title">Portfolio Overview</h2><span class="observed">Observed Data</span></div>
+        <p id="scope"></p>
+        <div class="month-control"><label for="overview-month">Inspect overview month</label>
+          <input type="range" id="overview-month" min="0" step="1"><output id="kpi-month" for="overview-month"></output></div>
+        <div class="kpis" id="kpis"></div>
+        <div class="chart-pair">
+          <figure><figcaption>Active balance, USD million</figcaption><div id="balance-chart"></div></figure>
+          <figure><figcaption>Monthly rates, % of the previous month’s active balance</figcaption>
+            <div class="keys"><span class="key-charge">Charge-off rate</span><span class="key-net">Net loss rate</span></div>
+            <div id="rate-chart"></div></figure>
+        </div>
+        <div class="scroll" tabindex="0" role="region" aria-label="Monthly portfolio data"><table id="overview-table">
+          <caption>Reported months. Amounts in USD. January has no rate because the previous balance is not in the report.</caption>
+          <thead><tr><th scope="col">Month</th><th scope="col">Filed</th><th scope="col">Active balance</th><th scope="col">Active loans</th><th scope="col">Loans in file</th><th scope="col">Charged off</th><th scope="col">Loans charged off</th><th scope="col">Recovered</th><th scope="col">Loans with a recovery</th><th scope="col">Charge-off rate</th><th scope="col">Net loss rate</th><th scope="col">Loans without a balance, rounded to the nearest 50 loans</th></tr></thead>
+          <tbody></tbody></table></div>
+        <details id="source"><summary>Source, reporting period and limits</summary>
+          <dl id="source-fields"></dl><ul id="source-notes"></ul>
+          <p><a href="/api/v1/research/reports/portfolio-auto">Open published JSON</a> · <a href="https://www.sec.gov/edgar/browse/?CIK=2006743">SEC filings</a></p>
+        </details>
+      </section>
+      <section class="panel" aria-labelledby="delinquency-title">
+        <div class="section-title"><h2 id="delinquency-title">Delinquency Intelligence</h2><span class="observed">Observed Data</span></div>
+        <p>Balance shares by days past due. The five groups cover active loans with a reported status. Balance without a status is measured against the whole active balance and is never counted as 0 days.</p>
+        <div class="month-control"><label for="delinquency-month">Inspect delinquency month</label>
+          <input type="range" id="delinquency-month" min="0" step="1"><output id="delinquency-date" for="delinquency-month"></output></div>
+        <div class="delinquency-layout">
+          <figure><figcaption>Share of balance with a reported status, %</figcaption><div id="delinquency-chart"></div></figure>
+          <dl id="delinquency-readout"></dl>
+        </div>
+        <div class="scroll" tabindex="0" role="region" aria-label="Monthly delinquency data"><table id="delinquency-table">
+          <caption>Balance shares by days past due. The last column is a share of the whole active balance.</caption>
+          <thead><tr><th scope="col">Month</th><th scope="col">0 days</th><th scope="col">1–30 days</th><th scope="col">31–60 days</th><th scope="col">61–90 days</th><th scope="col">91+ days</th><th scope="col">Status not reported</th></tr></thead>
+          <tbody></tbody></table></div>
+      </section>
+      <section class="panel" aria-labelledby="migration-title">
+        <div class="section-title"><h2 id="migration-title">Observed Migration</h2><span class="observed">Observed Data</span></div>
+        <p>Where loans stood one month later, as a share of their starting balance. All month pairs in the report are pooled, so the table shows no trend.</p>
+        <div class="scroll" tabindex="0" role="region" aria-label="Observed migration data"><table id="migration-table">
+          <caption>Status one month later by starting group</caption>
+          <thead><tr><th scope="col">Starting group</th><th scope="col">Loan-months, rounded to 100</th><th scope="col">Improved</th><th scope="col">Same group</th><th scope="col">One group worse</th><th scope="col">Two or more groups worse</th><th scope="col">Charged off</th><th scope="col">Closed</th><th scope="col">Not reported</th><th scope="col">Combined groups</th></tr></thead>
+          <tbody></tbody></table></div>
+        <ul class="reading">
+          <li><b>Combined</b> marks cells that are published only as a joint share, shown in the last column. At least one of them describes too few loans to stand alone. A combined cell is not zero.</li>
+          <li><b>Not applicable</b> marks a move that cannot happen. A loan at 0 days cannot improve, for example.</li>
+          <li><b>Charged off</b> takes precedence over every other move.</li>
+        </ul>
+      </section>
+      <section class="panel" aria-labelledby="history-title">
+        <div class="section-title"><h2 id="history-title">Historical Performance</h2><span class="observed">Observed Data</span></div>
+        <p>Differences are in percentage points between published, rounded values. Rates are monthly and not annualized. The pool shrinks and ages, so a change does not describe new loans or the sector.</p>
+        <div class="history-controls">
+          <label>Baseline month <select id="baseline"></select></label>
+          <label>Comparison month <select id="comparison"></select></label>
+        </div>
+        <div class="scroll" tabindex="0" role="region" aria-label="Comparison of two months"><table id="difference-table">
+          <caption>Comparison month minus baseline month</caption>
+          <thead><tr><th scope="col">Measure</th><th scope="col" id="baseline-head"></th><th scope="col" id="comparison-head"></th><th scope="col">Difference</th></tr></thead>
+          <tbody></tbody></table></div>
+        <div class="history-controls"><label>Measure <select id="measure"></select></label></div>
+        <div class="month-control"><label for="history-month">Inspect history month</label>
+          <input type="range" id="history-month" min="0" step="1"><output id="history-reading" for="history-month"></output></div>
+        <figure><figcaption id="history-caption"></figcaption><div id="history-chart"></div></figure>
+        <div class="scroll" tabindex="0" role="region" aria-label="Ten-month history"><table id="history-table">
+          <caption id="history-table-caption"></caption>
+          <thead><tr><th scope="col">Month</th><th scope="col">Value</th><th scope="col">Difference from baseline</th></tr></thead>
+          <tbody></tbody></table></div>
+      </section>
+    </div>
+  </main><footer>AEGIS · Observed auto loan portfolio data</footer>
+</body></html>

@@ -2,6 +2,7 @@
 const rail = document.querySelector(".rail");
 const groups = [
   ["Research", ["Overview", "Benchmark Explorer", "SBA 2022"]],
+  ["Portfolio monitoring", ["Auto Portfolio Risk"]],
   ["Taiwan model", ["Portfolio analytics", "Model evidence", "Model validation"]],
   ["Oversight", ["Monthly outcomes", "Governance"]],
   ["Scenario analysis", ["Expected loss"]],
@@ -19,6 +20,12 @@ if (!links.has("Expected loss")) {
   scenario.href = "/dashboard/scenarios";
   scenario.textContent = "Expected loss";
   links.set(scenario.textContent, scenario);
+}
+if (!links.has("Auto Portfolio Risk")) {
+  const portfolio = document.createElement("a");
+  portfolio.href = "/dashboard/portfolio";
+  portfolio.textContent = "Auto Portfolio Risk";
+  links.set(portfolio.textContent, portfolio);
 }
 const menu = document.createElement("div");
 menu.className = "workspace-menu";

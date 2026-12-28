@@ -229,6 +229,7 @@ PUBLISHED_EVIDENCE = frozenset({
     "uci350-comparison", "uci350-catboost-study", "uci350-forest-study",
     "bridgecrest-2024-1-pilot", "auto-transfer", "auto-external", "auto-shift", "auto-monotone", "auto-holdout", "auto-exeter", "auto-recalibration", "auto-frozen", "auto-transport", "auto-sponsor", "auto-confirmation",
     "sba7a-36m", "sba-challengers", "sba-calibration-2023", "south-german-credit",
+    "portfolio-auto",
 })
 
 
@@ -250,6 +251,11 @@ def institution_history(kind: str, institution: str) -> dict:
     except (ValueError, OSError, EOFError, csv.Error) as error:
         raise HTTPException(503, "Market snapshot unavailable") from error
     return {"observations": data["history"], "csv_sha256": data["csv_sha256"]}
+
+
+@router.get("/dashboard/portfolio", include_in_schema=False)
+def portfolio_view() -> FileResponse:
+    return FileResponse(WEB / "portfolio.html", headers={"Cache-Control": "no-cache"})
 
 
 @router.get("/dashboard/scenarios", include_in_schema=False)

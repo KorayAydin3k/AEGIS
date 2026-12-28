@@ -625,7 +625,7 @@ def test_shared_workspace_navigation(page):
     rail = page.locator("nav.rail")
     for path in ("", "/benchmarks", "/validation", "/governance", "/taiwan-cards"):
         page.goto(root + path)
-        expect(rail.locator(".workspace-menu a")).to_have_count(10)
+        expect(rail.locator(".workspace-menu a")).to_have_count(11)
         expect(rail.locator("[aria-current]")).to_have_count(1)
         page.keyboard.press("Tab")
         expect(page.get_by_text("Skip to content")).to_be_focused()
