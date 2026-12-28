@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Auto Concentration · AEGIS</title>
+  <link rel="stylesheet" href="/dashboard/assets/dashboard.css">
+  <link rel="stylesheet" href="/dashboard/assets/overview.css">
+  <link rel="stylesheet" href="/dashboard/assets/portfolio.css">
+  <style>
+    .group-table { max-width: 60rem; }
+    .group-table td:nth-child(2) { width: 60%; }
+    .group-table thead th:last-child { min-width: 6rem; }
+    .group-table :is(th, td):nth-child(2) { text-align: left; }
+    #series-table [scope=colgroup] { text-align: center; }
+    #series-table thead tr + tr th { text-align: right; }
+    .share { display: flex; align-items: center; gap: .7rem; }
+    .share > span { min-width: 3.2rem; }
+    .share > div { flex: 1; min-width: 4rem; }
+    .share-bar { height: .7rem; background: var(--cyan); border-radius: 0 3px 3px 0; }
+    .other .share-bar { background: var(--muted); }
+    #series-table { min-width: 44rem; }
+    #largest-table { max-width: 40rem; }
+    @media (max-width: 760px) {
+      #report .group-table tbody th { white-space: normal; }
+      .group-table td:nth-child(2) { width: 40%; }
+      .group-table thead th:last-child { min-width: 0; }
+      .share { display: block; }
+    }
+  </style>
+  <script type="module" src="/dashboard/assets/concentration.js"></script>
+</head>
+<body>
+  <a class="skip" href="#workspace">Skip to content</a>
+  <header><div class="mast"><a class="brand" href="/dashboard"><img src="/dashboard/shield.png" alt="">AEGIS</a>
+    <span class="descriptor">Credit Risk Research &amp; Model Governance</span><a class="docs" href="/docs">API documentation ↗</a></div></header>
+  <script type="module" src="/dashboard/assets/workspace.js"></script>
+  <nav class="rail" aria-label="Research workspace">
+    <a href="/dashboard/benchmarks">Benchmark Explorer</a>
+    <a href="/dashboard">Overview</a>
+    <a href="/dashboard#risk-bands">Portfolio analytics</a>
+    <a href="/dashboard#model-evidence">Model evidence</a>
+    <a href="/dashboard/validation?theme=2">Model validation</a>
+    <a href="/dashboard#monthly-outcomes">Monthly outcomes</a>
+    <a href="/dashboard/taiwan-cards">Taiwan card market</a>
+    <a href="/dashboard/governance">Governance</a>
+    <a href="/dashboard/portfolio">Auto Portfolio Risk</a>
+    <a href="/dashboard/concentration" aria-current="page">Auto Concentration</a>
+  </nav>
+  <main id="workspace" tabindex="-1">
+    <div class="heading"><div><h1>Auto Concentration</h1>
+      <p>Where the balance of one securitized U.S. auto loan trust lies, by state, make, loan amount and model year. No model, forecast or risk ranking.</p></div></div>
+    <p id="status" role="status">Loading the published report…</p>
+    <button id="retry" type="button" hidden>Retry</button>
+    <div id="report" hidden>
+      <section class="panel" aria-labelledby="overview-title">
+        <div class="section-title"><h2 id="overview-title">October 2026 Overview</h2><span class="observed">Observed Data</span></div>
+        <p id="scope"></p>
+        <div class="kpis" id="kpis"></div>
+        <p>Shares and loan counts are rounded, so a table need not add up to 100% or to the number of active loans. A large share shows where the balance lies and not that a group carries more risk.</p>
+        <details id="source"><summary>Source, reporting period and limits</summary>
+          <dl id="source-fields"></dl><ul id="source-notes"></ul>
+          <p><a href="/api/v1/research/reports/portfolio-concentration">Open published JSON</a> · <a href="https://www.sec.gov/edgar/browse/?CIK=2006743">SEC filings</a></p>
+        </details>
+      </section>
+      <section class="panel" aria-labelledby="state-title">
+        <div class="section-title"><h2 id="state-title">State</h2><span class="observed">Observed Data</span></div>
+        <p>Current state of the borrower as reported. Other joins every state with fewer than 50 active loans in any of the ten months.</p>
+        <div class="scroll" tabindex="0" role="region" aria-label="Balance by state"><table id="state-table" class="group-table">
+          <caption>Share of the active balance, October 2026</caption>
+          <thead><tr><th scope="col">State</th><th scope="col">Share of balance</th><th scope="col">Loans, rounded to the nearest 50</th></tr></thead>
+          <tbody></tbody></table></div>
+      </section>
+      <section class="panel" aria-labelledby="make-title">
+        <div class="section-title"><h2 id="make-title">Vehicle Make</h2><span class="observed">Observed Data</span></div>
+        <p>Reported brand and not the parent company. Other joins every make with fewer than 50 active loans in any of the ten months.</p>
+        <div class="scroll" tabindex="0" role="region" aria-label="Balance by vehicle make"><table id="make-table" class="group-table">
+          <caption>Share of the active balance, October 2026</caption>
+          <thead><tr><th scope="col">Make</th><th scope="col">Share of balance</th><th scope="col">Loans, rounded to the nearest 50</th></tr></thead>
+          <tbody></tbody></table></div>
+      </section>
+      <section class="panel" aria-labelledby="original_amount-title">
+        <div class="section-title"><h2 id="original_amount-title">Original Loan Amount</h2><span class="observed">Observed Data</span></div>
+        <p>Five fixed bands of the amount at origination. The share is still measured on the current balance.</p>
+        <div class="scroll" tabindex="0" role="region" aria-label="Balance by original loan amount"><table id="original_amount-table" class="group-table">
+          <caption>Share of the active balance, October 2026</caption>
+          <thead><tr><th scope="col">Original amount, USD</th><th scope="col">Share of balance</th><th scope="col">Loans, rounded to the nearest 50</th></tr></thead>
+          <tbody></tbody></table></div>
+      </section>
+      <section class="panel" aria-labelledby="model_year-title">
+        <div class="section-title"><h2 id="model_year-title">Vehicle Model Year</h2><span class="observed">Observed Data</span></div>
+        <p>The oldest and the newest years are merged until each end holds at least 50 active loans in every month.</p>
+        <p class="withheld" hidden>This table is withheld. The model years cannot be merged into groups that all hold at least 50 active loans in every month.</p>
+        <div class="scroll" tabindex="0" role="region" aria-label="Balance by vehicle model year"><table id="model_year-table" class="group-table">
+          <caption>Share of the active balance, October 2026</caption>
+          <thead><tr><th scope="col">Model year</th><th scope="col">Share of balance</th><th scope="col">Loans, rounded to the nearest 50</th></tr></thead>
+          <tbody></tbody></table></div>
+      </section>
+      <section class="panel" aria-labelledby="largest-title">
+        <div class="section-title"><h2 id="largest-title">Largest Loans</h2><span class="observed">Observed Data</span></div>
+        <p>Share of the October 2026 balance held by the loans with the highest current balances. The balance at the cutoff is not published.</p>
+        <div class="scroll" tabindex="0" role="region" aria-label="Largest loans"><table id="largest-table">
+          <caption>Largest active loans by current balance</caption>
+          <thead><tr><th scope="col">Loans</th><th scope="col">Number, rounded to the nearest 50</th><th scope="col">Share of balance</th></tr></thead>
+          <tbody></tbody></table></div>
+      </section>
+      <section class="panel" aria-labelledby="series-title">
+        <div class="section-title"><h2 id="series-title">Ten-Month Concentration</h2><span class="observed">Observed Data</span></div>
+        <ul class="reading">
+          <li><b>Dynamic ranking.</b> The top 5 and top 10 are ranked anew in every month. Members can change, so the series shows overall concentration and not the performance of a fixed set of states or makes.</li>
+          <li><b>Approximate inference.</b> No exact figure for fewer than 50 loans follows from this table. Rounded monthly shares still allow a rough estimate of how many loans left a part of the pool.</li>
+          <li><b>HHI</b> is the sum of squared shares on a scale to 10,000. It counts Other as one group. No level is labeled high or low.</li>
+        </ul>
+        <div class="scroll" tabindex="0" role="region" aria-label="Ten-month series"><table id="series-table">
+          <caption>Share of the active balance held by the largest named groups, and HHI</caption>
+          <thead><tr><th scope="col" rowspan="2">Month</th><th scope="colgroup" colspan="3">State</th><th scope="colgroup" colspan="3">Vehicle make</th></tr>
+            <tr><th scope="col">Top 5</th><th scope="col">Top 10</th><th scope="col">HHI</th><th scope="col">Top 5</th><th scope="col">Top 10</th><th scope="col">HHI</th></tr></thead>
+          <tbody></tbody></table></div>
+      </section>
+    </div>
+  </main><footer>AEGIS · Observed auto loan portfolio data</footer>
+</body></html>
