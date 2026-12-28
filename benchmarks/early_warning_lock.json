@@ -1,0 +1,18 @@
+{
+  "rule_id": "early-warning-bridgecrest-2024-1",
+  "files": {
+    "benchmarks/early_warning.py": "9e040d5c516ec8111e62e1290c5b4931a4faac78ac7ffd9f72347e3ea19a4c8d",
+    "benchmarks/early_warning_plan.json": "30403b3bc1ddb7fd48be03ca2c0c2d9c40723649439603f9fd8bcbab2e2764ff",
+    "benchmarks/early_warning_plan.sha256": "3e33e47f1474dcc58e56da2b41058cfb1837b1a73a0aa59073fa4506735592b4",
+    "benchmarks/early_warning_run.py": "c1398357c5de8ecf760fc347e1437e63085cb0d485eb915fe295e7dde956577a",
+    "benchmarks/early_warning_sources.py": "f6893bd859968711858ba9a76793e775765e46300907dc45f12d84d2cb1be6cd",
+    "benchmarks/early_warning_stamp.py": "364b9784012ae15ca4794ed8e1cfd1d4dba9881994eae2defb87a4ba7937eeee",
+    "benchmarks/portfolio_auto.py": "97e72208152c6cd32ab030b52e306437684d64f952260ddc55223300f53f69fd",
+    "benchmarks/auto_panel.py": "d47a764ad870e3e066718a2c32597778e73b694974dc3a1804086ecb4dd0eec9",
+    "benchmarks/auto_transfer_sources.json": "78dc37f0272fb61910638ad1a1b8bc41612602d10da0af278533dd3891d0239b",
+    "docs/early-warning.md": "a1e6cd64536673942a732aeb22b6732a38ad05a0a343bdf13a9c33426f67e7f4",
+    "reports/early-warning/.gitattributes": "3ed77a80cf8c5ef7f346015f557db30e7ee4c1bd080c3f0e278ed0cca8aaf1b5",
+    "tests/test_early_warning.py": "8e6eef1462d23df27842fe48a98deb5e9198607628195d7485a90746f653edcf",
+    "tests/test_early_warning_run.py": "276cba6dd996ce5f92c0ef6b532fccad159c371aa5d7739ac4ea5a53cd1481da"
+  }
+}
