@@ -133,7 +133,7 @@ def test_release_navigation_and_layout(workspace):
     """Exercise normal paths without the intentional API errors in negative tests."""
     browser, root = workspace
     paths = ("", "/benchmarks", "/benchmarks?study=taiwan", "/benchmarks?study=sba",
-             "/benchmarks?study=german", "/validation", "/governance", "/taiwan-cards", "/scenarios", "/portfolio")
+             "/benchmarks?study=german", "/validation", "/governance", "/taiwan-cards", "/scenarios", "/portfolio", "/concentration")
     failures = []
     destinations = set()
     with browser.new_context(reduced_motion="reduce") as context:

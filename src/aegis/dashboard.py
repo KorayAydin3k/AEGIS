@@ -230,6 +230,7 @@ PUBLISHED_EVIDENCE = frozenset({
     "bridgecrest-2024-1-pilot", "auto-transfer", "auto-external", "auto-shift", "auto-monotone", "auto-holdout", "auto-exeter", "auto-recalibration", "auto-frozen", "auto-transport", "auto-sponsor", "auto-confirmation",
     "sba7a-36m", "sba-challengers", "sba-calibration-2023", "south-german-credit",
     "portfolio-auto",
+    "portfolio-concentration",
 })
 
 
@@ -256,6 +257,11 @@ def institution_history(kind: str, institution: str) -> dict:
 @router.get("/dashboard/portfolio", include_in_schema=False)
 def portfolio_view() -> FileResponse:
     return FileResponse(WEB / "portfolio.html", headers={"Cache-Control": "no-cache"})
+
+
+@router.get("/dashboard/concentration", include_in_schema=False)
+def concentration_view() -> FileResponse:
+    return FileResponse(WEB / "concentration.html", headers={"Cache-Control": "no-cache"})
 
 
 @router.get("/dashboard/scenarios", include_in_schema=False)

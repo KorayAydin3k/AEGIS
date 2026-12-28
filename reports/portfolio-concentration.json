@@ -1,0 +1,490 @@
+{
+  "report_id": "portfolio-concentration",
+  "pool": "Bridgecrest 2024-1",
+  "currency": "USD",
+  "source_manifest_sha256": "78dc37f0272fb61910638ad1a1b8bc41612602d10da0af278533dd3891d0239b",
+  "portfolio_report_sha256": "a996d0e62051ef2e114f3f6a36502d23c71a241924cca9877db2e4222416cd8d",
+  "minimum_loans": 50,
+  "detail_month": "2026-10",
+  "notes": [
+    "Shares divide by the balance of all loans with an ending balance above zero in the same month. Shares and loan counts are rounded, so a table need not add up to 100% or to the number of active loans.",
+    "A state or make is named only if it has at least 50 active loans in each of the ten months. All others form one group that also holds at least 50 loans in every month.",
+    "Top 5 and top 10 rank the named groups anew in every month. Membership can change, so the series measures overall concentration and not the performance of a fixed set of groups.",
+    "HHI is the sum of squared shares on a scale to 10,000. It counts Other as one group and is therefore slightly higher than with every small group counted separately.",
+    "Model years are merged from the oldest and the newest end until each end group has at least 50 active loans in every month. The rule uses loan counts only. The five amount bands were set after a first look at their distribution.",
+    "State is the current state of the borrower as reported and can differ from the state at origination. Make is the reported brand and not the parent company.",
+    "The largest loans are the n highest ending balances, where n is the stated percentage of active loans rounded up. Loans of equal balance at the cutoff do not change the share.",
+    "No exact figure for fewer than 50 loans follows from the report. Rounded monthly shares still allow a rough estimate of how many loans left a part of the pool.",
+    "One trust and ten months. A share shows where the balance lies. It does not show that a state or make carries more risk, and it does not describe the sector."
+  ],
+  "active_loans": 12414,
+  "active_balance": 218783158,
+  "dimensions": {
+    "state": [
+      {
+        "group": "TX",
+        "share_percent": 13.4,
+        "loans_rounded": 1600
+      },
+      {
+        "group": "FL",
+        "share_percent": 11.7,
+        "loans_rounded": 1450
+      },
+      {
+        "group": "GA",
+        "share_percent": 8.9,
+        "loans_rounded": 1100
+      },
+      {
+        "group": "CA",
+        "share_percent": 6.8,
+        "loans_rounded": 850
+      },
+      {
+        "group": "NC",
+        "share_percent": 6.0,
+        "loans_rounded": 750
+      },
+      {
+        "group": "OH",
+        "share_percent": 4.6,
+        "loans_rounded": 600
+      },
+      {
+        "group": "TN",
+        "share_percent": 3.6,
+        "loans_rounded": 450
+      },
+      {
+        "group": "SC",
+        "share_percent": 3.5,
+        "loans_rounded": 450
+      },
+      {
+        "group": "AZ",
+        "share_percent": 3.3,
+        "loans_rounded": 400
+      },
+      {
+        "group": "VA",
+        "share_percent": 3.3,
+        "loans_rounded": 400
+      },
+      {
+        "group": "IL",
+        "share_percent": 3.1,
+        "loans_rounded": 350
+      },
+      {
+        "group": "PA",
+        "share_percent": 3.1,
+        "loans_rounded": 350
+      },
+      {
+        "group": "IN",
+        "share_percent": 2.9,
+        "loans_rounded": 350
+      },
+      {
+        "group": "MO",
+        "share_percent": 2.6,
+        "loans_rounded": 300
+      },
+      {
+        "group": "CO",
+        "share_percent": 2.5,
+        "loans_rounded": 300
+      },
+      {
+        "group": "AL",
+        "share_percent": 2.3,
+        "loans_rounded": 300
+      },
+      {
+        "group": "MD",
+        "share_percent": 2.0,
+        "loans_rounded": 250
+      },
+      {
+        "group": "MI",
+        "share_percent": 1.9,
+        "loans_rounded": 250
+      },
+      {
+        "group": "NV",
+        "share_percent": 1.9,
+        "loans_rounded": 250
+      },
+      {
+        "group": "NM",
+        "share_percent": 1.7,
+        "loans_rounded": 250
+      },
+      {
+        "group": "LA",
+        "share_percent": 1.7,
+        "loans_rounded": 200
+      },
+      {
+        "group": "KY",
+        "share_percent": 1.6,
+        "loans_rounded": 200
+      },
+      {
+        "group": "OK",
+        "share_percent": 1.4,
+        "loans_rounded": 200
+      },
+      {
+        "group": "MS",
+        "share_percent": 1.4,
+        "loans_rounded": 150
+      },
+      {
+        "group": "NJ",
+        "share_percent": 0.9,
+        "loans_rounded": 100
+      },
+      {
+        "group": "KS",
+        "share_percent": 0.8,
+        "loans_rounded": 100
+      },
+      {
+        "group": "MN",
+        "share_percent": 0.7,
+        "loans_rounded": 100
+      },
+      {
+        "group": "DE",
+        "share_percent": 0.6,
+        "loans_rounded": 50
+      },
+      {
+        "group": "Other",
+        "share_percent": 1.9,
+        "loans_rounded": 250
+      }
+    ],
+    "make": [
+      {
+        "group": "CHEVROLET",
+        "share_percent": 16.5,
+        "loans_rounded": 2050
+      },
+      {
+        "group": "FORD",
+        "share_percent": 14.7,
+        "loans_rounded": 1850
+      },
+      {
+        "group": "NISSAN",
+        "share_percent": 13.7,
+        "loans_rounded": 1700
+      },
+      {
+        "group": "KIA",
+        "share_percent": 12.6,
+        "loans_rounded": 1600
+      },
+      {
+        "group": "HYUNDAI",
+        "share_percent": 10.5,
+        "loans_rounded": 1350
+      },
+      {
+        "group": "JEEP",
+        "share_percent": 8.8,
+        "loans_rounded": 1100
+      },
+      {
+        "group": "DODGE",
+        "share_percent": 3.0,
+        "loans_rounded": 350
+      },
+      {
+        "group": "TOYOTA",
+        "share_percent": 2.9,
+        "loans_rounded": 350
+      },
+      {
+        "group": "HONDA",
+        "share_percent": 2.7,
+        "loans_rounded": 300
+      },
+      {
+        "group": "GMC",
+        "share_percent": 2.7,
+        "loans_rounded": 300
+      },
+      {
+        "group": "VOLKSWAGEN",
+        "share_percent": 2.6,
+        "loans_rounded": 350
+      },
+      {
+        "group": "RAM",
+        "share_percent": 2.5,
+        "loans_rounded": 300
+      },
+      {
+        "group": "MAZDA",
+        "share_percent": 1.2,
+        "loans_rounded": 150
+      },
+      {
+        "group": "LINCOLN",
+        "share_percent": 0.8,
+        "loans_rounded": 100
+      },
+      {
+        "group": "BUICK",
+        "share_percent": 0.8,
+        "loans_rounded": 100
+      },
+      {
+        "group": "CHRYSLER",
+        "share_percent": 0.8,
+        "loans_rounded": 100
+      },
+      {
+        "group": "MITSUBISHI",
+        "share_percent": 0.7,
+        "loans_rounded": 100
+      },
+      {
+        "group": "INFINITI",
+        "share_percent": 0.6,
+        "loans_rounded": 50
+      },
+      {
+        "group": "Other",
+        "share_percent": 2.1,
+        "loans_rounded": 250
+      }
+    ],
+    "original_amount": [
+      {
+        "group": "Under 15,000",
+        "share_percent": 0.9,
+        "loans_rounded": 250
+      },
+      {
+        "group": "15,000 to under 20,000",
+        "share_percent": 9.2,
+        "loans_rounded": 1500
+      },
+      {
+        "group": "20,000 to under 25,000",
+        "share_percent": 47.6,
+        "loans_rounded": 6050
+      },
+      {
+        "group": "25,000 to under 30,000",
+        "share_percent": 34.2,
+        "loans_rounded": 3850
+      },
+      {
+        "group": "30,000 and over",
+        "share_percent": 8.0,
+        "loans_rounded": 750
+      }
+    ],
+    "model_year": [
+      {
+        "group": "2013 and earlier",
+        "share_percent": 2.7,
+        "loans_rounded": 350
+      },
+      {
+        "group": "2014",
+        "share_percent": 4.7,
+        "loans_rounded": 650
+      },
+      {
+        "group": "2015",
+        "share_percent": 8.5,
+        "loans_rounded": 1100
+      },
+      {
+        "group": "2016",
+        "share_percent": 12.4,
+        "loans_rounded": 1600
+      },
+      {
+        "group": "2017",
+        "share_percent": 16.6,
+        "loans_rounded": 2100
+      },
+      {
+        "group": "2018",
+        "share_percent": 16.5,
+        "loans_rounded": 2050
+      },
+      {
+        "group": "2019",
+        "share_percent": 14.2,
+        "loans_rounded": 1700
+      },
+      {
+        "group": "2020",
+        "share_percent": 12.9,
+        "loans_rounded": 1500
+      },
+      {
+        "group": "2021",
+        "share_percent": 7.9,
+        "loans_rounded": 900
+      },
+      {
+        "group": "2022 and later",
+        "share_percent": 3.7,
+        "loans_rounded": 400
+      }
+    ]
+  },
+  "series": {
+    "state": [
+      {
+        "month": "2026-01",
+        "top5_percent": 47.1,
+        "top10_percent": 65.2,
+        "hhi": 630
+      },
+      {
+        "month": "2026-02",
+        "top5_percent": 47.1,
+        "top10_percent": 65.2,
+        "hhi": 629
+      },
+      {
+        "month": "2026-03",
+        "top5_percent": 47.1,
+        "top10_percent": 65.1,
+        "hhi": 628
+      },
+      {
+        "month": "2026-04",
+        "top5_percent": 47.0,
+        "top10_percent": 65.1,
+        "hhi": 627
+      },
+      {
+        "month": "2026-05",
+        "top5_percent": 47.0,
+        "top10_percent": 65.2,
+        "hhi": 627
+      },
+      {
+        "month": "2026-06",
+        "top5_percent": 46.9,
+        "top10_percent": 65.1,
+        "hhi": 625
+      },
+      {
+        "month": "2026-07",
+        "top5_percent": 46.9,
+        "top10_percent": 65.1,
+        "hhi": 623
+      },
+      {
+        "month": "2026-08",
+        "top5_percent": 46.8,
+        "top10_percent": 65.1,
+        "hhi": 623
+      },
+      {
+        "month": "2026-09",
+        "top5_percent": 46.8,
+        "top10_percent": 65.0,
+        "hhi": 622
+      },
+      {
+        "month": "2026-10",
+        "top5_percent": 46.9,
+        "top10_percent": 65.1,
+        "hhi": 623
+      }
+    ],
+    "make": [
+      {
+        "month": "2026-01",
+        "top5_percent": 68.0,
+        "top10_percent": 88.1,
+        "hhi": 1075
+      },
+      {
+        "month": "2026-02",
+        "top5_percent": 68.0,
+        "top10_percent": 88.0,
+        "hhi": 1074
+      },
+      {
+        "month": "2026-03",
+        "top5_percent": 68.0,
+        "top10_percent": 88.1,
+        "hhi": 1075
+      },
+      {
+        "month": "2026-04",
+        "top5_percent": 68.0,
+        "top10_percent": 88.1,
+        "hhi": 1075
+      },
+      {
+        "month": "2026-05",
+        "top5_percent": 68.0,
+        "top10_percent": 88.0,
+        "hhi": 1076
+      },
+      {
+        "month": "2026-06",
+        "top5_percent": 68.1,
+        "top10_percent": 88.0,
+        "hhi": 1078
+      },
+      {
+        "month": "2026-07",
+        "top5_percent": 68.1,
+        "top10_percent": 88.0,
+        "hhi": 1077
+      },
+      {
+        "month": "2026-08",
+        "top5_percent": 68.1,
+        "top10_percent": 88.0,
+        "hhi": 1078
+      },
+      {
+        "month": "2026-09",
+        "top5_percent": 68.1,
+        "top10_percent": 88.0,
+        "hhi": 1077
+      },
+      {
+        "month": "2026-10",
+        "top5_percent": 68.0,
+        "top10_percent": 88.0,
+        "hhi": 1075
+      }
+    ]
+  },
+  "largest_loans": [
+    {
+      "percent_of_loans": 1,
+      "loans_rounded": 150,
+      "share_percent": 1.7
+    },
+    {
+      "percent_of_loans": 5,
+      "loans_rounded": 600,
+      "share_percent": 7.4
+    },
+    {
+      "percent_of_loans": 10,
+      "loans_rounded": 1250,
+      "share_percent": 14.1
+    }
+  ]
+}
