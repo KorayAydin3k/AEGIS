@@ -1,0 +1,2561 @@
+{
+  "report_id": "pool-comparison",
+  "source": "Monthly servicer certificates (Form 10-D, Exhibit 99.1) on SEC EDGAR",
+  "source_manifest_sha256": "945e533a93a40e2da4917689da09d9a60bed5e884c007856be5cbc75c76f370b",
+  "unit": "receivable",
+  "currency": "USD",
+  "minimum_receivables": 100,
+  "rounding": {
+    "receivables": 50,
+    "balance_usd_millions": 0.1,
+    "share_percent": 0.1,
+    "ties": "up"
+  },
+  "notes": {
+    "pool_age": "Pool age counts months since the cutoff date. It is not the age of the loans. Bridgecrest 2024-1 and 2025-1 start in January, one year apart. Bridgecrest 2024-3 starts in July. Effects of pool age cannot be separated from season or calendar period.",
+    "receivable_counts": "Counts are receivables as reported by the servicer. They were not verified as distinct loans or people. A measure is withheld for all three pools if any pool has fewer than 100 receivables in that group and month. Exact figures are public in the SEC filings.",
+    "rounding": "Shares use unrounded values. Rounded parts need not add up to a rounded total."
+  },
+  "withheld": {
+    "days_61_90": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "days_91_120": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "days_61_plus": [
+      1
+    ],
+    "gross_charge_offs": [
+      1,
+      2
+    ],
+    "pool_receivables": [
+      18,
+      19,
+      20,
+      21
+    ]
+  },
+  "pool_balance": {
+    "basis": "Last day of the collection period",
+    "notes": {
+      "remaining_balance": "The balance falls through payments, charge-offs, repurchases and removals that the certificates call \u201cCollateral Takeout & Unwinds\u201d. Over pool ages 1 to 23 these removals equal 1.2%, 0.7% and 0.9% of the original balance of Bridgecrest 2024-1, 2024-3 and 2025-1. No document reviewed explains them. A lower share does not show faster repayment."
+    },
+    "pools": [
+      {
+        "pool": "Bridgecrest 2024-1",
+        "months": [
+          {
+            "pool_age": 1,
+            "month": "2024-01",
+            "balance_usd_millions": 688.2,
+            "remaining_share_percent": 98.3,
+            "receivables": 29750
+          },
+          {
+            "pool_age": 2,
+            "month": "2024-02",
+            "balance_usd_millions": 675.4,
+            "remaining_share_percent": 96.5,
+            "receivables": 29400
+          },
+          {
+            "pool_age": 3,
+            "month": "2024-03",
+            "balance_usd_millions": 659.2,
+            "remaining_share_percent": 94.2,
+            "receivables": 28900
+          },
+          {
+            "pool_age": 4,
+            "month": "2024-04",
+            "balance_usd_millions": 643.3,
+            "remaining_share_percent": 91.9,
+            "receivables": 28350
+          },
+          {
+            "pool_age": 5,
+            "month": "2024-05",
+            "balance_usd_millions": 627.2,
+            "remaining_share_percent": 89.6,
+            "receivables": 27800
+          },
+          {
+            "pool_age": 6,
+            "month": "2024-06",
+            "balance_usd_millions": 611.2,
+            "remaining_share_percent": 87.3,
+            "receivables": 27250
+          },
+          {
+            "pool_age": 7,
+            "month": "2024-07",
+            "balance_usd_millions": 592.4,
+            "remaining_share_percent": 84.6,
+            "receivables": 26600
+          },
+          {
+            "pool_age": 8,
+            "month": "2024-08",
+            "balance_usd_millions": 573.2,
+            "remaining_share_percent": 81.9,
+            "receivables": 25850
+          },
+          {
+            "pool_age": 9,
+            "month": "2024-09",
+            "balance_usd_millions": 556.4,
+            "remaining_share_percent": 79.5,
+            "receivables": 25250
+          },
+          {
+            "pool_age": 10,
+            "month": "2024-10",
+            "balance_usd_millions": 541.0,
+            "remaining_share_percent": 77.3,
+            "receivables": 24700
+          },
+          {
+            "pool_age": 11,
+            "month": "2024-11",
+            "balance_usd_millions": 526.3,
+            "remaining_share_percent": 75.2,
+            "receivables": 24200
+          },
+          {
+            "pool_age": 12,
+            "month": "2024-12",
+            "balance_usd_millions": 510.2,
+            "remaining_share_percent": 72.9,
+            "receivables": 23600
+          },
+          {
+            "pool_age": 13,
+            "month": "2025-01",
+            "balance_usd_millions": 494.8,
+            "remaining_share_percent": 70.7,
+            "receivables": 23050
+          },
+          {
+            "pool_age": 14,
+            "month": "2025-02",
+            "balance_usd_millions": 480.2,
+            "remaining_share_percent": 68.6,
+            "receivables": 22500
+          },
+          {
+            "pool_age": 15,
+            "month": "2025-03",
+            "balance_usd_millions": 464.2,
+            "remaining_share_percent": 66.3,
+            "receivables": 21900
+          },
+          {
+            "pool_age": 16,
+            "month": "2025-04",
+            "balance_usd_millions": 450.1,
+            "remaining_share_percent": 64.3,
+            "receivables": 21350
+          },
+          {
+            "pool_age": 17,
+            "month": "2025-05",
+            "balance_usd_millions": 434.2,
+            "remaining_share_percent": 62.0,
+            "receivables": 20750
+          },
+          {
+            "pool_age": 18,
+            "month": "2025-06",
+            "balance_usd_millions": 419.5,
+            "remaining_share_percent": 59.9,
+            "receivables": null
+          },
+          {
+            "pool_age": 19,
+            "month": "2025-07",
+            "balance_usd_millions": 403.3,
+            "remaining_share_percent": 57.6,
+            "receivables": null
+          },
+          {
+            "pool_age": 20,
+            "month": "2025-08",
+            "balance_usd_millions": 386.8,
+            "remaining_share_percent": 55.3,
+            "receivables": null
+          },
+          {
+            "pool_age": 21,
+            "month": "2025-09",
+            "balance_usd_millions": 372.7,
+            "remaining_share_percent": 53.2,
+            "receivables": null
+          },
+          {
+            "pool_age": 22,
+            "month": "2025-10",
+            "balance_usd_millions": 357.2,
+            "remaining_share_percent": 51.0,
+            "receivables": 17750
+          },
+          {
+            "pool_age": 23,
+            "month": "2025-11",
+            "balance_usd_millions": 344.7,
+            "remaining_share_percent": 49.2,
+            "receivables": 17300
+          }
+        ]
+      },
+      {
+        "pool": "Bridgecrest 2024-3",
+        "months": [
+          {
+            "pool_age": 1,
+            "month": "2024-07",
+            "balance_usd_millions": 785.9,
+            "remaining_share_percent": 98.2,
+            "receivables": 39450
+          },
+          {
+            "pool_age": 2,
+            "month": "2024-08",
+            "balance_usd_millions": 770.0,
+            "remaining_share_percent": 96.2,
+            "receivables": 38950
+          },
+          {
+            "pool_age": 3,
+            "month": "2024-09",
+            "balance_usd_millions": 754.5,
+            "remaining_share_percent": 94.3,
+            "receivables": 38350
+          },
+          {
+            "pool_age": 4,
+            "month": "2024-10",
+            "balance_usd_millions": 735.3,
+            "remaining_share_percent": 91.9,
+            "receivables": 37600
+          },
+          {
+            "pool_age": 5,
+            "month": "2024-11",
+            "balance_usd_millions": 713.7,
+            "remaining_share_percent": 89.2,
+            "receivables": 36750
+          },
+          {
+            "pool_age": 6,
+            "month": "2024-12",
+            "balance_usd_millions": 691.4,
+            "remaining_share_percent": 86.4,
+            "receivables": 35800
+          },
+          {
+            "pool_age": 7,
+            "month": "2025-01",
+            "balance_usd_millions": 670.5,
+            "remaining_share_percent": 83.8,
+            "receivables": 34600
+          },
+          {
+            "pool_age": 8,
+            "month": "2025-02",
+            "balance_usd_millions": 652.6,
+            "remaining_share_percent": 81.6,
+            "receivables": 33400
+          },
+          {
+            "pool_age": 9,
+            "month": "2025-03",
+            "balance_usd_millions": 634.0,
+            "remaining_share_percent": 79.2,
+            "receivables": 32150
+          },
+          {
+            "pool_age": 10,
+            "month": "2025-04",
+            "balance_usd_millions": 617.4,
+            "remaining_share_percent": 77.2,
+            "receivables": 31000
+          },
+          {
+            "pool_age": 11,
+            "month": "2025-05",
+            "balance_usd_millions": 598.0,
+            "remaining_share_percent": 74.8,
+            "receivables": 29750
+          },
+          {
+            "pool_age": 12,
+            "month": "2025-06",
+            "balance_usd_millions": 580.7,
+            "remaining_share_percent": 72.6,
+            "receivables": 28750
+          },
+          {
+            "pool_age": 13,
+            "month": "2025-07",
+            "balance_usd_millions": 562.7,
+            "remaining_share_percent": 70.3,
+            "receivables": 27750
+          },
+          {
+            "pool_age": 14,
+            "month": "2025-08",
+            "balance_usd_millions": 543.1,
+            "remaining_share_percent": 67.9,
+            "receivables": 26650
+          },
+          {
+            "pool_age": 15,
+            "month": "2025-09",
+            "balance_usd_millions": 526.8,
+            "remaining_share_percent": 65.9,
+            "receivables": 25900
+          },
+          {
+            "pool_age": 16,
+            "month": "2025-10",
+            "balance_usd_millions": 508.7,
+            "remaining_share_percent": 63.6,
+            "receivables": 25100
+          },
+          {
+            "pool_age": 17,
+            "month": "2025-11",
+            "balance_usd_millions": 490.8,
+            "remaining_share_percent": 61.4,
+            "receivables": 24350
+          },
+          {
+            "pool_age": 18,
+            "month": "2025-12",
+            "balance_usd_millions": 473.3,
+            "remaining_share_percent": 59.2,
+            "receivables": null
+          },
+          {
+            "pool_age": 19,
+            "month": "2026-01",
+            "balance_usd_millions": 456.0,
+            "remaining_share_percent": 57.0,
+            "receivables": null
+          },
+          {
+            "pool_age": 20,
+            "month": "2026-02",
+            "balance_usd_millions": 440.9,
+            "remaining_share_percent": 55.1,
+            "receivables": null
+          },
+          {
+            "pool_age": 21,
+            "month": "2026-03",
+            "balance_usd_millions": 425.4,
+            "remaining_share_percent": 53.2,
+            "receivables": null
+          },
+          {
+            "pool_age": 22,
+            "month": "2026-04",
+            "balance_usd_millions": 411.3,
+            "remaining_share_percent": 51.4,
+            "receivables": 21200
+          },
+          {
+            "pool_age": 23,
+            "month": "2026-05",
+            "balance_usd_millions": 395.9,
+            "remaining_share_percent": 49.5,
+            "receivables": 20550
+          }
+        ]
+      },
+      {
+        "pool": "Bridgecrest 2025-1",
+        "months": [
+          {
+            "pool_age": 1,
+            "month": "2025-01",
+            "balance_usd_millions": 711.1,
+            "remaining_share_percent": 98.1,
+            "receivables": 34400
+          },
+          {
+            "pool_age": 2,
+            "month": "2025-02",
+            "balance_usd_millions": 698.0,
+            "remaining_share_percent": 96.3,
+            "receivables": 33950
+          },
+          {
+            "pool_age": 3,
+            "month": "2025-03",
+            "balance_usd_millions": 683.8,
+            "remaining_share_percent": 94.3,
+            "receivables": 33450
+          },
+          {
+            "pool_age": 4,
+            "month": "2025-04",
+            "balance_usd_millions": 668.2,
+            "remaining_share_percent": 92.2,
+            "receivables": 32850
+          },
+          {
+            "pool_age": 5,
+            "month": "2025-05",
+            "balance_usd_millions": 650.9,
+            "remaining_share_percent": 89.8,
+            "receivables": 32200
+          },
+          {
+            "pool_age": 6,
+            "month": "2025-06",
+            "balance_usd_millions": 635.2,
+            "remaining_share_percent": 87.6,
+            "receivables": 31600
+          },
+          {
+            "pool_age": 7,
+            "month": "2025-07",
+            "balance_usd_millions": 617.0,
+            "remaining_share_percent": 85.1,
+            "receivables": 30800
+          },
+          {
+            "pool_age": 8,
+            "month": "2025-08",
+            "balance_usd_millions": 597.8,
+            "remaining_share_percent": 82.5,
+            "receivables": 29900
+          },
+          {
+            "pool_age": 9,
+            "month": "2025-09",
+            "balance_usd_millions": 582.3,
+            "remaining_share_percent": 80.3,
+            "receivables": 29100
+          },
+          {
+            "pool_age": 10,
+            "month": "2025-10",
+            "balance_usd_millions": 565.9,
+            "remaining_share_percent": 78.1,
+            "receivables": 28250
+          },
+          {
+            "pool_age": 11,
+            "month": "2025-11",
+            "balance_usd_millions": 549.0,
+            "remaining_share_percent": 75.7,
+            "receivables": 27350
+          },
+          {
+            "pool_age": 12,
+            "month": "2025-12",
+            "balance_usd_millions": 532.0,
+            "remaining_share_percent": 73.4,
+            "receivables": 26450
+          },
+          {
+            "pool_age": 13,
+            "month": "2026-01",
+            "balance_usd_millions": 513.8,
+            "remaining_share_percent": 70.9,
+            "receivables": 25500
+          },
+          {
+            "pool_age": 14,
+            "month": "2026-02",
+            "balance_usd_millions": 498.2,
+            "remaining_share_percent": 68.7,
+            "receivables": 24700
+          },
+          {
+            "pool_age": 15,
+            "month": "2026-03",
+            "balance_usd_millions": 481.9,
+            "remaining_share_percent": 66.5,
+            "receivables": 23950
+          },
+          {
+            "pool_age": 16,
+            "month": "2026-04",
+            "balance_usd_millions": 467.2,
+            "remaining_share_percent": 64.4,
+            "receivables": 23300
+          },
+          {
+            "pool_age": 17,
+            "month": "2026-05",
+            "balance_usd_millions": 451.0,
+            "remaining_share_percent": 62.2,
+            "receivables": 22600
+          },
+          {
+            "pool_age": 18,
+            "month": "2026-06",
+            "balance_usd_millions": 436.8,
+            "remaining_share_percent": 60.2,
+            "receivables": null
+          },
+          {
+            "pool_age": 19,
+            "month": "2026-07",
+            "balance_usd_millions": 420.9,
+            "remaining_share_percent": 58.1,
+            "receivables": null
+          },
+          {
+            "pool_age": 20,
+            "month": "2026-08",
+            "balance_usd_millions": 406.3,
+            "remaining_share_percent": 56.0,
+            "receivables": null
+          },
+          {
+            "pool_age": 21,
+            "month": "2026-09",
+            "balance_usd_millions": 392.1,
+            "remaining_share_percent": 54.1,
+            "receivables": null
+          },
+          {
+            "pool_age": 22,
+            "month": "2026-10",
+            "balance_usd_millions": 376.9,
+            "remaining_share_percent": 52.0,
+            "receivables": 19550
+          },
+          {
+            "pool_age": 23,
+            "month": "2026-11",
+            "balance_usd_millions": 363.4,
+            "remaining_share_percent": 50.1,
+            "receivables": 19050
+          }
+        ]
+      }
+    ]
+  },
+  "delinquency": {
+    "basis": "Last day of the collection period",
+    "notes": {
+      "servicing_policy": "The servicer says it modified its written servicing policy in January 2024 and July 2024. It states that this \u201cdid not result in any material modifications to the servicer\u2019s servicing practices\u201d and does not say what was changed. These dates are pool ages 1 and 7 for Bridgecrest 2024-1, age 1 for Bridgecrest 2024-3, and before the cutoff of Bridgecrest 2025-1. The same contract terms do not show the same servicing. Differences can reflect servicing as well as payment behavior.",
+      "extension_limits": "The prospectuses of Bridgecrest 2024-1 and 2024-3 state numeric limits on payment extensions. The Bridgecrest 2025-1 prospectus does not. An extension can take a receivable out of a delinquency group, so lower delinquency does not by itself show better payment. The certificates also report monthly extension totals. This report does not use them."
+    },
+    "pools": [
+      {
+        "pool": "Bridgecrest 2024-1",
+        "months": [
+          {
+            "pool_age": 1,
+            "month": "2024-01",
+            "days_31_60": {
+              "balance_usd_millions": 22.7,
+              "share_percent": 3.3,
+              "receivables": 1000
+            },
+            "days_61_90": null,
+            "days_91_120": null,
+            "days_61_plus": null
+          },
+          {
+            "pool_age": 2,
+            "month": "2024-02",
+            "days_31_60": {
+              "balance_usd_millions": 27.9,
+              "share_percent": 4.1,
+              "receivables": 1200
+            },
+            "days_61_90": null,
+            "days_91_120": null,
+            "days_61_plus": {
+              "balance_usd_millions": 8.4,
+              "share_percent": 1.2,
+              "receivables": 400
+            }
+          },
+          {
+            "pool_age": 3,
+            "month": "2024-03",
+            "days_31_60": {
+              "balance_usd_millions": 42.5,
+              "share_percent": 6.5,
+              "receivables": 1850
+            },
+            "days_61_90": null,
+            "days_91_120": null,
+            "days_61_plus": {
+              "balance_usd_millions": 12.1,
+              "share_percent": 1.8,
+              "receivables": 550
+            }
+          },
+          {
+            "pool_age": 4,
+            "month": "2024-04",
+            "days_31_60": {
+              "balance_usd_millions": 46.9,
+              "share_percent": 7.3,
+              "receivables": 2050
+            },
+            "days_61_90": null,
+            "days_91_120": null,
+            "days_61_plus": {
+              "balance_usd_millions": 23.1,
+              "share_percent": 3.6,
+              "receivables": 1050
+            }
+          },
+          {
+            "pool_age": 5,
+            "month": "2024-05",
+            "days_31_60": {
+              "balance_usd_millions": 51.4,
+              "share_percent": 8.2,
+              "receivables": 2250
+            },
+            "days_61_90": {
+              "balance_usd_millions": 24.9,
+              "share_percent": 4.0,
+              "receivables": 1100
+            },
+            "days_91_120": {
+              "balance_usd_millions": 7.2,
+              "share_percent": 1.1,
+              "receivables": 300
+            },
+            "days_61_plus": {
+              "balance_usd_millions": 32.2,
+              "share_percent": 5.1,
+              "receivables": 1400
+            }
+          },
+          {
+            "pool_age": 6,
+            "month": "2024-06",
+            "days_31_60": {
+              "balance_usd_millions": 58.0,
+              "share_percent": 9.5,
+              "receivables": 2550
+            },
+            "days_61_90": {
+              "balance_usd_millions": 31.0,
+              "share_percent": 5.1,
+              "receivables": 1350
+            },
+            "days_91_120": {
+              "balance_usd_millions": 12.1,
+              "share_percent": 2.0,
+              "receivables": 550
+            },
+            "days_61_plus": {
+              "balance_usd_millions": 43.1,
+              "share_percent": 7.1,
+              "receivables": 1900
+            }
+          },
+          {
+            "pool_age": 7,
+            "month": "2024-07",
+            "days_31_60": {
+              "balance_usd_millions": 53.5,
+              "share_percent": 9.0,
+              "receivables": 2350
+            },
+            "days_61_90": {
+              "balance_usd_millions": 34.6,
+              "share_percent": 5.8,
+              "receivables": 1550
+            },
+            "days_91_120": {
+              "balance_usd_millions": 15.7,
+              "share_percent": 2.7,
+              "receivables": 700
+            },
+            "days_61_plus": {
+              "balance_usd_millions": 50.4,
+              "share_percent": 8.5,
+              "receivables": 2200
+            }
+          },
+          {
+            "pool_age": 8,
+            "month": "2024-08",
+            "days_31_60": {
+              "balance_usd_millions": 44.8,
+              "share_percent": 7.8,
+              "receivables": 2000
+            },
+            "days_61_90": {
+              "balance_usd_millions": 27.4,
+              "share_percent": 4.8,
+              "receivables": 1200
+            },
+            "days_91_120": {
+              "balance_usd_millions": 16.0,
+              "share_percent": 2.8,
+              "receivables": 700
+            },
+            "days_61_plus": {
+              "balance_usd_millions": 43.4,
+              "share_percent": 7.6,
+              "receivables": 1900
+            }
+          },
+          {
+            "pool_age": 9,
+            "month": "2024-09",
+            "days_31_60": {
+              "balance_usd_millions": 51.0,
+              "share_percent": 9.2,
+              "receivables": 2250
+            },
+            "days_61_90": {
+              "balance_usd_millions": 23.7,
+              "share_percent": 4.3,
+              "receivables": 1050
+            },
+            "days_91_120": {
+              "balance_usd_millions": 14.1,
+              "share_percent": 2.5,
+              "receivables": 600
+            },
+            "days_61_plus": {
+              "balance_usd_millions": 37.8,
+              "share_percent": 6.8,
+              "receivables": 1700
+            }
+          },
+          {
+            "pool_age": 10,
+            "month": "2024-10",
+            "days_31_60": {
+              "balance_usd_millions": 52.1,
+              "share_percent": 9.6,
+              "receivables": 2300
+            },
+            "days_61_90": {
+              "balance_usd_millions": 26.0,
+              "share_percent": 4.8,
+              "receivables": 1150
+            },
+            "days_91_120": {
+              "balance_usd_millions": 13.5,
+              "share_percent": 2.5,
+              "receivables": 600
+            },
+            "days_61_plus": {
+              "balance_usd_millions": 39.5,
+              "share_percent": 7.3,
+              "receivables": 1750
+            }
+          },
+          {
+            "pool_age": 11,
+            "month": "2024-11",
+            "days_31_60": {
+              "balance_usd_millions": 49.7,
+              "share_percent": 9.4,
+              "receivables": 2200
+            },
+            "days_61_90": {
+              "balance_usd_millions": 29.2,
+              "share_percent": 5.5,
+              "receivables": 1300
+            },
+            "days_91_120": {
+              "balance_usd_millions": 12.7,
+              "share_percent": 2.4,
+              "receivables": 550
+            },
+            "days_61_plus": {
+              "balance_usd_millions": 41.8,
+              "share_percent": 7.9,
+              "receivables": 1850
+            }
+          },
+          {
+            "pool_age": 12,
+            "month": "2024-12",
+            "days_31_60": {
+              "balance_usd_millions": 57.4,
+              "share_percent": 11.2,
+              "receivables": 2550
+            },
+            "days_61_90": {
+              "balance_usd_millions": 35.8,
+              "share_percent": 7.0,
+              "receivables": 1600
+            },
+            "days_91_120": {
+              "balance_usd_millions": 15.5,
+              "share_percent": 3.0,
+              "receivables": 650
+            },
+            "days_61_plus": {
+              "balance_usd_millions": 51.3,
+              "share_percent": 10.1,
+              "receivables": 2250
+            }
+          },
+          {
+            "pool_age": 13,
+            "month": "2025-01",
+            "days_31_60": {
+              "balance_usd_millions": 48.5,
+              "share_percent": 9.8,
+              "receivables": 2200
+            },
+            "days_61_90": {
+              "balance_usd_millions": 32.5,
+              "share_percent": 6.6,
+              "receivables": 1450
+            },
+            "days_91_120": {
+              "balance_usd_millions": 19.7,
+              "share_percent": 4.0,
+              "receivables": 850
+            },
+            "days_61_plus": {
+              "balance_usd_millions": 52.2,
+              "share_percent": 10.5,
+              "receivables": 2300
+            }
+          },
+          {
+            "pool_age": 14,
+            "month": "2025-02",
+            "days_31_60": {
+              "balance_usd_millions": 44.9,
+              "share_percent": 9.4,
+              "receivables": 2000
+            },
+            "days_61_90": {
+              "balance_usd_millions": 29.1,
+              "share_percent": 6.1,
+              "receivables": 1300
+            },
+            "days_91_120": {
+              "balance_usd_millions": 17.7,
+              "share_percent": 3.7,
+              "receivables": 750
+            },
+            "days_61_plus": {
+              "balance_usd_millions": 46.8,
+              "share_percent": 9.7,
+              "receivables": 2100
+            }
+          },
+          {
+            "pool_age": 15,
+            "month": "2025-03",
+            "days_31_60": {
+              "balance_usd_millions": 51.9,
+              "share_percent": 11.2,
+              "receivables": 2350
+            },
+            "days_61_90": {
+              "balance_usd_millions": 29.1,
+              "share_percent": 6.3,
+              "receivables": 1300
+            },
+            "days_91_120": {
+              "balance_usd_millions": 15.9,
+              "share_percent": 3.4,
+              "receivables": 700
+            },
+            "days_61_plus": {
+              "balance_usd_millions": 45.0,
+              "share_percent": 9.7,
+              "receivables": 2000
+            }
+          },
+          {
+            "pool_age": 16,
+            "month": "2025-04",
+            "days_31_60": {
+              "balance_usd_millions": 43.6,
+              "share_percent": 9.7,
+              "receivables": 1950
+            },
+            "days_61_90": {
+              "balance_usd_millions": 34.0,
+              "share_percent": 7.6,
+              "receivables": 1500
+            },
+            "days_91_120": {
+              "balance_usd_millions": 17.8,
+              "share_percent": 4.0,
+              "receivables": 800
+            },
+            "days_61_plus": {
+              "balance_usd_millions": 51.8,
+              "share_percent": 11.5,
+              "receivables": 2300
+            }
+          },
+          {
+            "pool_age": 17,
+            "month": "2025-05",
+            "days_31_60": {
+              "balance_usd_millions": 44.9,
+              "share_percent": 10.3,
+              "receivables": 2050
+            },
+            "days_61_90": {
+              "balance_usd_millions": 30.6,
+              "share_percent": 7.0,
+              "receivables": 1350
+            },
+            "days_91_120": {
+              "balance_usd_millions": 21.1,
+              "share_percent": 4.9,
+              "receivables": 900
+            },
+            "days_61_plus": {
+              "balance_usd_millions": 51.7,
+              "share_percent": 11.9,
+              "receivables": 2300
+            }
+          },
+          {
+            "pool_age": 18,
+            "month": "2025-06",
+            "days_31_60": {
+              "balance_usd_millions": 48.8,
+              "share_percent": 11.6,
+              "receivables": 2200
+            },
+            "days_61_90": {
+              "balance_usd_millions": 31.2,
+              "share_percent": 7.4,
+              "receivables": 1400
+            },
+            "days_91_120": {
+              "balance_usd_millions": 22.6,
+              "share_percent": 5.4,
+              "receivables": 1000
+            },
+            "days_61_plus": {
+              "balance_usd_millions": 53.8,
+              "share_percent": 12.8,
+              "receivables": 2400
+            }
+          },
+          {
+            "pool_age": 19,
+            "month": "2025-07",
+            "days_31_60": {
+              "balance_usd_millions": 43.4,
+              "share_percent": 10.8,
+              "receivables": 2000
+            },
+            "days_61_90": {
+              "balance_usd_millions": 31.0,
+              "share_percent": 7.7,
+              "receivables": 1400
+            },
+            "days_91_120": {
+              "balance_usd_millions": 24.3,
+              "share_percent": 6.0,
+              "receivables": 1050
+            },
+            "days_61_plus": {
+              "balance_usd_millions": 55.3,
+              "share_percent": 13.7,
+              "receivables": 2450
+            }
+          },
+          {
+            "pool_age": 20,
+            "month": "2025-08",
+            "days_31_60": {
+              "balance_usd_millions": 47.4,
+              "share_percent": 12.3,
+              "receivables": 2200
+            },
+            "days_61_90": {
+              "balance_usd_millions": 29.6,
+              "share_percent": 7.7,
+              "receivables": 1350
+            },
+            "days_91_120": {
+              "balance_usd_millions": 22.3,
+              "share_percent": 5.8,
+              "receivables": 1000
+            },
+            "days_61_plus": {
+              "balance_usd_millions": 52.0,
+              "share_percent": 13.4,
+              "receivables": 2300
+            }
+          },
+          {
+            "pool_age": 21,
+            "month": "2025-09",
+            "days_31_60": {
+              "balance_usd_millions": 42.3,
+              "share_percent": 11.4,
+              "receivables": 2000
+            },
+            "days_61_90": {
+              "balance_usd_millions": 30.6,
+              "share_percent": 8.2,
+              "receivables": 1400
+            },
+            "days_91_120": {
+              "balance_usd_millions": 20.5,
+              "share_percent": 5.5,
+              "receivables": 900
+            },
+            "days_61_plus": {
+              "balance_usd_millions": 51.1,
+              "share_percent": 13.7,
+              "receivables": 2300
+            }
+          },
+          {
+            "pool_age": 22,
+            "month": "2025-10",
+            "days_31_60": {
+              "balance_usd_millions": 40.1,
+              "share_percent": 11.2,
+              "receivables": 1850
+            },
+            "days_61_90": {
+              "balance_usd_millions": 27.1,
+              "share_percent": 7.6,
+              "receivables": 1250
+            },
+            "days_91_120": {
+              "balance_usd_millions": 20.2,
+              "share_percent": 5.6,
+              "receivables": 900
+            },
+            "days_61_plus": {
+              "balance_usd_millions": 47.2,
+              "share_percent": 13.2,
+              "receivables": 2150
+            }
+          },
+          {
+            "pool_age": 23,
+            "month": "2025-11",
+            "days_31_60": {
+              "balance_usd_millions": 42.3,
+              "share_percent": 12.3,
+              "receivables": 2000
+            },
+            "days_61_90": {
+              "balance_usd_millions": 27.1,
+              "share_percent": 7.9,
+              "receivables": 1250
+            },
+            "days_91_120": {
+              "balance_usd_millions": 21.8,
+              "share_percent": 6.3,
+              "receivables": 950
+            },
+            "days_61_plus": {
+              "balance_usd_millions": 49.0,
+              "share_percent": 14.2,
+              "receivables": 2200
+            }
+          }
+        ]
+      },
+      {
+        "pool": "Bridgecrest 2024-3",
+        "months": [
+          {
+            "pool_age": 1,
+            "month": "2024-07",
+            "days_31_60": {
+              "balance_usd_millions": 14.2,
+              "share_percent": 1.8,
+              "receivables": 800
+            },
+            "days_61_90": null,
+            "days_91_120": null,
+            "days_61_plus": null
+          },
+          {
+            "pool_age": 2,
+            "month": "2024-08",
+            "days_31_60": {
+              "balance_usd_millions": 32.7,
+              "share_percent": 4.2,
+              "receivables": 1700
+            },
+            "days_61_90": null,
+            "days_91_120": null,
+            "days_61_plus": {
+              "balance_usd_millions": 5.3,
+              "share_percent": 0.7,
+              "receivables": 300
+            }
+          },
+          {
+            "pool_age": 3,
+            "month": "2024-09",
+            "days_31_60": {
+              "balance_usd_millions": 51.5,
+              "share_percent": 6.8,
+              "receivables": 2600
+            },
+            "days_61_90": null,
+            "days_91_120": null,
+            "days_61_plus": {
+              "balance_usd_millions": 15.2,
+              "share_percent": 2.0,
+              "receivables": 800
+            }
+          },
+          {
+            "pool_age": 4,
+            "month": "2024-10",
+            "days_31_60": {
+              "balance_usd_millions": 54.9,
+              "share_percent": 7.5,
+              "receivables": 2750
+            },
+            "days_61_90": null,
+            "days_91_120": null,
+            "days_61_plus": {
+              "balance_usd_millions": 28.5,
+              "share_percent": 3.9,
+              "receivables": 1450
+            }
+          },
+          {
+            "pool_age": 5,
+            "month": "2024-11",
+            "days_31_60": {
+              "balance_usd_millions": 52.2,
+              "share_percent": 7.3,
+              "receivables": 2600
+            },
+            "days_61_90": {
+              "balance_usd_millions": 28.9,
+              "share_percent": 4.1,
+              "receivables": 1450
+            },
+            "days_91_120": {
+              "balance_usd_millions": 7.7,
+              "share_percent": 1.1,
+              "receivables": 400
+            },
+            "days_61_plus": {
+              "balance_usd_millions": 36.6,
+              "share_percent": 5.1,
+              "receivables": 1850
+            }
+          },
+          {
+            "pool_age": 6,
+            "month": "2024-12",
+            "days_31_60": {
+              "balance_usd_millions": 54.7,
+              "share_percent": 7.9,
+              "receivables": 2800
+            },
+            "days_61_90": {
+              "balance_usd_millions": 35.1,
+              "share_percent": 5.1,
+              "receivables": 1700
+            },
+            "days_91_120": {
+              "balance_usd_millions": 11.8,
+              "share_percent": 1.7,
+              "receivables": 600
+            },
+            "days_61_plus": {
+              "balance_usd_millions": 46.9,
+              "share_percent": 6.8,
+              "receivables": 2300
+            }
+          },
+          {
+            "pool_age": 7,
+            "month": "2025-01",
+            "days_31_60": {
+              "balance_usd_millions": 44.6,
+              "share_percent": 6.6,
+              "receivables": 2300
+            },
+            "days_61_90": {
+              "balance_usd_millions": 29.0,
+              "share_percent": 4.3,
+              "receivables": 1450
+            },
+            "days_91_120": {
+              "balance_usd_millions": 16.6,
+              "share_percent": 2.5,
+              "receivables": 800
+            },
+            "days_61_plus": {
+              "balance_usd_millions": 45.5,
+              "share_percent": 6.8,
+              "receivables": 2250
+            }
+          },
+          {
+            "pool_age": 8,
+            "month": "2025-02",
+            "days_31_60": {
+              "balance_usd_millions": 39.0,
+              "share_percent": 6.0,
+              "receivables": 2050
+            },
+            "days_61_90": {
+              "balance_usd_millions": 23.0,
+              "share_percent": 3.5,
+              "receivables": 1200
+            },
+            "days_91_120": {
+              "balance_usd_millions": 15.4,
+              "share_percent": 2.4,
+              "receivables": 750
+            },
+            "days_61_plus": {
+              "balance_usd_millions": 38.4,
+              "share_percent": 5.9,
+              "receivables": 1950
+            }
+          },
+          {
+            "pool_age": 9,
+            "month": "2025-03",
+            "days_31_60": {
+              "balance_usd_millions": 51.0,
+              "share_percent": 8.0,
+              "receivables": 2600
+            },
+            "days_61_90": {
+              "balance_usd_millions": 20.5,
+              "share_percent": 3.2,
+              "receivables": 1050
+            },
+            "days_91_120": {
+              "balance_usd_millions": 12.0,
+              "share_percent": 1.9,
+              "receivables": 600
+            },
+            "days_61_plus": {
+              "balance_usd_millions": 32.5,
+              "share_percent": 5.1,
+              "receivables": 1700
+            }
+          },
+          {
+            "pool_age": 10,
+            "month": "2025-04",
+            "days_31_60": {
+              "balance_usd_millions": 47.7,
+              "share_percent": 7.7,
+              "receivables": 2400
+            },
+            "days_61_90": {
+              "balance_usd_millions": 27.8,
+              "share_percent": 4.5,
+              "receivables": 1400
+            },
+            "days_91_120": {
+              "balance_usd_millions": 10.5,
+              "share_percent": 1.7,
+              "receivables": 550
+            },
+            "days_61_plus": {
+              "balance_usd_millions": 38.3,
+              "share_percent": 6.2,
+              "receivables": 1950
+            }
+          },
+          {
+            "pool_age": 11,
+            "month": "2025-05",
+            "days_31_60": {
+              "balance_usd_millions": 51.4,
+              "share_percent": 8.6,
+              "receivables": 2500
+            },
+            "days_61_90": {
+              "balance_usd_millions": 27.4,
+              "share_percent": 4.6,
+              "receivables": 1400
+            },
+            "days_91_120": {
+              "balance_usd_millions": 12.5,
+              "share_percent": 2.1,
+              "receivables": 650
+            },
+            "days_61_plus": {
+              "balance_usd_millions": 39.9,
+              "share_percent": 6.7,
+              "receivables": 2000
+            }
+          },
+          {
+            "pool_age": 12,
+            "month": "2025-06",
+            "days_31_60": {
+              "balance_usd_millions": 58.0,
+              "share_percent": 10.0,
+              "receivables": 2800
+            },
+            "days_61_90": {
+              "balance_usd_millions": 31.5,
+              "share_percent": 5.4,
+              "receivables": 1550
+            },
+            "days_91_120": {
+              "balance_usd_millions": 13.3,
+              "share_percent": 2.3,
+              "receivables": 650
+            },
+            "days_61_plus": {
+              "balance_usd_millions": 44.8,
+              "share_percent": 7.7,
+              "receivables": 2250
+            }
+          },
+          {
+            "pool_age": 13,
+            "month": "2025-07",
+            "days_31_60": {
+              "balance_usd_millions": 52.2,
+              "share_percent": 9.3,
+              "receivables": 2550
+            },
+            "days_61_90": {
+              "balance_usd_millions": 33.2,
+              "share_percent": 5.9,
+              "receivables": 1650
+            },
+            "days_91_120": {
+              "balance_usd_millions": 16.8,
+              "share_percent": 3.0,
+              "receivables": 800
+            },
+            "days_61_plus": {
+              "balance_usd_millions": 50.0,
+              "share_percent": 8.9,
+              "receivables": 2450
+            }
+          },
+          {
+            "pool_age": 14,
+            "month": "2025-08",
+            "days_31_60": {
+              "balance_usd_millions": 61.3,
+              "share_percent": 11.3,
+              "receivables": 2950
+            },
+            "days_61_90": {
+              "balance_usd_millions": 33.0,
+              "share_percent": 6.1,
+              "receivables": 1600
+            },
+            "days_91_120": {
+              "balance_usd_millions": 16.6,
+              "share_percent": 3.1,
+              "receivables": 800
+            },
+            "days_61_plus": {
+              "balance_usd_millions": 49.6,
+              "share_percent": 9.1,
+              "receivables": 2400
+            }
+          },
+          {
+            "pool_age": 15,
+            "month": "2025-09",
+            "days_31_60": {
+              "balance_usd_millions": 55.8,
+              "share_percent": 10.6,
+              "receivables": 2650
+            },
+            "days_61_90": {
+              "balance_usd_millions": 37.0,
+              "share_percent": 7.0,
+              "receivables": 1800
+            },
+            "days_91_120": {
+              "balance_usd_millions": 18.6,
+              "share_percent": 3.5,
+              "receivables": 900
+            },
+            "days_61_plus": {
+              "balance_usd_millions": 55.6,
+              "share_percent": 10.6,
+              "receivables": 2700
+            }
+          },
+          {
+            "pool_age": 16,
+            "month": "2025-10",
+            "days_31_60": {
+              "balance_usd_millions": 51.5,
+              "share_percent": 10.1,
+              "receivables": 2500
+            },
+            "days_61_90": {
+              "balance_usd_millions": 33.4,
+              "share_percent": 6.6,
+              "receivables": 1600
+            },
+            "days_91_120": {
+              "balance_usd_millions": 22.3,
+              "share_percent": 4.4,
+              "receivables": 1050
+            },
+            "days_61_plus": {
+              "balance_usd_millions": 55.7,
+              "share_percent": 11.0,
+              "receivables": 2650
+            }
+          },
+          {
+            "pool_age": 17,
+            "month": "2025-11",
+            "days_31_60": {
+              "balance_usd_millions": 54.7,
+              "share_percent": 11.1,
+              "receivables": 2600
+            },
+            "days_61_90": {
+              "balance_usd_millions": 32.9,
+              "share_percent": 6.7,
+              "receivables": 1600
+            },
+            "days_91_120": {
+              "balance_usd_millions": 24.4,
+              "share_percent": 5.0,
+              "receivables": 1150
+            },
+            "days_61_plus": {
+              "balance_usd_millions": 57.3,
+              "share_percent": 11.7,
+              "receivables": 2700
+            }
+          },
+          {
+            "pool_age": 18,
+            "month": "2025-12",
+            "days_31_60": {
+              "balance_usd_millions": 52.0,
+              "share_percent": 11.0,
+              "receivables": 2500
+            },
+            "days_61_90": {
+              "balance_usd_millions": 36.6,
+              "share_percent": 7.7,
+              "receivables": 1750
+            },
+            "days_91_120": {
+              "balance_usd_millions": 25.6,
+              "share_percent": 5.4,
+              "receivables": 1200
+            },
+            "days_61_plus": {
+              "balance_usd_millions": 62.2,
+              "share_percent": 13.1,
+              "receivables": 2900
+            }
+          },
+          {
+            "pool_age": 19,
+            "month": "2026-01",
+            "days_31_60": {
+              "balance_usd_millions": 44.3,
+              "share_percent": 9.7,
+              "receivables": 2150
+            },
+            "days_61_90": {
+              "balance_usd_millions": 30.8,
+              "share_percent": 6.7,
+              "receivables": 1500
+            },
+            "days_91_120": {
+              "balance_usd_millions": 24.7,
+              "share_percent": 5.4,
+              "receivables": 1150
+            },
+            "days_61_plus": {
+              "balance_usd_millions": 55.5,
+              "share_percent": 12.2,
+              "receivables": 2600
+            }
+          },
+          {
+            "pool_age": 20,
+            "month": "2026-02",
+            "days_31_60": {
+              "balance_usd_millions": 38.6,
+              "share_percent": 8.8,
+              "receivables": 1850
+            },
+            "days_61_90": {
+              "balance_usd_millions": 26.5,
+              "share_percent": 6.0,
+              "receivables": 1250
+            },
+            "days_91_120": {
+              "balance_usd_millions": 21.2,
+              "share_percent": 4.8,
+              "receivables": 950
+            },
+            "days_61_plus": {
+              "balance_usd_millions": 47.7,
+              "share_percent": 10.8,
+              "receivables": 2250
+            }
+          },
+          {
+            "pool_age": 21,
+            "month": "2026-03",
+            "days_31_60": {
+              "balance_usd_millions": 41.9,
+              "share_percent": 9.9,
+              "receivables": 2000
+            },
+            "days_61_90": {
+              "balance_usd_millions": 26.4,
+              "share_percent": 6.2,
+              "receivables": 1250
+            },
+            "days_91_120": {
+              "balance_usd_millions": 18.8,
+              "share_percent": 4.4,
+              "receivables": 850
+            },
+            "days_61_plus": {
+              "balance_usd_millions": 45.2,
+              "share_percent": 10.6,
+              "receivables": 2100
+            }
+          },
+          {
+            "pool_age": 22,
+            "month": "2026-04",
+            "days_31_60": {
+              "balance_usd_millions": 39.3,
+              "share_percent": 9.6,
+              "receivables": 1900
+            },
+            "days_61_90": {
+              "balance_usd_millions": 24.4,
+              "share_percent": 5.9,
+              "receivables": 1150
+            },
+            "days_91_120": {
+              "balance_usd_millions": 21.7,
+              "share_percent": 5.3,
+              "receivables": 1000
+            },
+            "days_61_plus": {
+              "balance_usd_millions": 46.1,
+              "share_percent": 11.2,
+              "receivables": 2150
+            }
+          },
+          {
+            "pool_age": 23,
+            "month": "2026-05",
+            "days_31_60": {
+              "balance_usd_millions": 45.4,
+              "share_percent": 11.5,
+              "receivables": 2200
+            },
+            "days_61_90": {
+              "balance_usd_millions": 25.2,
+              "share_percent": 6.4,
+              "receivables": 1200
+            },
+            "days_91_120": {
+              "balance_usd_millions": 20.3,
+              "share_percent": 5.1,
+              "receivables": 950
+            },
+            "days_61_plus": {
+              "balance_usd_millions": 45.5,
+              "share_percent": 11.5,
+              "receivables": 2150
+            }
+          }
+        ]
+      },
+      {
+        "pool": "Bridgecrest 2025-1",
+        "months": [
+          {
+            "pool_age": 1,
+            "month": "2025-01",
+            "days_31_60": {
+              "balance_usd_millions": 9.6,
+              "share_percent": 1.4,
+              "receivables": 500
+            },
+            "days_61_90": null,
+            "days_91_120": null,
+            "days_61_plus": null
+          },
+          {
+            "pool_age": 2,
+            "month": "2025-02",
+            "days_31_60": {
+              "balance_usd_millions": 20.0,
+              "share_percent": 2.9,
+              "receivables": 1050
+            },
+            "days_61_90": null,
+            "days_91_120": null,
+            "days_61_plus": {
+              "balance_usd_millions": 3.2,
+              "share_percent": 0.5,
+              "receivables": 150
+            }
+          },
+          {
+            "pool_age": 3,
+            "month": "2025-03",
+            "days_31_60": {
+              "balance_usd_millions": 33.5,
+              "share_percent": 4.9,
+              "receivables": 1700
+            },
+            "days_61_90": null,
+            "days_91_120": null,
+            "days_61_plus": {
+              "balance_usd_millions": 9.6,
+              "share_percent": 1.4,
+              "receivables": 500
+            }
+          },
+          {
+            "pool_age": 4,
+            "month": "2025-04",
+            "days_31_60": {
+              "balance_usd_millions": 35.3,
+              "share_percent": 5.3,
+              "receivables": 1750
+            },
+            "days_61_90": null,
+            "days_91_120": null,
+            "days_61_plus": {
+              "balance_usd_millions": 18.4,
+              "share_percent": 2.7,
+              "receivables": 950
+            }
+          },
+          {
+            "pool_age": 5,
+            "month": "2025-05",
+            "days_31_60": {
+              "balance_usd_millions": 40.7,
+              "share_percent": 6.3,
+              "receivables": 2000
+            },
+            "days_61_90": {
+              "balance_usd_millions": 18.2,
+              "share_percent": 2.8,
+              "receivables": 900
+            },
+            "days_91_120": {
+              "balance_usd_millions": 4.6,
+              "share_percent": 0.7,
+              "receivables": 200
+            },
+            "days_61_plus": {
+              "balance_usd_millions": 22.8,
+              "share_percent": 3.5,
+              "receivables": 1150
+            }
+          },
+          {
+            "pool_age": 6,
+            "month": "2025-06",
+            "days_31_60": {
+              "balance_usd_millions": 41.4,
+              "share_percent": 6.5,
+              "receivables": 2050
+            },
+            "days_61_90": {
+              "balance_usd_millions": 23.0,
+              "share_percent": 3.6,
+              "receivables": 1100
+            },
+            "days_91_120": {
+              "balance_usd_millions": 8.0,
+              "share_percent": 1.3,
+              "receivables": 400
+            },
+            "days_61_plus": {
+              "balance_usd_millions": 31.1,
+              "share_percent": 4.9,
+              "receivables": 1500
+            }
+          },
+          {
+            "pool_age": 7,
+            "month": "2025-07",
+            "days_31_60": {
+              "balance_usd_millions": 35.9,
+              "share_percent": 5.8,
+              "receivables": 1800
+            },
+            "days_61_90": {
+              "balance_usd_millions": 21.9,
+              "share_percent": 3.5,
+              "receivables": 1100
+            },
+            "days_91_120": {
+              "balance_usd_millions": 11.7,
+              "share_percent": 1.9,
+              "receivables": 550
+            },
+            "days_61_plus": {
+              "balance_usd_millions": 33.6,
+              "share_percent": 5.4,
+              "receivables": 1650
+            }
+          },
+          {
+            "pool_age": 8,
+            "month": "2025-08",
+            "days_31_60": {
+              "balance_usd_millions": 43.0,
+              "share_percent": 7.2,
+              "receivables": 2150
+            },
+            "days_61_90": {
+              "balance_usd_millions": 19.3,
+              "share_percent": 3.2,
+              "receivables": 1000
+            },
+            "days_91_120": {
+              "balance_usd_millions": 9.7,
+              "share_percent": 1.6,
+              "receivables": 500
+            },
+            "days_61_plus": {
+              "balance_usd_millions": 29.0,
+              "share_percent": 4.9,
+              "receivables": 1450
+            }
+          },
+          {
+            "pool_age": 9,
+            "month": "2025-09",
+            "days_31_60": {
+              "balance_usd_millions": 47.1,
+              "share_percent": 8.1,
+              "receivables": 2300
+            },
+            "days_61_90": {
+              "balance_usd_millions": 21.6,
+              "share_percent": 3.7,
+              "receivables": 1100
+            },
+            "days_91_120": {
+              "balance_usd_millions": 8.5,
+              "share_percent": 1.5,
+              "receivables": 450
+            },
+            "days_61_plus": {
+              "balance_usd_millions": 30.1,
+              "share_percent": 5.2,
+              "receivables": 1500
+            }
+          },
+          {
+            "pool_age": 10,
+            "month": "2025-10",
+            "days_31_60": {
+              "balance_usd_millions": 48.6,
+              "share_percent": 8.6,
+              "receivables": 2400
+            },
+            "days_61_90": {
+              "balance_usd_millions": 23.8,
+              "share_percent": 4.2,
+              "receivables": 1200
+            },
+            "days_91_120": {
+              "balance_usd_millions": 9.7,
+              "share_percent": 1.7,
+              "receivables": 500
+            },
+            "days_61_plus": {
+              "balance_usd_millions": 33.4,
+              "share_percent": 5.9,
+              "receivables": 1650
+            }
+          },
+          {
+            "pool_age": 11,
+            "month": "2025-11",
+            "days_31_60": {
+              "balance_usd_millions": 54.9,
+              "share_percent": 10.0,
+              "receivables": 2650
+            },
+            "days_61_90": {
+              "balance_usd_millions": 27.3,
+              "share_percent": 5.0,
+              "receivables": 1350
+            },
+            "days_91_120": {
+              "balance_usd_millions": 11.4,
+              "share_percent": 2.1,
+              "receivables": 550
+            },
+            "days_61_plus": {
+              "balance_usd_millions": 38.8,
+              "share_percent": 7.1,
+              "receivables": 1900
+            }
+          },
+          {
+            "pool_age": 12,
+            "month": "2025-12",
+            "days_31_60": {
+              "balance_usd_millions": 51.4,
+              "share_percent": 9.7,
+              "receivables": 2500
+            },
+            "days_61_90": {
+              "balance_usd_millions": 32.2,
+              "share_percent": 6.1,
+              "receivables": 1550
+            },
+            "days_91_120": {
+              "balance_usd_millions": 14.5,
+              "share_percent": 2.7,
+              "receivables": 700
+            },
+            "days_61_plus": {
+              "balance_usd_millions": 46.7,
+              "share_percent": 8.8,
+              "receivables": 2300
+            }
+          },
+          {
+            "pool_age": 13,
+            "month": "2026-01",
+            "days_31_60": {
+              "balance_usd_millions": 45.1,
+              "share_percent": 8.8,
+              "receivables": 2200
+            },
+            "days_61_90": {
+              "balance_usd_millions": 27.4,
+              "share_percent": 5.3,
+              "receivables": 1350
+            },
+            "days_91_120": {
+              "balance_usd_millions": 14.9,
+              "share_percent": 2.9,
+              "receivables": 700
+            },
+            "days_61_plus": {
+              "balance_usd_millions": 42.4,
+              "share_percent": 8.2,
+              "receivables": 2050
+            }
+          },
+          {
+            "pool_age": 14,
+            "month": "2026-02",
+            "days_31_60": {
+              "balance_usd_millions": 37.9,
+              "share_percent": 7.6,
+              "receivables": 1900
+            },
+            "days_61_90": {
+              "balance_usd_millions": 22.8,
+              "share_percent": 4.6,
+              "receivables": 1150
+            },
+            "days_91_120": {
+              "balance_usd_millions": 14.5,
+              "share_percent": 2.9,
+              "receivables": 700
+            },
+            "days_61_plus": {
+              "balance_usd_millions": 37.3,
+              "share_percent": 7.5,
+              "receivables": 1800
+            }
+          },
+          {
+            "pool_age": 15,
+            "month": "2026-03",
+            "days_31_60": {
+              "balance_usd_millions": 45.2,
+              "share_percent": 9.4,
+              "receivables": 2200
+            },
+            "days_61_90": {
+              "balance_usd_millions": 24.7,
+              "share_percent": 5.1,
+              "receivables": 1200
+            },
+            "days_91_120": {
+              "balance_usd_millions": 13.4,
+              "share_percent": 2.8,
+              "receivables": 650
+            },
+            "days_61_plus": {
+              "balance_usd_millions": 38.1,
+              "share_percent": 7.9,
+              "receivables": 1850
+            }
+          },
+          {
+            "pool_age": 16,
+            "month": "2026-04",
+            "days_31_60": {
+              "balance_usd_millions": 40.1,
+              "share_percent": 8.6,
+              "receivables": 1950
+            },
+            "days_61_90": {
+              "balance_usd_millions": 25.8,
+              "share_percent": 5.5,
+              "receivables": 1250
+            },
+            "days_91_120": {
+              "balance_usd_millions": 16.4,
+              "share_percent": 3.5,
+              "receivables": 800
+            },
+            "days_61_plus": {
+              "balance_usd_millions": 42.2,
+              "share_percent": 9.0,
+              "receivables": 2050
+            }
+          },
+          {
+            "pool_age": 17,
+            "month": "2026-05",
+            "days_31_60": {
+              "balance_usd_millions": 48.2,
+              "share_percent": 10.7,
+              "receivables": 2300
+            },
+            "days_61_90": {
+              "balance_usd_millions": 24.6,
+              "share_percent": 5.5,
+              "receivables": 1200
+            },
+            "days_91_120": {
+              "balance_usd_millions": 19.3,
+              "share_percent": 4.3,
+              "receivables": 900
+            },
+            "days_61_plus": {
+              "balance_usd_millions": 43.8,
+              "share_percent": 9.7,
+              "receivables": 2100
+            }
+          },
+          {
+            "pool_age": 18,
+            "month": "2026-06",
+            "days_31_60": {
+              "balance_usd_millions": 44.3,
+              "share_percent": 10.1,
+              "receivables": 2150
+            },
+            "days_61_90": {
+              "balance_usd_millions": 26.9,
+              "share_percent": 6.2,
+              "receivables": 1300
+            },
+            "days_91_120": {
+              "balance_usd_millions": 20.7,
+              "share_percent": 4.7,
+              "receivables": 950
+            },
+            "days_61_plus": {
+              "balance_usd_millions": 47.6,
+              "share_percent": 10.9,
+              "receivables": 2300
+            }
+          },
+          {
+            "pool_age": 19,
+            "month": "2026-07",
+            "days_31_60": {
+              "balance_usd_millions": 40.7,
+              "share_percent": 9.7,
+              "receivables": 2000
+            },
+            "days_61_90": {
+              "balance_usd_millions": 24.2,
+              "share_percent": 5.7,
+              "receivables": 1200
+            },
+            "days_91_120": {
+              "balance_usd_millions": 22.1,
+              "share_percent": 5.3,
+              "receivables": 1050
+            },
+            "days_61_plus": {
+              "balance_usd_millions": 46.3,
+              "share_percent": 11.0,
+              "receivables": 2200
+            }
+          },
+          {
+            "pool_age": 20,
+            "month": "2026-08",
+            "days_31_60": {
+              "balance_usd_millions": 47.5,
+              "share_percent": 11.7,
+              "receivables": 2300
+            },
+            "days_61_90": {
+              "balance_usd_millions": 23.6,
+              "share_percent": 5.8,
+              "receivables": 1150
+            },
+            "days_91_120": {
+              "balance_usd_millions": 21.9,
+              "share_percent": 5.4,
+              "receivables": 1000
+            },
+            "days_61_plus": {
+              "balance_usd_millions": 45.5,
+              "share_percent": 11.2,
+              "receivables": 2200
+            }
+          },
+          {
+            "pool_age": 21,
+            "month": "2026-09",
+            "days_31_60": {
+              "balance_usd_millions": 40.1,
+              "share_percent": 10.2,
+              "receivables": 1950
+            },
+            "days_61_90": {
+              "balance_usd_millions": 24.9,
+              "share_percent": 6.3,
+              "receivables": 1200
+            },
+            "days_91_120": {
+              "balance_usd_millions": 21.9,
+              "share_percent": 5.6,
+              "receivables": 1050
+            },
+            "days_61_plus": {
+              "balance_usd_millions": 46.7,
+              "share_percent": 11.9,
+              "receivables": 2250
+            }
+          },
+          {
+            "pool_age": 22,
+            "month": "2026-10",
+            "days_31_60": {
+              "balance_usd_millions": 38.3,
+              "share_percent": 10.2,
+              "receivables": 1850
+            },
+            "days_61_90": {
+              "balance_usd_millions": 22.3,
+              "share_percent": 5.9,
+              "receivables": 1100
+            },
+            "days_91_120": {
+              "balance_usd_millions": 21.0,
+              "share_percent": 5.6,
+              "receivables": 1000
+            },
+            "days_61_plus": {
+              "balance_usd_millions": 43.3,
+              "share_percent": 11.5,
+              "receivables": 2050
+            }
+          },
+          {
+            "pool_age": 23,
+            "month": "2026-11",
+            "days_31_60": {
+              "balance_usd_millions": 42.6,
+              "share_percent": 11.7,
+              "receivables": 2100
+            },
+            "days_61_90": {
+              "balance_usd_millions": 21.9,
+              "share_percent": 6.0,
+              "receivables": 1050
+            },
+            "days_91_120": {
+              "balance_usd_millions": 19.7,
+              "share_percent": 5.4,
+              "receivables": 900
+            },
+            "days_61_plus": {
+              "balance_usd_millions": 41.6,
+              "share_percent": 11.5,
+              "receivables": 2000
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "gross_charge_offs": {
+    "basis": "Calendar month of the collection period",
+    "notes": {
+      "gross_charge_offs": "Servicer-reported gross charge-offs for the calendar month, before recoveries. Whether reversed charge-offs are already deducted could not be verified for these months. The pools share contractual charge-off terms, but no document shows that the servicer applied them in the same way over time. The servicer modified its written policy in January 2024 and July 2024 without saying what was changed. Read each pool on its own."
+    },
+    "pools": [
+      {
+        "pool": "Bridgecrest 2024-1",
+        "months": [
+          {
+            "pool_age": 1,
+            "month": "2024-01",
+            "amount_usd_millions": null,
+            "share_of_opening_balance_percent": null
+          },
+          {
+            "pool_age": 2,
+            "month": "2024-02",
+            "amount_usd_millions": null,
+            "share_of_opening_balance_percent": null
+          },
+          {
+            "pool_age": 3,
+            "month": "2024-03",
+            "amount_usd_millions": 6.5,
+            "share_of_opening_balance_percent": 1.0
+          },
+          {
+            "pool_age": 4,
+            "month": "2024-04",
+            "amount_usd_millions": 7.5,
+            "share_of_opening_balance_percent": 1.1
+          },
+          {
+            "pool_age": 5,
+            "month": "2024-05",
+            "amount_usd_millions": 8.3,
+            "share_of_opening_balance_percent": 1.3
+          },
+          {
+            "pool_age": 6,
+            "month": "2024-06",
+            "amount_usd_millions": 9.6,
+            "share_of_opening_balance_percent": 1.5
+          },
+          {
+            "pool_age": 7,
+            "month": "2024-07",
+            "amount_usd_millions": 11.7,
+            "share_of_opening_balance_percent": 1.9
+          },
+          {
+            "pool_age": 8,
+            "month": "2024-08",
+            "amount_usd_millions": 12.7,
+            "share_of_opening_balance_percent": 2.1
+          },
+          {
+            "pool_age": 9,
+            "month": "2024-09",
+            "amount_usd_millions": 11.0,
+            "share_of_opening_balance_percent": 1.9
+          },
+          {
+            "pool_age": 10,
+            "month": "2024-10",
+            "amount_usd_millions": 9.3,
+            "share_of_opening_balance_percent": 1.7
+          },
+          {
+            "pool_age": 11,
+            "month": "2024-11",
+            "amount_usd_millions": 9.0,
+            "share_of_opening_balance_percent": 1.7
+          },
+          {
+            "pool_age": 12,
+            "month": "2024-12",
+            "amount_usd_millions": 10.1,
+            "share_of_opening_balance_percent": 1.9
+          },
+          {
+            "pool_age": 13,
+            "month": "2025-01",
+            "amount_usd_millions": 9.7,
+            "share_of_opening_balance_percent": 1.9
+          },
+          {
+            "pool_age": 14,
+            "month": "2025-02",
+            "amount_usd_millions": 9.2,
+            "share_of_opening_balance_percent": 1.9
+          },
+          {
+            "pool_age": 15,
+            "month": "2025-03",
+            "amount_usd_millions": 10.0,
+            "share_of_opening_balance_percent": 2.1
+          },
+          {
+            "pool_age": 16,
+            "month": "2025-04",
+            "amount_usd_millions": 8.9,
+            "share_of_opening_balance_percent": 1.9
+          },
+          {
+            "pool_age": 17,
+            "month": "2025-05",
+            "amount_usd_millions": 10.3,
+            "share_of_opening_balance_percent": 2.3
+          },
+          {
+            "pool_age": 18,
+            "month": "2025-06",
+            "amount_usd_millions": 9.4,
+            "share_of_opening_balance_percent": 2.2
+          },
+          {
+            "pool_age": 19,
+            "month": "2025-07",
+            "amount_usd_millions": 11.0,
+            "share_of_opening_balance_percent": 2.6
+          },
+          {
+            "pool_age": 20,
+            "month": "2025-08",
+            "amount_usd_millions": 10.7,
+            "share_of_opening_balance_percent": 2.7
+          },
+          {
+            "pool_age": 21,
+            "month": "2025-09",
+            "amount_usd_millions": 9.0,
+            "share_of_opening_balance_percent": 2.3
+          },
+          {
+            "pool_age": 22,
+            "month": "2025-10",
+            "amount_usd_millions": 9.9,
+            "share_of_opening_balance_percent": 2.7
+          },
+          {
+            "pool_age": 23,
+            "month": "2025-11",
+            "amount_usd_millions": 7.8,
+            "share_of_opening_balance_percent": 2.2
+          }
+        ]
+      },
+      {
+        "pool": "Bridgecrest 2024-3",
+        "months": [
+          {
+            "pool_age": 1,
+            "month": "2024-07",
+            "amount_usd_millions": null,
+            "share_of_opening_balance_percent": null
+          },
+          {
+            "pool_age": 2,
+            "month": "2024-08",
+            "amount_usd_millions": null,
+            "share_of_opening_balance_percent": null
+          },
+          {
+            "pool_age": 3,
+            "month": "2024-09",
+            "amount_usd_millions": 4.4,
+            "share_of_opening_balance_percent": 0.6
+          },
+          {
+            "pool_age": 4,
+            "month": "2024-10",
+            "amount_usd_millions": 7.9,
+            "share_of_opening_balance_percent": 1.0
+          },
+          {
+            "pool_age": 5,
+            "month": "2024-11",
+            "amount_usd_millions": 10.3,
+            "share_of_opening_balance_percent": 1.4
+          },
+          {
+            "pool_age": 6,
+            "month": "2024-12",
+            "amount_usd_millions": 11.9,
+            "share_of_opening_balance_percent": 1.7
+          },
+          {
+            "pool_age": 7,
+            "month": "2025-01",
+            "amount_usd_millions": 10.9,
+            "share_of_opening_balance_percent": 1.6
+          },
+          {
+            "pool_age": 8,
+            "month": "2025-02",
+            "amount_usd_millions": 8.8,
+            "share_of_opening_balance_percent": 1.3
+          },
+          {
+            "pool_age": 9,
+            "month": "2025-03",
+            "amount_usd_millions": 9.2,
+            "share_of_opening_balance_percent": 1.4
+          },
+          {
+            "pool_age": 10,
+            "month": "2025-04",
+            "amount_usd_millions": 8.3,
+            "share_of_opening_balance_percent": 1.3
+          },
+          {
+            "pool_age": 11,
+            "month": "2025-05",
+            "amount_usd_millions": 10.6,
+            "share_of_opening_balance_percent": 1.7
+          },
+          {
+            "pool_age": 12,
+            "month": "2025-06",
+            "amount_usd_millions": 9.8,
+            "share_of_opening_balance_percent": 1.6
+          },
+          {
+            "pool_age": 13,
+            "month": "2025-07",
+            "amount_usd_millions": 10.3,
+            "share_of_opening_balance_percent": 1.8
+          },
+          {
+            "pool_age": 14,
+            "month": "2025-08",
+            "amount_usd_millions": 12.2,
+            "share_of_opening_balance_percent": 2.2
+          },
+          {
+            "pool_age": 15,
+            "month": "2025-09",
+            "amount_usd_millions": 9.9,
+            "share_of_opening_balance_percent": 1.8
+          },
+          {
+            "pool_age": 16,
+            "month": "2025-10",
+            "amount_usd_millions": 11.2,
+            "share_of_opening_balance_percent": 2.1
+          },
+          {
+            "pool_age": 17,
+            "month": "2025-11",
+            "amount_usd_millions": 11.3,
+            "share_of_opening_balance_percent": 2.2
+          },
+          {
+            "pool_age": 18,
+            "month": "2025-12",
+            "amount_usd_millions": 10.8,
+            "share_of_opening_balance_percent": 2.2
+          },
+          {
+            "pool_age": 19,
+            "month": "2026-01",
+            "amount_usd_millions": 10.6,
+            "share_of_opening_balance_percent": 2.2
+          },
+          {
+            "pool_age": 20,
+            "month": "2026-02",
+            "amount_usd_millions": 8.2,
+            "share_of_opening_balance_percent": 1.8
+          },
+          {
+            "pool_age": 21,
+            "month": "2026-03",
+            "amount_usd_millions": 8.4,
+            "share_of_opening_balance_percent": 1.9
+          },
+          {
+            "pool_age": 22,
+            "month": "2026-04",
+            "amount_usd_millions": 7.4,
+            "share_of_opening_balance_percent": 1.7
+          },
+          {
+            "pool_age": 23,
+            "month": "2026-05",
+            "amount_usd_millions": 9.2,
+            "share_of_opening_balance_percent": 2.2
+          }
+        ]
+      },
+      {
+        "pool": "Bridgecrest 2025-1",
+        "months": [
+          {
+            "pool_age": 1,
+            "month": "2025-01",
+            "amount_usd_millions": null,
+            "share_of_opening_balance_percent": null
+          },
+          {
+            "pool_age": 2,
+            "month": "2025-02",
+            "amount_usd_millions": null,
+            "share_of_opening_balance_percent": null
+          },
+          {
+            "pool_age": 3,
+            "month": "2025-03",
+            "amount_usd_millions": 3.3,
+            "share_of_opening_balance_percent": 0.5
+          },
+          {
+            "pool_age": 4,
+            "month": "2025-04",
+            "amount_usd_millions": 6.3,
+            "share_of_opening_balance_percent": 0.9
+          },
+          {
+            "pool_age": 5,
+            "month": "2025-05",
+            "amount_usd_millions": 7.7,
+            "share_of_opening_balance_percent": 1.2
+          },
+          {
+            "pool_age": 6,
+            "month": "2025-06",
+            "amount_usd_millions": 7.0,
+            "share_of_opening_balance_percent": 1.1
+          },
+          {
+            "pool_age": 7,
+            "month": "2025-07",
+            "amount_usd_millions": 9.7,
+            "share_of_opening_balance_percent": 1.5
+          },
+          {
+            "pool_age": 8,
+            "month": "2025-08",
+            "amount_usd_millions": 10.3,
+            "share_of_opening_balance_percent": 1.7
+          },
+          {
+            "pool_age": 9,
+            "month": "2025-09",
+            "amount_usd_millions": 7.6,
+            "share_of_opening_balance_percent": 1.3
+          },
+          {
+            "pool_age": 10,
+            "month": "2025-10",
+            "amount_usd_millions": 8.0,
+            "share_of_opening_balance_percent": 1.4
+          },
+          {
+            "pool_age": 11,
+            "month": "2025-11",
+            "amount_usd_millions": 9.5,
+            "share_of_opening_balance_percent": 1.7
+          },
+          {
+            "pool_age": 12,
+            "month": "2025-12",
+            "amount_usd_millions": 9.5,
+            "share_of_opening_balance_percent": 1.7
+          },
+          {
+            "pool_age": 13,
+            "month": "2026-01",
+            "amount_usd_millions": 10.6,
+            "share_of_opening_balance_percent": 2.0
+          },
+          {
+            "pool_age": 14,
+            "month": "2026-02",
+            "amount_usd_millions": 8.3,
+            "share_of_opening_balance_percent": 1.6
+          },
+          {
+            "pool_age": 15,
+            "month": "2026-03",
+            "amount_usd_millions": 8.8,
+            "share_of_opening_balance_percent": 1.8
+          },
+          {
+            "pool_age": 16,
+            "month": "2026-04",
+            "amount_usd_millions": 8.0,
+            "share_of_opening_balance_percent": 1.7
+          },
+          {
+            "pool_age": 17,
+            "month": "2026-05",
+            "amount_usd_millions": 9.8,
+            "share_of_opening_balance_percent": 2.1
+          },
+          {
+            "pool_age": 18,
+            "month": "2026-06",
+            "amount_usd_millions": 8.3,
+            "share_of_opening_balance_percent": 1.8
+          },
+          {
+            "pool_age": 19,
+            "month": "2026-07",
+            "amount_usd_millions": 9.2,
+            "share_of_opening_balance_percent": 2.1
+          },
+          {
+            "pool_age": 20,
+            "month": "2026-08",
+            "amount_usd_millions": 8.6,
+            "share_of_opening_balance_percent": 2.0
+          },
+          {
+            "pool_age": 21,
+            "month": "2026-09",
+            "amount_usd_millions": 8.6,
+            "share_of_opening_balance_percent": 2.1
+          },
+          {
+            "pool_age": 22,
+            "month": "2026-10",
+            "amount_usd_millions": 9.5,
+            "share_of_opening_balance_percent": 2.4
+          },
+          {
+            "pool_age": 23,
+            "month": "2026-11",
+            "amount_usd_millions": 8.3,
+            "share_of_opening_balance_percent": 2.2
+          }
+        ]
+      }
+    ]
+  }
+}
