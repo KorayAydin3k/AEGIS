@@ -37,6 +37,7 @@ POOLS = tuple(p._replace(trust=f"Example Lending Trust {p.name}", original_balan
               for p, balance, count in zip(source.POOLS, ("180000000.00", "200000000.40", "190000000.80"), (9000, 10000, 9500)))
 OVERLAP = [18, 19, 20, 21]  # pool ages at which an earlier report has exact counts
 REAL_EARLIER = getattr(comparison, "earlier", None)
+REAL_TOTAL = getattr(comparison, "sponsor_total", None)
 TAKEOUT = {"2024-1": Decimal("1.0"), "2024-3": Decimal("0.9"), "2025-1": Decimal("1.0")}
 
 
@@ -81,6 +82,12 @@ def build(folder, values=None):
     return hashlib.sha256(content).hexdigest()
 
 
+def invented_total():
+    """What an earlier study of the invented 2024-3 could state: 7 receivables of age 20 and 4 of age 21 had no usable later record."""
+    first, second = line("2024-3", 20, 9)[1] - 7, line("2024-3", 21, 9)[1] - 4
+    return comparison.Total("2024-3", (20, 21), rows=first + second, assets=first)
+
+
 @pytest.fixture(scope="module", autouse=True)
 def invented(tmp_path_factory):
     """Every test sees the invented pools, one sound archive and a report path outside the repository."""
@@ -90,6 +97,7 @@ def invented(tmp_path_factory):
         patch.setattr(comparison, "POOLS", POOLS)
         patch.setattr(comparison, "TAKEOUT", TAKEOUT)
         patch.setattr(comparison, "earlier", lambda: ({}, OVERLAP))  # the real counts do not fit the invented pools
+        patch.setattr(comparison, "sponsor_total", invented_total)
         folder = tmp_path_factory.mktemp("private-archive")
         patch.setattr(comparison, "APPROVED_MANIFEST", build(folder))
         patch.setattr(comparison, "REPORT", tmp_path_factory.mktemp("reports") / "pool-comparison.json")
@@ -302,6 +310,12 @@ def change(exact, pool, age, **groups):
     """One month with other counts. Amounts follow at USD 16,000 each and the denominators stay."""
     month = exact[pool][age]
     exact[pool][age] = month | {g: bare(n)._replace(base=month[g].base) for g, n in groups.items()}
+    add_line_54(exact[pool][age])
+
+
+def add_line_54(month):
+    """The certificate of an invented history adds up too."""
+    month["line_54"] = month["line_54"]._replace(**{unit: sum(getattr(month[g], unit) for g in ("days_31_60", *PARTS)) for unit in ("amount", "receivables")})
 
 
 def test_the_audit_passes_and_covers_every_withheld_group(exact, room, report):
@@ -330,7 +344,7 @@ def test_an_alternative_differs_in_withheld_groups_only(exact):
             for pool in exact:
                 for other, month in exact[pool].items():
                     for name, part in month.items():
-                        assert world[pool][other][name] == part or other == age and age in HIDDEN[name]
+                        assert world[pool][other][name] == part or other == age and age in HIDDEN["days_61_plus" if name == "line_54" else name]
 
 
 def test_the_rule_for_withholding_itself_does_not_give_a_pool_away(exact):
@@ -380,6 +394,7 @@ def test_a_group_balance_that_grows_faster_than_its_receivables(exact, room):
         second, third = month["days_61_90"], month["days_91_120"]
         exact[pool][3] = month | {"days_61_90": second._replace(amount=second.amount * 3), "days_91_120": third._replace(amount=third.amount * 3),
                                   "days_61_plus": plus._replace(amount=second.amount * 3 + third.amount * 3)}
+        add_line_54(exact[pool][3])
     assert comparison.audit(exact, room, comparison.build(exact))
 
 
@@ -418,6 +433,7 @@ def test_without_room_for_other_late_receivables_the_audit_stops(exact, room):
     for pool in exact:
         n = exact[pool][1]["pool"].receivables - 300
         exact[pool][1]["days_31_60"] = exact[pool][1]["pool"]._replace(receivables=n, amount=exact[pool][1]["pool"].amount - 1_000_000, base=exact[pool][1]["pool"].amount)
+        add_line_54(exact[pool][1])
     refused("age 1 61-90 days: no alternative", comparison.audit, exact, room, comparison.build(exact))
 
 
@@ -494,6 +510,193 @@ def test_the_receivables_outside_the_late_groups_are_checked(exact, room, report
     late = row(report, "delinquency", "2024-1", 9)
     late["days_31_60"]["receivables"] = row(report, "pool_balance", "2024-1", 9)["receivables"] - late["days_61_plus"]["receivables"] - 100
     refused("2024-1 age 9: fewer than the minimum may remain outside the published groups", comparison.audit, exact, room, report)
+
+
+# Line 54 of the certificate: 51 + 52 + 53, amounts and counts apart
+
+@pytest.mark.parametrize("unit, field", [("amount", "amount"), ("count", "receivables")])
+def test_a_wrong_line_54_stops_in_every_pool_and_month(unit, field, exact, room):
+    """Only line 54 is wrong here, every other line stays sound. Both units are checked on their own."""
+    comparison.consistent(exact, room, exact)
+    for pool in exact:
+        for age in range(1, 24):
+            for error in (1, -1):
+                month = exact[pool][age]
+                true = month["line_54"]
+                month["line_54"] = true._replace(**{field: getattr(true, field) + error})
+                refused(f"{pool} age {age}: line 54 {unit} is not the sum of its groups", comparison.consistent, exact, room, exact)
+                month["line_54"] = true
+
+
+@pytest.mark.parametrize("field, unit", [("amount", "amount"), ("receivables", "count")])
+def test_the_audit_itself_checks_line_54(field, unit, exact, room, report):
+    true = exact["2025-1"][13]["line_54"]
+    exact["2025-1"][13]["line_54"] = true._replace(**{field: getattr(true, field) + 1})
+    refused(f"2025-1 age 13: line 54 {unit} is not the sum of its groups", comparison.audit, exact, room, report)
+
+
+def test_line_54_is_read_from_the_certificate_and_not_calculated(records):
+    changed = copy.deepcopy(records)
+    month = changed["2024-1"]["2024-09"]
+    month["delinquent_total_amount"] = month["delinquent_total_amount"]._replace(value=Decimal("1.23"))
+    month["delinquent_total_receivable_count"] = month["delinquent_total_receivable_count"]._replace(value=4)
+    assert comparison.measures(changed)["2024-1"][9]["line_54"][:2] == (Decimal("1.23"), 4)
+
+
+@pytest.mark.parametrize("pool, age, month", [("2024-1", 9, "2024-09"), ("2024-3", 26, "2026-08"), ("2025-1", 23, "2026-11")])
+@pytest.mark.parametrize("unit", ["amount", "count"])
+def test_a_certificate_with_a_wrong_line_54_stops_the_report(pool, age, month, unit, tmp_path, saved, capsys, monkeypatch):
+    """Also outside the 23 months."""
+    amount, count = line(pool, age, 54)
+    printed = (f"{amount + (unit == 'amount'):,.2f}", f"{count + (unit == 'count'):,}")
+    monkeypatch.setattr(comparison, "APPROVED_MANIFEST", build(tmp_path, {(pool, age): {54: printed}}))
+    assert run(tmp_path, capsys, code=1) == f"STOP {pool} {month} {unit} buckets: does not reconcile\n"
+    assert saved.read_bytes() == b"earlier report\n"
+
+
+# All withheld groups at once
+
+def hidden_cells(exact):
+    return [(pool, age, group) for pool in exact for group, ages in HIDDEN.items() if group != "pool_receivables" for age in ages]
+
+
+def test_two_complete_sets_change_every_withheld_group_together(exact, room, report):
+    """One group at a time does not show that all of them can differ within one set. These two sets do."""
+    shown, worlds = comparison.encode(report), comparison.joint(exact)
+    assert len(worlds) == 2 and len(hidden_cells(exact)) == 33
+    for world in worlds:
+        assert comparison.encode(comparison.build(world)) == shown
+        comparison.consistent(exact, room, world)
+    for pool, age, group in hidden_cells(exact):
+        few, many = sorted((world[pool][age][group] for world in worlds), key=lambda part: part.receivables)
+        assert few.receivables < 100 <= many.receivables and many.receivables - few.receivables >= 100 and many.amount - few.amount >= 1_000_000
+
+
+def test_the_joint_sets_keep_everything_that_is_published_or_stated_earlier(exact):
+    for world in comparison.joint(exact):
+        for pool in exact:
+            for age, month in exact[pool].items():
+                for name, part in month.items():
+                    assert world[pool][age][name] == part or age in HIDDEN["days_61_plus" if name == "line_54" else name]
+                    assert world[pool][age][name].base == part.base
+                for unit in (0, 1):  # worked out here and not with consistent()
+                    assert sum(world[pool][age][g][unit] for g in ("days_31_60", *PARTS)) == world[pool][age]["line_54"][unit]
+
+
+@pytest.mark.parametrize("breaks", [
+    lambda low, high: high["2024-3"].update({3: low["2024-3"][3]}),  # one pool and month no longer differs
+    lambda low, high: high["2024-3"][9].update(days_31_60=bare(500)._replace(base=high["2024-3"][9]["days_31_60"].base)),
+    lambda low, high: [world["2024-1"][1].update(gross_charge_offs=world["2024-3"][1]["gross_charge_offs"]._replace(base=world["2024-1"][1]["gross_charge_offs"].base))
+                       for world in (low, high)],  # empty in all pools and then large in all, which would not be withheld
+    lambda low, high: high["2024-3"][1].update(line_54=high["2024-3"][1]["line_54"]._replace(receivables=1))])
+def test_joint_sets_that_do_not_hold_together_stop(breaks, exact, room, report, monkeypatch):
+    real = comparison.joint
+
+    def broken(exact):
+        low, high = real(exact)
+        breaks(low, high)
+        return low, high
+    monkeypatch.setattr(comparison, "joint", broken)
+    refused("no two complete sets change all withheld groups together", comparison.audit, exact, room, report)
+
+
+# The exact two-month total of an earlier report
+
+@pytest.fixture
+def sponsor(tmp_path, monkeypatch):
+    """A copy of the real earlier report and its source list. Its SHA-256 is renewed after each change, so no hash can catch it."""
+    folder = tmp_path / "reports"
+    folder.mkdir()
+    listed = tmp_path / "sources.json"
+    shutil.copy(comparison.SPONSOR_SOURCES, listed)
+    shutil.copytree(REPORT.parent, folder, ignore=shutil.ignore_patterns("evidence", "*.csv"), dirs_exist_ok=True)
+    monkeypatch.setattr(comparison, "REPORTS", folder)
+    monkeypatch.setattr(comparison, "SPONSOR_SOURCES", listed)
+    monkeypatch.setattr(comparison, "sponsor_total", REAL_TOTAL)
+    path = folder / "auto-sponsor.json"
+
+    def write(change):
+        value = json.loads(path.read_bytes())
+        change(value)
+        path.write_text(json.dumps(value), encoding="utf-8", newline="\n")
+        monkeypatch.setitem(comparison.ASSESSED, path.name, hashlib.sha256(path.read_bytes()).hexdigest())
+    write.path, write.listed = path, listed
+    return write
+
+
+def test_the_earlier_total_is_the_one_of_february_and_march_2026(sponsor):
+    """rows: receivables with a balance above zero and a usable record two months later, both months added. assets: different ones."""
+    entry = json.loads(Path("reports/auto-sponsor.json").read_bytes())["calibration"]["Bridgecrest"]
+    assert REAL_TOTAL() == ("2024-3", (20, 21), entry["rows"], entry["assets"]) and entry["donor"] == "Bridgecrest 2024-3"
+    assert [comparison.month_at(source.POOLS[1], age) for age in (20, 21)] == ["2026-02", "2026-03"]
+    assert REAL_EARLIER()[1] == [18, 19, 20, 21]
+
+
+@pytest.mark.parametrize("field, value", [("rows", 1), ("rows", 60000), ("rows", 43995), ("rows", 43997), ("rows", 0), ("rows", -43996), ("assets", 1),
+                                          ("assets", 43996), ("events", 0), ("donor", "Bridgecrest 2024-1"), ("donor", "Santander Drive 2024-3")])
+def test_another_earlier_total_stops_although_its_hash_was_renewed(field, value, sponsor):
+    assert REAL_EARLIER()
+    sponsor(lambda r: r["calibration"]["Bridgecrest"].update({field: value}))
+    refused("the earlier two-month total is not the verified one", REAL_EARLIER)
+
+
+@pytest.mark.parametrize("change", [
+    lambda r: r.pop("calibration"), lambda r: r["calibration"].pop("Bridgecrest"), lambda r: r.pop("manifest_sha256"),
+    *(lambda r, k=k: r["calibration"]["Bridgecrest"].pop(k) for k in ("rows", "assets", "events", "donor")),
+    *(lambda r, v=v: r["calibration"]["Bridgecrest"].update(rows=v) for v in ("43996", 43996.0, None, True, [43996])),
+    lambda r: r.update(calibration=[]), lambda r: r["calibration"].update(Bridgecrest="43996")])
+def test_a_missing_or_malformed_earlier_total_stops(change, sponsor):
+    sponsor(change)
+    refused("the earlier two-month total cannot be read", REAL_EARLIER)
+
+
+def test_a_stale_missing_or_other_source_list_of_the_earlier_total_stops(sponsor):
+    content = sponsor.listed.read_bytes()
+    sponsor.listed.write_bytes(content.replace(b"\n", b"\r\n"))  # a checkout with other line ends is no change
+    assert REAL_TOTAL()
+    sponsor.listed.write_bytes(content.replace(b"2026-02", b"2026-01"))
+    refused("the source list of the earlier two-month total does not fit it", REAL_EARLIER)
+    sponsor(lambda r: r.update(manifest_sha256=hashlib.sha256(sponsor.listed.read_bytes()).hexdigest()))  # both renewed, other months
+    refused("the earlier two-month total is not the verified one", REAL_EARLIER)
+    sponsor.listed.unlink()
+    refused("the earlier two-month total cannot be read", REAL_EARLIER)
+
+
+def test_an_unreadable_earlier_total_stops(sponsor):
+    sponsor.path.write_bytes(b"{")
+    refused("the earlier two-month total cannot be read", REAL_TOTAL)
+
+
+@pytest.mark.parametrize("change", [lambda t: t._replace(rows=1, assets=1), lambda t: t._replace(rows=t.rows + 12), lambda t: t._replace(rows=60000),
+                                    lambda t: t._replace(rows=t.rows * 9 // 10), lambda t: t._replace(assets=t.rows // 2),
+                                    lambda t: t._replace(assets=t.rows + 1)])
+def test_an_earlier_total_that_the_counts_contradict_stops_the_audit(change, exact, room, report, monkeypatch):
+    """Even if somebody renews the hash and the verified numbers: the counts of the certificates decide."""
+    total = invented_total()
+    comparison.audit(exact, room, report)
+    monkeypatch.setattr(comparison, "sponsor_total", lambda: change(total))
+    refused("2024-3 age 21: receivable counts do not fit the earlier two-month total", comparison.audit, exact, room, report)
+
+
+@pytest.mark.parametrize("moves", [(-12, 0), (0, -12), (1000, -1000), (-1000, 1000)])
+def test_the_withheld_pool_counts_cannot_leave_the_earlier_total(moves, exact, room):
+    """The two counts are never published. Neither one of them nor a shift between them may contradict the earlier total."""
+    for age, move in zip((20, 21), moves):
+        exact["2024-3"][age]["pool"] = exact["2024-3"][age]["pool"]._replace(receivables=exact["2024-3"][age]["pool"].receivables + move)
+    refused("2024-3 age 21: receivable counts do not fit the earlier two-month total", comparison.consistent, exact, room, exact)
+
+
+@pytest.mark.parametrize("age", [20, 21])
+def test_a_count_published_beside_the_earlier_total_stops_the_audit(age, exact, room, report):
+    counted(report, "2024-3", age, comparison.receivables(exact["2024-3"][age]["pool"]))
+    refused(f"2024-3 age {age}: receivable count is published beside the earlier two-month total", comparison.audit, exact, room, report)
+
+
+def test_a_contradicted_earlier_total_is_not_verified_and_shows_no_number(invented, saved, capsys, monkeypatch):
+    monkeypatch.setattr(comparison, "sponsor_total", lambda: invented_total()._replace(rows=12345))
+    for extra in ((), ("--check",)):
+        assert run(invented, capsys, *extra, code=1) == "NOT VERIFIED 2024-3 age 21: receivable counts do not fit the earlier two-month total\n"
+    assert saved.read_bytes() == b"earlier report\n"
 
 
 # Changes between months, from the ranges behind the published counts
@@ -803,7 +1006,7 @@ def test_a_source_check_that_fails_or_breaks_leaves_the_saved_report(name, inven
         assert saved.read_bytes() == b"earlier report\n"
 
 
-@pytest.mark.parametrize("name", ["withheld", "build", "validate", "earlier", "exchange", "audit", "check_changes", "consistent", "alternatives"])
+@pytest.mark.parametrize("name", ["withheld", "build", "validate", "earlier", "exchange", "audit", "check_changes", "consistent", "alternatives", "joint", "sponsor_total"])
 @pytest.mark.parametrize("exists", [True, False])
 def test_a_privacy_check_that_fails_or_breaks_is_not_verified_and_writes_nothing(name, exists, invented, saved, capsys, monkeypatch):
     if not exists:
@@ -845,6 +1048,31 @@ def test_the_module_reads_through_the_shared_reader_and_names_no_local_path():
 
 
 # The saved draft and its document
+
+def test_the_document_states_what_the_validation_asked_for():
+    text = " ".join(DOCUMENT.read_text(encoding="utf-8").split())
+    for sentence in (
+            "From the September 2025 collection period on the printed ratio is higher than the calculated one in every month and pool",
+            "The cause has not been established.",
+            "do not establish whether the servicing policy changed again after January 2025",
+            "That no such document was found does not show that nothing changed.",
+            "0.5% of the opening balance of loan-months",
+            "A reader can therefore estimate them approximately.",
+            "One group at a time",
+            "All groups at once"):
+        assert text.count(sentence) == 1, sentence
+    assert "rare for loans" not in text and "compared by hand" not in text
+
+
+def test_the_document_quotes_the_large_moves_of_the_earlier_report():
+    """0.5% is a share of balance, over nine month pairs, for two starting groups. The third is withheld there."""
+    report = json.loads(Path("reports/portfolio-auto.json").read_bytes())
+    months = [m["month"] for m in report["monthly"]]
+    assert (months[0], months[-1], len(months)) == ("2026-01", "2026-10", 10)
+    assert [comparison.pool_age(source.POOLS[0], m) for m in (months[0], months[-1])] == [25, 34]
+    moves = {name: row["shares"]["percent"]["two_or_more_worse"] for name, row in report["transitions"].items()}
+    assert moves["0"] == moves["1-30"] == 0.5 and moves["31-60"] is None
+
 
 def test_the_saved_report_fits_the_schema_and_the_approved_manifest():
     content = REPORT.read_bytes()

@@ -16,6 +16,7 @@ from pool_comparison_source import MANIFEST, POOLS, Refusal, printed, read_pool,
 ROOT = Path(__file__).resolve().parents[1]
 REPORTS = ROOT / "reports"
 REPORT = REPORTS / "pool-comparison.json"
+SPONSOR_SOURCES = ROOT / "benchmarks" / "auto_sponsor_sources.json"
 APPROVED_MANIFEST = "945e533a93a40e2da4917689da09d9a60bed5e884c007856be5cbc75c76f370b"
 AGES = range(1, 24)
 MINIMUM = 100  # receivables behind a published group, in each of the three pools
@@ -24,6 +25,7 @@ NARROW = 1_000_000  # USD. Two alternatives for a withheld balance have to lie a
 PARTS = ("days_61_90", "days_91_120")  # together 61+, so one alone would give the other away
 LATE = ("days_31_60", *PARTS, "days_61_plus")
 LOSS, POOL_COUNT = "gross_charge_offs", "pool_receivables"
+LINE_54 = "line_54"  # the certificate's own total of 31-60, 61-90 and 91-120 days. Checked, never published.
 # Pool ages at which a group is withheld in all pools. The data has to call for exactly this list, or no report is written.
 # The last entry goes beyond the list approved with the metrics. It answers the exact numbers in earlier AEGIS reports, see earlier().
 WITHHELD = {"days_61_90": [1, 2, 3, 4], "days_91_120": [1, 2, 3, 4], "days_61_plus": [1], LOSS: [1, 2], POOL_COUNT: [18, 19, 20, 21]}
@@ -59,6 +61,9 @@ ASSESSED = {
     "portfolio-concentration.json": "ce49bcf25ecc30e0ab4dc5fbcb1130460fed16eac198786cae23c288d8d7b527",
     "recorded-auto-replays.json": "e60444d481df1407e4d4491748de4bdb3ff9a19930f43172baeff25d77ab9773",}
 
+# The Bridgecrest calibration in auto-sponsor.json, read on 2026-12-30: February and March 2026 of Bridgecrest 2024-3 together.
+SPONSOR = {"donor": "Bridgecrest 2024-3", "rows": 43996, "events": 848, "assets": 22297}
+
 
 class NotVerified(Refusal):
     """The privacy audit did not establish its result."""
@@ -69,6 +74,14 @@ class Part(NamedTuple):
     amount: Decimal
     receivables: int
     base: Decimal
+
+
+class Total(NamedTuple):
+    """An exact number that an earlier report gives for two months of one pool together."""
+    pool: str
+    ages: tuple
+    rows: int  # receivables with a balance above zero and a usable record two months later, the two months added
+    assets: int  # different receivables among them
 
 
 def pool_age(pool, month):
@@ -124,7 +137,7 @@ def measures(records):
                 raise Refusal(f"{pool.name} {month}: balance is zero")
             months[age] = {"pool": Part(closing, count, original), "days_31_60": Part(*first, closing), "days_61_90": Part(*second, closing),
                            "days_91_120": Part(*third, closing), "days_61_plus": Part(second[0] + third[0], second[1] + third[1], closing),
-                           LOSS: Part(loss, lost, opening)}
+                           LINE_54: Part(printed(record, 54, 0), printed(record, 54, 1), closing), LOSS: Part(loss, lost, opening)}
         if list(months) != list(AGES):
             raise Refusal(f"{pool.name}: pool ages are not complete")
         result[pool.name] = months
@@ -135,6 +148,40 @@ def exchange(records):
     """Pool -> pool age -> amount and receivables that left the pool through payment or charge-off in the month (lines 5 and 8)."""
     return {pool.name: {pool_age(pool, month): tuple(printed(record, 5, unit) + printed(record, 8, unit) for unit in (0, 1))
                         for month, record in records[pool.name].items() if pool_age(pool, month) in AGES} for pool in POOLS}
+
+
+def sponsor_total():
+    """The two-month total of auto-sponsor.json. Its numbers and months are compared, so a renewed file hash does not let another one in."""
+    try:
+        report = json.loads((REPORTS / "auto-sponsor.json").read_bytes())
+        entry, listed = report["calibration"]["Bridgecrest"], report["manifest_sha256"]
+        found = {key: entry[key] for key in SPONSOR}
+        content = SPONSOR_SOURCES.read_bytes().replace(b"\r\n", b"\n")
+        pool = next(p for p in POOLS if f"Bridgecrest {p.name}" == SPONSOR["donor"])
+        months = [row["month"] for row in json.loads(content)[pool.cik]]
+    except (OSError, ValueError, KeyError, TypeError):
+        raise Refusal("the earlier two-month total cannot be read") from None
+    if any(type(found[key]) is not type(SPONSOR[key]) for key in SPONSOR):
+        raise Refusal("the earlier two-month total cannot be read")
+    if hashlib.sha256(content).hexdigest() != listed:
+        raise Refusal("the source list of the earlier two-month total does not fit it")
+    if found != SPONSOR or months != ["2026-02", "2026-03", "2026-04", "2026-05"]:  # scored in the first two, observed in the last two
+        raise Refusal("the earlier two-month total is not the verified one")
+    return Total(pool.name, tuple(pool_age(pool, month) for month in months[:2]), found["rows"], found["assets"])
+
+
+def check_total(months):
+    """Stop unless the exact pool counts, published or not, can stand beside the earlier two-month total of their pool.
+
+    The total leaves out receivables without a usable later record, so it is a lower bound and never the sum itself. A receivable
+    counted in both months is in rows twice and in assets once: each month holds at least rows less assets. That the total covers
+    twice the next, published count is a plausibility check for a shrinking pool and no identity. It keeps out a total that is far
+    too small. How far the sum lies above the total is not stated anywhere.
+    """
+    total = sponsor_total()
+    first, second, after = (months[total.pool][age]["pool"].receivables for age in (*total.ages, total.ages[1] + 1))
+    if not (2 * after <= total.rows <= first + second and total.assets <= total.rows and min(first, second) >= total.rows - total.assets):
+        raise Refusal(f"{total.pool} age {total.ages[1]}: receivable counts do not fit the earlier two-month total")
 
 
 def earlier():
@@ -169,8 +216,7 @@ def earlier():
     counts = {(row["pool"], ages[row["pool"]](row["anchor"])): row["positive_balance"] for row in found["auto-transfer.json"]["evaluations"]}
     start = found["portfolio-auto.json"]["monthly"][0]
     counts["2024-1", ages["2024-1"](start["month"])] = start["active_loans"]
-    # The Bridgecrest calibration of auto-sponsor.json gives one exact total for February and March 2026 of Bridgecrest 2024-3.
-    overlap = {age for _, age in counts} | {ages["2024-3"](month) for month in ("2026-02", "2026-03")}
+    overlap = {age for _, age in counts} | set(sponsor_total().ages)
     return counts, sorted(overlap & set(AGES))
 
 
@@ -188,7 +234,7 @@ def withheld(exact):
     """Group -> pool ages at which any pool has fewer receivables than the minimum. The two parts of 61+ go together."""
     result = {}
     for age in AGES:
-        small = {group for months in exact.values() for group, part in months[age].items() if part.receivables < MINIMUM}
+        small = {group for months in exact.values() for group, part in months[age].items() if part.receivables < MINIMUM} - {LINE_54}
         if small & {*PARTS, "days_61_plus"}:
             small |= set(PARTS)
         for group in small:
@@ -345,27 +391,70 @@ def alternatives(exact, pool, age, group):
         others = few  # the group is withheld because it is small in some pool, and here that is another one
 
     def world(own, rest):
-        result = {name: dict(months) for name, months in exact.items()}
-        for name in result:
-            changed = own if name == pool else rest
-            result[name][age] = result[name][age] | {key: part._replace(base=exact[name][age][key].base) for key, part in changed.items()}
-        return result
+        return {name: months | {age: exchanged(months[age], own if name == pool else rest)} for name, months in exact.items()}
     return world(few, {}), world(many, others)
 
 
+def exchanged(month, groups):
+    """A month with other values in some groups. Line 54 moves by as much as 61+, so an error in it stays."""
+    result = month | {group: part._replace(base=month[group].base) for group, part in groups.items()}
+    before, after, total = month["days_61_plus"], result["days_61_plus"], month[LINE_54]
+    return result | {LINE_54: total._replace(amount=total.amount + after.amount - before.amount, receivables=total.receivables + after.receivables - before.receivables)}
+
+
+def joint(exact):
+    """Two other complete sets of values in which every withheld group of every pool and month differs at once.
+
+    alternatives() changes one group at a time. That does not show that all of them can differ within one set, these two do.
+    In the first set the first pool holds the large groups and the others the empty ones, in the second set it is the other way
+    round, so some pool is small in both. Where only the split of 61+ is withheld, all of it lies in one part and then in the other.
+    """
+    def world(second):
+        result = {}
+        for pool, months in exact.items():
+            large, result[pool] = (pool == POOLS[0].name) != second, dict(months)
+            for age, month in months.items():
+                nothing = month["pool"]._replace(amount=Decimal(0), receivables=0)
+                average = (month["pool"].amount / month["pool"].receivables).quantize(Decimal("0.01"))
+                some = month["pool"]._replace(amount=average * MINIMUM, receivables=MINIMUM) if large else nothing
+                groups = {}
+                if age in WITHHELD["days_61_plus"]:
+                    groups = dict.fromkeys(PARTS, some) | {"days_61_plus": some._replace(amount=2 * some.amount, receivables=2 * some.receivables)}
+                elif age in WITHHELD[PARTS[0]]:
+                    groups = {PARTS[second]: month["days_61_plus"], PARTS[not second]: nothing}
+                if age in WITHHELD[LOSS]:
+                    groups[LOSS] = some
+                result[pool][age] = exchanged(month, groups)
+        return result
+    return world(False), world(True)
+
+
+def apart(few, many):
+    """On different sides of the minimum, and far from each other."""
+    return few.receivables < MINIMUM <= many.receivables and many.receivables - few.receivables >= MINIMUM and many.amount - few.amount >= NARROW
+
+
 def consistent(exact, room, world):
-    """Stop unless a set of values differs in withheld groups only and could stand on certificates that add up."""
+    """Stop unless a set of values differs in withheld groups only and could stand on certificates that add up.
+
+    Pool counts and balances have to stay as they are, so continuity, pool factor, takeouts and the exact counts of earlier reports
+    hold as well. Charge-offs are exchanged against principal collections, so the roll-forward holds.
+    """
     for pool in POOLS:
         for age in AGES:
             true, month, place = exact[pool.name][age], world[pool.name][age], f"{pool.name} age {age}"
             left = [room[pool.name][age][unit] - month[LOSS][unit] for unit in (0, 1)]  # payments, once the charge-offs are taken out
             second, third, plus = (month[group] for group in (*PARTS, "days_61_plus"))
-            sound = (all(month[group] == true[group] for group in true if age not in WITHHELD.get(group, []))
+            sound = (all(month[group] == true[group] for group in true if group != LINE_54 and age not in WITHHELD.get(group, []))
                      and all(part.receivables >= 0 and part.amount >= 0 and (part.receivables == 0) == (part.amount == 0) for part in month.values())
                      and all(second[unit] + third[unit] == plus[unit] and month["days_31_60"][unit] + plus[unit] <= month["pool"][unit] for unit in (0, 1))
                      and min(left) >= 0)
             if not sound:
                 raise Refusal(f"{place}: alternative breaks an identity of the certificate")
+            for unit, name in enumerate(("amount", "count")):
+                if month["days_31_60"][unit] + second[unit] + third[unit] != month[LINE_54][unit]:
+                    raise Refusal(f"{place}: line 54 {name} is not the sum of its groups")
+    check_total(world)
 
 
 def audit(exact, room, report):
@@ -387,6 +476,10 @@ def audit(exact, room, report):
             least = month["pool"].receivables if whole is None else count_range(whole)[0]
             if least - sum(groups) < MINIMUM:
                 raise Refusal(f"{pool.name} age {age}: fewer than the minimum may remain outside the published groups")
+    total = sponsor_total()
+    for age, row in enumerate(next(p for p in report["pool_balance"]["pools"] if p["pool"] == f"Bridgecrest {total.pool}")["months"], 1):
+        if age in total.ages and row["receivables"] is not None:
+            raise Refusal(f"{total.pool} age {age}: receivable count is published beside the earlier two-month total")
     check_changes(exact, report)
     consistent(exact, room, exact)
     for pool in POOLS:
@@ -399,12 +492,22 @@ def audit(exact, room, report):
                         consistent(exact, room, world)
                         if build(world) != report:
                             raise Refusal("another report")
-                    enough = few.receivables < MINIMUM <= many.receivables and many.receivables - few.receivables >= MINIMUM and many.amount - few.amount >= NARROW
+                    enough = apart(few, many)
                 except Refusal:
                     enough = False
                 if not enough:
                     raise Refusal(f"{pool.name} age {age} {words(group)}: no alternative shows that the group cannot be derived")
                 covered.append((pool.name, age, group))
+    try:
+        worlds = joint(exact)
+        for world in worlds:
+            consistent(exact, room, world)
+        parts = [sorted((world[pool][age][group] for world in worlds), key=lambda part: part.receivables) for pool, age, group in covered]
+        together = all(build(world) == report for world in worlds) and all(apart(*pair) for pair in parts)
+    except Refusal:
+        together = False
+    if not together:
+        raise Refusal("no two complete sets change all withheld groups together")
     return covered
 
 
