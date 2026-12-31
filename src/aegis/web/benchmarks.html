@@ -1,5 +1,6 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Benchmark Explorer · AEGIS</title>
-<link rel="stylesheet" href="/dashboard/assets/dashboard.css"><link rel="stylesheet" href="/dashboard/assets/overview.css"><link rel="stylesheet" href="/dashboard/assets/research.css"><script type="module" src="/dashboard/assets/research.js"></script></head><body>
+<link rel="stylesheet" href="/dashboard/assets/dashboard.css"><link rel="stylesheet" href="/dashboard/assets/overview.css"><link rel="stylesheet" href="/dashboard/assets/research.css"><script type="module" src="/dashboard/assets/research.js"></script><link rel="stylesheet" href="/dashboard/assets/sheet.css">
+</head><body>
     <a class="skip" href="#workspace">Skip to content</a><header>
       <div class="mast">
         <a class="brand" href="/dashboard"
@@ -10,15 +11,21 @@
     </header>
     <script type="module" src="/dashboard/assets/workspace.js"></script>
     <nav class="rail" aria-label="Research workspace">
-      <a href="/dashboard/benchmarks" aria-current="page">Benchmark Explorer</a>
-      <a href="/dashboard">Overview</a>
-      <a href="/dashboard#risk-bands">Portfolio analytics</a>
-      <a href="/dashboard#model-evidence">Model evidence</a>
-      <a href="/dashboard/validation?theme=2">Model validation</a>
-      <a href="/dashboard#sba-2022">SBA 2022</a>
-      <a href="/dashboard#monthly-outcomes">Monthly outcomes</a>
-    <a href="/dashboard/taiwan-cards">Taiwan card market</a>
-    <a href="/dashboard/governance">Governance</a>
+      <a href="/dashboard" data-code="OV">Overview</a>
+      <span>Portfolio monitoring</span>
+      <a href="/dashboard/portfolio" data-code="AP">Auto Portfolio Risk</a>
+      <a href="/dashboard/concentration" data-code="AC">Auto Concentration</a>
+      <span>Models</span>
+      <a href="/dashboard/benchmarks" data-code="BE" aria-current="page">Benchmark Explorer</a>
+      <a href="/dashboard#taiwan-model" data-code="TM">Taiwan card model</a>
+      <a href="/dashboard#sba-2022" data-code="SB">SBA 2022</a>
+      <a href="/dashboard/validation?theme=2" data-code="MV">Model validation</a>
+      <span>Oversight</span>
+      <a href="/dashboard/governance" data-code="GO">Governance</a>
+      <a href="/dashboard#monthly-outcomes" data-code="MO">Monthly outcomes</a>
+      <span>Analysis</span>
+      <a href="/dashboard/scenarios" data-code="EL">Expected loss</a>
+      <a href="/dashboard/taiwan-cards" data-code="CM">Taiwan card market</a>
     </nav>
 <main id="workspace" tabindex="-1" class="explorer"><a href="/dashboard">Research Command Center</a><h1>Benchmark Explorer</h1><p>Compare methods within each study. Targets, horizons and populations differ across datasets.</p>
 <nav class="study-switch" aria-label="Select research study"><a href="/dashboard/benchmarks">Study overview</a><a href="?study=taiwan">Taiwan credit cards</a><a href="?study=sba">SBA 7(a)</a><a href="?study=german">South German Credit</a><a href="?study=auto">Auto Credit Research</a></nav>

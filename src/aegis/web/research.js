@@ -328,6 +328,7 @@ async function inspectReplay(id, reportBytes, report) {
       return {state: "Invalid record"};
     return {state: "Replay match", record, digest, hashes};
   } catch {
+    dispatchEvent(new Event("aegis:load-failed"));
     return {state: "Check unavailable"};
   }
 }
@@ -575,6 +576,7 @@ async function showReplay(pane, reportBytes, id, report) {
     fields(hashes), element("p", "Source fingerprints identify the files used in the recorded run. The browser checks the report and its metadata. It does not run the training code."));
     status.textContent = "The displayed report matches the recorded replay.";
   } catch {
+    dispatchEvent(new Event("aegis:load-failed"));
     status.textContent = "Replay verification unavailable.";
   }
 }
@@ -739,6 +741,7 @@ function reviewEconomics(digest) {
       output.append(grid, steps);
       status.textContent = "Scenario calculated against a $0 no-review baseline. Negative values indicate a shortfall.";
     } catch {
+      dispatchEvent(new Event("aegis:load-failed"));
       if (revision === current) status.textContent = "Could not verify the scenario against this report. Refresh and retry.";
     }
   });
@@ -784,6 +787,7 @@ async function showCapacity(pane, reportBytes) {
     openScenario();
     window.addEventListener("hashchange", openScenario);
   } catch {
+    dispatchEvent(new Event("aegis:load-failed"));
     if (["#review-economics", "#intervention"].includes(location.hash)) detail.open = true;
     status.textContent = "Matching capacity study unavailable.";
   }
@@ -857,6 +861,7 @@ async function showSensitivity(pane, bytes, parent) {
       element("p", d.limitation + " A large change warrants a field-history audit. It cannot establish leakage or prospective performance."),
       link("Open sensitivity report", url), element("code", "python benchmarks/sba_temporal_sensitivity.py"));
   } catch {
+    dispatchEvent(new Event("aegis:load-failed"));
     status.textContent = "Sensitivity report unavailable. The original cohort results remain available.";
   }
 }
@@ -928,6 +933,7 @@ function showGroupAblation(pane, capacity) {
         link("Open feature sensitivity report", rawURL(id)), element("p", "Reproduce with python -m aegis.group_ablation"));
       panel.dataset.loaded = "yes";
     } catch {
+      dispatchEvent(new Event("aegis:load-failed"));
       status.textContent = "Feature sensitivity unavailable. Close and reopen to retry.";
       delete panel.dataset.loaded;
     }
@@ -1020,6 +1026,7 @@ function showRefitStability(pane, capacity) {
         link("Open refit stability report", rawURL(id)), element("p", "Reproduce with python -m aegis.refit_stability"));
       panel.dataset.loaded = "yes";
     } catch {
+      dispatchEvent(new Event("aegis:load-failed"));
       status.textContent = "Model stability unavailable. Close and reopen to retry.";
       delete panel.dataset.loaded;
     }
@@ -1073,6 +1080,7 @@ async function showThresholdStability(pane, bytes, capacity) {
       element("p", "Percentiles describe sampling variability within this cohort. They do not forecast later workloads. Lower codes include undocumented values. The serving threshold is unchanged."),
       link("Open threshold stability report", url), element("p", "Reproduce with python -m aegis.threshold_stability"));
   } catch {
+    dispatchEvent(new Event("aegis:load-failed"));
     status.textContent = "Threshold stability report unavailable. The capacity study remains available.";
   }
 }
@@ -1173,6 +1181,7 @@ function santanderConfirmation() {
         link("Open separate trust report",rawURL(fold.id)));
       fold.dataset.loaded = "yes";
     } catch {
+      dispatchEvent(new Event("aegis:load-failed"));
       delete fold.dataset.loaded;
       status.textContent = "Separate trust evidence unavailable or inconsistent. Close and reopen to retry.";
     }
@@ -1274,6 +1283,7 @@ function sponsorCalibration() {
       status.remove();
       fold.dataset.loaded = "yes";
     } catch {
+      dispatchEvent(new Event("aegis:load-failed"));
       delete fold.dataset.loaded;
       status.textContent = "Sponsor evidence unavailable or inconsistent. Close and reopen to retry.";
     }
@@ -1388,6 +1398,7 @@ function autoRecalibration(id = "auto-recalibration") {
       status.remove();
       fold.dataset.loaded = "yes";
     } catch {
+      dispatchEvent(new Event("aegis:load-failed"));
       delete fold.dataset.loaded;
       status.textContent = "Calibration evidence unavailable or inconsistent. Close and reopen to retry.";
     }
@@ -1524,6 +1535,7 @@ function autoMonotone(id = "auto-monotone") {
       status.remove();
       fold.dataset.loaded = "yes";
     } catch {
+      dispatchEvent(new Event("aegis:load-failed"));
       delete fold.dataset.loaded;
       status.textContent = "Challenger data unavailable or inconsistent. Close and reopen to retry.";
     }
@@ -1606,6 +1618,7 @@ function autoShift() {
       status.remove();
       fold.dataset.loaded = "yes";
     } catch {
+      dispatchEvent(new Event("aegis:load-failed"));
       delete fold.dataset.loaded;
       status.textContent = "Queue diagnostics unavailable or inconsistent. Close and reopen to retry.";
     }
@@ -1713,6 +1726,7 @@ function autoTransfer(external = false) {
         element("p", "Replay: python benchmarks/" + id.replace("-", "_") + ".py --check"));
       status.remove();
     } catch {
+      dispatchEvent(new Event("aegis:load-failed"));
       status.textContent = "Transfer evidence unavailable or inconsistent. Reload to retry.";
     }
   }, {once: true});
@@ -1767,6 +1781,7 @@ function autoPilot() {
       fold.append(content);
       status.remove();
     } catch {
+      dispatchEvent(new Event("aegis:load-failed"));
       status.textContent = "Pilot evidence unavailable or inconsistent. Reload to retry.";
     }
   }, {once: true});
@@ -1887,6 +1902,7 @@ function autoEvidence(slug) {
       evidence.append(body);
       evidence.dataset.loaded = "yes";
     } catch {
+      dispatchEvent(new Event("aegis:load-failed"));
       delete evidence.dataset.loaded;
       status.textContent = "Evidence unavailable or inconsistent. Close and reopen to retry.";
     }
@@ -2014,17 +2030,63 @@ if (key === null) {
   intro.append(grid, element("p","Check published reports against recorded replays across all four studies. Open an experiment for its method and reproduction command."), evidenceCoverage());
   const filterSupporting = supportingEvidence(intro, search);
   const items = Array.from(grid.querySelectorAll("li"));
+  // One mark per experiment, one line per study. A kind of evaluation or a search leaves only the matching marks.
+  const map = element("figure"), lines = element("div"), kinds = element("div"), reading = element("output");
+  map.className = "study-map";
+  kinds.className = "study-kinds";
+  kinds.setAttribute("role", "group");
+  kinds.setAttribute("aria-label", "Kind of evaluation");
+  reading.setAttribute("aria-live", "polite");
+  let kind = null;
+  const drawings = import("/dashboard/assets/figures.js");
+  const kindOf = item => item.querySelector("small").textContent.split(" · ")[0];
+  const marks = new Map();
+  for (const card of grid.children) {
+    const line = element("div");
+    line.append(element("span", card.querySelector("h3").textContent));
+    for (const item of card.querySelectorAll("li")) {
+      const mark = element("button");
+      mark.type = "button";
+      mark.dataset.link = item.dataset.link = "study:" + marks.size;
+      mark.setAttribute("aria-label", "Show " + item.querySelector("code").textContent.replace(/^reports\/|\.json$/g, ""));
+      mark.addEventListener("click", () => {
+        marks.forEach(other => other.setAttribute("aria-pressed", String(other === mark)));
+        const source = item.querySelector("a"), open = link("Open experiment", source.getAttribute("href"));
+        reading.replaceChildren(element("b", source.textContent), element("span", item.querySelector("small").textContent), open);
+      });
+      marks.set(item, mark);
+      line.append(mark);
+    }
+    lines.append(line);
+  }
+  for (const name of [null, ...new Set(items.map(kindOf))]) {
+    const button = element("button", name ?? "All kinds");
+    button.type = "button";
+    button.setAttribute("aria-pressed", String(name === null));
+    button.addEventListener("click", () => {
+      drawings.then(({morph}) => morph(() => {
+        kind = name;
+        [...kinds.children].forEach(other => other.setAttribute("aria-pressed", String(other === button)));
+        filterExperiments();
+      }, () => [...marks.values()], mark => mark.dataset.link.replace(":", "-")));
+    });
+    kinds.append(button);
+  }
+  map.append(element("figcaption", "Experiments by study"), kinds, lines, reading);
+  grid.before(map);
   function filterExperiments() {
     const query = search.value.trim().toLowerCase();
     const terms = query.split(/\s+/);
     let visible = 0;
     for (const item of items) {
-      item.hidden = !terms.every(term => item.dataset.search.includes(term));
+      item.hidden = !terms.every(term => item.dataset.search.includes(term)) || (kind !== null && kindOf(item) !== kind);
+      marks.get(item).disabled = item.hidden;
+      marks.get(item).style.order = item.hidden ? 1 : 0;
       if (!item.hidden) visible++;
     }
     for (const card of grid.children) {
       card.hidden = !card.querySelector("li:not([hidden])");
-      card.querySelector("details").open = Boolean(query);
+      card.querySelector("details").open = Boolean(query) || kind !== null;
     }
     const extra = filterSupporting();
     matches.textContent = visible || extra ? visible + " of " + items.length + " experiments · " +
@@ -2032,6 +2094,7 @@ if (key === null) {
   }
   search.addEventListener("input", filterExperiments);
   filterExperiments();
+  marks.values().next().value.click();
   const market = element("aside");
   market.append(element("h2", "Market intelligence"),
     element("p", "Monthly institution disclosures on card circulation, active cards and revolving balances."),

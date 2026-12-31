@@ -1,4 +1,6 @@
 "use strict";
+import("/dashboard/assets/controls.js").then(({gauge}) =>
+  gauge(document.querySelector("#month"), document.querySelector("#month-gauge"), {label: "Move through the observation months", reversed: true}));
 const month = document.querySelector("#month");
 const panel = document.querySelector("#observations");
 const statusText = document.querySelector("#status");
@@ -9,6 +11,14 @@ const monthLabel = value => dates.format(new Date(value + "-01T00:00:00Z"));
 let request;
 let records = [];
 const order = document.querySelector("#order");
+
+// A stable number for each institution, so its row keeps its identity from month to month.
+const known = new Map();
+function bankKey(item) {
+  const text = item.institution_type + "|" + item.institution;
+  if (!known.has(text)) known.set(text, known.size + 1);
+  return known.get(text);
+}
 
 function showLeaders(sorted, key) {
   const panel = document.querySelector("#leaders");
@@ -21,6 +31,7 @@ function showLeaders(sorted, key) {
   const buttons = sorted.slice(0, 5).map(item => {
     const button = document.createElement("button");
     button.type = "button";
+    button.dataset.link = "bank:" + bankKey(item);
     const name = document.createElement("span");
     name.lang = "zh-Hant";
     name.textContent = item.institution;
@@ -51,10 +62,16 @@ function renderRows() {
   document.querySelector("#institutions").replaceChildren(...sorted.map(institutionRow));
 }
 
-order.addEventListener("change", renderRows);
+// A new order moves the same rows to their new places.
+const drawings = import("/dashboard/assets/figures.js");
+const identity = node => (node.matches("tr") ? "row-" : "lead-") + node.dataset.link.slice(5);
+const rowsShown = () => document.querySelectorAll("#leader-rows button, #institutions tr");
+const arrange = () => drawings.then(({morph}) => morph(renderRows, () => [...rowsShown()], identity));
+order.addEventListener("change", arrange);
 
 function institutionRow(item) {
   const row = document.createElement("tr");
+  row.dataset.link = "bank:" + bankKey(item);
   const name = document.createElement("th");
   name.scope = "row";
   name.lang = "zh-Hant";
@@ -72,7 +89,8 @@ async function load() {
   request = current;
   historyRequest?.abort();
   clearPeer();
-  panel.hidden = true;
+  // The last month stays on the page, marked as busy, until the next one has arrived.
+  panel.setAttribute("aria-busy", "true");
   retry.hidden = true;
   statusText.textContent = "Loading market observations…";
   try {
@@ -90,7 +108,9 @@ async function load() {
     records = data.institutions;
     historyName.replaceChildren(...records.map((r,i) => new Option(r.institution, i)));
     if (historyPanel.open) loadHistory();
-    renderRows();
+    if (panel.hidden) renderRows(); else await arrange();
+    if (current !== request) return;
+    panel.removeAttribute("aria-busy");
     statusText.textContent = data.institutions.length
       ? data.institutions.length + " institution records shown · " + data.excluded_this_month + " rows excluded for this month"
       : "No institution records passed validation for this month.";
@@ -104,11 +124,36 @@ async function load() {
     panel.hidden = false;
   } catch (error) {
     if (current !== request || error.name === "AbortError") return;
+    panel.hidden = true;
+    stopPlay();
     statusText.textContent = "Market observations could not be loaded.";
     retry.hidden = false;
   }
 }
-month.addEventListener("change", load);
+let loading = Promise.resolve();
+month.addEventListener("change", () => { loading = load(); });
+// Play steps through the published months, oldest to newest, and waits for each one.
+const play = document.createElement("button");
+let playing = false;
+play.type = "button";
+play.id = "play-months";
+function stopPlay() { playing = false; play.textContent = "Play months"; play.setAttribute("aria-pressed", "false"); }
+stopPlay();
+document.querySelector("#month-gauge").after(play);
+play.addEventListener("click", async () => {
+  if (playing) return stopPlay();
+  playing = true;
+  play.textContent = "Pause";
+  play.setAttribute("aria-pressed", "true");
+  if (month.selectedIndex === 0) month.selectedIndex = Math.min(24, month.options.length - 1);
+  while (playing && month.selectedIndex > 0) {
+    month.selectedIndex--;
+    month.dispatchEvent(new Event("change"));
+    await loading;
+    await new Promise(done => setTimeout(done, 900));
+  }
+  stopPlay();
+});
 retry.addEventListener("click", load);
 const historyPanel = document.querySelector("#history");
 const historyName = document.querySelector("#history-name");
@@ -258,7 +303,9 @@ function drawTrend() {
 
 metric.addEventListener("change", drawTrend);
 cursor.addEventListener("input", drawTrend);
-canvas.addEventListener("click", event => {
+// Press and move along the chart to read any month.
+for (const kind of ["pointerdown", "pointermove"]) canvas.addEventListener(kind, event => {
+  if (!event.buttons) return;
   cursor.value = Math.round((event.offsetX - 8) / (canvas.clientWidth - 16) * Number(cursor.max));
   drawTrend();
 });

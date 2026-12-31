@@ -1,4 +1,5 @@
 "use strict";
+const controls = import("/dashboard/assets/controls.js");
 const byId = (id) => document.getElementById(id);
 const count = (n) => n.toLocaleString("en-US");
 const percent = (n) => n == null ? "—" : (100 * n).toFixed(2) + "%";
@@ -27,7 +28,9 @@ function segment(label, s) {
   section.append(heading, track, element("small",
     count(s.captured) + " of " + count(s.events) + " captured · " + count(s.missed) + " missed · 95% interval " + interval));
   byId("segments").append(section);
+  section.dataset.link = "segment:" + label;
   row("segmentRows", [label, count(s.accounts), count(s.flagged), percent(s.mean_prediction), percent(s.observed_rate)]);
+  byId("segmentRows").lastElementChild.dataset.link = "segment:" + label;
 }
 // Plot only populated report bins. Table buttons provide the keyboard equivalent.
 function drawReliability(bands) {
@@ -89,6 +92,7 @@ function drawReliability(bands) {
     dot.append(title);
     plot.append(dot);
     marks.set(i, dot);
+    dot.dataset.link = rows[i].dataset.link = "bin:" + i;
     for (const target of [button, dot]) target.addEventListener("click", () => inspect(i));
   });
   figure.replaceChildren(element("figcaption", "Observed rate vs. mean prediction"), plot,
@@ -144,6 +148,7 @@ async function loadCalibration(study) {
     byId("calibrationBody").hidden = false;
     if (location.hash === "#calibrationPanel") byId("calibrationPanel").scrollIntoView();
   } catch {
+    dispatchEvent(new Event("aegis:load-failed"));
     status.textContent = "Matching validation calibration report unavailable.";
   }
 }
@@ -162,6 +167,7 @@ async function loadStudy() {
     segment("PAY_0 of 2 or above", study.segments.code_2_or_above);
     const delta = study.paired_log_loss;
     byId("delta").textContent = delta.mean_delta.toFixed(4);
+    controls.then(({interval}) => interval(byId("deltaAxis"), {low: delta.lower_95, value: delta.mean_delta, high: delta.upper_95, format: v => v.toFixed(4)}));
     byId("interval").textContent = "95% interval " + delta.lower_95.toFixed(4) + " to " + delta.upper_95.toFixed(4);
     for (const [key, label] of [["roc_auc", "ROC-AUC"], ["average_precision", "Average precision"],
       ["log_loss", "Log loss"], ["brier_score", "Brier score"], ["capture_at_10pct_capacity", "Capture at 10% capacity"]]) {
@@ -175,6 +181,7 @@ async function loadStudy() {
     byId("study").hidden = false;
     loadCapacity(study);
   } catch {
+    dispatchEvent(new Event("aegis:load-failed"));
     byId("scope").textContent = "Validation evidence could not be loaded. Refresh to retry.";
   }
 }
@@ -214,13 +221,17 @@ async function loadCapacity(study) {
         bars.append(line);
       }
       const gap = s.capture_difference;
+      controls.then(({interval}) => gap.lower_95 == null ? byId("capacityAxis").replaceChildren() :
+        interval(byId("capacityAxis"), {low: gap.lower_95, value: gap.delta, high: gap.upper_95, format: points}));
       byId("capacityGap").textContent = "XGBoost minus repayment code · " + points(gap.delta) +
         " percentage points · paired 95% interval " + points(gap.lower_95) + " to " + points(gap.upper_95);
     }
     render();
     select.addEventListener("change", render);
     select.disabled = false;
+    controls.then(({gauge}) => gauge(select, byId("capacityGauge"), {label: "Published review budgets", ticks: true}));
   } catch {
+    dispatchEvent(new Event("aegis:load-failed"));
     status.textContent = "Matching validation capacity report unavailable.";
   }
 }

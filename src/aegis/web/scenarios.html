@@ -7,6 +7,7 @@
   <link rel="stylesheet" href="/dashboard/assets/overview.css">
   <link rel="stylesheet" href="/dashboard/assets/scenarios.css">
   <script defer src="/dashboard/assets/scenarios.js"></script>
+<link rel="stylesheet" href="/dashboard/assets/sheet.css">
 </head>
 <body>
     <a class="skip" href="#workspace">Skip to content</a>
@@ -14,16 +15,22 @@
     <span class="descriptor">Credit Risk Research &amp; Model Governance</span><a class="docs" href="/docs">API documentation ↗</a></div></header>
   <script type="module" src="/dashboard/assets/workspace.js"></script>
     <nav class="rail" aria-label="Research workspace">
-      <a href="/dashboard/benchmarks">Benchmark Explorer</a>
-    <a href="/dashboard">Overview</a>
-    <a href="/dashboard#risk-bands">Portfolio analytics</a>
-    <a href="/dashboard#model-evidence">Model evidence</a>
-    <a href="/dashboard/validation?theme=2">Model validation</a>
-    <a href="/dashboard#monthly-outcomes">Monthly outcomes</a>
-    <a href="/dashboard/taiwan-cards">Taiwan card market</a>
-    <a href="/dashboard/governance">Governance</a>
-    <a href="/dashboard/scenarios" aria-current="page">Expected loss</a>
-  </nav>
+      <a href="/dashboard" data-code="OV">Overview</a>
+      <span>Portfolio monitoring</span>
+      <a href="/dashboard/portfolio" data-code="AP">Auto Portfolio Risk</a>
+      <a href="/dashboard/concentration" data-code="AC">Auto Concentration</a>
+      <span>Models</span>
+      <a href="/dashboard/benchmarks" data-code="BE">Benchmark Explorer</a>
+      <a href="/dashboard#taiwan-model" data-code="TM">Taiwan card model</a>
+      <a href="/dashboard#sba-2022" data-code="SB">SBA 2022</a>
+      <a href="/dashboard/validation?theme=2" data-code="MV">Model validation</a>
+      <span>Oversight</span>
+      <a href="/dashboard/governance" data-code="GO">Governance</a>
+      <a href="/dashboard#monthly-outcomes" data-code="MO">Monthly outcomes</a>
+      <span>Analysis</span>
+      <a href="/dashboard/scenarios" data-code="EL" aria-current="page">Expected loss</a>
+      <a href="/dashboard/taiwan-cards" data-code="CM">Taiwan card market</a>
+    </nav>
   <main id="workspace" tabindex="-1">
     <div class="heading">
       <div><h1>Expected loss scenarios</h1><p>One month · TWD · Undiscounted research estimates</p></div>

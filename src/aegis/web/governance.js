@@ -33,7 +33,19 @@ async function showCard() {
       picker.add(new Option(label, String(i)));
     });
     picker.add(new Option("All sections", "all"));
+    const contents = document.querySelector("#card-contents");
+    contents.replaceChildren(...Array.from(picker.options, (option, i) => {
+      const button = document.createElement("button");
+      button.type = "button";
+      button.textContent = option.text;
+      button.addEventListener("click", () => {
+        picker.selectedIndex = i;
+        showSection();
+      });
+      return button;
+    }));
     function showSection() {
+      [...contents.children].forEach((button, i) => button.setAttribute("aria-pressed", String(i === picker.selectedIndex)));
       cards.forEach((card, i) => {
         card.hidden = picker.value !== "all" && i !== picker.selectedIndex;
       });
@@ -44,6 +56,7 @@ async function showCard() {
     status.hidden = true;
     return rawCard;
   } catch {
+    dispatchEvent(new Event("aegis:load-failed"));
     status.textContent = "Published model card unavailable.";
   }
 }
@@ -152,6 +165,7 @@ async function showAudit() {
     document.querySelector("#audit-data").hidden = false;
     return data;
   } catch {
+    dispatchEvent(new Event("aegis:load-failed"));
     status.textContent = "Published demographic audit unavailable.";
   }
 }
@@ -304,6 +318,7 @@ function setupSubgroupStability() {
       get("refit-results").hidden = false;
       panel.dataset.loaded = "yes";
     } catch {
+    dispatchEvent(new Event("aegis:load-failed"));
       delete panel.dataset.loaded;
       status.textContent = "Subgroup evidence unavailable. Close and reopen to retry.";
     }

@@ -6,7 +6,8 @@
   <link rel="stylesheet" href="/dashboard/assets/dashboard.css">
   <link rel="stylesheet" href="/dashboard/assets/overview.css">
   <script defer src="/dashboard/assets/governance.js"></script>
-  <style>.panel article {overflow-wrap:anywhere;} .panel article p {max-width:82ch;line-height:1.6;} .panel a {color:var(--cyan);} .panel article + article {border-top:1px solid var(--line);margin-top:1rem;padding-top:1rem;}</style>
+  <style>.panel article {overflow-wrap:anywhere;} .panel article p {max-width:82ch;line-height:1.6;} .panel a {color:var(--ink);} .panel article + article {border-top:1px solid var(--line);margin-top:1rem;padding-top:1rem;}</style>
+<link rel="stylesheet" href="/dashboard/assets/sheet.css">
 </head>
 <body>
     <a class="skip" href="#workspace">Skip to content</a>
@@ -14,15 +15,22 @@
     <span class="descriptor">Credit Risk Research &amp; Model Governance</span><a class="docs" href="/docs">API documentation ↗</a></div></header>
   <script type="module" src="/dashboard/assets/workspace.js"></script>
     <nav class="rail" aria-label="Research workspace">
-      <a href="/dashboard/benchmarks">Benchmark Explorer</a>
-    <a href="/dashboard">Overview</a>
-    <a href="/dashboard#risk-bands">Portfolio analytics</a>
-    <a href="/dashboard#model-evidence">Model evidence</a>
-    <a href="/dashboard/validation?theme=2">Model validation</a>
-    <a href="/dashboard#monthly-outcomes">Monthly outcomes</a>
-    <a href="/dashboard/taiwan-cards">Taiwan card market</a>
-    <a href="/dashboard/governance" aria-current="page">Governance</a>
-  </nav>
+      <a href="/dashboard" data-code="OV">Overview</a>
+      <span>Portfolio monitoring</span>
+      <a href="/dashboard/portfolio" data-code="AP">Auto Portfolio Risk</a>
+      <a href="/dashboard/concentration" data-code="AC">Auto Concentration</a>
+      <span>Models</span>
+      <a href="/dashboard/benchmarks" data-code="BE">Benchmark Explorer</a>
+      <a href="/dashboard#taiwan-model" data-code="TM">Taiwan card model</a>
+      <a href="/dashboard#sba-2022" data-code="SB">SBA 2022</a>
+      <a href="/dashboard/validation?theme=2" data-code="MV">Model validation</a>
+      <span>Oversight</span>
+      <a href="/dashboard/governance" data-code="GO" aria-current="page">Governance</a>
+      <a href="/dashboard#monthly-outcomes" data-code="MO">Monthly outcomes</a>
+      <span>Analysis</span>
+      <a href="/dashboard/scenarios" data-code="EL">Expected loss</a>
+      <a href="/dashboard/taiwan-cards" data-code="CM">Taiwan card market</a>
+    </nav>
   <main id="workspace" tabindex="-1">
     <div class="heading"><div><h1>Model governance</h1><p>Taiwan credit cards · Research model and frozen review policy</p></div></div>
     <section class="panel" id="card-panel">
@@ -31,7 +39,7 @@
         <label>Card section <select id="card-section" disabled></select></label>
       </div>
       <p id="card-status" role="status">Loading model card…</p>
-      <div id="sections"></div>
+      <div class="card-layout"><div id="card-contents" role="group" aria-label="Contents"></div><div id="sections" aria-live="polite"></div></div>
       <details id="identity-check">
         <summary>Model card and audit fingerprints</summary>
         <p>These SHA-256 values identify the published artifacts. This comparison does not verify the running service.</p>

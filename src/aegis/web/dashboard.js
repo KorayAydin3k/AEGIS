@@ -209,6 +209,9 @@ function showReview(p, held) {
     items.push(["Below threshold", integer(p.accounts - p.flagged_accounts)]);
   }
   pairs("queue", items);
+  el("review-field").hidden = !held;
+  if (held) import("/dashboard/assets/controls.js").then(({field}) =>
+    field(document.querySelector("#review-field > div"), held.review.true_positive, held.review.false_negative));
 }
 function showEvidence(data) {
   const h = data.holdout;
@@ -480,6 +483,7 @@ el("file").addEventListener("change", async (event) => {
     el("file").disabled = false;
     await refresh();
   } catch (e) {
+    dispatchEvent(new Event("aegis:load-failed"));
     el("source").textContent = "Dashboard unavailable";
     notice(e.message);
   }

@@ -6,6 +6,7 @@
   <link rel="stylesheet" href="/dashboard/assets/dashboard.css">
   <link rel="stylesheet" href="/dashboard/assets/overview.css">
   <script defer src="/dashboard/assets/validation.js"></script>
+<link rel="stylesheet" href="/dashboard/assets/sheet.css">
 </head>
 <body>
     <a class="skip" href="#workspace">Skip to content</a>
@@ -13,15 +14,22 @@
     <span class="descriptor">Credit Risk Research &amp; Model Governance</span><a class="docs" href="/docs">API documentation ↗</a></div></header>
   <script type="module" src="/dashboard/assets/workspace.js"></script>
     <nav class="rail" aria-label="Research workspace">
-      <a href="/dashboard/benchmarks">Benchmark Explorer</a>
-    <a href="/dashboard">Overview</a>
-    <a href="/dashboard#risk-bands">Portfolio analytics</a>
-    <a href="/dashboard#model-evidence">Model evidence</a>
-    <a href="/dashboard/validation?theme=2" aria-current="page">Model validation</a>
-    <a href="/dashboard#monthly-outcomes">Monthly outcomes</a>
-    <a href="/dashboard/taiwan-cards">Taiwan card market</a>
-    <a href="/dashboard/governance">Governance</a>
-  </nav>
+      <a href="/dashboard" data-code="OV">Overview</a>
+      <span>Portfolio monitoring</span>
+      <a href="/dashboard/portfolio" data-code="AP">Auto Portfolio Risk</a>
+      <a href="/dashboard/concentration" data-code="AC">Auto Concentration</a>
+      <span>Models</span>
+      <a href="/dashboard/benchmarks" data-code="BE">Benchmark Explorer</a>
+      <a href="/dashboard#taiwan-model" data-code="TM">Taiwan card model</a>
+      <a href="/dashboard#sba-2022" data-code="SB">SBA 2022</a>
+      <a href="/dashboard/validation?theme=2" data-code="MV" aria-current="page">Model validation</a>
+      <span>Oversight</span>
+      <a href="/dashboard/governance" data-code="GO">Governance</a>
+      <a href="/dashboard#monthly-outcomes" data-code="MO">Monthly outcomes</a>
+      <span>Analysis</span>
+      <a href="/dashboard/scenarios" data-code="EL">Expected loss</a>
+      <a href="/dashboard/taiwan-cards" data-code="CM">Taiwan card market</a>
+    </nav>
   <main id="workspace" tabindex="-1">
     <div class="heading"><div><h1>Model validation</h1><p id="scope" role="status">Loading validation evidence…</p></div></div>
     <div id="study" hidden>
@@ -31,7 +39,9 @@
           <label>Review budget <select id="capacityBudget" disabled></select></label>
         </div>
         <p id="capacityStatus" role="status">Loading review queues…</p>
+        <div id="capacityGauge"></div>
         <div id="capacityBars"></div>
+        <div id="capacityAxis"></div>
         <p id="capacityGap" aria-live="polite"></p>
         <a href="/api/v1/research/reports/uci350-capacity">Capacity report (JSON)</a>
       </section>
@@ -43,7 +53,7 @@
             <tbody id="segmentRows"></tbody></table></div></details>
         </section>
         <aside class="panel contrast study-delta"><h2>Change in log loss</h2><p>XGBoost minus repayment-code benchmark</p>
-          <strong id="delta"></strong><p id="interval"></p>
+          <strong id="delta"></strong><div id="deltaAxis"></div><p id="interval"></p>
           <p class="method-note">Lower values favour XGBoost. The interval reflects paired resampling of validation accounts with both models held fixed.</p>
         </aside>
       </div>

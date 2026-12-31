@@ -5,13 +5,16 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>AEGIS · Research Command Center</title>
     <link rel="stylesheet" href="/dashboard/assets/dashboard.css" />
-    <link rel="stylesheet" href="/dashboard/assets/overview.css?v=e2586665b4" />
+    <link rel="stylesheet" href="/dashboard/assets/overview.css?v=ledger-1" />
     <script defer src="/dashboard/assets/dashboard.js?v=research-2"></script>
     <link rel="stylesheet" href="/dashboard/assets/sba.css" />
+    <link rel="stylesheet" href="/dashboard/assets/portfolio.css" />
+    <script type="module" src="/dashboard/assets/overview.js"></script>
     <script type="module" src="/dashboard/assets/sba.js?v=en-1"></script>
     <script type="module" src="/dashboard/assets/monthly.js"></script>
   <link rel="stylesheet" href="/dashboard/assets/research.css">
-  </head>
+  <link rel="stylesheet" href="/dashboard/assets/sheet.css">
+</head>
   <body>
     <a class="skip" href="#workspace">Skip to content</a>
     <header>
@@ -24,19 +27,54 @@
     </header>
     <script type="module" src="/dashboard/assets/workspace.js"></script>
     <nav class="rail" aria-label="Research workspace">
-      <a href="/dashboard/benchmarks">Benchmark Explorer</a>
-      <a href="/dashboard" aria-current="page">Overview</a>
-      <a href="#risk-bands">Portfolio analytics</a>
-      <a href="#model-evidence">Model evidence</a>
-      <a href="/dashboard/validation?theme=2">Model validation</a>
-      <a href="#sba-2022">SBA 2022</a>
-      <a href="#monthly-outcomes">Monthly outcomes</a>
-    <a href="/dashboard/taiwan-cards">Taiwan card market</a>
-    <a href="/dashboard/governance">Governance</a>
+      <a href="/dashboard" data-code="OV" aria-current="page">Overview</a>
+      <span>Portfolio monitoring</span>
+      <a href="/dashboard/portfolio" data-code="AP">Auto Portfolio Risk</a>
+      <a href="/dashboard/concentration" data-code="AC">Auto Concentration</a>
+      <span>Models</span>
+      <a href="/dashboard/benchmarks" data-code="BE">Benchmark Explorer</a>
+      <a href="/dashboard#taiwan-model" data-code="TM">Taiwan card model</a>
+      <a href="/dashboard#sba-2022" data-code="SB">SBA 2022</a>
+      <a href="/dashboard/validation?theme=2" data-code="MV">Model validation</a>
+      <span>Oversight</span>
+      <a href="/dashboard/governance" data-code="GO">Governance</a>
+      <a href="/dashboard#monthly-outcomes" data-code="MO">Monthly outcomes</a>
+      <span>Analysis</span>
+      <a href="/dashboard/scenarios" data-code="EL">Expected loss</a>
+      <a href="/dashboard/taiwan-cards" data-code="CM">Taiwan card market</a>
     </nav>
     <main id="workspace" tabindex="-1">
-      <section class="command" aria-labelledby="command-title">
-        <h1 id="command-title">Research Command Center</h1>
+      <div id="home" data-view>
+      <div class="heading"><div><h1 id="command-title">Research Command Center</h1>
+        <p>Where the balance of one auto loan pool stood each month, and what each study found.</p></div></div>
+      <p id="home-auto-status" role="status">Loading the published report…</p><button type="button" class="retry" hidden>Retry</button>
+      <div id="home-auto-body" hidden>
+        <div id="home-timeline"></div>
+        <section class="panel sheet" aria-labelledby="home-auto-title">
+          <div class="notes"><h2 id="home-auto-title">Auto balance by days past due</h2><span class="observed">Observed Data</span>
+            <p id="home-scope"></p>
+            <p>Balance shares by days past due. The five groups cover active loans with a reported status. Balance without a status is measured against the whole active balance and is never counted as 0 days.</p>
+            <dl id="home-readout" class="readout" aria-label="Shares in the selected month. Select a group to see it alone."></dl></div>
+          <figure class="field"><figcaption>Share of balance with a reported status, %</figcaption><div id="home-river"></div>
+            <a class="onward" id="open-portfolio" href="/dashboard/portfolio">Open Auto Portfolio Risk for this month</a></figure>
+        </section>
+      </div>
+      <p id="home-places-status" role="status">Loading the published report…</p><button type="button" class="retry" hidden>Retry</button>
+      <div id="home-places-body" hidden>
+        <section class="panel sheet" aria-labelledby="home-places-title">
+          <div class="notes"><h2 id="home-places-title">Where the balance lies</h2><span class="observed">Observed Data</span>
+            <p id="home-places-scope"></p>
+            <p>Current state of the borrower as reported. Other joins every state with fewer than 50 active loans in any of the ten months.</p>
+            <p>A large share shows where the balance lies and not that a group carries more risk.</p>
+            <output id="home-place" class="place"></output></div>
+          <figure class="field"><figcaption>Share of the active balance by state</figcaption><div id="home-map"></div>
+            <div class="map-key"><span class="key-unlisted">Not listed separately</span><span class="key-other" id="home-other"></span></div>
+            <a class="onward" id="open-concentration" href="/dashboard/concentration">Open Auto Concentration</a></figure>
+        </section>
+      </div>
+      <section class="command panel sheet" aria-labelledby="studies-title">
+        <div class="notes"><h2 id="studies-title">Studies</h2><p>Compare methods within each study. Targets, horizons and populations differ across datasets.</p></div>
+        <div class="field">
         <nav class="domains" aria-label="Research domains">
           <a href="/dashboard/benchmarks?study=taiwan">
             <small>Customer holdout</small><strong>Taiwan credit cards</strong><span>Next-month default</span>
@@ -57,10 +95,13 @@
           <span>Card circulation, active cards and revolving balances</span>
           <span aria-hidden="true">→</span>
         </a>
+        </div>
       </section>
+      </div>
+      <div id="taiwan-model" data-view>
       <div class="heading">
         <div>
-          <h2 id="taiwan-portfolio">Taiwan · Portfolio risk</h2>
+          <h1 id="taiwan-portfolio">Taiwan · Portfolio risk</h1>
           <p id="source" role="status">Loading portfolio…</p>
         </div>
         <div class="controls">
@@ -138,6 +179,8 @@
             <strong id="review"></strong>
             <p id="reviewNote"></p>
             <div class="track" aria-hidden="true"><div id="fill"></div></div>
+            <figure id="review-field" hidden><figcaption>One mark for each recorded default</figcaption><div></div>
+              <div class="legend"><span class="first">Captured</span><span class="second">Outside queue</span></div></figure>
             <dl id="queue"></dl>
           </section>
         </div>
@@ -212,8 +255,9 @@
           <a class="monitor-link" href="/dashboard/benchmarks?study=taiwan&amp;experiment=uci350-monitoring">Inspect score and input distributions</a>
         </section>
       </div>
-      <section class="panel" id="sba-2022" aria-labelledby="sba-title">
-        <h2 id="sba-title">SBA 2022 model comparison</h2>
+      </div>
+      <section class="panel view" id="sba-2022" data-view aria-labelledby="sba-title">
+        <h1 id="sba-title">SBA 2022 model comparison</h1>
         <p>Business loans funded in 2022 · Charge-offs within 36 months · Loan term excluded</p>
         <p id="sba-status" role="status">Loading report…</p>
         <div id="sba-result" hidden>
@@ -223,7 +267,12 @@
             <div><dt>Boosting</dt><dd id="sba-boost"></dd></div>
             <div><dt>Additional charge-offs captured</dt><dd id="sba-gain"></dd></div>
           </dl>
+          <figure><figcaption>Additional charge-offs captured, with the 95% bootstrap interval</figcaption><div id="sba-interval"></div></figure>
           <p id="sba-context"></p>
+          <figure><figcaption>Charge-offs captured each quarter</figcaption>
+            <div class="legend"><span class="first">Logistic regression</span><span class="second">Boosting</span></div>
+            <div id="sba-quarter-chart" role="group" aria-label="Select a quarter"></div>
+            <output id="sba-quarter-reading" aria-live="polite"></output></figure>
           <details><summary>Quarterly results</summary>
             <table><caption>Charge-offs captured when reviewing the highest-risk 10% of loans each quarter</caption>
               <thead><tr><th scope="col">Quarter</th><th scope="col">Logistic regression</th><th scope="col">Boosting</th></tr></thead>
@@ -233,10 +282,10 @@
           <a href="/dashboard/benchmarks?study=sba&amp;experiment=sba-holdout-2022">Explore review capacity and evidence</a> · <a href="/api/v1/benchmarks/sba-2022">Source report (JSON)</a>
         </div>
       </section>
-      <section class="panel" id="monthly-outcomes" aria-labelledby="monthly-title">
+      <section class="panel view" id="monthly-outcomes" data-view aria-labelledby="monthly-title">
         <div class="heading small">
           <div>
-            <h2 id="monthly-title">Monthly outcomes</h2>
+            <h1 id="monthly-title">Monthly outcomes</h1>
             <p>Import an AEGIS outcome report to inspect label coverage and model performance.</p>
           </div>
           <label class="upload">Import outcome report<input id="monthly-file" type="file" accept=".json,application/json"></label>
@@ -247,6 +296,7 @@
             <label>Score month <select id="monthly-month"></select></label>
             <strong id="monthly-state"></strong>
           </div>
+          <div id="monthly-strip" role="group" aria-label="Score months in the report"></div>
           <p id="monthly-scope"></p>
           <section id="monthly-audit" hidden aria-labelledby="timing-heading">
             <h3 id="timing-heading">Cohort coverage across all score months</h3>

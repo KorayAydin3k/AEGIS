@@ -86,6 +86,7 @@ function render() {
   const c = report.cohorts[selector.selectedIndex];
   byId("monthly-scope").textContent = [report.model_id, "Closed through " + report.closed_through,
     report.source].filter(Boolean).join(" · ");
+  [...strip.children].forEach((cell, i) => cell.setAttribute("aria-pressed", String(i === selector.selectedIndex)));
   const state = byId("monthly-state");
   state.textContent = states[c.status];
   state.dataset.state = c.status;
@@ -121,6 +122,21 @@ function render() {
   ] : []);
 }
 
+// One cell for each score month in the imported report. Its fill is the share of final outcomes that were matched.
+const strip = byId("monthly-strip");
+function drawStrip() {
+  strip.replaceChildren(...report.cohorts.map((cohort, i) => {
+    const cell = document.createElement("button"), fill = document.createElement("i"), name = document.createElement("span");
+    cell.type = "button";
+    cell.dataset.state = cohort.status;
+    cell.setAttribute("aria-label", cohort.score_month + ", " + states[cohort.status]);
+    fill.style.height = 100 * cohort.matched_final_outcomes / cohort.predictions + "%";
+    name.textContent = cohort.score_month;
+    cell.append(fill, name);
+    cell.addEventListener("click", () => { selector.selectedIndex = i; render(); });
+    return cell;
+  }));
+}
 selector.addEventListener("change", render);
 fileInput.addEventListener("change", async () => {
   const file = fileInput.files[0];
@@ -146,6 +162,7 @@ fileInput.addEventListener("change", async () => {
       : "Unverified source. Confirm field definitions, posting times and label equivalence before interpreting performance.";
     report = data;
     selector.replaceChildren(...report.cohorts.map(c => new Option(c.score_month + " · " + states[c.status], c.score_month)));
+    drawStrip();
     render();
     result.hidden = false;
     status.textContent = file.name;

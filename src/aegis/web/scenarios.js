@@ -71,6 +71,26 @@ function editor(key, title) {
     field.oninput = () => { obj[name] = field.value; sync(); };
     return field;
   }
+  // The slider writes a new value only when it moves. A typed value keeps every digit.
+  function slider(field, label) {
+    const range = node("input");
+    range.type = "range";
+    range.max = 1;
+    range.step = .01;
+    range.setAttribute("aria-label", label);
+    const follow = () => {
+      const value = Number(field.value);
+      range.value = value >= 0 && value <= 1 ? value : 0;
+      range.setAttribute("aria-valuetext", field.value || "Not entered");
+    };
+    range.oninput = () => {
+      field.value = Number(range.value).toFixed(2);
+      field.dispatchEvent(new Event("input"));
+    };
+    field.addEventListener("input", follow);
+    follow();
+    return range;
+  }
   function draw() {
     fields.replaceChildren();
     const meta = node("div");
@@ -94,7 +114,9 @@ function editor(key, title) {
       for (const [name, caption] of Object.entries(columns)) {
         const cell = row.insertCell();
         cell.dataset.field = caption;
-        cell.append(input(account, name, caption + " row " + (index + 1)));
+        const field = input(account, name, caption + " row " + (index + 1));
+        cell.append(field);
+        if (name === "pd" || name === "lgd") cell.append(slider(field, `Adjust ${name === "pd" ? "probability of default" : "loss given default"}, ${title.toLowerCase()} account ${index + 1}`));
       }
       const remove = node("button", "×");
       remove.setAttribute("aria-label", "Remove " + title + " row " + (index + 1));
