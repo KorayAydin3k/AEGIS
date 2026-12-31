@@ -34,7 +34,9 @@ The report describes. It fits no model, ranks no pool, publishes no difference b
 
 Delinquency describes one day, the end of the month. Gross charge-offs describe a whole month. The two have different denominators and must not be added.
 
-Receivable counts round to the nearest 50, balances to the nearest USD 0.1 million and shares to one decimal. Ties round up. The certificates also print a ratio for more than 60 days. This report does not use it and calculates 61+ from the amounts. Recoveries, net losses, cumulative losses and the number of charge-offs are left out.
+Receivable counts round to the nearest 50, balances to the nearest USD 0.1 million and shares to one decimal. Ties round up. Recoveries, net losses, cumulative losses and the number of charge-offs are left out.
+
+**The printed ratio for more than 60 days is not used.** Line 55 of the certificates prints a share of receivables more than 60 days past due. This report calculates 61+ from the amounts instead, as lines 52 + 53 divided by line 9. Up to August 2025 the two agree to the printed two decimals in all 42 certificates. From the September 2025 collection period on the printed ratio is higher than the calculated one in every month and pool: in all 45 certificates up to November 2026, by 0.04 to 1.14 percentage points. Within the compared pool ages this concerns ages 21 to 23 of Bridgecrest 2024-1, 15 to 23 of 2024-3 and 9 to 23 of 2025-1, by 0.04 to 0.92 points. The label of the line is the same in all certificates. The cause has not been established. The shares in this report were not adjusted to the printed ratio.
 
 The tables show selected pool ages. The [aggregate report](../reports/pool-comparison.json) has all 23, with balances and receivable counts. It leaves out the number of receivables in the pool at pool ages 18 to 21.
 
@@ -63,6 +65,8 @@ Remaining balance share at the end of the month, as a percentage of the original
 Balance of each group at the end of the month, as a percentage of the closing balance of the same pool.
 
 > The servicer says it modified its written servicing policy in January 2024 and July 2024. It states that this “did not result in any material modifications to the servicer’s servicing practices” and does not say what was changed. These dates are pool ages 1 and 7 for Bridgecrest 2024-1, age 1 for Bridgecrest 2024-3, and before the cutoff of Bridgecrest 2025-1. The same contract terms do not show the same servicing. Differences can reflect servicing as well as payment behavior.
+
+The reviewed documents do not establish whether the servicing policy changed again after January 2025. The latest one that states a change is the Bridgecrest 2025-1 prospectus of that month. That no such document was found does not show that nothing changed. This concerns most of the compared months, and nearly all of those of Bridgecrest 2025-1. It is not known whether the three pools were serviced in the same way.
 
 > The prospectuses of Bridgecrest 2024-1 and 2024-3 state numeric limits on payment extensions. The Bridgecrest 2025-1 prospectus does not. An extension can take a receivable out of a delinquency group, so lower delinquency does not by itself show better payment. The certificates also report monthly extension totals. This report does not use them.
 
@@ -199,25 +203,34 @@ In total, 105 of 1,173 values are withheld. In the report they are `null` with t
 
 The last row is an additional precaution of the privacy review. The [auto transfer report](../reports/auto-transfer.json) gives exact numbers of loans for Bridgecrest 2025-1 at pool ages 18 to 20, and the [sponsor calibration report](../reports/auto-sponsor.json) gives one exact total for Bridgecrest 2024-3 at pool ages 20 and 21. A rounded number next to them would show within about 50 how many receivables the earlier report leaves out.
 
-The runner checks the following before it writes. If checks 2 to 7 fail or cannot be completed, it prints `NOT VERIFIED`. In every case it stops and leaves any earlier report as it was.
+**These numbers are left out, not hidden from estimates.** Balances are published for the same months, and the average balance per receivable changes slowly between the published months before and after. A reader can therefore estimate them approximately. Tests of this method did not establish an exact number. For Bridgecrest 2024-3 the total in the sponsor calibration report narrows two of the numbers as well. For Bridgecrest 2025-1 the auto transfer report states three of them exactly.
+
+The runner checks the following before it writes. If checks 2 to 9 fail or cannot be completed, it prints `NOT VERIFIED`. In every case it stops and leaves any earlier report as it was.
 
 1. The list of source files has the approved SHA-256, and every certificate reconciles without a difference, also outside the 23 months.
 2. The data calls for exactly the withheld values in the table above. A longer or a shorter list stops the run.
 3. Only listed keys, texts, months and number formats may appear in the report.
 4. Every published group has at least 100 receivables, and at least 100 remain in the pool outside the published delinquency groups.
 5. Between any two months the number of receivables in a pool changes by at least 100. The check uses the exact numbers, also where they are withheld. It then uses only what a reader can see: the ranges behind the rounded numbers, the exact number at the cutoff date and the exact monthly numbers in earlier reports. Two numbers that are 100 apart after rounding stop the run, because the true change can be 51.
-6. All other JSON files in `reports/` that name one of the pools have been assessed and are unchanged. A new one stops the run. Forecasts of the early warning study on Bridgecrest 2024-1 pass if they name no month before 2026.
-7. For each withheld delinquency group and each withheld charge-off, in each pool, there are two alternatives, as described below.
+6. The two pool counts that the sponsor calibration report covers together fit its total. The runner reads the total, its months and its source list, and compares them with the verified ones. This comes in addition to the SHA-256 of the file. The total leaves out receivables without a usable later record, so it is a lower limit for the sum of the two counts. The total less its number of different receivables is a lower limit for each count. As a plausibility check, the total must also be at least twice the count at pool age 22. This is checked for the true values and for every alternative. Neither count may be published.
+7. The delinquency total that the certificate prints on line 54 equals lines 51 + 52 + 53, separately for amounts and for receivables. A certificate that breaks this already stops at check 1, with `STOP`. This too is checked for the true values and for every alternative.
+8. All other JSON files in `reports/` that name one of the pools have been assessed and are unchanged. A new one stops the run. Forecasts of the early warning study on Bridgecrest 2024-1 pass if they name no month before 2026.
+9. For each withheld delinquency group and each withheld charge-off, in each pool, there are two alternatives. Two further sets change all of these groups together. Both are described below.
 
-### Two alternatives for each withheld group
+### Alternatives for the withheld groups
 
-This part concerns the first three rows of the table. It does not concern the number of receivables in the pool at pool ages 18 to 21, which is far above 100. The runner builds two other complete sets of values for the three pools. In the first the group is empty. In the second it has at least 100 receivables and at least USD 1 million. Both sets must
+This part concerns the first three rows of the table. It does not concern the number of receivables in the pool at pool ages 18 to 21, which is far above 100. The runner builds other complete sets of values for the three pools, in two ways.
+
+- **One group at a time.** For each of the 33 withheld groups, counted by pool and pool age, there are two sets. In the first the group is empty. In the second it has at least 100 receivables and at least USD 1 million. This shows that no single group can be placed on one side of 100. It does not show that all groups can differ within one set.
+- **All groups at once.** Two more sets change all 33 groups together. Each group is empty in one of them and has at least 100 receivables and at least USD 1 million in the other. So the report does not fix on which side of 100 any of the 33 groups lies, also when all of them may differ together. It does fix relations between them: at pool ages 2 to 4 the two parts add up to the published 61+ group, and at each withheld age at least one pool is below 100 in the group or, for the parts of 61+, in one of the two.
+
+"Complete" means the certificate lines that the runner reads: 1, 2, 3, 5, 6, 8, 9, 14, 15 and 51 to 54. Each set must
 
 - give exactly the same report, including the list of withheld pool ages,
 - differ from the true values in withheld groups only, so that totals, pool balances and everything stated in earlier AEGIS reports stay the same,
-- fit the identities of the certificate: 61-90 and 91-120 days add up to 61+, no group is negative, the delinquency groups fit into the pool, and charge-offs and principal collections of the month keep their sum.
+- fit the identities of the certificate: 61-90 and 91-120 days add up to 61+, line 54 equals its three groups, no group is negative, the delinquency groups fit into the pool, and charge-offs and principal collections of the month keep their sum.
 
-Nothing in the report can tell the two sets apart. A reader of the report alone can therefore not determine on which side of 100 a withheld group lies.
+Nothing in the report can tell the sets apart. A reader of the report alone can therefore not determine on which side of 100 a withheld group lies.
 
 The method uses no upper bound for a withheld group and no rule on how receivables move. No such rule is established:
 
@@ -227,11 +240,12 @@ The method uses no upper bound for a withheld group and no rule on how receivabl
 
 ### What this does not cover
 
-- **Likelihood.** The alternatives are possible, not likely. A reader can estimate that a group is small at a low pool age, for example because the prospectuses exclude receivables more than 30 days past due at the cutoff date. A reader who assumes that receivables move by at most one delinquency group a month can conclude that some withheld groups have at least 100 receivables, and that another one is below 100 in at least one pool, but not in which pool. The assumption is unproven. The 2026 report on Bridgecrest 2024-1 shows that larger moves were rare for loans up to 30 days past due (0.5%). It withholds the figure for loans 31-60 days past due.
-- **Values between the two alternatives.** The check does not show that all of them are possible.
+- **Likelihood.** The alternatives are possible, not likely. A reader can estimate that a group is small at a low pool age, for example because the prospectuses exclude receivables more than 30 days past due at the cutoff date. A reader who assumes that receivables move by at most one delinquency group a month can conclude that some withheld groups have at least 100 receivables, and that another one is below 100 in at least one pool, but not in which pool. The assumption is unproven. The monthly report on Bridgecrest 2024-1 gives a figure for a later period only. It covers nine pairs of consecutive months from January to October 2026, pool ages 25 to 34, outside the ages compared here. It counts active loans with a stated delinquency status. There, 0.5% of the opening balance of loan-months that started with 0 days past due stood two or more delinquency groups worse one month later. For those that started at 1-30 days it is also 0.5%. A loan enters once for each pair of months, and charged-off loans are counted apart. For loan-months that started at 31-60 days that report withholds the figure. The figures say nothing about other pools, other periods or the pool ages 1 to 4.
+- **Values between the alternatives.** The check does not show that all of them are possible, nor every combination of large and small groups. Two sets that change all groups together are two examples.
+- **Certificate lines that the runner does not read,** such as cumulative losses, recoveries, line 55 and extension totals. This report publishes none of them, and the alternatives do not give values for them.
 - **Other sources.** The SEC filings contain the exact figures.
 - **Text pages and later reports.** The runner reads JSON files only. A new report that names one of the pools, also as part of a study of another lender, stops the runner until someone has assessed it.
-- **Assessment by reading.** That no earlier report gives a value for pool ages 1 to 4 was checked by reading the reports. The automatic test only looks for the names of the months. The total in the sponsor calibration report covers two months, so it was compared by hand and is not part of check 5.
+- **Assessment by reading.** That no earlier report gives a value for pool ages 1 to 4 was checked by reading the reports. The automatic test only looks for the names of the months.
 - **Average charge-offs.** The auto transfer report gives exact numbers of charged-off loans for Bridgecrest 2025-1 at pool ages 19 to 22, all above 400. Together with the amounts here they give an average per loan, although this report leaves charge-off counts out.
 - **Earlier reports themselves.** Some of them, such as the auto transfer report, contain exact numbers below 100. This report does not change them.
 
